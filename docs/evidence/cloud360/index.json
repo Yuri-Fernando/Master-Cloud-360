@@ -97,5 +97,95 @@
       "result": "HISTORICAL_SUCCESS",
       "url": "https://github.com/Yuri-Fernando/AWS-Project/actions/runs/43321619666"
     }
-  ]
+  ],
+  "jarvis": {
+    "workspace_status": "PENDING_PRIVATE_JARVIS_INTEGRATION",
+    "verified_commit_objects": 11,
+    "source_rows": [
+      {
+        "repository": "floci",
+        "status": "AVAILABLE",
+        "sha": "0dd02aed44fac1f5c1f77c85deea9e182aa9ada6",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "floci-az",
+        "status": "AVAILABLE",
+        "sha": "9d66d0eef66cd264c2497c392f2edf84217c823f",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "floci-gcp",
+        "status": "AVAILABLE",
+        "sha": "1f4b965fe9283db8cf62c30aca59146a3b09f2a2",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "floci-oci",
+        "status": "AVAILABLE",
+        "sha": "a3b8eff69cd5f06a509a2f4b1081fe2cd03e4da1",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "floci-ui",
+        "status": "AVAILABLE",
+        "sha": "ef2416ffb09d78a0c48a2cfa6ab25b01947be4ca",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "floci-cli",
+        "status": "AVAILABLE",
+        "sha": "2b721ae1fa4774d3783b1c444a6e77f8c9620587",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "floci-mcp-unofficial",
+        "status": "AVAILABLE",
+        "sha": "5564c1d3a8690f017da22833d308e425fba4cc00",
+        "license": "MIT",
+        "partial": false
+      },
+      {
+        "repository": "steampipe-mcp",
+        "status": "AVAILABLE",
+        "sha": "ce24349a01dcb3e47080ed5c434fa29c5888b009",
+        "license": "Apache-2.0",
+        "partial": false
+      },
+      {
+        "repository": "aws-emulator",
+        "status": "AVAILABLE",
+        "sha": "84da19bd67028ad764edcb1ea807415f79cd5908",
+        "license": "MANUAL_REVIEW",
+        "partial": true
+      },
+      {
+        "repository": "dvn-workshop-maio",
+        "status": "AVAILABLE",
+        "sha": "6626aa97d1230a684176486c79427113dbbb6da0",
+        "license": "UNDECLARED",
+        "partial": false
+      },
+      {
+        "repository": "eks-express-iac",
+        "status": "AVAILABLE",
+        "sha": "e39b7ab215149d9014f958f5bf22f7247156c725",
+        "license": "UNDECLARED",
+        "partial": false
+      }
+    ],
+    "authored_entries": 11,
+    "initial_checkout_attempt": "FAIL",
+    "recovery": "Shallow clones without checkout. AWS emulator uses partial clone after full transfer timeout.",
+    "checked_utc": "2026-11-23T20:37:12+00:00",
+    "checked_local": "2026-11-23T17:37:12-03:00",
+    "manifest_sha256": "bd9553f3b834581fa3eac426e79365172674fcec72f4088ac6c93fc66997ef7b"
+  },
+  "source_reconciliation_sha256": "b3f1bae5768e2a7c7596a91563621e879f97ea75b8f2757435fe27c5e931c46e"
 }
