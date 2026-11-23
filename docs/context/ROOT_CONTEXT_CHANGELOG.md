@@ -1,0 +1,39 @@
+# Histórico de contexto da raiz
+
+## 2026-11-23 · F0
+
+- Chegaram 13 arquivos fora do índice na raiz. O manifesto de entrega declara
+  17 itens em uma pasta de inbox ausente. Onze foram identificados por SHA-256
+  em cópias disponíveis e seis ficaram pendentes. Dois ZIPs presentes contêm
+  sete membros textuais, todos duplicados byte a byte por arquivos soltos.
+- O megaprompt 1.0 e o adendo foram lidos integralmente. O catálogo v1 tem 232
+  IDs distintos em 58 grupos e a matriz v1 tem 62 capacidades. Ambos fornecem
+  propostas. O adendo de vagas e a discussão reforçam a ordem Floci primeiro.
+- O arquivo de discussão resume o mesmo pacote de vagas. Os dois arquivos
+  de leitura inicial orientam as respectivas entregas. A política seed é uma
+  proposta sem enforcement. Os documentos AWS de 05/11 e o blueprint Argus
+  fornecem histórico e contexto dos contratos e da integração.
+- O instalador MSI já estava ignorado. A inspeção se limitou a tamanho e SHA-256.
+- Veja [reconciliação e decisões](CONFLICTS_AND_DECISIONS.md) e
+  [resumo de proveniência](ROOT_FILE_REGISTRY.json).
+
+## Uso contínuo
+
+```powershell
+py -3.10 tools/context_ingest.py scan
+py -3.10 tools/context_ingest.py diff
+py -3.10 tools/context_ingest.py report
+py -3.10 tools/context_ingest.py ack nome-do-arquivo --sha256 HASH --decision reviewed
+```
+
+Em Linux, use `python3` no lugar de `py -3.10`. A leitura usa UTF-8 e limite
+padrão de 2 MiB por item. `scan --extract` permite apenas tipos textuais
+aceitos e grava cópias por hash em `_private/cloud360/context/extracted/`.
+A varredura padrão inspeciona ZIPs em memória. A heurística de segredo serve
+para priorizar a revisão manual. `ack` vincula a decisão ao SHA visto no
+`diff`. O registro atualizado e seu histórico ficam em
+`_private/cloud360/context/ROOT_FILE_REGISTRY.json`, já ignorado pelo Git.
+
+Ao revisar um diff, registre requisitos novos, divergências, tarefas afetadas
+e risco de custo ou segurança. Mantenha textos de origem, nomes sensíveis,
+caminhos absolutos e registros completos no workspace local.

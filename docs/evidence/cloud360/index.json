@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "f26489b14b6892c026d9749f21764f5a6fc2afb5",
+  "session": {
+    "utc": "2026-11-23T20:25:05Z",
+    "local": "2026-11-23T17:25:05-03:00",
+    "phase": "F0",
+    "branch": "feat/cloud360-f0",
+    "real_cloud_spend_brl": 0
+  },
+  "toolchain": {
+    "python": "3.10.8",
+    "docker_client": "29.8.0",
+    "node": "24.19.0",
+    "terraform": "1.15.8",
+    "kubectl": "1.36.1",
+    "git": "2.54.0.windows.1"
+  },
+  "runs": [
+    {
+      "check": "unittest discover -s tools/tests",
+      "result": "PASS",
+      "tests": 9
+    },
+    {
+      "check": "context_ingest scan + diff + review",
+      "result": "PASS",
+      "entries": 24,
+      "manifest_matches": 11,
+      "manifest_missing": 6
+    },
+    {
+      "check": "terraform fmt -check -recursive platform/terraform",
+      "result": "PASS"
+    },
+    {
+      "check": "providers.tf equivalent to lab.py sync",
+      "result": "PASS",
+      "stacks": 7
+    },
+    {
+      "check": "docker compose -f platform/floci/docker-compose.yml config --quiet",
+      "result": "PASS"
+    },
+    {
+      "check": "kubectl kustomize",
+      "result": "PASS",
+      "overlays": [
+        "floci",
+        "aws"
+      ]
+    },
+    {
+      "check": "gitops/gen.py compare against checked-in YAMLs",
+      "result": "PASS",
+      "files_changed": 0,
+      "mode": "temporary_copy"
+    },
+    {
+      "check": "contracts/validate.py positive and negative cases",
+      "result": "PASS",
+      "contracts": 3,
+      "fixtures": 6
+    },
+    {
+      "check": "Git compare local and remote main plus Enterprise pin",
+      "result": "PASS"
+    },
+    {
+      "check": "Docker Linux runtime and Floci E2E",
+      "result": "SKIP",
+      "reason": "Docker Desktop Linux pipe unavailable",
+      "runtime_tag": "floci/floci:2.4.0",
+      "runtime_digest": null
+    }
+  ],
+  "history": [
+    {
+      "target": "floci",
+      "timestamp_utc": "2026-11-06T22:13:34Z",
+      "result": "HISTORICAL",
+      "passed": 13,
+      "total": 13,
+      "sha256": "95e56ba83f2038a3b1078b840d027a4edcbd1c45d39728061e32b162641f4d43"
+    },
+    {
+      "target": "aws",
+      "timestamp_utc": "2026-11-12T21:24:25Z",
+      "result": "HISTORICAL",
+      "passed": 18,
+      "total": 18,
+      "sha256": "d2b88b441c3d1a7a9463c67fabf65cedbda2dc9cd079b828e73e31d19e93283a"
+    },
+    {
+      "target": "github-ci",
+      "sha": "93a6e986424052d4023ae5329931e6523a9a9459",
+      "result": "HISTORICAL_SUCCESS",
+      "url": "https://github.com/Yuri-Fernando/AWS-Project/actions/runs/43321619666"
+    }
+  ]
+}

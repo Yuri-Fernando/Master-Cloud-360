@@ -45,3 +45,14 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+
+# Entregas locais Cloud 360 — o scanner inspeciona estes caminhos mesmo quando ignorados
+/00_INBOX_REFERENCIAS/
+/handoff/inbox/
+/AGENTS_CLOUD360_ADDENDUM.md
+/CODEX_MEGA_PROMPT_MASTER_CLOUD_360_*.txt
+/HANDOFF_SOURCES_MANIFEST.json
+/MASTER_CLOUD_360_*
+/LEIA_PRIMEIRO.txt
+/discussao.txt

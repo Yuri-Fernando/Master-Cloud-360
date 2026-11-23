@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Resumo versionado da reconciliação F0. Registro completo no workspace privado.",
+  "baseline": "f26489b14b6892c026d9749f21764f5a6fc2afb5",
+  "reviewed_at": "2026-11-23T20:25:05Z",
+  "file_count_at_audit": 24,
+  "root_untracked_inputs": 13,
+  "declared_inbox": {
+    "present": false,
+    "expected_entries": 17,
+    "matched_by_hash": 11,
+    "missing_entries": 6
+  },
+  "archives": {
+    "available": 2,
+    "text_members": 7,
+    "duplicate_text_members": 7
+  },
+  "source_shapes": {
+    "service_catalog_v1": {
+      "services": 232,
+      "unique_ids": 232,
+      "equivalence_groups": 58
+    },
+    "capability_matrix_v1": {
+      "capabilities": 62
+    }
+  },
+  "local_registry": "_private/cloud360/context/ROOT_FILE_REGISTRY.json",
+  "local_reconciliation": "_private/cloud360/context/F0_HANDOFF_RECONCILIATION.json"
+}
