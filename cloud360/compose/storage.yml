@@ -18,6 +18,16 @@ services:
         host_ip: 127.0.0.1
     networks: [sandbox]
 
+  floci-gcp:
+    profiles: [gcp]
+    image: floci/floci-gcp:0.13.0
+    environment:
+      FLOCI_GCP_STORAGE_MODE: memory
+    ports:
+      - target: 4588
+        host_ip: 127.0.0.1
+    networks: [sandbox]
+
 networks:
   sandbox:
     driver: bridge

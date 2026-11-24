@@ -1,4 +1,4 @@
-"""Run Floci storage probes with run-owned Docker resources and JSON evidence."""
+"""Run Floci storage probes and GCP Pub/Sub with run-owned Docker resources and JSON evidence."""
 
 import argparse
 from datetime import datetime, timezone
@@ -11,6 +11,7 @@ import subprocess
 from time import monotonic, sleep
 from uuid import uuid4
 
+from cloud360.gcp_pubsub import MESSAGE_HASH, run_pubsub
 from cloud360.storage import PAYLOAD_HASH, run_storage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,8 @@ COMPOSE = ROOT / "cloud360/compose/storage.yml"
 PROVIDERS = {
     "aws": ("floci-aws", 4566, "floci/floci:2.4.0", ("boto3", "botocore")),
     "azure": ("floci-azure", 4577, "floci/floci-az:0.17.0", ("azure-storage-blob", "azure-core", "requests")),
+    "gcp": ("floci-gcp", 4588, "floci/floci-gcp:0.13.0",
+            ("google-cloud-storage", "google-cloud-pubsub", "google-auth", "grpcio", "requests")),
 }
 LOCAL_SOCKETS = {
     "npipe:////./pipe/dockerDesktopLinuxEngine", "npipe:////./pipe/docker_engine",
@@ -77,11 +80,14 @@ def wait_ready(port, timeout=75):
 
 def run_provider(provider, context, pull):
     service, container_port, image, packages = PROVIDERS[provider]
-    project = f"cloud360-pr02-{provider}-{uuid4().hex[:12]}"
+    stage = "pr03" if provider == "gcp" else "pr02"
+    project = f"cloud360-{stage}-{provider}-{uuid4().hex[:12]}"
     report = {
         "schema_version": 1, "provider": provider, "run_id": project, "started_utc": utc(),
         "image": image, "fixture_sha256": PAYLOAD_HASH, "real_cloud_spend_brl": 0, "checks": [],
     }
+    if provider == "gcp":
+        report["pubsub_fixture_sha256"] = MESSAGE_HASH
     phase = "preflight"
 
     def check(name, action):
@@ -128,7 +134,11 @@ def run_provider(provider, context, pull):
             check("compose_up", lambda: compose("up", "--detach", "--pull", "never", service))
             port = check("loopback_binding", lambda: published_port(compose("port", service, str(container_port))))
             check("emulator_health", lambda: wait_ready(port))
-            check("storage_workflow", lambda: run_storage(provider, port, check))
+            try:
+                check("storage_workflow", lambda: run_storage(provider, port, check))
+            finally:
+                if provider == "gcp":
+                    check("pubsub_workflow", lambda: run_pubsub(port, check))
         finally:
             try:
                 check("compose_down", lambda: compose("down", "--volumes", "--remove-orphans"))
@@ -141,7 +151,7 @@ def run_provider(provider, context, pull):
         report["status"] = "DATA_PLANE_VERIFIED_LOCAL"
 
     report["finished_utc"] = utc()
-    target = ROOT / "_private/cloud360/evidence/pr02" / f"{project}.json"
+    target = ROOT / "_private/cloud360/evidence" / stage / f"{project}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("x", encoding="utf-8") as file:
         json.dump(report, file, ensure_ascii=False, indent=2)
@@ -152,16 +162,16 @@ def run_provider(provider, context, pull):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider", choices=["aws", "azure", "both"], default="both")
+    parser.add_argument("--provider", choices=["aws", "azure", "gcp", "both"], default="both")
     parser.add_argument("--docker-context", default="desktop-linux" if os.name == "nt" else "default")
     parser.add_argument("--pull", action="store_true", help="fetch only the pinned public emulator images")
     args = parser.parse_args()
     for key in tuple(os.environ):
-        if key.upper().startswith("AWS_"):
+        if key.upper().startswith("AWS_") or key.upper() in {"STORAGE_EMULATOR_HOST", "PUBSUB_EMULATOR_HOST"}:
             del os.environ[key]
     os.environ.update(AWS_CONFIG_FILE=os.devnull, AWS_SHARED_CREDENTIALS_FILE=os.devnull,
                       AWS_EC2_METADATA_DISABLED="true")
-    providers = tuple(PROVIDERS) if args.provider == "both" else (args.provider,)
+    providers = ("aws", "azure") if args.provider == "both" else (args.provider,)
     results = [run_provider(provider, args.docker_context, args.pull) for provider in providers]
     return 0 if all(results) else 1
 

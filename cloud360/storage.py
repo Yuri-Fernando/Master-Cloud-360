@@ -1,4 +1,4 @@
-"""Exercise one synthetic object through S3 or Azure Blob SDKs on loopback."""
+"""Exercise one synthetic object through S3, Azure Blob or GCS SDKs on loopback."""
 
 from contextlib import ExitStack
 from hashlib import sha256
@@ -85,6 +85,37 @@ def blob_operations(port, name, stack):
     }
 
 
+def gcs_operations(port, name, stack):
+    from functools import partial
+
+    from google.auth.credentials import AnonymousCredentials
+    from google.cloud.storage import Client
+    from requests import Session
+
+    class LoopbackSession(Session):
+        def send(self, request, **kwargs):
+            require_local_url(request.url, port)
+            kwargs["allow_redirects"] = False
+            return super().send(request, **kwargs)
+
+    session = stack.enter_context(LoopbackSession())
+    session.trust_env = False
+    client = Client(project="floci-local", credentials=AnonymousCredentials(),
+                    client_options={"api_endpoint": f"http://127.0.0.1:{port}"}, _http=session)
+    bucket = client.bucket(name)
+    obj = bucket.blob(OBJECT)
+    options = {"retry": None, "timeout": 10}
+    return {
+        "create_container": partial(client.create_bucket, bucket, location="us-central1", **options),
+        "list_containers": lambda: {item.name for item in client.list_buckets(**options)},
+        "upload": partial(obj.upload_from_string, PAYLOAD, if_generation_match=0, **options),
+        "list_objects": lambda: {item.name for item in bucket.list_blobs(**options)},
+        "download": partial(obj.download_as_bytes, **options),
+        "delete_object": partial(obj.delete, **options),
+        "delete_container": partial(bucket.delete, **options),
+    }
+
+
 def prove_storage(ops, name, check):
     def contains(operation, item, expected=True):
         if (item in ops[operation]()) != expected:
@@ -112,5 +143,5 @@ def prove_storage(ops, name, check):
 def run_storage(provider, port, check):
     name = f"cloud360-{uuid4().hex[:16]}"
     with ExitStack() as stack:
-        factory = {"aws": s3_operations, "azure": blob_operations}[provider]
+        factory = {"aws": s3_operations, "azure": blob_operations, "gcp": gcs_operations}[provider]
         prove_storage(factory(port, name, stack), name, check)
