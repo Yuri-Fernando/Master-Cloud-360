@@ -11,7 +11,9 @@ ACK_DEADLINE = 10
 PROJECT = "floci-local"
 
 
-def prove_pubsub(operations, check):
+def prove_pubsub(operations, check, observe=None):
+    if observe is not None:
+        observe("before")
     check("create_topic", operations["create_topic"])
     try:
         check("create_subscription", operations["create_subscription"])
@@ -28,15 +30,19 @@ def prove_pubsub(operations, check):
             check("verify_message_sha256", verify_message)
             check("acknowledge_message", lambda: operations["acknowledge_message"](receipt.ack_id))
             check("verify_no_redelivery", operations["verify_no_redelivery"])
+            if observe is not None:
+                observe("visible")
         finally:
             check("delete_subscription", operations["delete_subscription"])
         check("verify_subscription_removed", operations["verify_subscription_removed"])
     finally:
         check("delete_topic", operations["delete_topic"])
     check("verify_topic_removed", operations["verify_topic_removed"])
+    if observe is not None:
+        observe("after")
 
 
-def run_pubsub(port, check):
+def run_pubsub(port, check, inventory=None):
     import grpc
     from google.api_core.exceptions import NotFound
     from google.pubsub_v1.services.publisher import PublisherClient
@@ -87,6 +93,17 @@ def run_pubsub(port, check):
                 return
             raise ValueError("Pub/Sub resource still exists")
 
+        def observe(stage):
+            listings = (
+                ("pubsub.topic", topic, lambda: (
+                    item.name for item in rpc(publisher.list_topics, project=f"projects/{PROJECT}"))),
+                ("pubsub.subscription", subscription, lambda: (
+                    item.name for item in rpc(subscriber.list_subscriptions, project=f"projects/{PROJECT}"))),
+            )
+            for kind, expected, listing in listings:
+                check(f"inventory.{kind}.{stage}",
+                      lambda: inventory.observe(kind, listing, stage, expected=expected))
+
         prove_pubsub({
             "create_topic": partial(rpc, publisher.create_topic, name=topic),
             "create_subscription": partial(rpc, subscriber.create_subscription, name=subscription,
@@ -101,4 +118,4 @@ def run_pubsub(port, check):
                                                    subscription=subscription),
             "delete_topic": partial(rpc, publisher.delete_topic, topic=topic),
             "verify_topic_removed": partial(verify_removed, publisher.get_topic, topic=topic),
-        }, check)
+        }, check, observe if inventory is not None else None)

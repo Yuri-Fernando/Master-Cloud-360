@@ -12,6 +12,7 @@ from time import monotonic, sleep
 from uuid import uuid4
 
 from cloud360.gcp_pubsub import MESSAGE_HASH, run_pubsub
+from cloud360.inventory import InventoryRun
 from cloud360.storage import PAYLOAD_HASH, run_storage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,14 +79,17 @@ def wait_ready(port, timeout=75, path="/_floci/health"):
     raise TimeoutError("emulator health endpoint did not return HTTP 200")
 
 
-def run_provider(provider, context, pull):
+def run_provider(provider, context, pull, inventory_enabled=False):
     service, container_port, image, packages = PROVIDERS[provider]
-    stage = "pr03" if provider == "gcp" else "pr02"
+    stage = "pr04" if inventory_enabled else ("pr03" if provider == "gcp" else "pr02")
     project = f"cloud360-{stage}-{provider}-{uuid4().hex[:12]}"
     report = {
         "schema_version": 1, "provider": provider, "run_id": project, "started_utc": utc(),
         "image": image, "fixture_sha256": PAYLOAD_HASH, "real_cloud_spend_brl": 0, "checks": [],
     }
+    inventory = None
+    if inventory_enabled:
+        inventory = InventoryRun(provider, project, report.setdefault("inventory", {}))
     if provider == "gcp":
         report["pubsub_fixture_sha256"] = MESSAGE_HASH
     phase = "preflight"
@@ -137,10 +141,10 @@ def run_provider(provider, context, pull):
             report["health_path"] = health_path
             check("emulator_health", lambda: wait_ready(port, path=health_path))
             try:
-                check("storage_workflow", lambda: run_storage(provider, port, check))
+                check("storage_workflow", lambda: run_storage(provider, port, check, inventory))
             finally:
                 if provider == "gcp":
-                    check("pubsub_workflow", lambda: run_pubsub(port, check))
+                    check("pubsub_workflow", lambda: run_pubsub(port, check, inventory))
         finally:
             try:
                 check("compose_down", lambda: compose("down", "--volumes", "--remove-orphans"))
@@ -167,6 +171,7 @@ def main():
     parser.add_argument("--provider", choices=["aws", "azure", "gcp", "both"], default="both")
     parser.add_argument("--docker-context", default="desktop-linux" if os.name == "nt" else "default")
     parser.add_argument("--pull", action="store_true", help="fetch only the pinned public emulator images")
+    parser.add_argument("--inventory", action="store_true", help="record read-only observations of this run")
     args = parser.parse_args()
     for key in tuple(os.environ):
         if key.upper().startswith("AWS_") or key.upper() in {"STORAGE_EMULATOR_HOST", "PUBSUB_EMULATOR_HOST"}:
@@ -174,7 +179,7 @@ def main():
     os.environ.update(AWS_CONFIG_FILE=os.devnull, AWS_SHARED_CREDENTIALS_FILE=os.devnull,
                       AWS_EC2_METADATA_DISABLED="true")
     providers = ("aws", "azure") if args.provider == "both" else (args.provider,)
-    results = [run_provider(provider, args.docker_context, args.pull) for provider in providers]
+    results = [run_provider(provider, args.docker_context, args.pull, args.inventory) for provider in providers]
     return 0 if all(results) else 1
 
 

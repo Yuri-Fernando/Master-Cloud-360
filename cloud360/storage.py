@@ -5,6 +5,8 @@ from hashlib import sha256
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from cloud360.inventory import STORAGE_KIND
+
 PAYLOAD = b"cloud360 object storage fixture v1\n"
 PAYLOAD_HASH = sha256(PAYLOAD).hexdigest()
 OBJECT = "fixture.txt"
@@ -118,7 +120,7 @@ def gcs_operations(port, name, stack):
     }
 
 
-def prove_storage(ops, name, check):
+def prove_storage(ops, name, check, observe=None):
     def contains(operation, item, expected=True):
         if (item in ops[operation]()) != expected:
             raise ValueError(f"unexpected membership after {operation}")
@@ -127,6 +129,8 @@ def prove_storage(ops, name, check):
         if sha256(ops["download"]()).hexdigest() != PAYLOAD_HASH:
             raise ValueError("download SHA-256 differs from the fixture")
 
+    if observe is not None:
+        observe("before")
     check("create_container", ops["create_container"])
     try:
         check("list_containers", lambda: contains("list_containers", name))
@@ -134,16 +138,28 @@ def prove_storage(ops, name, check):
         try:
             check("list_objects", lambda: contains("list_objects", OBJECT))
             check("download_sha256", compare_hash)
+            if observe is not None:
+                observe("visible")
         finally:
             check("delete_object", ops["delete_object"])
         check("verify_object_removed", lambda: contains("list_objects", OBJECT, False))
     finally:
         check("delete_container", ops["delete_container"])
     check("verify_container_removed", lambda: contains("list_containers", name, False))
+    if observe is not None:
+        observe("after")
 
 
-def run_storage(provider, port, check):
+def run_storage(provider, port, check, inventory=None):
     name = f"cloud360-{uuid4().hex[:16]}"
     with ExitStack() as stack:
         factory = {"aws": s3_operations, "azure": blob_operations, "gcp": gcs_operations}[provider]
-        prove_storage(factory(port, name, stack), name, check)
+        from cloud360.inventory import STORAGE_KIND
+
+        operations = factory(port, name, stack)
+        def observe(stage):
+            kind = STORAGE_KIND[provider]
+            check(f"inventory.{kind}.{stage}",
+                  lambda: inventory.observe(kind, operations["list_containers"], stage, expected=name))
+
+        prove_storage(operations, name, check, observe if inventory is not None else None)
