@@ -110,7 +110,9 @@ def gcs_operations(port, name, stack):
         "list_containers": lambda: {item.name for item in client.list_buckets(**options)},
         "upload": partial(obj.upload_from_string, PAYLOAD, if_generation_match=0, **options),
         "list_objects": lambda: {item.name for item in bucket.list_blobs(**options)},
-        "download": partial(obj.download_as_bytes, **options),
+        # A fresh Blob builds its download URL from the run endpoint. The
+        # emulator's returned mediaLink may contain its default port.
+        "download": lambda: bucket.blob(OBJECT).download_as_bytes(**options),
         "delete_object": partial(obj.delete, **options),
         "delete_container": partial(bucket.delete, **options),
     }

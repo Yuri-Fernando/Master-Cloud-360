@@ -62,12 +62,12 @@ def published_port(binding):
     return int(port)
 
 
-def wait_ready(port, timeout=75):
+def wait_ready(port, timeout=75, path="/_floci/health"):
     deadline = monotonic() + timeout
     while monotonic() < deadline:
         conn = HTTPConnection("127.0.0.1", port, timeout=2)
         try:
-            conn.request("GET", "/_floci/health")
+            conn.request("GET", path)
             if conn.getresponse().status == 200:
                 return
         except (OSError, HTTPException):
@@ -133,7 +133,9 @@ def run_provider(provider, context, pull):
         try:
             check("compose_up", lambda: compose("up", "--detach", "--pull", "never", service))
             port = check("loopback_binding", lambda: published_port(compose("port", service, str(container_port))))
-            check("emulator_health", lambda: wait_ready(port))
+            health_path = "/_floci-gcp/health" if provider == "gcp" else "/_floci/health"
+            report["health_path"] = health_path
+            check("emulator_health", lambda: wait_ready(port, path=health_path))
             try:
                 check("storage_workflow", lambda: run_storage(provider, port, check))
             finally:
