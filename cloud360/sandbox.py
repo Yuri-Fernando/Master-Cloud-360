@@ -53,7 +53,7 @@ def docker_client(context):
 def published_port(binding):
     host, separator, port = binding.rpartition(":")
     if host != "127.0.0.1" or not separator or not port.isascii() or not port.isdecimal():
-        raise ValueError("sandbox port must be bound to IPv4 loopback")
+        raise ValueError(f"sandbox port must be bound to IPv4 loopback, got {binding!r}")
     if not 0 < int(port) <= 65535:
         raise ValueError("invalid published port")
     return int(port)

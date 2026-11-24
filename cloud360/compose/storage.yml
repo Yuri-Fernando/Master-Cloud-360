@@ -20,4 +20,4 @@ services:
 
 networks:
   sandbox:
-    internal: true
+    driver: bridge
