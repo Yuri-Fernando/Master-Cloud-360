@@ -39,10 +39,10 @@ def prove_pubsub(operations, check):
 def run_pubsub(port, check):
     import grpc
     from google.api_core.exceptions import NotFound
-    from google.cloud.pubsub_v1.services.publisher import PublisherClient
-    from google.cloud.pubsub_v1.services.publisher.transports.grpc import PublisherGrpcTransport
-    from google.cloud.pubsub_v1.services.subscriber import SubscriberClient
-    from google.cloud.pubsub_v1.services.subscriber.transports.grpc import SubscriberGrpcTransport
+    from google.pubsub_v1.services.publisher import PublisherClient
+    from google.pubsub_v1.services.publisher.transports.grpc import PublisherGrpcTransport
+    from google.pubsub_v1.services.subscriber import SubscriberClient
+    from google.pubsub_v1.services.subscriber.transports.grpc import SubscriberGrpcTransport
 
     if not isinstance(port, int) or not 0 < port <= 65535:
         raise ValueError("invalid local Pub/Sub port")
