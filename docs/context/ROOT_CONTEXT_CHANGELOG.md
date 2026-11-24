@@ -24,6 +24,11 @@
 - O README e o índice de documentação são os pontos de entrada da raiz.
   Veja a [revisão do PR-02](analysis/2026-11-24-root.md).
 
+## 2026-11-24 · Retomada do PR-03
+
+A varredura da raiz e do inbox ficou sem itens pendentes. A prova GCP
+reutilizou a organização documentada no PR-02.
+
 ## Uso contínuo
 
 ```powershell

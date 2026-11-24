@@ -3,7 +3,7 @@
 | Preciso de | Onde consultar |
 | --- | --- |
 | Retomar o trabalho e entender o estado | [Arquivo mestre](progress/CLOUD360_MASTER.md), [status](progress/CLOUD360_STATUS.md), [changelog](progress/CLOUD360_CHANGELOG.md) e [decisões](progress/CLOUD360_DECISION_LOG.md) |
-| Rodar o laboratório local de storage | [Runbook PR-02](runbooks/cloud360/STORAGE_FLOCI.md) e [matriz por operação](audit/FLOCI_SERVICE_MATRIX.md) |
+| Rodar o laboratório local de storage | [S3 e Blob](runbooks/cloud360/STORAGE_FLOCI.md), [GCS e Pub/Sub](runbooks/cloud360/GCP_FLOCI.md) e [matriz por operação](audit/FLOCI_SERVICE_MATRIX.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |
 | Registrar documentos recebidos | [Inbox local](../handoff/README.md), [histórico de contexto](context/ROOT_CONTEXT_CHANGELOG.md) e [conflitos](context/CONFLICTS_AND_DECISIONS.md) |
 | Consultar o índice privado de clones | [Integração Jarvis](integrations/JARVIS_WORKSPACE.md) |

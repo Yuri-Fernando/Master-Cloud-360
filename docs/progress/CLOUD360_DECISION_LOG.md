@@ -10,3 +10,6 @@
 | 2026-11-23 | Validar isoladamente a baseline e deixar o smoke Azure para PR-02 | O daemon Docker Linux estava indisponível durante F0. |
 | 2026-11-24 | Concentrar anexos em inbox local datado e manter índice em docs | Os anexos mantêm seus bytes e proveniência. A raiz passa a destacar os pontos de entrada. |
 | 2026-11-24 | Testar S3 e Blob em projetos Compose efêmeros com SDKs oficiais e porta loopback | Cada execução tem sua própria rede e armazenamento em memória. O runner verifica o teardown e registra digest e SHA-256 do fixture. |
+| 2026-11-24 | Adicionar GCP como perfil selecionável sem incluir na opção `both` | Os consumidores anteriores continuam com AWS e Azure. A prova GCP usa SDKs opcionais e um único runtime por execução. |
+| 2026-11-24 | Usar GCS REST e Pub/Sub gRPC com o mesmo endpoint efêmero | Os dois transportes apontam para loopback. GCS usa credenciais anônimas e Pub/Sub usa um canal local sem proxy. |
+| 2026-11-24 | Usar `/_floci-gcp/health` para 0.13.0 | A imagem testada devolve 404 na rota genérica. A URL de download GCS é construída com a porta efêmera do próprio run. |

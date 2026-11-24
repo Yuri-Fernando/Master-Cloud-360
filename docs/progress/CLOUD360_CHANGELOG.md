@@ -24,3 +24,19 @@
 - Organização da raiz com 14 realocações verificadas por hash, índice geral de
   documentação e runbook com comandos de reprodução.
 - Próxima etapa. PR-03 · validar GCS e Pub/Sub no Floci GCP.
+
+## PR-03 · 2026-11-24 · Perfil GCP
+
+- `d88c159` introduziu o perfil GCP, os SDKs e os testes de limpeza.
+- `4eed35a` passou a usar `/_floci-gcp/health` após o diagnóstico
+  confirmar 404 na rota genérica. O download mantém o endereço do run.
+- `9ebec85` usa os transportes do pacote `google.pubsub_v1` em
+  `google-cloud-pubsub 2.31.1`. A tentativa anterior aprovou GCS e
+  chegou à importação de Pub/Sub, onde falhou antes do primeiro RPC.
+- GCS PASS via SDK REST. Pub/Sub PASS via SDK gRPC, com
+  confirmação de entrega, ACK e exclusão dos recursos próprios no fluxo de sucesso.
+- Passaram 17 testes unitários, a configuração dos três perfis no Compose
+  e o `pip check` no ambiente Python 3.10 isolado.
+- A varredura inicial da raiz encontrou zero itens pendentes. Os resultados,
+  digests, tempos, hashes e tentativas ficam no índice de evidências.
+- PR-04 · preparar catálogo e inventário com evidências verificadas.

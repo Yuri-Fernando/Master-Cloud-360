@@ -452,5 +452,420 @@
       "journal": "_private/cloud360/context/PR02_ROOT_RELOCATION.json",
       "sha256": "de8e5142f6a0fd761d3ae80632d2c28143cdbbc89cf1df3f8f081b60e99a5927"
     }
+  },
+  "pr03": {
+    "utc": "2026-11-24T19:03:27+00:00",
+    "local": "2026-11-24T16:03:27-03:00",
+    "branch": "feat/cloud360-pr03",
+    "base_commit": "59b44e4",
+    "real_cloud_spend_brl": 0,
+    "runtime_upstream_tag_commit": "98829d47d8cf6ac7000eb2ed12f45259522339fd",
+    "checks": {
+      "python_version": "3.10.8",
+      "cloud360_unit_tests": 8,
+      "context_tools_unit_tests": 9,
+      "compose_all_profiles": "PASS",
+      "python_venv_pip_check": "PASS",
+      "roots_pending_before_changes": 0,
+      "gcp_adc_absent": "PASS",
+      "sdk_python_support_warning": "google-api-core reported end of support for Python 3.10.8"
+    },
+    "health_diagnostic": {
+      "generic_floci_path_http_status": 404,
+      "gcp_path_http_status": 200
+    },
+    "runs": [
+      {
+        "run_id": "cloud360-pr03-gcp-a9acbf710c0d",
+        "source_commit": "d88c1594cf870ac63ff9645d4eda6cf606ce2e34",
+        "started_utc": "2026-11-24T18:53:36+00:00",
+        "finished_utc": "2026-11-24T18:55:13+00:00",
+        "status": "FAILED",
+        "image": "floci/floci-gcp:0.13.0",
+        "image_digests": [
+          "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+        ],
+        "image_id": "sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46",
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "google-cloud-storage": "3.4.1",
+          "google-cloud-pubsub": "2.31.1",
+          "google-auth": "2.63.1",
+          "grpcio": "1.85.4",
+          "requests": "2.34.2"
+        },
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "pubsub_fixture_sha256": "f4fef08a79f02408fa5804531dbcda869fda0d0cb5bfdb31b53cf50d27cad63c",
+        "storage_status": "SKIP",
+        "pubsub_status": "SKIP",
+        "teardown_verified": true,
+        "checks": [
+          {
+            "name": "docker_context_is_local",
+            "status": "PASS",
+            "duration_ms": 406
+          },
+          {
+            "name": "docker_engine",
+            "status": "PASS",
+            "duration_ms": 1391
+          },
+          {
+            "name": "sdk_versions",
+            "status": "PASS",
+            "duration_ms": 94
+          },
+          {
+            "name": "image_digest",
+            "status": "PASS",
+            "duration_ms": 359
+          },
+          {
+            "name": "compose_up",
+            "status": "PASS",
+            "duration_ms": 5266
+          },
+          {
+            "name": "loopback_binding",
+            "status": "PASS",
+            "duration_ms": 562
+          },
+          {
+            "name": "emulator_health",
+            "status": "FAIL",
+            "duration_ms": 75109,
+            "error_type": "TimeoutError"
+          },
+          {
+            "name": "compose_down",
+            "status": "PASS",
+            "duration_ms": 10407
+          },
+          {
+            "name": "verify_docker_teardown",
+            "status": "PASS",
+            "duration_ms": 3015
+          }
+        ],
+        "artifact": "_private/cloud360/evidence/pr03/cloud360-pr03-gcp-a9acbf710c0d.json",
+        "sha256": "826e5efec43b302830ac74f2d3c2c915d0cfa796664af44ec8de0c2978462c11"
+      },
+      {
+        "run_id": "cloud360-pr03-gcp-60c3da1d1a2d",
+        "source_commit": "4eed35a44c981ef06bbcb6b96b00dbddf33abdfd",
+        "started_utc": "2026-11-24T18:59:53+00:00",
+        "finished_utc": "2026-11-24T19:00:27+00:00",
+        "status": "FAILED",
+        "image": "floci/floci-gcp:0.13.0",
+        "image_digests": [
+          "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+        ],
+        "image_id": "sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46",
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "google-cloud-storage": "3.4.1",
+          "google-cloud-pubsub": "2.31.1",
+          "google-auth": "2.63.1",
+          "grpcio": "1.85.4",
+          "requests": "2.34.2"
+        },
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "pubsub_fixture_sha256": "f4fef08a79f02408fa5804531dbcda869fda0d0cb5bfdb31b53cf50d27cad63c",
+        "health_path": "/_floci-gcp/health",
+        "storage_status": "PASS",
+        "pubsub_status": "FAIL",
+        "teardown_verified": true,
+        "checks": [
+          {
+            "name": "docker_context_is_local",
+            "status": "PASS",
+            "duration_ms": 829
+          },
+          {
+            "name": "docker_engine",
+            "status": "PASS",
+            "duration_ms": 2468
+          },
+          {
+            "name": "sdk_versions",
+            "status": "PASS",
+            "duration_ms": 266
+          },
+          {
+            "name": "image_digest",
+            "status": "PASS",
+            "duration_ms": 1328
+          },
+          {
+            "name": "compose_up",
+            "status": "PASS",
+            "duration_ms": 6156
+          },
+          {
+            "name": "loopback_binding",
+            "status": "PASS",
+            "duration_ms": 985
+          },
+          {
+            "name": "emulator_health",
+            "status": "PASS",
+            "duration_ms": 93
+          },
+          {
+            "name": "create_container",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "list_containers",
+            "status": "PASS",
+            "duration_ms": 15
+          },
+          {
+            "name": "upload",
+            "status": "PASS",
+            "duration_ms": 188
+          },
+          {
+            "name": "list_objects",
+            "status": "PASS",
+            "duration_ms": 31
+          },
+          {
+            "name": "download_sha256",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "delete_object",
+            "status": "PASS",
+            "duration_ms": 31
+          },
+          {
+            "name": "verify_object_removed",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "delete_container",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "verify_container_removed",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "storage_workflow",
+            "status": "PASS",
+            "duration_ms": 9860
+          },
+          {
+            "name": "pubsub_workflow",
+            "status": "FAIL",
+            "duration_ms": 2687,
+            "error_type": "ModuleNotFoundError"
+          },
+          {
+            "name": "compose_down",
+            "status": "PASS",
+            "duration_ms": 5313
+          },
+          {
+            "name": "verify_docker_teardown",
+            "status": "PASS",
+            "duration_ms": 1453
+          }
+        ],
+        "artifact": "_private/cloud360/evidence/pr03/cloud360-pr03-gcp-60c3da1d1a2d.json",
+        "sha256": "cb244a851a58ec5fbaee45728784b105a63c0c75000a40a117ecc576d3d82bc8"
+      },
+      {
+        "run_id": "cloud360-pr03-gcp-8c26b9f99d4e",
+        "source_commit": "9ebec85ade139fedd9be858d538898992e6c725a",
+        "started_utc": "2026-11-24T19:01:51+00:00",
+        "finished_utc": "2026-11-24T19:02:47+00:00",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "image": "floci/floci-gcp:0.13.0",
+        "image_digests": [
+          "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+        ],
+        "image_id": "sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46",
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "google-cloud-storage": "3.4.1",
+          "google-cloud-pubsub": "2.31.1",
+          "google-auth": "2.63.1",
+          "grpcio": "1.85.4",
+          "requests": "2.34.2"
+        },
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "pubsub_fixture_sha256": "f4fef08a79f02408fa5804531dbcda869fda0d0cb5bfdb31b53cf50d27cad63c",
+        "health_path": "/_floci-gcp/health",
+        "storage_status": "PASS",
+        "pubsub_status": "PASS",
+        "teardown_verified": true,
+        "checks": [
+          {
+            "name": "docker_context_is_local",
+            "status": "PASS",
+            "duration_ms": 1016
+          },
+          {
+            "name": "docker_engine",
+            "status": "PASS",
+            "duration_ms": 4187
+          },
+          {
+            "name": "sdk_versions",
+            "status": "PASS",
+            "duration_ms": 156
+          },
+          {
+            "name": "image_digest",
+            "status": "PASS",
+            "duration_ms": 485
+          },
+          {
+            "name": "compose_up",
+            "status": "PASS",
+            "duration_ms": 6860
+          },
+          {
+            "name": "loopback_binding",
+            "status": "PASS",
+            "duration_ms": 1296
+          },
+          {
+            "name": "emulator_health",
+            "status": "PASS",
+            "duration_ms": 79
+          },
+          {
+            "name": "create_container",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "list_containers",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "upload",
+            "status": "PASS",
+            "duration_ms": 109
+          },
+          {
+            "name": "list_objects",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "download_sha256",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "delete_object",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "verify_object_removed",
+            "status": "PASS",
+            "duration_ms": 15
+          },
+          {
+            "name": "delete_container",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "verify_container_removed",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "storage_workflow",
+            "status": "PASS",
+            "duration_ms": 11125
+          },
+          {
+            "name": "create_topic",
+            "status": "PASS",
+            "duration_ms": 15
+          },
+          {
+            "name": "create_subscription",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "publish_message",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "pull_message",
+            "status": "PASS",
+            "duration_ms": 15
+          },
+          {
+            "name": "verify_message_sha256",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "acknowledge_message",
+            "status": "PASS",
+            "duration_ms": 0
+          },
+          {
+            "name": "verify_no_redelivery",
+            "status": "PASS",
+            "duration_ms": 11047
+          },
+          {
+            "name": "delete_subscription",
+            "status": "PASS",
+            "duration_ms": 78
+          },
+          {
+            "name": "verify_subscription_removed",
+            "status": "PASS",
+            "duration_ms": 16
+          },
+          {
+            "name": "delete_topic",
+            "status": "PASS",
+            "duration_ms": 94
+          },
+          {
+            "name": "verify_topic_removed",
+            "status": "PASS",
+            "duration_ms": 109
+          },
+          {
+            "name": "pubsub_workflow",
+            "status": "PASS",
+            "duration_ms": 18484
+          },
+          {
+            "name": "compose_down",
+            "status": "PASS",
+            "duration_ms": 8625
+          },
+          {
+            "name": "verify_docker_teardown",
+            "status": "PASS",
+            "duration_ms": 2922
+          }
+        ],
+        "artifact": "_private/cloud360/evidence/pr03/cloud360-pr03-gcp-8c26b9f99d4e.json",
+        "sha256": "2646295dc45f60b3d3ed5e7fe8048709e5d8c1127250b05591a68f39e2e4dc0f"
+      }
+    ]
   }
 }
