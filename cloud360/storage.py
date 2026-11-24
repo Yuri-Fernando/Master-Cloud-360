@@ -1,0 +1,116 @@
+"""Exercise one synthetic object through S3 or Azure Blob SDKs on loopback."""
+
+from contextlib import ExitStack
+from hashlib import sha256
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+PAYLOAD = b"cloud360 object storage fixture v1\n"
+PAYLOAD_HASH = sha256(PAYLOAD).hexdigest()
+OBJECT = "fixture.txt"
+
+
+def require_local_url(url, port):
+    endpoint = urlsplit(url)
+    if endpoint.scheme != "http" or endpoint.netloc != f"127.0.0.1:{port}":
+        raise ValueError("SDK request escaped the loopback origin of this run")
+
+
+def s3_operations(port, name, stack):
+    import boto3
+    from botocore.config import Config
+
+    s3 = boto3.client(
+        "s3", endpoint_url=f"http://127.0.0.1:{port}", region_name="us-east-1",
+        aws_access_key_id="test", aws_secret_access_key="test",
+        config=Config(s3={"addressing_style": "path"}, proxies={},
+                      ignore_configured_endpoint_urls=True, connect_timeout=3,
+                      read_timeout=10, retries={"total_max_attempts": 1}),
+    )
+    stack.callback(s3.close)
+
+    def guard(request, **_):
+        require_local_url(request.url, port)
+
+    s3.meta.events.register_first("before-send.s3", guard)
+    bucket = {"Bucket": name}
+    obj = {"Bucket": name, "Key": OBJECT}
+
+    def download():
+        with s3.get_object(**obj)["Body"] as body:
+            return body.read(len(PAYLOAD) + 1)
+
+    return {
+        "create_container": lambda: s3.create_bucket(**bucket),
+        "list_containers": lambda: {item["Name"] for item in s3.list_buckets()["Buckets"]},
+        "upload": lambda: s3.put_object(**obj, Body=PAYLOAD),
+        "list_objects": lambda: {item["Key"] for item in s3.list_objects_v2(**bucket).get("Contents", ())},
+        "download": download,
+        "delete_object": lambda: s3.delete_object(**obj),
+        "delete_container": lambda: s3.delete_bucket(**bucket),
+    }
+
+
+def blob_operations(port, name, stack):
+    from base64 import b64encode
+    from azure.core.pipeline.transport import RequestsTransport
+    from azure.storage.blob import BlobServiceClient
+    from requests import Session
+
+    class LoopbackTransport(RequestsTransport):
+        def send(self, request, **kwargs):
+            require_local_url(request.url, port)
+            return super().send(request, **kwargs)
+
+    session = stack.enter_context(Session())
+    session.trust_env = False
+    transport = LoopbackTransport(session=session, session_owner=False, use_env_settings=False,
+                                  connection_timeout=3, read_timeout=10)
+    account = "cloud360lab"
+    client = stack.enter_context(BlobServiceClient(
+        account_url=f"http://127.0.0.1:{port}/{account}",
+        credential={"account_name": account, "account_key": b64encode(b"synthetic-fixture").decode()},
+        transport=transport, retry_total=0, api_version="2023-11-03",
+    ))
+    container = client.get_container_client(name)
+    blob = container.get_blob_client(OBJECT)
+    return {
+        "create_container": container.create_container,
+        "list_containers": lambda: {item.name for item in client.list_containers()},
+        "upload": lambda: blob.upload_blob(PAYLOAD, overwrite=False),
+        "list_objects": lambda: {item.name for item in container.list_blobs()},
+        "download": lambda: blob.download_blob().readall(),
+        "delete_object": blob.delete_blob,
+        "delete_container": container.delete_container,
+    }
+
+
+def prove_storage(ops, name, check):
+    def contains(operation, item, expected=True):
+        if (item in ops[operation]()) != expected:
+            raise ValueError(f"unexpected membership after {operation}")
+
+    def compare_hash():
+        if sha256(ops["download"]()).hexdigest() != PAYLOAD_HASH:
+            raise ValueError("download SHA-256 differs from the fixture")
+
+    check("create_container", ops["create_container"])
+    try:
+        check("list_containers", lambda: contains("list_containers", name))
+        check("upload", ops["upload"])
+        try:
+            check("list_objects", lambda: contains("list_objects", OBJECT))
+            check("download_sha256", compare_hash)
+        finally:
+            check("delete_object", ops["delete_object"])
+        check("verify_object_removed", lambda: contains("list_objects", OBJECT, False))
+    finally:
+        check("delete_container", ops["delete_container"])
+    check("verify_container_removed", lambda: contains("list_containers", name, False))
+
+
+def run_storage(provider, port, check):
+    name = f"cloud360-{uuid4().hex[:16]}"
+    with ExitStack() as stack:
+        factory = {"aws": s3_operations, "azure": blob_operations}[provider]
+        prove_storage(factory(port, name, stack), name, check)

@@ -1,0 +1,23 @@
+services:
+  floci-aws:
+    profiles: [aws]
+    image: floci/floci:2.4.0
+    environment:
+      FLOCI_STORAGE_MODE: memory
+    ports:
+      - target: 4566
+        host_ip: 127.0.0.1
+    networks: [sandbox]
+  floci-azure:
+    profiles: [azure]
+    image: floci/floci-az:0.17.0
+    environment:
+      FLOCI_AZ_STORAGE_MODE: memory
+    ports:
+      - target: 4577
+        host_ip: 127.0.0.1
+    networks: [sandbox]
+
+networks:
+  sandbox:
+    internal: true

@@ -1,0 +1,2 @@
+boto3==1.40.61
+azure-storage-blob==12.24.1
