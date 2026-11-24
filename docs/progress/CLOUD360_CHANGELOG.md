@@ -11,3 +11,16 @@
 - A sequência de commits locais pode ser recuperada com
   `git log --oneline v0.4.0..HEAD`. A versão publicada de referência
   permanece v0.4.0.
+
+## PR-02 · 2026-11-24 · Perfis locais de storage
+
+- `be25409` adicionou o runner de storage, perfis Floci AWS/Azure e cinco testes.
+- `d7c7cf1` adotou bridge dedicada após o Docker descartar as vinculações em
+  rede interna. Os runs interrompidos e as verificações de limpeza foram preservados.
+- `cdc85a0` passou a consultar a versão do servidor Docker no preflight após
+  timeouts intermitentes de `docker info`.
+- S3 PASS · data plane local. Azure Blob PASS · data plane local.
+  Revalidação ampla da baseline AWS PASS · 13/13.
+- Organização da raiz com 14 realocações verificadas por hash, índice geral de
+  documentação e runbook com comandos de reprodução.
+- Próxima etapa. PR-03 · validar GCS e Pub/Sub no Floci GCP.

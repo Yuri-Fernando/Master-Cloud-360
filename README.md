@@ -1,5 +1,7 @@
 # ☁️ AWS Project — Master do ecossistema Argus: AWS emulada (R$ 0) e AWS real, com MCP, GitOps e contratos
 
+[Documentação do projeto](docs/README.md) · [Arquivo mestre Cloud 360](docs/progress/CLOUD360_MASTER.md) · [Laboratório Floci S3 e Blob](docs/runbooks/cloud360/STORAGE_FLOCI.md)
+
 ### Terraform · AWS (EKS · ECR · VPC · IAM/OIDC · Lambda · API Gateway · DynamoDB · S3 · WAF · AMP) · floci · Kubernetes (k3s) · ArgoCD · Kustomize · Helm · Prometheus/Grafana · Docker · Python · MCP · GitHub Actions
 
 [![platform-floci](https://github.com/Yuri-Fernando/AWS-Project/actions/workflows/platform-floci.yml/badge.svg)](.github/workflows/platform-floci.yml)

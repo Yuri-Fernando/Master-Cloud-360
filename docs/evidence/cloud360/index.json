@@ -187,5 +187,270 @@
     "checked_local": "2026-11-23T17:37:12-03:00",
     "manifest_sha256": "bd9553f3b834581fa3eac426e79365172674fcec72f4088ac6c93fc66997ef7b"
   },
-  "source_reconciliation_sha256": "b3f1bae5768e2a7c7596a91563621e879f97ea75b8f2757435fe27c5e931c46e"
+  "source_reconciliation_sha256": "b3f1bae5768e2a7c7596a91563621e879f97ea75b8f2757435fe27c5e931c46e",
+  "pr02": {
+    "utc": "2026-11-24T18:14:01+00:00",
+    "local": "2026-11-24T15:14:01-03:00",
+    "branch": "feat/cloud360-pr02",
+    "real_cloud_spend_brl": 0,
+    "baseline_aws_commit": "f26489b14b6892c026d9749f21764f5a6fc2afb5",
+    "static_checks": {
+      "unit_tests_baseline": 9,
+      "unit_tests_pr02": 5,
+      "python_venv_pip_check": "PASS",
+      "terraform_fmt": "PASS",
+      "compose_baseline_config": "PASS",
+      "compose_storage_config": "PASS",
+      "kustomize_overlays": {
+        "floci": "PASS",
+        "aws": "PASS"
+      }
+    },
+    "storage_runs": [
+      {
+        "run_id": "cloud360-pr02-aws-10634d52a882",
+        "provider": "aws",
+        "source_commit": "d7c7cf1448b114fa202ae2a2d6f12f99cb260060",
+        "image": "floci/floci:2.4.0",
+        "started_utc": "2026-11-24T18:05:32+00:00",
+        "finished_utc": "2026-11-24T18:06:08+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "BLOCKED",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-aws-10634d52a882.json",
+        "sha256": "c50af48d34da6947e84ab26478b9092696026d042b2fc3a73038215ede885978",
+        "image_digests": [],
+        "engine": null,
+        "sdk_versions": null,
+        "checks_passed": 1,
+        "operations_passed": 0,
+        "checks_failed": [
+          "docker_engine"
+        ],
+        "teardown_verified": false
+      },
+      {
+        "run_id": "cloud360-pr02-aws-39962bed767c",
+        "provider": "aws",
+        "source_commit": "be25409ebd7449b228a74814e34e09298d21efef",
+        "image": "floci/floci:2.4.0",
+        "started_utc": "2026-11-24T17:56:24+00:00",
+        "finished_utc": "2026-11-24T17:57:41+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "FAILED",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-aws-39962bed767c.json",
+        "sha256": "d6720fa6c7813104246bbbe7e3479889a62477be7afa50d3386e11fed074d85e",
+        "image_digests": [
+          "floci/floci@sha256:5ee85db604c4aa74ac76e07ea5cc83086f37bb472bf3dbb97e34019e48efae9c"
+        ],
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "boto3": "1.40.61",
+          "botocore": "1.43.108"
+        },
+        "checks_passed": 7,
+        "operations_passed": 0,
+        "checks_failed": [
+          "loopback_binding"
+        ],
+        "teardown_verified": true
+      },
+      {
+        "run_id": "cloud360-pr02-aws-479c5296b005",
+        "provider": "aws",
+        "source_commit": "cdc85a0c2c8a5d92fefbf5406edd2299b4c709a2",
+        "image": "floci/floci:2.4.0",
+        "started_utc": "2026-11-24T18:12:39+00:00",
+        "finished_utc": "2026-11-24T18:13:32+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-aws-479c5296b005.json",
+        "sha256": "cfe5615e1eb3475901cde07a0795d859375e45a7d3e464b1736e2d91eb334352",
+        "image_digests": [
+          "floci/floci@sha256:5ee85db604c4aa74ac76e07ea5cc83086f37bb472bf3dbb97e34019e48efae9c"
+        ],
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "boto3": "1.40.61",
+          "botocore": "1.40.76"
+        },
+        "checks_passed": 19,
+        "operations_passed": 9,
+        "checks_failed": [],
+        "teardown_verified": true
+      },
+      {
+        "run_id": "cloud360-pr02-aws-6197aa99aee2",
+        "provider": "aws",
+        "source_commit": "cdc85a0c2c8a5d92fefbf5406edd2299b4c709a2",
+        "image": "floci/floci:2.4.0",
+        "started_utc": "2026-11-24T18:09:42+00:00",
+        "finished_utc": "2026-11-24T18:10:45+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-aws-6197aa99aee2.json",
+        "sha256": "93cb218edd46d9e809348926fffe94ddc492c76279fbbe8c9f86540b4b3dc0ce",
+        "image_digests": [
+          "floci/floci@sha256:5ee85db604c4aa74ac76e07ea5cc83086f37bb472bf3dbb97e34019e48efae9c"
+        ],
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "boto3": "1.40.61",
+          "botocore": "1.43.108"
+        },
+        "checks_passed": 19,
+        "operations_passed": 9,
+        "checks_failed": [],
+        "teardown_verified": true
+      },
+      {
+        "run_id": "cloud360-pr02-azure-275a806f63a2",
+        "provider": "azure",
+        "source_commit": "be25409ebd7449b228a74814e34e09298d21efef",
+        "image": "floci/floci-az:0.17.0",
+        "started_utc": "2026-11-24T17:56:28+00:00",
+        "finished_utc": "2026-11-24T17:57:45+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "FAILED",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-azure-275a806f63a2.json",
+        "sha256": "4353ca12f6d6506c8006992b67d2774796909c14f46aadcfb8a9976aefd4c1a2",
+        "image_digests": [
+          "floci/floci-az@sha256:40f1bbf1ef13569c6eacb47e565bf4cd28785ca833208dcc074910e13aec64ea"
+        ],
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "azure-storage-blob": "12.24.1",
+          "azure-core": "1.41.0",
+          "requests": "2.34.2"
+        },
+        "checks_passed": 7,
+        "operations_passed": 0,
+        "checks_failed": [
+          "loopback_binding"
+        ],
+        "teardown_verified": true
+      },
+      {
+        "run_id": "cloud360-pr02-azure-98046dcc55b3",
+        "provider": "azure",
+        "source_commit": "cdc85a0c2c8a5d92fefbf5406edd2299b4c709a2",
+        "image": "floci/floci-az:0.17.0",
+        "started_utc": "2026-11-24T18:10:45+00:00",
+        "finished_utc": "2026-11-24T18:11:43+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-azure-98046dcc55b3.json",
+        "sha256": "c394a873cc81835ccd1cc5c3843679f39972106eac071a8ff50c3be8602e02aa",
+        "image_digests": [
+          "floci/floci-az@sha256:40f1bbf1ef13569c6eacb47e565bf4cd28785ca833208dcc074910e13aec64ea"
+        ],
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "azure-storage-blob": "12.24.1",
+          "azure-core": "1.41.0",
+          "requests": "2.34.2"
+        },
+        "checks_passed": 19,
+        "operations_passed": 9,
+        "checks_failed": [],
+        "teardown_verified": true
+      },
+      {
+        "run_id": "cloud360-pr02-azure-dcb4d4f5304c",
+        "provider": "azure",
+        "source_commit": "d7c7cf1448b114fa202ae2a2d6f12f99cb260060",
+        "image": "floci/floci-az:0.17.0",
+        "started_utc": "2026-11-24T18:05:41+00:00",
+        "finished_utc": "2026-11-24T18:06:28+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "BLOCKED",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-azure-dcb4d4f5304c.json",
+        "sha256": "8151be7dd1c5bf8d2367f4abcc12a7f8c0b7ca318235503fe51e1843f6553656",
+        "image_digests": [],
+        "engine": null,
+        "sdk_versions": null,
+        "checks_passed": 1,
+        "operations_passed": 0,
+        "checks_failed": [
+          "docker_engine"
+        ],
+        "teardown_verified": false
+      }
+    ],
+    "legacy_aws_e2e": {
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "k8s/argus-api/health",
+          "ok": true
+        },
+        {
+          "check": "k8s/retentiq-api/health",
+          "ok": true
+        },
+        {
+          "check": "k8s/themis-api/health",
+          "ok": true
+        },
+        {
+          "check": "k8s/omnimind-api/docs",
+          "ok": true
+        },
+        {
+          "check": "k8s/churn-api/health",
+          "ok": true
+        },
+        {
+          "check": "k8s/churn-api/predict",
+          "ok": true
+        },
+        {
+          "check": "contrato/scoring_result.v1 (churn)",
+          "ok": true
+        },
+        {
+          "check": "k8s/creditscore-app/_stcore/health",
+          "ok": true
+        },
+        {
+          "check": "s3/riskcredit-champion",
+          "ok": true
+        },
+        {
+          "check": "contrato/model_manifest.v1 (riskcredit->creditscore)",
+          "ok": true
+        },
+        {
+          "check": "lambda/credit-score-predict",
+          "ok": true
+        },
+        {
+          "check": "contrato/scoring_result.v1 (creditscore)",
+          "ok": true
+        },
+        {
+          "check": "dynamodb/inference-log",
+          "ok": true
+        }
+      ],
+      "sha256": "2f6fefa3abc7bd8e7e0664e1a8dd61cca5f069e5f45223fb837f2a73cdea8fc5",
+      "started_utc": "2026-11-24T18:09:23+00:00",
+      "finished_utc": "2026-11-24T18:13:08+00:00",
+      "artifact": "_private/cloud360/evidence/pr02/legacy-floci-run.json",
+      "summary_sha256": "2eac7bc4d7bc44d7bed8d65fef2891f19d6077241e6d688d698a7d01cbb82e63",
+      "initial_attempt": {
+        "status": "SKIP",
+        "reason": "TimeoutExpired",
+        "sha256": "e446cb22b999c913b39ca237843e6ddc1aa60316cc7909b328d0a1634cc9c6b9"
+      },
+      "runtime_diagnostic": {
+        "namespace": "ecosystem",
+        "result": "PASS"
+      }
+    },
+    "root_relocation": {
+      "verified_by_sha256": 14,
+      "journal": "_private/cloud360/context/PR02_ROOT_RELOCATION.json",
+      "sha256": "de8e5142f6a0fd761d3ae80632d2c28143cdbbc89cf1df3f8f081b60e99a5927"
+    }
+  }
 }

@@ -26,3 +26,14 @@ coincidente com a referência do Git e o branch remoto `feat/floci-local-platfor
 - Job histórico [platform-floci](https://github.com/Yuri-Fernando/AWS-Project/actions/runs/43321619666).
   A execução nova completa do laboratório ficou SKIP por indisponibilidade do Docker.
   Veja hashes dos relatórios e os checks F0 no [índice](../evidence/cloud360/index.json).
+
+## Revalidação em 24/11/2026 · PR-02
+
+Docker Linux voltou a responder. Passaram `terraform fmt -check`, Compose
+da baseline e Kustomize nos dois overlays. A prova S3 isolada ficou
+PASS · data plane local com Floci 2.4.0. O rerun amplo de EKS, workloads e
+serverless ficou PASS · 13/13. O relatório histórico permaneceu
+preservado. O teste de inferência confirmou uma gravação sintética no DynamoDB
+emulado do laboratório existente. O kubeconfig e a saída desta reexecução
+ficaram em pasta temporária durante o teste. Consulte a revalidação no
+[índice](../evidence/cloud360/index.json).

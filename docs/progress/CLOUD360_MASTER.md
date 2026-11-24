@@ -1,8 +1,8 @@
 # Master Cloud 360 · Arquivo mestre
 
-**Versão de trabalho** AWS-Project v0.4.0 + F0 em desenvolvimento
+**Versão de trabalho** AWS-Project v0.4.0 + PR-02 em desenvolvimento
 **Baseline** `main@f26489b14b6892c026d9749f21764f5a6fc2afb5`
-**Branch local** `feat/cloud360-f0`
+**Branch local** `feat/cloud360-pr02`
 **Orçamento autorizado em nuvem real** R$ 0
 
 A cada sessão, registre aqui a etapa, a referência Git, o resultado e o
@@ -14,7 +14,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | Sessão | Entrega | Evidência | Continuação |
 | --- | --- | --- | --- |
 | 2026-11-23 | F0 · PR-00 contexto/auditoria e PR-01 registro local Jarvis | [Baseline](../audit/BASELINE_AS_BUILT.md), [inventário Jarvis](../integrations/JARVIS_WORKSPACE.md) e índice de evidências | PR-02 · retestar baseline Floci AWS e provar Blob no Floci Azure por SDK |
-
+| 2026-11-24 | PR-02 · S3 PASS · data plane local, Blob PASS · data plane local e reorganização da raiz | [Matriz](../audit/FLOCI_SERVICE_MATRIX.md) e [evidências](../evidence/cloud360/index.json) | PR-03 · validar GCS e Pub/Sub no Floci GCP |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

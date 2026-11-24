@@ -27,5 +27,12 @@
     }
   },
   "local_registry": "_private/cloud360/context/ROOT_FILE_REGISTRY.json",
-  "local_reconciliation": "_private/cloud360/context/F0_HANDOFF_RECONCILIATION.json"
+  "local_reconciliation": "_private/cloud360/context/F0_HANDOFF_RECONCILIATION.json",
+  "organization_2026_11_24": {
+    "moved_by_hash": 14,
+    "handoff_files": 13,
+    "installer_files": 1,
+    "inbox": "handoff/inbox/2026-11-23-cloud360/",
+    "journal_sha256": "de8e5142f6a0fd761d3ae80632d2c28143cdbbc89cf1df3f8f081b60e99a5927"
+  }
 }

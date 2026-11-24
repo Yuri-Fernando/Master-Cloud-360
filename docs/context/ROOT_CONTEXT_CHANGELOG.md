@@ -17,6 +17,13 @@
 - Veja [reconciliação e decisões](CONFLICTS_AND_DECISIONS.md) e
   [resumo de proveniência](ROOT_FILE_REGISTRY.json).
 
+## 2026-11-24 · Organização da raiz
+
+- Movidos 13 anexos para o inbox local datado e um instalador para área privada.
+  Os 14 hashes originais foram conferidos no destino.
+- O README e o índice de documentação são os pontos de entrada da raiz.
+  Veja a [revisão do PR-02](analysis/2026-11-24-root.md).
+
 ## Uso contínuo
 
 ```powershell
