@@ -100,7 +100,7 @@ def run_provider(provider, context, pull):
         report["source_commit"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=20).strip()
         docker = check("docker_context_is_local", lambda: docker_client(context))
-        engine = check("docker_engine", lambda: docker("info", "--format", "{{.OSType}} {{.ServerVersion}}"))
+        engine = check("docker_engine", lambda: docker("version", "--format", "{{.Server.Os}} {{.Server.Version}}", timeout=60))
         if not engine.startswith("linux "):
             raise ValueError("this lab requires a Linux container engine")
         report["engine"] = engine
