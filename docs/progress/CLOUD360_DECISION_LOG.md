@@ -13,3 +13,6 @@
 | 2026-11-24 | Adicionar GCP como perfil selecionável sem incluir na opção `both` | Os consumidores anteriores continuam com AWS e Azure. A prova GCP usa SDKs opcionais e um único runtime por execução. |
 | 2026-11-24 | Usar GCS REST e Pub/Sub gRPC com o mesmo endpoint efêmero | Os dois transportes apontam para loopback. GCS usa credenciais anônimas e Pub/Sub usa um canal local sem proxy. |
 | 2026-11-24 | Usar `/_floci-gcp/health` para 0.13.0 | A imagem testada devolve 404 na rota genérica. A URL de download GCS é construída com a porta efêmera do próprio run. |
+| 2026-11-24 | Disponibilizar v1 como prévia histórica com saída privada e exigir SHA do v2 para carga canônica | Preserva a origem, dá acesso à taxonomia e impede substituir o v2 ausente. |
+| 2026-11-24 | Promover somente operações com artefato intacto e PASS local | Cada operação verificada mantém sua prova de execução. As relações revisadas ligam storage e eventos às capacidades correspondentes. |
+| 2026-11-24 | Derivar inventário de listagens SDK em conexões Floci por run | Os snapshots mantêm a identidade de cada conexão e o estado durante o teste, com histórico e diff para a camada de leitura. |

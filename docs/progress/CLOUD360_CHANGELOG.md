@@ -40,3 +40,16 @@
 - A varredura inicial da raiz encontrou zero itens pendentes. Os resultados,
   digests, tempos, hashes e tentativas ficam no índice de evidências.
 - PR-04 · preparar catálogo e inventário com evidências verificadas.
+
+## PR-04 · 2026-11-24 · Catálogo e inventário
+
+- Implementei a prévia e o validador canônico, com limites de tamanho, SHA
+  de origem e checagem de grupos e IDs. O v2 permanece ausente e o import
+  encerra com código 2.
+- A prévia tem 232 serviços, 62 capacidades e evidência local específica
+  de quatro serviços e 38 operações.
+- O inventário por SDK captura snapshots, diff, estabilidade de repetição e
+  erro `STALE` sem perder o último snapshot. Resultado PASS nos três provedores e cinco tipos, com idempotência e teardown verificados.
+- Passaram 22 testes unitários. Consulte os hashes, o commit executado e
+  todas as tentativas no [índice de evidências](../evidence/cloud360/index.json).
+- PR-05 · preparar a leitura do catálogo e do inventário para o dashboard, com v2 pendente.

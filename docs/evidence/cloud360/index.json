@@ -867,5 +867,331 @@
         "sha256": "2646295dc45f60b3d3ed5e7fe8048709e5d8c1127250b05591a68f39e2e4dc0f"
       }
     ]
+  },
+  "pr04": {
+    "utc": "2026-11-25T01:07:08+00:00",
+    "local": "2026-11-24T22:07:08-03:00",
+    "branch": "feat/cloud360-pr04",
+    "base_commit": "60ce63c",
+    "real_cloud_spend_brl": 0,
+    "catalog": {
+      "preview": "PASS",
+      "catalog_v2_import": "BLOCKED_MISSING_SOURCE",
+      "catalog_v2_import_exit": 2,
+      "source_version": "v1",
+      "source_sha256": "3cf35f17113853ce3591c22a305abf1de097f1cb6462186a9b756171b9dbf9bf",
+      "capabilities_sha256": "e39d6cab2f2e992e70820035efd57844a5c5ede49b16f16d9f9f1cb995f1658f",
+      "preview_sha256": "fd0629c780655e8676c0db5115fa480a57f170fd322e84c01c996d34ac4c79cc",
+      "services": 232,
+      "groups": 58,
+      "capabilities": 62,
+      "relations": [
+        {
+          "service_id": "aws.object-storage",
+          "capability_id": "CLOUD-001"
+        },
+        {
+          "service_id": "azure.object-storage",
+          "capability_id": "CLOUD-001"
+        },
+        {
+          "service_id": "gcp.object-storage",
+          "capability_id": "CLOUD-001"
+        },
+        {
+          "service_id": "gcp.publish-subscribe",
+          "capability_id": "CLOUD-014"
+        }
+      ],
+      "verified_services": [
+        {
+          "run_id": "cloud360-pr02-aws-479c5296b005",
+          "source_commit": "cdc85a0c2c8a5d92fefbf5406edd2299b4c709a2",
+          "image": "floci/floci:2.4.0",
+          "image_digests": [
+            "floci/floci@sha256:5ee85db604c4aa74ac76e07ea5cc83086f37bb472bf3dbb97e34019e48efae9c"
+          ],
+          "artifact_sha256": "cfe5615e1eb3475901cde07a0795d859375e45a7d3e464b1736e2d91eb334352",
+          "verified_operations": [
+            "create_container",
+            "list_containers",
+            "upload",
+            "list_objects",
+            "download_sha256",
+            "delete_object",
+            "verify_object_removed",
+            "delete_container",
+            "verify_container_removed"
+          ],
+          "service_id": "aws.object-storage"
+        },
+        {
+          "run_id": "cloud360-pr02-azure-98046dcc55b3",
+          "source_commit": "cdc85a0c2c8a5d92fefbf5406edd2299b4c709a2",
+          "image": "floci/floci-az:0.17.0",
+          "image_digests": [
+            "floci/floci-az@sha256:40f1bbf1ef13569c6eacb47e565bf4cd28785ca833208dcc074910e13aec64ea"
+          ],
+          "artifact_sha256": "c394a873cc81835ccd1cc5c3843679f39972106eac071a8ff50c3be8602e02aa",
+          "verified_operations": [
+            "create_container",
+            "list_containers",
+            "upload",
+            "list_objects",
+            "download_sha256",
+            "delete_object",
+            "verify_object_removed",
+            "delete_container",
+            "verify_container_removed"
+          ],
+          "service_id": "azure.object-storage"
+        },
+        {
+          "run_id": "cloud360-pr03-gcp-8c26b9f99d4e",
+          "source_commit": "9ebec85ade139fedd9be858d538898992e6c725a",
+          "image": "floci/floci-gcp:0.13.0",
+          "image_digests": [
+            "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+          ],
+          "artifact_sha256": "2646295dc45f60b3d3ed5e7fe8048709e5d8c1127250b05591a68f39e2e4dc0f",
+          "verified_operations": [
+            "create_container",
+            "list_containers",
+            "upload",
+            "list_objects",
+            "download_sha256",
+            "delete_object",
+            "verify_object_removed",
+            "delete_container",
+            "verify_container_removed"
+          ],
+          "service_id": "gcp.object-storage"
+        },
+        {
+          "run_id": "cloud360-pr03-gcp-8c26b9f99d4e",
+          "source_commit": "9ebec85ade139fedd9be858d538898992e6c725a",
+          "image": "floci/floci-gcp:0.13.0",
+          "image_digests": [
+            "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+          ],
+          "artifact_sha256": "2646295dc45f60b3d3ed5e7fe8048709e5d8c1127250b05591a68f39e2e4dc0f",
+          "verified_operations": [
+            "create_topic",
+            "create_subscription",
+            "publish_message",
+            "pull_message",
+            "verify_message_sha256",
+            "acknowledge_message",
+            "verify_no_redelivery",
+            "delete_subscription",
+            "verify_subscription_removed",
+            "delete_topic",
+            "verify_topic_removed"
+          ],
+          "service_id": "gcp.publish-subscribe"
+        }
+      ]
+    },
+    "inventory_runs": [
+      {
+        "run_id": "cloud360-pr04-aws-ed565c937aaf",
+        "provider": "aws",
+        "source_commit": "e118a5b4432df42363e3dc05dbb46330f000cfc3",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "started_utc": "2026-11-24T19:15:14+00:00",
+        "finished_utc": "2026-11-24T19:15:55+00:00",
+        "image": "floci/floci:2.4.0",
+        "image_digests": [
+          "floci/floci@sha256:5ee85db604c4aa74ac76e07ea5cc83086f37bb472bf3dbb97e34019e48efae9c"
+        ],
+        "sdk_versions": {
+          "boto3": "1.40.61",
+          "botocore": "1.40.76"
+        },
+        "engine": "linux 29.8.0",
+        "artifact": "_private/cloud360/evidence/pr04/cloud360-pr04-aws-ed565c937aaf.json",
+        "sha256": "bd2d655996ff35fd0663ef6685cbf7aefea2ada6475169c5a86b5e9b0a4ce717",
+        "groups": {
+          "s3.bucket": [
+            {
+              "stage": "before",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 0
+            },
+            {
+              "stage": "visible",
+              "status": "OBSERVED",
+              "resource_count": 1,
+              "added": 1,
+              "removed": 0,
+              "stable_on_repeat": true
+            },
+            {
+              "stage": "after",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 1
+            }
+          ]
+        },
+        "teardown_verified": true,
+        "failures": []
+      },
+      {
+        "run_id": "cloud360-pr04-azure-e7313549fc04",
+        "provider": "azure",
+        "source_commit": "e118a5b4432df42363e3dc05dbb46330f000cfc3",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "started_utc": "2026-11-24T19:15:55+00:00",
+        "finished_utc": "2026-11-24T19:16:31+00:00",
+        "image": "floci/floci-az:0.17.0",
+        "image_digests": [
+          "floci/floci-az@sha256:40f1bbf1ef13569c6eacb47e565bf4cd28785ca833208dcc074910e13aec64ea"
+        ],
+        "sdk_versions": {
+          "azure-storage-blob": "12.24.1",
+          "azure-core": "1.41.0",
+          "requests": "2.34.2"
+        },
+        "engine": "linux 29.8.0",
+        "artifact": "_private/cloud360/evidence/pr04/cloud360-pr04-azure-e7313549fc04.json",
+        "sha256": "b9b641b8c63920b169da5615f28856d77dbfec215f229cb6ea2c2772ec386983",
+        "groups": {
+          "blob.container": [
+            {
+              "stage": "before",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 0
+            },
+            {
+              "stage": "visible",
+              "status": "OBSERVED",
+              "resource_count": 1,
+              "added": 1,
+              "removed": 0,
+              "stable_on_repeat": true
+            },
+            {
+              "stage": "after",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 1
+            }
+          ]
+        },
+        "teardown_verified": true,
+        "failures": []
+      },
+      {
+        "run_id": "cloud360-pr04-gcp-0a593b1c4889",
+        "provider": "gcp",
+        "source_commit": "e118a5b4432df42363e3dc05dbb46330f000cfc3",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "started_utc": "2026-11-24T19:16:35+00:00",
+        "finished_utc": "2026-11-24T19:17:32+00:00",
+        "image": "floci/floci-gcp:0.13.0",
+        "image_digests": [
+          "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+        ],
+        "sdk_versions": {
+          "google-cloud-storage": "3.4.1",
+          "google-cloud-pubsub": "2.31.1",
+          "google-auth": "2.63.1",
+          "grpcio": "1.85.4",
+          "requests": "2.34.2"
+        },
+        "engine": "linux 29.8.0",
+        "artifact": "_private/cloud360/evidence/pr04/cloud360-pr04-gcp-0a593b1c4889.json",
+        "sha256": "087b3676489145594abc85567ea6b89a2b2615cf62a42f01974f50f927de43f0",
+        "groups": {
+          "gcs.bucket": [
+            {
+              "stage": "before",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 0
+            },
+            {
+              "stage": "visible",
+              "status": "OBSERVED",
+              "resource_count": 1,
+              "added": 1,
+              "removed": 0,
+              "stable_on_repeat": true
+            },
+            {
+              "stage": "after",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 1
+            }
+          ],
+          "pubsub.topic": [
+            {
+              "stage": "before",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 0
+            },
+            {
+              "stage": "visible",
+              "status": "OBSERVED",
+              "resource_count": 1,
+              "added": 1,
+              "removed": 0,
+              "stable_on_repeat": true
+            },
+            {
+              "stage": "after",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 1
+            }
+          ],
+          "pubsub.subscription": [
+            {
+              "stage": "before",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 0
+            },
+            {
+              "stage": "visible",
+              "status": "OBSERVED",
+              "resource_count": 1,
+              "added": 1,
+              "removed": 0,
+              "stable_on_repeat": true
+            },
+            {
+              "stage": "after",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 1
+            }
+          ]
+        },
+        "teardown_verified": true,
+        "failures": []
+      }
+    ],
+    "checks": {
+      "cloud360_unit_tests": 13,
+      "context_tools_unit_tests": 9,
+      "venv_pip_check": "PASS",
+      "context_pending_before_edit": 0
+    }
   }
 }

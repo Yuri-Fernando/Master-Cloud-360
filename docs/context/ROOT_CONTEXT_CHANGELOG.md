@@ -29,6 +29,12 @@
 A varredura da raiz e do inbox ficou sem itens pendentes. A prova GCP
 reutilizou a organização documentada no PR-02.
 
+## 2026-11-24 · Retomada do PR-04
+
+A varredura ficou sem itens pendentes. O catálogo v2 continua ausente.
+Os hashes do seed v1 e da matriz de capacidades foram confirmados na
+geração da prévia local.
+
 ## Uso contínuo
 
 ```powershell
