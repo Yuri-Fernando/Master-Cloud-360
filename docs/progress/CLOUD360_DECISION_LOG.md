@@ -16,3 +16,5 @@
 | 2026-11-24 | Disponibilizar v1 como prévia histórica com saída privada e exigir SHA do v2 para carga canônica | Preserva a origem, dá acesso à taxonomia e impede substituir o v2 ausente. |
 | 2026-11-24 | Promover somente operações com artefato intacto e PASS local | Cada operação verificada mantém sua prova de execução. As relações revisadas ligam storage e eventos às capacidades correspondentes. |
 | 2026-11-24 | Derivar inventário de listagens SDK em conexões Floci por run | Os snapshots mantêm a identidade de cada conexão e o estado durante o teste, com histórico e diff para a camada de leitura. |
+| 2026-11-24 | Servir a camada de leitura e os assets estáticos pelo Python 3.10 em loopback | A interface e a API usam a mesma origem e os artefatos disponíveis no workspace local. |
+| 2026-11-24 | Exibir a proveniência do catálogo e o ciclo de vida de cada snapshot | Uma execução encerrada preserva evidência histórica. A interface apresenta o motivo da indisponibilidade quando a fonte ou o artefato falta. |

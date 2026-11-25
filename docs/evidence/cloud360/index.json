@@ -1193,5 +1193,54 @@
       "venv_pip_check": "PASS",
       "context_pending_before_edit": 0
     }
+  },
+  "pr05": {
+    "status": "PASS",
+    "checks": [
+      "overview_source_and_counts",
+      "service_filter_and_evidence",
+      "capabilities_and_relationships",
+      "historical_inventory_and_teardown",
+      "browser_preview_provenance",
+      "browser_catalog_pagination",
+      "browser_search_filter_and_proof",
+      "browser_inventory_stage_and_no_evidence",
+      "mobile_viewport_and_evidence_without_horizontal_overflow",
+      "no_browser_errors_or_external_page_requests"
+    ],
+    "browser": "Microsoft Edge 156.0.4314.50",
+    "source_commit": "dfaaf047be7a3e6692a00742fc7ee8959b6f3240",
+    "utc": "2026-11-25T01:57:13+00:00",
+    "local": "2026-11-24T22:57:13-03:00",
+    "real_cloud_spend_brl": 0,
+    "screenshots": [
+      {
+        "artifact": "_private/cloud360/evidence/pr05/dashboard-desktop.png",
+        "sha256": "0244795debdf97e2c11a5390c1a0c45974aef62d02fed2c4bf781b4bbfa8d5d1"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/pr05/dashboard-mobile.png",
+        "sha256": "1bbf3706f5161aa250c5fd1eaadcaa8c8d05376b11c613046798be7dfa9cf1b8"
+      }
+    ],
+    "branch": "feat/cloud360-pr05",
+    "base_commit": "75e0bc7",
+    "artifact": "_private/cloud360/evidence/pr05/smoke.json",
+    "sha256": "0324138ade1b16a57398699260830d2f5d2c52c37150246fb087ea0650ab95e5",
+    "unit_tests": {
+      "cloud360": 19,
+      "context_tools": 9
+    },
+    "ui_review": {
+      "initial_code_commit": "de6d524",
+      "initial_browser_smoke": "PASS",
+      "adjustment": "stacked service rows and readable evidence at 390 px"
+    },
+    "data_scope": {
+      "catalog": "HISTORICAL_PREVIEW",
+      "canonical_v2": "MISSING_SOURCE",
+      "inventory": "PR04_HISTORICAL",
+      "api_binding": "127.0.0.1"
+    }
   }
 }

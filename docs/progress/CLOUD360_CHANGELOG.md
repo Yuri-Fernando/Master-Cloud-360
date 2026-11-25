@@ -53,3 +53,15 @@
 - Passaram 22 testes unitários. Consulte os hashes, o commit executado e
   todas as tentativas no [índice de evidências](../evidence/cloud360/index.json).
 - PR-05 · preparar a leitura do catálogo e do inventário para o dashboard, com v2 pendente.
+
+## PR-05 · 2026-11-24 · Dashboard local de leitura
+
+- `de6d524` entrega a tela e quatro endpoints versionados para proveniência,
+  serviços, capacidades e inventário histórico.
+- `dfaaf04` mantém os detalhes de evidência legíveis no celular. A prova em
+  390 px passou sem rolagem lateral na página ou na tabela.
+- Busca, filtros, paginação e evidências foram validados no navegador.
+  O painel exibe a origem v1, a carga v2 pendente e o encerramento dos runs.
+- Passaram 28 testes, a checagem de sintaxe JS e dez verificações HTTP
+  e de navegador. Capturas e hashes no [índice](../evidence/cloud360/index.json).
+- A próxima etapa é a primeira integração autoral.

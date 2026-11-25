@@ -1,8 +1,8 @@
 # Master Cloud 360 · Arquivo mestre
 
-**Versão de trabalho** AWS-Project v0.4.0 + PR-04 em desenvolvimento
+**Versão de trabalho** AWS-Project v0.4.0 + PR-05 em desenvolvimento
 **Baseline** `main@f26489b14b6892c026d9749f21764f5a6fc2afb5`
-**Branch local** `feat/cloud360-pr04`
+**Branch local** `feat/cloud360-pr05`
 **Orçamento autorizado em nuvem real** R$ 0
 
 A cada sessão, registre aqui a etapa, a referência Git, o resultado e o
@@ -17,6 +17,8 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-11-24 | PR-02 · S3 PASS · data plane local, Blob PASS · data plane local e reorganização da raiz | [Matriz](../audit/FLOCI_SERVICE_MATRIX.md) e [evidências](../evidence/cloud360/index.json) | PR-03 · validar GCS e Pub/Sub no Floci GCP |
 | 2026-11-24 | PR-03 · GCS PASS e Pub/Sub PASS | [Runbook](../runbooks/cloud360/GCP_FLOCI.md) e [evidências](../evidence/cloud360/index.json) | PR-04 · preparar catálogo e inventário com evidências verificadas |
 | 2026-11-24 | PR-04 · prévia v1, carga v2 pendente e inventário local 3/3 | [Runbook](../runbooks/cloud360/CATALOG_INVENTORY.md) e [evidências](../evidence/cloud360/index.json) | PR-05 · preparar a leitura do catálogo e do inventário para o dashboard, com v2 pendente |
+| 2026-11-24 | PR-05 · dashboard e API de leitura local | [Runbook](../runbooks/cloud360/DASHBOARD_LOCAL.md) e [evidências](../evidence/cloud360/index.json) | PR-06 · primeira integração autoral, com catálogo v2 pendente |
+
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados
