@@ -20,3 +20,5 @@
 | 2026-11-24 | Exibir a proveniência do catálogo e o ciclo de vida de cada snapshot | Uma execução encerrada preserva evidência histórica. A interface apresenta o motivo da indisponibilidade quando a fonte ou o artefato falta. |
 | 2026-11-24 | Reutilizar InMemoryBus do RetentIQ e o helper Bronze do Argus pelos commits fixados | Os módulos auditados executam a emissão e a escrita em uma prova sintética local. SHA-256 controla cada fonte autoral executada. |
 | 2026-11-24 | Confirmar entrega após a gravação no SQLite e deduplicar por tenant e evento | A reentrega após NACK é recuperável. A quarentena registra o motivo e o digest sem gravar o corpo inválido. |
+| 2026-11-25 | Promover o Bronze indexado com SQLite como controle de reconciliação | O hash de entrada e os registros aceitos dão rastreabilidade da compra até os agregados. |
+| 2026-11-25 | Agregar por tenant e dia UTC e armazenar valores em unidades mínimas inteiras | O recorte respeita a identidade do evento e preserva o total sem arredondamento silencioso. |

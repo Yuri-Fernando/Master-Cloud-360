@@ -47,6 +47,11 @@ A varredura inicial da raiz e do inbox ficou sem itens pendentes. A
 integração usa os commits RetentIQ e Argus registrados em ecosystem/repos.json
 e o catálogo v2 segue pendente.
 
+## 2026-11-25 · Retomada do PR-07
+
+A varredura inicial ficou sem itens pendentes. A etapa usa o Bronze
+indexado no PR-06 e os mesmos artefatos privados como origem.
+
 ## Uso contínuo
 
 ```powershell

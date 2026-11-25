@@ -1366,5 +1366,118 @@
         "sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82"
       }
     ]
+  },
+  "pr07": {
+    "base_commit": "5b5cad9",
+    "branch": "feat/cloud360-pr07",
+    "status": "PASS",
+    "utc": "2026-11-25T16:56:46+00:00",
+    "local": "2026-11-25T13:56:46-03:00",
+    "real_cloud_spend_brl": 0,
+    "unit_tests": {
+      "cloud360": 27,
+      "context_tools": 9
+    },
+    "verification": {
+      "replay_byte_identical": "PASS",
+      "tampered_bronze_copy_rejected": "PASS",
+      "windows_note": "25-second diagnostic stack showed lstat on synchronized G:. Both runs passed directly on G:."
+    },
+    "runs": [
+      {
+        "schema_version": 1,
+        "status": "PASS",
+        "run_id": "cloud360-pr07-accbbba36cd2",
+        "source_commit": "ae309cbab9e7e62f16ad6dd7354048d78b8c2c11",
+        "utc": "2026-11-25T16:51:17+00:00",
+        "real_cloud_spend_brl": 0,
+        "pyarrow": "22.0.0",
+        "bronze_source": {
+          "run_id": "cloud360-pr06-gcp-8596e6e69d4e",
+          "run_sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82",
+          "bronze_sha256": "528ceaf1ccf16b0f3d4a3ee7ac172ac8332aace340549d8a0b8887c89dbf4b87",
+          "journal_sha256": "c300926de25584778c0db203336f4c904b9fff5ca68f60184e0ad9a2a1c2735e",
+          "event_sha256": "a6894c909c8df6869d729ef245830df9727fa781f2d18574ddb9455ffccdc91c"
+        },
+        "artifacts": [
+          {
+            "layer": "silver",
+            "path": "_private/cloud360/evidence/pr07/cloud360-pr07-accbbba36cd2/silver/customer_activity_v1.parquet",
+            "sha256": "669825241b0c692aaef3f7e4aea0ce0f1e7018b9ab3d12ca327cba60d13e2496",
+            "rows": 1
+          },
+          {
+            "layer": "gold",
+            "path": "_private/cloud360/evidence/pr07/cloud360-pr07-accbbba36cd2/gold/customer_activity_daily.parquet",
+            "sha256": "be22d38f10c57fee892b5a179e8f3e1959944fb32d9330ef1016ccfdeee540ba",
+            "rows": 1
+          }
+        ],
+        "reconciliation": {
+          "bronze_rows": 1,
+          "silver_rows": 1,
+          "gold_rows": 1,
+          "purchases": 1,
+          "amount_minor": 1990
+        },
+        "checks": [
+          "verified_source_and_journal",
+          "contract_and_purchase_quality",
+          "identity_uniqueness",
+          "silver_parquet_readback",
+          "gold_parquet_readback",
+          "counts_and_totals_reconciled"
+        ],
+        "artifact": "_private/cloud360/evidence/pr07/cloud360-pr07-accbbba36cd2/run.json",
+        "sha256": "78b9fb0d8c7c54669efe0f53908a93b5657ab7e1df907e90cd30fcb08594a453"
+      },
+      {
+        "schema_version": 1,
+        "status": "PASS",
+        "run_id": "cloud360-pr07-b9f8d4d2c28f",
+        "source_commit": "ae309cbab9e7e62f16ad6dd7354048d78b8c2c11",
+        "utc": "2026-11-25T16:53:28+00:00",
+        "real_cloud_spend_brl": 0,
+        "pyarrow": "22.0.0",
+        "bronze_source": {
+          "run_id": "cloud360-pr06-gcp-8596e6e69d4e",
+          "run_sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82",
+          "bronze_sha256": "528ceaf1ccf16b0f3d4a3ee7ac172ac8332aace340549d8a0b8887c89dbf4b87",
+          "journal_sha256": "c300926de25584778c0db203336f4c904b9fff5ca68f60184e0ad9a2a1c2735e",
+          "event_sha256": "a6894c909c8df6869d729ef245830df9727fa781f2d18574ddb9455ffccdc91c"
+        },
+        "artifacts": [
+          {
+            "layer": "silver",
+            "path": "_private/cloud360/evidence/pr07/cloud360-pr07-b9f8d4d2c28f/silver/customer_activity_v1.parquet",
+            "sha256": "669825241b0c692aaef3f7e4aea0ce0f1e7018b9ab3d12ca327cba60d13e2496",
+            "rows": 1
+          },
+          {
+            "layer": "gold",
+            "path": "_private/cloud360/evidence/pr07/cloud360-pr07-b9f8d4d2c28f/gold/customer_activity_daily.parquet",
+            "sha256": "be22d38f10c57fee892b5a179e8f3e1959944fb32d9330ef1016ccfdeee540ba",
+            "rows": 1
+          }
+        ],
+        "reconciliation": {
+          "bronze_rows": 1,
+          "silver_rows": 1,
+          "gold_rows": 1,
+          "purchases": 1,
+          "amount_minor": 1990
+        },
+        "checks": [
+          "verified_source_and_journal",
+          "contract_and_purchase_quality",
+          "identity_uniqueness",
+          "silver_parquet_readback",
+          "gold_parquet_readback",
+          "counts_and_totals_reconciled"
+        ],
+        "artifact": "_private/cloud360/evidence/pr07/cloud360-pr07-b9f8d4d2c28f/run.json",
+        "sha256": "bd5750afcdcc449e836d0029ea8d28574ddc5daf13a9ff2a7245314cd2c9d184"
+      }
+    ]
   }
 }

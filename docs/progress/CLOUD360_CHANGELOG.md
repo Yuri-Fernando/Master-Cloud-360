@@ -76,3 +76,12 @@
   preservou uma linha, e uma versão desconhecida foi registrada em quarentena.
 - Passaram 33 testes automatizados e 39 verificações do run. Veja
   as origens, os hashes e o teardown no [índice](../evidence/cloud360/index.json).
+
+## PR-07 · 2026-11-25 · Silver e Gold
+
+- ae309cb reconcilia o Parquet Bronze com o SQLite e o digest do evento.
+- Silver tipa identidade, tempo UTC e valor em unidade mínima. Gold
+  agrega compras e clientes únicos por tenant e dia UTC.
+- Passaram 36 testes automatizados, duas execuções com Parquets idênticos
+  e a rejeição de uma cópia adulterada do Bronze.
+- A próxima etapa é expor o Gold no dashboard de dados.

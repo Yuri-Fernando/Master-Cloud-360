@@ -1,6 +1,6 @@
 # Status Cloud 360
 
-| Entrega | Estado em 24/11/2026 |
+| Entrega | Estado em 25/11/2026 |
 | --- | --- |
 | PR-00 · contexto e auditoria | Implementado localmente. Reconciliação com 11 correspondências e seis itens ausentes. |
 | PR-01 · Jarvis | 11/11 referências clonadas e verificadas em workspace ignorado. Integração com instalação privada em `PENDING_PRIVATE_JARVIS_INTEGRATION`. |
@@ -9,13 +9,12 @@
 | PR-04 · catálogo e inventário | Prévia v1 PASS, v2 bloqueado por fonte ausente. Inventário PASS nos três provedores e cinco tipos, com idempotência e teardown verificados. |
 | PR-05 · leitura e dashboard | PASS em HTTP, navegador e layout móvel. Prévia histórica v1 identificada. Inventário mostra snapshots com o estado de encerramento. |
 | PR-06 · primeira integração autoral | PASS para order.created → customer_activity.v1 → Pub/Sub → Argus Bronze. Reentrega, rejeição de schema e teardown verificados. |
-| Próximas fatias | Silver/Gold e demais integrações autorais, depois MCP. O arquivo fonte do catálogo v2 segue ausente. |
+| PR-07 · Silver e Gold | PASS para compras sintéticas, reconciliação, replay e rejeição de Bronze adulterado. |
+| Próximas fatias | Consumo do Gold no dashboard, demais integrações autorais e MCP. O catálogo v2 segue ausente. |
 
-Passaram 33 testes automatizados e 39 verificações no run PR-06.
-O consumidor aceitou um evento, deduplicou uma reentrega, quarentenou
-um evento com versão de contrato desconhecida e gerou uma linha Parquet.
-Os hashes, as versões e as referências autorais estão no
-[índice de evidências](../evidence/cloud360/index.json).
+Passaram 36 testes automatizados. Dois runs locais reconciliaram uma
+linha Bronze, uma linha Silver e uma compra Gold, com 1.990 unidades
+mínimas em ambas as camadas derivadas. Os Parquets foram idênticos
+byte a byte no replay. O desembolso em nuvem real foi R$ 0.
 
-R$ 0 de desembolso em nuvem real. Trilha feat/cloud360-pr06.
-A próxima fatia leva os dados Bronze para Silver/Gold.
+Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).
