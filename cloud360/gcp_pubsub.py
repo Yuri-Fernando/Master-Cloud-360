@@ -1,5 +1,6 @@
 """Publish and acknowledge one synthetic Pub/Sub message on a local gRPC channel."""
 
+from contextlib import contextmanager
 from functools import partial
 from hashlib import sha256
 from time import monotonic, sleep
@@ -42,23 +43,28 @@ def prove_pubsub(operations, check, observe=None):
         observe("after")
 
 
-def run_pubsub(port, check, inventory=None):
+@contextmanager
+def pubsub_clients(port):
     import grpc
-    from google.api_core.exceptions import NotFound
     from google.pubsub_v1.services.publisher import PublisherClient
     from google.pubsub_v1.services.publisher.transports.grpc import PublisherGrpcTransport
     from google.pubsub_v1.services.subscriber import SubscriberClient
     from google.pubsub_v1.services.subscriber.transports.grpc import SubscriberGrpcTransport
 
-    if not isinstance(port, int) or not 0 < port <= 65535:
+    if type(port) is not int or not 0 < port <= 65535:
         raise ValueError("invalid local Pub/Sub port")
+    with grpc.insecure_channel(f"127.0.0.1:{port}", options=[("grpc.enable_http_proxy", 0)]) as channel:
+        yield (PublisherClient(transport=PublisherGrpcTransport(channel=channel)),
+               SubscriberClient(transport=SubscriberGrpcTransport(channel=channel)))
+
+
+def run_pubsub(port, check, inventory=None):
+    from google.api_core.exceptions import NotFound
+
     name = f"cloud360-{uuid4().hex[:16]}"
     topic = f"projects/{PROJECT}/topics/{name}"
     subscription = f"projects/{PROJECT}/subscriptions/{name}"
-    with grpc.insecure_channel(f"127.0.0.1:{port}", options=[("grpc.enable_http_proxy", 0)]) as channel:
-        publisher = PublisherClient(transport=PublisherGrpcTransport(channel=channel))
-        subscriber = SubscriberClient(transport=SubscriberGrpcTransport(channel=channel))
-
+    with pubsub_clients(port) as (publisher, subscriber):
         def rpc(call, **request):
             return call(request=request, retry=None, timeout=8)
 

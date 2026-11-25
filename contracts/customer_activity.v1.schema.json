@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Yuri-Fernando/AWS-Project/contracts/customer_activity.v1.schema.json",
   "title": "customer_activity.v1",
-  "description": "Evento de atividade de cliente (dados sintéticos, sem PII real). Produtor: RetentIQ. Consumidor: Argus (ingestão Bronze). Status: contrato definido; integração produtor->fila->consumidor ainda PLANNED (MASTER-002/003).",
+  "description": "Evento de atividade de cliente (dados sintéticos, sem PII real). Produtor: RetentIQ. Consumidor: Argus (ingestão Bronze). Referência local de integração: Cloud 360 PR-06 (MASTER-002/003).",
   "type": "object",
   "required": ["event_id", "event_time", "source", "schema_version", "tenant_id", "customer_id", "event_type", "correlation_id"],
   "properties": {
