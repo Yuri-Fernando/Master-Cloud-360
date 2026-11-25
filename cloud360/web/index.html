@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud 360 · Catálogo e inventário</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell toolbar">
+      <a class="brand" href="/">Cloud <strong>360</strong></a>
+      <nav aria-label="Seções">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#inventario">Inventário</a>
+      </nav>
+      <span class="readonly">Somente leitura local</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Catálogo e inventário</h1>
+      <p>Explore serviços e consulte recursos observados nos laboratórios Floci.</p>
+      <div id="provenance" class="notice" role="status">Verificando origem do catálogo…</div>
+      <dl class="stats" aria-label="Resumo">
+        <div><dt>Serviços no catálogo</dt><dd id="service-count">—</dd></div>
+        <div><dt>Capacidades</dt><dd id="capability-count">—</dd></div>
+        <div><dt>Serviços com prova local</dt><dd id="verified-count">—</dd></div>
+        <div><dt>Tipos de recurso observados</dt><dd id="type-count">—</dd></div>
+      </dl>
+    </section>
+
+    <section id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-title"><h2 id="catalog-title">Serviços</h2></div>
+      <form id="filters" class="controls">
+        <label class="search">Buscar serviço <input id="query" type="search" maxlength="120" placeholder="Nome, ID ou categoria"></label>
+        <label>Provedor
+          <select id="catalog-provider">
+            <option value="">Todos</option><option value="aws">AWS</option><option value="azure">Azure</option>
+            <option value="gcp">GCP</option><option value="oci">OCI</option>
+          </select>
+        </label>
+        <label class="checkbox"><input id="verified" type="checkbox"> Com prova local</label>
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de serviços">
+        <table>
+          <caption class="sr-only">Serviços encontrados no catálogo</caption>
+          <thead><tr><th scope="col">Serviço</th><th scope="col">Provedor</th><th scope="col">Categoria</th><th scope="col">Evidência</th></tr></thead>
+          <tbody id="services"></tbody>
+        </table>
+        <p class="empty" id="catalog-empty" hidden></p>
+      </div>
+      <div class="pagination">
+        <p id="catalog-results" aria-live="polite">Carregando serviços…</p>
+        <button id="prev" type="button" disabled>Anterior</button>
+        <button id="next" type="button" disabled>Próxima</button>
+      </div>
+    </section>
+
+    <section id="inventario" aria-labelledby="inventory-title">
+      <div class="section-title">
+        <h2 id="inventory-title">Inventário histórico</h2>
+        <p>Resultados de execuções anteriores, com o estado da conexão registrado no teardown.</p>
+      </div>
+      <div class="controls">
+        <label>Provedor
+          <select id="inventory-provider">
+            <option value="">Todos</option><option value="aws">AWS</option><option value="azure">Azure</option>
+            <option value="gcp">GCP</option><option value="oci">OCI</option>
+          </select>
+        </label>
+        <label>Momento da observação
+          <select id="stage">
+            <option value="visible">Durante a execução</option>
+            <option value="before">Antes do fixture</option>
+            <option value="after">Depois da limpeza</option>
+          </select>
+        </label>
+      </div>
+      <p id="inventory-status" role="status">Carregando inventário…</p>
+      <div id="inventory-runs" class="inventory-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
