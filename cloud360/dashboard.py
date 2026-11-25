@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlsplit
 
-from cloud360 import catalog
+from cloud360 import activity_gold, catalog
 
 ROOT = catalog.ROOT
 INDEX = ROOT / "docs/evidence/cloud360/index.json"
@@ -162,6 +162,8 @@ def api_view(path, query):
             raise ValueError("invalid stage")
         return inventory_view(index, select_provider(values), stage)
     query_values(query, set())
+    if path == "/api/v1/data/activity/gold":
+        return activity_gold.aggregates(index)
     meta, payload = catalog_view(index)
     if path == "/api/v1/catalog/capabilities":
         return {"catalog": meta, "items": payload["capabilities"] if payload else [],
@@ -215,7 +217,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_content(HTTPStatus.OK, (WEB / name).read_bytes(), content_type)
             return
         if target.path not in ("/api/v1/overview", "/api/v1/catalog/services",
-                               "/api/v1/catalog/capabilities", "/api/v1/inventory"):
+                               "/api/v1/catalog/capabilities", "/api/v1/inventory",
+                               "/api/v1/data/activity/gold"):
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             return
         try:

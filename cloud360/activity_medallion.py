@@ -132,6 +132,13 @@ def to_gold(rows):
     return result
 
 
+def gold_fields(pa):
+    return [
+        ("tenant_id", pa.string()), ("activity_date", pa.date32()), ("purchases", pa.int64()),
+        ("unique_customers", pa.int64()), ("amount_minor", pa.int64()),
+    ]
+
+
 def publish(run_id=None):
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -153,10 +160,7 @@ def publish(run_id=None):
             ("event_time", pa.timestamp("us", tz="UTC")), ("activity_date", date), ("amount_minor", long),
             ("source", string), ("correlation_id", string),
         ]),
-        ("gold", "customer_activity_daily.parquet", gold, [
-            ("tenant_id", string), ("activity_date", date), ("purchases", long),
-            ("unique_customers", long), ("amount_minor", long),
-        ]),
+        ("gold", "customer_activity_daily.parquet", gold, gold_fields(pa)),
     )
     parent = ROOT / RELATIVE_EVIDENCE / "pr07"
     identity = f"cloud360-pr07-{uuid4().hex[:12]}"

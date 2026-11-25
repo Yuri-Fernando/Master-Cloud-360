@@ -175,3 +175,66 @@ $("inventory-provider").addEventListener("change", inventory);
 overview();
 services();
 inventory();
+
+const goldStates = {
+  NO_EVIDENCE: "Nenhuma execução Gold registrada.",
+  EVIDENCE_MISSING: "O Parquet ou o relatório Gold está ausente neste workspace.",
+  EVIDENCE_INVALID: "A evidência Gold foi rejeitada pela validação.",
+  DEPENDENCY_UNAVAILABLE: "PyArrow está indisponível. Consulte o runbook para habilitar a leitura Gold."
+};
+const goldLabels = ["Tenant", "Dia UTC", "Compras", "Clientes únicos", "Valor de origem"];
+const integerFormat = new Intl.NumberFormat("pt-BR");
+
+function minorUnits(value) {
+  const cents = BigInt(value);
+  const absolute = cents < 0n ? -cents : cents;
+  return (cents < 0n ? "-" : "") + integerFormat.format(absolute / 100n) + ","
+    + (absolute % 100n).toString().padStart(2, "0");
+}
+
+function goldRow(row) {
+  const tr = element("tr");
+  tr.setAttribute("role", "row");
+  const cells = [row.tenant_id, row.activity_date.split("-").reverse().join("/"),
+    row.purchases, row.unique_customers, minorUnits(row.amount_minor)];
+  for (const [index, value] of cells.entries()) {
+    const cell = element("td", value);
+    cell.setAttribute("role", "cell");
+    cell.dataset.label = goldLabels[index];
+    tr.append(cell);
+  }
+  return tr;
+}
+
+async function gold() {
+  const status = $("gold-status");
+  try {
+    const data = await api("data/activity/gold");
+    if (data.state !== "HISTORICAL") {
+      status.textContent = goldStates[data.state] ?? "Estado da evidência Gold desconhecido.";
+      return;
+    }
+    status.textContent = "Evidência histórica verificada · Valores na unidade do evento de origem";
+    $("gold-purchases").textContent = data.totals.purchases;
+    $("gold-total").textContent = minorUnits(data.totals.amount_minor);
+    $("gold-groups").textContent = data.totals.groups;
+    $("gold-rows").replaceChildren(...data.items.map(goldRow));
+    const source = data.provenance;
+    for (const [label, value] of [
+      ["Execução Gold", source.run_id],
+      ["Origem Bronze", source.bronze_run_id],
+      ["Concluído", dateFormat.format(new Date(source.utc)) + " (Brasília)"],
+      ["Commit", source.source_commit],
+      ["SHA-256 do Parquet", source.sha256]
+    ]) {
+      const dd = element("dd");
+      dd.append(element("code", value));
+      $("gold-provenance").append(element("dt", label), dd);
+    }
+    $("gold-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar os agregados Gold.";
+  }
+}
+
+gold();

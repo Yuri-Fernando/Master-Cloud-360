@@ -73,3 +73,16 @@ details ul { padding-left: 1rem; }
   td:first-child, td:last-child { grid-column: span 2; }
   .inventory-grid { grid-template-columns: 1fr; }
 }
+
+.gold-status { margin: .65rem 0; color: var(--muted); }
+.gold-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: .8rem; }
+.gold-evidence { margin-top: .7rem; padding: .7rem .9rem; max-width: none; background: white; border: 1px solid var(--rule); border-radius: .65rem; }
+.gold-evidence dl { display: grid; gap: .45rem 1rem; grid-template-columns: max-content minmax(0, 1fr); margin: .6rem 0 0; font-size: .88rem; }
+.gold-evidence dt { font-weight: 620; }
+.gold-evidence dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .gold-stats div { padding-inline: .55rem; }
+  .gold-stats dd { font-size: 1.4rem; overflow-wrap: anywhere; }
+  .gold-table td::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--muted); }
+  .gold-evidence dl { grid-template-columns: minmax(0, 1fr); }
+}

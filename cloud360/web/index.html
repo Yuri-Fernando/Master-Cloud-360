@@ -14,6 +14,7 @@
       <nav aria-label="Seções">
         <a href="#catalogo">Catálogo</a>
         <a href="#inventario">Inventário</a>
+        <a href="#gold">Gold RetentIQ</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
     </div>
@@ -81,6 +82,34 @@
       </div>
       <p id="inventory-status" role="status">Carregando inventário…</p>
       <div id="inventory-runs" class="inventory-grid"></div>
+    </section>
+    <section id="gold" aria-labelledby="gold-title">
+      <div class="section-title">
+        <h2 id="gold-title">Compras consolidadas · Gold</h2>
+        <p>Atividade sintética RetentIQ por tenant e dia UTC.</p>
+      </div>
+      <p id="gold-status" class="gold-status" role="status">Verificando evidência Gold…</p>
+      <div id="gold-content" hidden>
+        <dl class="stats gold-stats" aria-label="Resumo Gold">
+          <div><dt>Compras</dt><dd id="gold-purchases"></dd></div>
+          <div><dt>Valor total</dt><dd id="gold-total"></dd></div>
+          <div><dt>Grupos tenant/dia</dt><dd id="gold-groups"></dd></div>
+        </dl>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de compras Gold">
+          <table role="table" class="gold-table">
+            <caption class="sr-only">Compras e clientes únicos por tenant e dia UTC</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Tenant</th><th scope="col">Dia UTC</th><th scope="col">Compras</th>
+              <th scope="col">Clientes únicos</th><th scope="col">Valor de origem</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="gold-rows"></tbody>
+          </table>
+        </div>
+        <details class="gold-evidence">
+          <summary>Evidência da execução</summary>
+          <dl id="gold-provenance"></dl>
+        </details>
+      </div>
     </section>
   </main>
 </body>
