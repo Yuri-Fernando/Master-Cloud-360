@@ -1242,5 +1242,129 @@
       "inventory": "PR04_HISTORICAL",
       "api_binding": "127.0.0.1"
     }
+  },
+  "pr06": {
+    "utc": "2026-11-25T02:28:24+00:00",
+    "local": "2026-11-24T23:28:24-03:00",
+    "branch": "feat/cloud360-pr06",
+    "base_commit": "99ec951",
+    "source_commit": "e92fc578a3ec8eb9a2c314d4ed2353da22590343",
+    "real_cloud_spend_brl": 0,
+    "runtime": {
+      "image": "floci/floci-gcp:0.13.0",
+      "image_digests": [
+        "floci/floci-gcp@sha256:a59403d43d524b1a08282d67d541a6d37bf7868cbd9d1311caa0d2983adf6f46"
+      ],
+      "sdk_versions": {
+        "google-cloud-storage": "3.4.1",
+        "google-cloud-pubsub": "2.31.1",
+        "google-auth": "2.63.1",
+        "grpcio": "1.85.4",
+        "requests": "2.34.2",
+        "pandas": "2.2.3",
+        "pyarrow": "22.0.0",
+        "jsonschema": "4.23.0"
+      },
+      "node": "v24.19.0"
+    },
+    "tests": {
+      "cloud360_unit_tests": 24,
+      "context_tools_unit_tests": 9,
+      "running_checks": 39,
+      "pip_check": "PASS",
+      "reference_contract_shape": "PASS",
+      "adapters_without_adc": "PASS",
+      "check_names": [
+        "activity_ack_quarantined",
+        "activity_ack_redelivery",
+        "activity_create_subscription",
+        "activity_create_topic",
+        "activity_delete_subscription",
+        "activity_delete_topic",
+        "activity_first_delivery",
+        "activity_nack",
+        "activity_publish",
+        "activity_publish_unknown_schema",
+        "activity_receive_unknown_schema",
+        "activity_redelivery",
+        "activity_verify_drained",
+        "activity_verify_first_delivery",
+        "activity_verify_redelivery",
+        "activity_verify_subscription_removed",
+        "activity_verify_topic_removed",
+        "activity_verify_unknown_schema_delivery",
+        "argus_accept_before_ack",
+        "argus_deduplicate_after_reopen",
+        "argus_quarantine_before_ack",
+        "argus_verify_bronze_roundtrip",
+        "argus_verify_journal",
+        "argus_write_bronze_parquet",
+        "compose_down",
+        "compose_up",
+        "customer_activity_contract",
+        "customer_activity_workflow",
+        "docker_context_is_local",
+        "docker_engine",
+        "emulator_health",
+        "image_digest",
+        "loopback_binding",
+        "retentiq_native_order_created",
+        "sdk_versions",
+        "source_argus_common",
+        "source_retentiq_bus",
+        "source_retentiq_order.created",
+        "verify_docker_teardown"
+      ]
+    },
+    "activity": {
+      "contract": "customer_activity.v1",
+      "native_event": "order.created",
+      "sources": [
+        {
+          "project": "retentiq",
+          "commit": "80a10a5c075f67464b3e7cf5aa1c080faca1406b",
+          "source": "platform/messaging/bus.js",
+          "sha256": "75829e72286acad9768d7d5a71a52fd9100d568822353e0fbe8778c375d11b7e"
+        },
+        {
+          "project": "retentiq",
+          "commit": "80a10a5c075f67464b3e7cf5aa1c080faca1406b",
+          "source": "platform/messaging/schemas/order.created.json",
+          "sha256": "cf5a384ed1c5f1cf878131ccf10b8bb87614d7b5316801cfc7caddaa9180bd95"
+        },
+        {
+          "project": "argus",
+          "commit": "beffdbbdadc3a54d494bbf20ee8f0e471299d33c",
+          "source": "lakehouse/bronze/common.py",
+          "sha256": "b24184908a651b4f8559a7d201a356931546d86f65782988dbd429c3f9357866"
+        }
+      ],
+      "event_sha256": "a6894c909c8df6869d729ef245830df9727fa781f2d18574ddb9455ffccdc91c",
+      "accepted": 1,
+      "duplicates_on_redelivery": 1,
+      "quarantined": 1,
+      "bronze_rows": 1,
+      "artifacts": [
+        {
+          "path": "_private/cloud360/evidence/pr06/cloud360-pr06-gcp-8596e6e69d4e/inbox.sqlite",
+          "sha256": "c300926de25584778c0db203336f4c904b9fff5ca68f60184e0ad9a2a1c2735e"
+        },
+        {
+          "path": "_private/cloud360/evidence/pr06/cloud360-pr06-gcp-8596e6e69d4e/bronze/retentiq/customer_activity_v1.parquet",
+          "sha256": "528ceaf1ccf16b0f3d4a3ee7ac172ac8332aace340549d8a0b8887c89dbf4b87"
+        }
+      ]
+    },
+    "artifact": "_private/cloud360/evidence/pr06/cloud360-pr06-gcp-8596e6e69d4e.json",
+    "sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82",
+    "teardown_verified": true,
+    "scope": "RetentIQ InMemoryBus, Floci Pub/Sub and Argus Bronze Parquet",
+    "attempts": [
+      {
+        "artifact": "_private/cloud360/evidence/pr06/cloud360-pr06-gcp-8596e6e69d4e.json",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82"
+      }
+    ]
   }
 }

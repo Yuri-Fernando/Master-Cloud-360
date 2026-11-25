@@ -65,3 +65,14 @@
 - Passaram 28 testes, a checagem de sintaxe JS e dez verificações HTTP
   e de navegador. Capturas e hashes no [índice](../evidence/cloud360/index.json).
 - A próxima etapa é a primeira integração autoral.
+
+## PR-06 · 2026-11-24 · Atividade de cliente
+
+- e92fc57 conecta o barramento InMemoryBus do RetentIQ e o gravador Bronze
+  do Argus por meio de um tópico e uma assinatura Floci Pub/Sub de uso local.
+- O contrato customer_activity.v1 mantém a forma anterior. A descrição
+  referencia a prova local desta fase.
+- O NACK provocou reentrega do mesmo evento. A chave por tenant e evento
+  preservou uma linha, e uma versão desconhecida foi registrada em quarentena.
+- Passaram 33 testes automatizados e 39 verificações do run. Veja
+  as origens, os hashes e o teardown no [índice](../evidence/cloud360/index.json).

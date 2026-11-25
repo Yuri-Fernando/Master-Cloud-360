@@ -37,3 +37,11 @@ preservado. O teste de inferência confirmou uma gravação sintética no Dynamo
 emulado do laboratório existente. O kubeconfig e a saída desta reexecução
 ficaram em pasta temporária durante o teste. Consulte a revalidação no
 [índice](../evidence/cloud360/index.json).
+
+## Integração de atividade em 24/11/2026 · PR-06
+
+O comando do [runbook](../runbooks/cloud360/CUSTOMER_ACTIVITY.md) valida
+a primeira jornada local do contrato customer_activity.v1. RetentIQ
+InMemoryBus → Floci Pub/Sub → Argus Bronze passou 39 verificações
+do run, com reentrega por NACK, deduplicação SQLite, quarentena e leitura
+de retorno do Parquet. O escopo do F0 permanece documentado como histórico.

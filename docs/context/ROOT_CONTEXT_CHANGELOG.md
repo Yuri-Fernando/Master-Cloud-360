@@ -41,6 +41,12 @@ A varredura inicial da raiz e do inbox ficou sem itens pendentes. A camada
 de leitura expõe a situação da fonte v2 e a origem da prévia v1 enquanto
 a carga canônica estiver pendente.
 
+## 2026-11-24 · Retomada do PR-06
+
+A varredura inicial da raiz e do inbox ficou sem itens pendentes. A
+integração usa os commits RetentIQ e Argus registrados em ecosystem/repos.json
+e o catálogo v2 segue pendente.
+
 ## Uso contínuo
 
 ```powershell

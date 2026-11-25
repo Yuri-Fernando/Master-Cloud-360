@@ -18,3 +18,5 @@
 | 2026-11-24 | Derivar inventário de listagens SDK em conexões Floci por run | Os snapshots mantêm a identidade de cada conexão e o estado durante o teste, com histórico e diff para a camada de leitura. |
 | 2026-11-24 | Servir a camada de leitura e os assets estáticos pelo Python 3.10 em loopback | A interface e a API usam a mesma origem e os artefatos disponíveis no workspace local. |
 | 2026-11-24 | Exibir a proveniência do catálogo e o ciclo de vida de cada snapshot | Uma execução encerrada preserva evidência histórica. A interface apresenta o motivo da indisponibilidade quando a fonte ou o artefato falta. |
+| 2026-11-24 | Reutilizar InMemoryBus do RetentIQ e o helper Bronze do Argus pelos commits fixados | Os módulos auditados executam a emissão e a escrita em uma prova sintética local. SHA-256 controla cada fonte autoral executada. |
+| 2026-11-24 | Confirmar entrega após a gravação no SQLite e deduplicar por tenant e evento | A reentrega após NACK é recuperável. A quarentena registra o motivo e o digest sem gravar o corpo inválido. |
