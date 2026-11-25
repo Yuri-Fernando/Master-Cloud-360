@@ -1479,5 +1479,59 @@
         "sha256": "bd5750afcdcc449e836d0029ea8d28574ddc5daf13a9ff2a7245314cd2c9d184"
       }
     ]
+  },
+  "pr08": {
+    "base_commit": "dc8826a",
+    "branch": "feat/cloud360-pr08-gold-dashboard",
+    "work_version": "AWS-Project v0.4.0 + PR-08 em desenvolvimento",
+    "status": "PASS",
+    "utc": "2026-11-25T21:26:33+00:00",
+    "source_commit": "cccd739ba10227484b8f2ef39481cd2ffb2d055d",
+    "real_cloud_spend_brl": 0,
+    "unit_tests": {
+      "cloud360": 32,
+      "context_tools": 9,
+      "status": "PASS"
+    },
+    "javascript_syntax": "PASS",
+    "context": {
+      "status": "PASS",
+      "present": 23,
+      "pending": 0,
+      "potential_secrets": 0
+    },
+    "scope": "PR-07 verified Gold Parquet exposed via local read-only HTTP and Edge",
+    "verification": {
+      "loopback_api_and_reconciliation": "PASS",
+      "unexpected_query_rejected": "PASS",
+      "invalid_evidence_hides_metrics": "PASS",
+      "desktop": "PASS",
+      "mobile_390px": "PASS",
+      "no_external_requests_or_browser_errors": "PASS"
+    },
+    "browser": "Microsoft Edge 156.0.4314.50",
+    "pyarrow": "22.0.0",
+    "gold_run_id": "cloud360-pr07-b9f8d4d2c28f",
+    "gold_parquet_sha256": "be22d38f10c57fee892b5a179e8f3e1959944fb32d9330ef1016ccfdeee540ba",
+    "gold_totals": {
+      "purchases": 1,
+      "amount_minor": "1990",
+      "groups": 1
+    },
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr08/smoke.json",
+      "sha256": "6faa5a101046738501a237273ff08586d105ace5a3bcdb4d38c13668ba811c47"
+    },
+    "screenshots": [
+      {
+        "artifact": "_private/cloud360/evidence/pr08/desktop.png",
+        "sha256": "858b9f74a0b1f3361f564afdbbbc88818d42ee53519a209e8ff30a1ac16ee0f1"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/pr08/mobile.png",
+        "sha256": "8986d8b0deb6d37c1a529d32f4652c0e2820bd452cdaca2c31c443d5a59193e5"
+      }
+    ],
+    "next": "Validar localmente o contrato de manifesto RiskCredit → Credit Score"
   }
 }

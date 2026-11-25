@@ -10,11 +10,13 @@
 | PR-05 · leitura e dashboard | PASS em HTTP, navegador e layout móvel. Prévia histórica v1 identificada. Inventário mostra snapshots com o estado de encerramento. |
 | PR-06 · primeira integração autoral | PASS para order.created → customer_activity.v1 → Pub/Sub → Argus Bronze. Reentrega, rejeição de schema e teardown verificados. |
 | PR-07 · Silver e Gold | PASS para compras sintéticas, reconciliação, replay e rejeição de Bronze adulterado. |
-| Próximas fatias | Consumo do Gold no dashboard, demais integrações autorais e MCP. O catálogo v2 segue ausente. |
+| PR-08 · Gold no dashboard | PASS em API loopback, Parquet histórico e navegador desktop e móvel. A API esconde os valores quando a evidência está indisponível. |
+| Próximas fatias | Validar localmente o contrato de manifesto RiskCredit → Credit Score, demais integrações autorais e MCP. O catálogo v2 segue ausente. |
 
-Passaram 36 testes automatizados. Dois runs locais reconciliaram uma
-linha Bronze, uma linha Silver e uma compra Gold, com 1.990 unidades
-mínimas em ambas as camadas derivadas. Os Parquets foram idênticos
-byte a byte no replay. O desembolso em nuvem real foi R$ 0.
+Passaram 41 testes automatizados. A API Gold leu a última execução
+sintética indexada e exibiu uma compra em um grupo tenant/dia UTC, no
+valor de 1.990 unidades mínimas. A prova de HTTP e navegador registrou
+o SHA-256 do Parquet e capturas de desktop e 390 px. O desembolso em
+nuvem real foi R$ 0.
 
 Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).

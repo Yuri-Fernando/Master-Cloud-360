@@ -85,3 +85,13 @@
 - Passaram 36 testes automatizados, duas execuções com Parquets idênticos
   e a rejeição de uma cópia adulterada do Bronze.
 - A próxima etapa é expor o Gold no dashboard de dados.
+
+## PR-08 · 2026-11-25 · Compras Gold no dashboard
+
+- `cccd739` adicionou a consulta Gold de leitura em loopback e a seção RetentIQ
+  com resumo, tabela por tenant/dia UTC e detalhes de proveniência.
+- A consulta conferiu os hashes do relatório e do Parquet e reconciliou as
+  quantidades e os valores. Os montantes viajam como inteiros em texto na API.
+- PASS em 32 testes Cloud 360, nove testes de contexto, verificação de sintaxe
+  JavaScript e prova local em Microsoft Edge desktop e móvel. R$ 0 em nuvem real.
+- Próxima etapa. Validar localmente o contrato de manifesto RiskCredit → Credit Score.

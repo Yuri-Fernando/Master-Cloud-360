@@ -1,8 +1,8 @@
 # Master Cloud 360 · Arquivo mestre
 
-**Versão de trabalho** AWS-Project v0.4.0 + PR-07 em desenvolvimento
+**Versão de trabalho** AWS-Project v0.4.0 + PR-08 em desenvolvimento
 **Baseline** `main@f26489b14b6892c026d9749f21764f5a6fc2afb5`
-**Branch local** `feat/cloud360-pr07`
+**Branch local** `feat/cloud360-pr08-gold-dashboard`
 **Orçamento autorizado em nuvem real** R$ 0
 
 A cada sessão, registre aqui a etapa, a referência Git, o resultado e o
@@ -20,6 +20,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-11-24 | PR-05 · dashboard e API de leitura local | [Runbook](../runbooks/cloud360/DASHBOARD_LOCAL.md) e [evidências](../evidence/cloud360/index.json) | PR-06 · primeira integração autoral, com catálogo v2 pendente |
 | 2026-11-24 | PR-06 · RetentIQ → Pub/Sub → Argus Bronze | [Runbook](../runbooks/cloud360/CUSTOMER_ACTIVITY.md) e [evidências](../evidence/cloud360/index.json) | Evoluir a integração para Silver/Gold |
 | 2026-11-25 | PR-07 · atividade RetentIQ → Bronze → Silver → Gold | [Runbook](../runbooks/cloud360/ACTIVITY_MEDALLION.md) e [evidências](../evidence/cloud360/index.json) | Expor os agregados no dashboard de dados |
+| 2026-11-25 | PR-08 · compras Gold no dashboard | [Runbook](../runbooks/cloud360/DASHBOARD_LOCAL.md#gold-retentiq) e [evidências](../evidence/cloud360/index.json) | Validar localmente o contrato de manifesto RiskCredit → Credit Score |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

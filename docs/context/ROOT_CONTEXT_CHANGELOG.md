@@ -52,6 +52,13 @@ e o catálogo v2 segue pendente.
 A varredura inicial ficou sem itens pendentes. A etapa usa o Bronze
 indexado no PR-06 e os mesmos artefatos privados como origem.
 
+## 2026-11-25 · Retomada do PR-08
+
+A varredura conferiu 23 itens presentes e o diff retornou vazio. As
+versões e os SHA-256 permanecem no registro privado. A revisão encontrou
+zero mudanças pendentes, zero indícios de segredo e nenhum conflito novo.
+O trabalho usou o relatório e o Parquet já indexados do PR-07.
+
 ## Uso contínuo
 
 ```powershell

@@ -1,4 +1,4 @@
-# PR-05 · Dashboard de leitura local
+# Dashboard de leitura local · PR-05 e PR-08
 
 A interface consulta o catálogo normalizado e o inventário produzido
 pelos runs Floci anteriores. A raiz do painel carrega do mesmo servidor
@@ -20,6 +20,7 @@ porta livre e consultar a URL impressa no terminal. Encerre com
 | Serviços, filtro e paginação | `GET /api/v1/catalog/services?provider=gcp&verified=1&q=pub%2Fsub&page=1&limit=12` |
 | Capacidades e relações revisadas | `GET /api/v1/catalog/capabilities` |
 | Observações do inventário por fase | `GET /api/v1/inventory?provider=gcp&stage=after` |
+| Compras Gold históricas, totais e proveniência | `GET /api/v1/data/activity/gold` |
 
 Os filtros de provedor aceitam `aws`, `azure`, `gcp` e `oci`.
 O inventário aceita `before`, `visible` e `after`. Cada snapshot
@@ -40,3 +41,30 @@ Para gerar a prévia ou importar o catálogo, use o
 
 As provas HTTP e de navegador, com digests e capturas locais, ficam no
 [índice de evidências](../../evidence/cloud360/index.json).
+
+## Gold RetentIQ
+
+Com PyArrow 22.0.0 disponível no Python 3.10 usado no
+[pipeline Silver e Gold](ACTIVITY_MEDALLION.md), inicie o painel sem
+a opção que omite os pacotes instalados.
+
+```powershell
+py -3.10 -m cloud360.dashboard --port 8765
+Invoke-RestMethod 'http://127.0.0.1:8765/api/v1/data/activity/gold'
+```
+
+Execute a consulta em outro terminal, com o painel em execução. A API lê
+a execução Gold mais recente registrada no índice. Confere a relação com
+o Bronze, o relatório de execução, o SHA-256 e o esquema do Parquet e
+reconcilia as contagens e os valores. O arquivo lido tem o mesmo limite
+de 2 MiB dos artefatos de leitura do painel.
+
+A seção mostra uma linha por tenant e dia UTC, com compras, clientes
+únicos naquele grupo e valor na unidade do evento de origem. O fixture
+segue sem código de moeda. A API transmite o valor em unidades mínimas
+como texto para preservar a precisão.
+
+`HISTORICAL` indica que a leitura da evidência passou. Os estados
+`NO_EVIDENCE`, `EVIDENCE_MISSING`, `EVIDENCE_INVALID` e
+`DEPENDENCY_UNAVAILABLE` mantêm os campos de métricas vazios. As consultas
+do catálogo e do inventário também funcionam com a inicialização sem PyArrow.
