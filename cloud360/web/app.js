@@ -76,6 +76,8 @@ function serviceRow(service) {
     status.append(element("span", "Sem prova local", "pill"));
   }
   row.append(name, element("td", providers[service.provider]), element("td", service.category), status);
+  row.setAttribute("role", "row");
+  for (const cell of row.cells) cell.setAttribute("role", "cell");
   return row;
 }
 
@@ -95,7 +97,8 @@ async function services() {
     if (sequence !== catalogRequest) return;
     $("services").replaceChildren(...data.items.map(serviceRow));
     const pages = Math.ceil(data.total / data.limit);
-    $("catalog-results").textContent = pages ? `${data.total} serviços · Página ${data.page} de ${pages}` : "0 serviços";
+    const label = data.total === 1 ? "serviço" : "serviços";
+    $("catalog-results").textContent = pages ? `${data.total} ${label} · Página ${data.page} de ${pages}` : "0 serviços";
     empty.hidden = data.items.length > 0;
     empty.textContent = data.catalog.state === "UNAVAILABLE" ? "Catálogo indisponível neste workspace." :
       "Nenhum serviço corresponde aos filtros.";
@@ -128,7 +131,7 @@ function runCard(run) {
     if (obs.status === "STALE") {
       block.append(element("p", "Observação desatualizada. Consulte o último snapshot disponível."));
     } else if (obs.resources.length === 0) {
-      block.append(element("p", `0 recursos observados · ${obs.removed} removidos`));
+      block.append(element("p", `0 recursos observados · ${obs.removed} ${obs.removed === 1 ? "removido" : "removidos"}`));
     } else {
       const items = element("ul");
       for (const resource of obs.resources) items.append(element("li", resource.name));

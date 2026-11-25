@@ -45,10 +45,10 @@
         <button type="submit">Buscar</button>
       </form>
       <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de serviços">
-        <table>
+        <table role="table">
           <caption class="sr-only">Serviços encontrados no catálogo</caption>
-          <thead><tr><th scope="col">Serviço</th><th scope="col">Provedor</th><th scope="col">Categoria</th><th scope="col">Evidência</th></tr></thead>
-          <tbody id="services"></tbody>
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Serviço</th><th role="columnheader" scope="col">Provedor</th><th role="columnheader" scope="col">Categoria</th><th role="columnheader" scope="col">Evidência</th></tr></thead>
+          <tbody role="rowgroup" id="services"></tbody>
         </table>
         <p class="empty" id="catalog-empty" hidden></p>
       </div>
