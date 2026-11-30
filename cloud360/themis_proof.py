@@ -10,7 +10,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from cloud360.governance_gate import decide_policy, route_decision
-from cloud360.model_manifest import git, stage, tracked_files
+from cloud360.model_manifest import git, stage
 from tools.context_ingest import safe_tree_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,13 +77,14 @@ def main():
     config = json.loads((ROOT / "ecosystem/repos.json").read_text(encoding="utf-8"))["repos"]
     ref = config["themis"]
     repo = ROOT.parent / ref["local"]
-    sources = tracked_files(repo, ref["ref"], *THEMIS_BLOBS)
+    sources = {}
     source_hashes = {}
     for name, expected in THEMIS_BLOBS.items():
-        data = sources[name]
+        data = git(repo, "cat-file", "blob", f"{ref['ref']}:{name}")
         blob = sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
         if blob != expected:
             raise ValueError(f"unreviewed Themis blob: {name}")
+        sources[name] = data
         source_hashes[name] = sha256(data).hexdigest()
 
     folder = ROOT / "_private/cloud360/evidence/pr10" / f"cloud360-pr10-{uuid4().hex[:12]}"
