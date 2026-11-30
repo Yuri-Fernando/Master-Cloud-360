@@ -109,3 +109,17 @@
   e promoção ficaram SKIP nesta etapa. O model card segue pendente de
   aprovação manual. R$ 0 em nuvem real.
 - Próxima etapa. Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP.
+
+## PR-10 · 2026-11-30 · Decisões de governança Themis
+
+- `277f0f1` adicionou o contrato `governance_decision.v1`, o
+  encaminhamento local e a prova com o detector, motor e logger fixados.
+- A primeira prova rejeitou os hashes exportados por `git archive`, que
+  converteu as quebras de linha. `274aabe` passou a ler os blobs
+  diretamente e a reexecução confirmou os bytes do pin.
+- PASS em cinco cenários sintéticos e 51 testes automatizados. O consumidor
+  recebeu uma decisão. A cadeia de auditoria rejeitou uma cópia alterada.
+- A leitura inicial do G: retornou arquivos vazios e bloqueou o preflight.
+  Na retomada, a leitura, os pins e a varredura de contexto passaram.
+- OmniMind, LLM e MCP ficaram fora da prova. R$ 0 em nuvem real.
+- Próxima etapa. Validar o perfil MCP local de leitura com evidências do Cloud 360.

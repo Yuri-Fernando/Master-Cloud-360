@@ -12,12 +12,12 @@
 | PR-07 · Silver e Gold | PASS para compras sintéticas, reconciliação, replay e rejeição de Bronze adulterado. |
 | PR-08 · Gold no dashboard | PASS em API loopback, Parquet histórico e navegador desktop e móvel. A API esconde os valores quando a evidência está indisponível. |
 | PR-09 · manifesto RiskCredit → Credit Score | PASS para contrato, hashes, proveniência e paridade em duas entradas sintéticas. Promoção SKIP com `PendingManualApproval`. |
-| Próximas fatias | Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP. O catálogo v2 segue sem a fonte e a instalação privada do Jarvis segue pendente. |
+| PR-10 · Themis | PASS para contrato, cinco cenários e cadeia de auditoria. O consumidor sintético recebeu apenas a decisão de permissão sem achados. |
+| Próximas fatias | Validar o perfil MCP local de leitura com evidências do Cloud 360. O catálogo v2 segue sem a fonte e a instalação privada do Jarvis segue pendente. |
 
-Passaram 46 testes automatizados. O manifesto RiskCredit descreveu
-oito arquivos. Os seis arquivos compartilhados pelo produtor e pelo
-consumidor coincidiram com o commit de origem registrado pelo Credit Score.
-As duas inferências sintéticas devolveram diferença máxima de 0.
-O desembolso em nuvem real foi R$ 0.
+Passaram 51 testes automatizados. A prova local Themis registrou
+cinco decisões e encaminhou uma. Bloqueio, revisão e mitigação exigida
+ficaram retidos. O log passou na verificação em cadeia e a cópia
+adulterada foi rejeitada. O desembolso em nuvem real foi R$ 0.
 
 Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).

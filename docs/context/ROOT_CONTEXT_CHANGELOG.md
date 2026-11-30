@@ -65,6 +65,14 @@ A varredura conferiu 23 itens, sem diff, conflito novo ou indício de
 segredo. Os checkouts autorais foram lidos pelos commits fixados. A
 divergência do HEAD do Credit Score ficou registrada na evidência.
 
+## 2026-11-30 · Retomada do PR-10
+
+A primeira leitura do G: retornou zero bytes em arquivos com tamanho
+declarado diferente de zero. Na retomada, o checkout e o submódulo
+foram lidos e a varredura conferiu 23 itens. O diff voltou vazio, sem
+mudanças pendentes ou indícios de segredo. Os cinco blobs do Themis
+no pin local coincidiram com os hashes conferidos na referência GitHub.
+
 ## Uso contínuo
 
 ```powershell

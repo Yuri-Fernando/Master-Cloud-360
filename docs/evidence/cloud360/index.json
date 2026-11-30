@@ -1587,5 +1587,103 @@
       "sha256": "482a0be8a9b154fe8c9309fad2c8104b764228b317baba3f61b5b8869d1820c9"
     },
     "next": "Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP"
+  },
+  "pr10": {
+    "status": "PASS",
+    "utc": "2026-11-30T21:31:02+00:00",
+    "scope": "pinned Themis to a synthetic in-process consumer",
+    "source_commit": "274aabea08b0c0561b972bc65e9bf058c1464928",
+    "themis": {
+      "pin": "fc69a8eca107232da65148f3f8b1bfe2a95fb892",
+      "source_sha256": {
+        "core/policy_engine/engine.py": "4b27d09f0ec4720363bd9b409b6d2fb09827b4a2072da01679c00a1425aa69c0",
+        "core/policy_engine/policies.yaml": "c672173701cd314b87b027ccd9efe14e7b409158f145ced2fd52faedcc461b89",
+        "core/pii_detection/detector.py": "b1bfe0da8a561cbdb92ee1d011b680d30da0887c9f0741dd6d27292dd688eb69",
+        "core/audit_logs/logger.py": "ac4d6efa979318cd3581ee18bfa0f47923e85fe8ce3d5664381709fb1614152f",
+        "shared/schemas.py": "a60bf2bd75e46d22a1f56985fe8a18654a385e7867c5bbd8ae58f40fac9425ec"
+      }
+    },
+    "cases": {
+      "nonpersonal": {
+        "schema_version": "governance_decision.v1",
+        "decision": "allow",
+        "risk_level": "low",
+        "policy_ids": [],
+        "pii_count": 0,
+        "forwarded": true
+      },
+      "synthetic_email": {
+        "schema_version": "governance_decision.v1",
+        "decision": "requires_human_review",
+        "risk_level": "medium",
+        "policy_ids": [
+          "POL-008"
+        ],
+        "pii_count": 1,
+        "forwarded": false
+      },
+      "biometric_automated": {
+        "schema_version": "governance_decision.v1",
+        "decision": "deny",
+        "risk_level": "critical",
+        "policy_ids": [
+          "POL-002"
+        ],
+        "pii_count": 0,
+        "forwarded": false
+      },
+      "health_review": {
+        "schema_version": "governance_decision.v1",
+        "decision": "requires_human_review",
+        "risk_level": "critical",
+        "policy_ids": [
+          "POL-001",
+          "POL-008"
+        ],
+        "pii_count": 0,
+        "forwarded": false
+      },
+      "health_mitigation": {
+        "schema_version": "governance_decision.v1",
+        "decision": "allow_with_mitigation",
+        "risk_level": "high",
+        "policy_ids": [
+          "POL-001"
+        ],
+        "pii_count": 0,
+        "forwarded": false
+      }
+    },
+    "checks": {
+      "contract_and_routing": "PASS",
+      "audit_chain_and_tamper": "PASS",
+      "synthetic_email_absent_from_audit": "PASS",
+      "omnimind_runtime": "SKIP",
+      "mcp": "SKIP"
+    },
+    "real_cloud_spend_brl": 0,
+    "base_commit": "9433b4d",
+    "branch": "feat/cloud360-pr10-themis-governance",
+    "work_version": "AWS-Project v0.4.0 + PR-10 em desenvolvimento",
+    "context": {
+      "status": "PASS",
+      "present": 23,
+      "pending": 0,
+      "potential_secrets": 0
+    },
+    "unit_tests": {
+      "cloud360": 42,
+      "context_tools": 9,
+      "status": "PASS"
+    },
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr10/cloud360-pr10-cbee556b5703/report.json",
+      "sha256": "60cf4e6d3d11843623f2ec1f515ebc55cf08b8d03585eca28d34dbd1c2c0993c"
+    },
+    "audit": {
+      "artifact": "_private/cloud360/evidence/pr10/cloud360-pr10-cbee556b5703/audit.jsonl",
+      "sha256": "d487886fc4f8fb469dd83b3245918c3b97b22911ad9e7ee62af25c7b8f106a4f"
+    },
+    "next": "Validar o perfil MCP local de leitura com evidências do Cloud 360"
   }
 }
