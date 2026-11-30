@@ -1,8 +1,8 @@
 # Master Cloud 360 · Arquivo mestre
 
-**Versão de trabalho** AWS-Project v0.4.0 + PR-08 em desenvolvimento
+**Versão de trabalho** AWS-Project v0.4.0 + PR-09 em desenvolvimento
 **Baseline** `main@f26489b14b6892c026d9749f21764f5a6fc2afb5`
-**Branch local** `feat/cloud360-pr08-gold-dashboard`
+**Branch local** `feat/cloud360-pr09-riskcredit-manifest`
 **Orçamento autorizado em nuvem real** R$ 0
 
 A cada sessão, registre aqui a etapa, a referência Git, o resultado e o
@@ -21,6 +21,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-11-24 | PR-06 · RetentIQ → Pub/Sub → Argus Bronze | [Runbook](../runbooks/cloud360/CUSTOMER_ACTIVITY.md) e [evidências](../evidence/cloud360/index.json) | Evoluir a integração para Silver/Gold |
 | 2026-11-25 | PR-07 · atividade RetentIQ → Bronze → Silver → Gold | [Runbook](../runbooks/cloud360/ACTIVITY_MEDALLION.md) e [evidências](../evidence/cloud360/index.json) | Expor os agregados no dashboard de dados |
 | 2026-11-25 | PR-08 · compras Gold no dashboard | [Runbook](../runbooks/cloud360/DASHBOARD_LOCAL.md#gold-retentiq) e [evidências](../evidence/cloud360/index.json) | Validar localmente o contrato de manifesto RiskCredit → Credit Score |
+| 2026-11-30 | PR-09 · manifesto RiskCredit → Credit Score e paridade local | [Runbook](../runbooks/cloud360/MODEL_MANIFEST.md) e [evidências](../evidence/cloud360/index.json) | Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

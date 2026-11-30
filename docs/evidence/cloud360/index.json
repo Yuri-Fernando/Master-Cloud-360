@@ -1533,5 +1533,59 @@
       }
     ],
     "next": "Validar localmente o contrato de manifesto RiskCredit → Credit Score"
+  },
+  "pr09": {
+    "status": "PASS",
+    "scope": "offline manifest, pinned bundles and synthetic inference",
+    "utc": "2026-11-30T20:14:32+00:00",
+    "source_commit": "ed9b599c43c1f7c253132e5df4a9848df6c5510f",
+    "producer": {
+      "pin": "6f9f0cb8284ef5f6926052800b3e4a1dddc619eb",
+      "observed_head": "6f9f0cb8284ef5f6926052800b3e4a1dddc619eb"
+    },
+    "consumer": {
+      "pin": "38b92b1ffbff0c06c36c7f6cebf8284e2dbb4f0d",
+      "observed_head": "1bfca3f15b0a7eac3cab537b989ddfaabf90baf6",
+      "recorded_producer_commit": "d7358d78d545527a60ed4317aab43711af557115"
+    },
+    "shared_files": [
+      "feature_schema.json",
+      "golden_samples.json",
+      "metrics.json",
+      "model_card.json",
+      "reference_profile.json",
+      "xgboost-model.json"
+    ],
+    "model_version": "v3-20260929",
+    "approval_status": "PendingManualApproval",
+    "release_readiness": "BLOCKED_PENDING_MANUAL_APPROVAL",
+    "parity": {
+      "records": 2,
+      "max_abs_delta": 0.0
+    },
+    "checks": {
+      "publisher_and_latest_order": "PASS",
+      "model_manifest_schema_and_sha256": "PASS",
+      "original_source_and_serving_files": "PASS",
+      "synthetic_inference_parity": "PASS",
+      "publication_to_s3": "SKIP",
+      "model_promotion": "SKIP"
+    },
+    "real_cloud_spend_brl": 0,
+    "base_commit": "01b2570",
+    "branch": "feat/cloud360-pr09-riskcredit-manifest",
+    "work_version": "AWS-Project v0.4.0 + PR-09 em desenvolvimento",
+    "unit_tests": {
+      "cloud360": 37,
+      "context_tools": 9,
+      "status": "PASS"
+    },
+    "artifact_count": 8,
+    "model_sha256": "50830ac72e1e903eee0d5b728d886fe2ff6a99de624154b82a64c33316d059f3",
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr09/cloud360-pr09-440a1d536630.json",
+      "sha256": "482a0be8a9b154fe8c9309fad2c8104b764228b317baba3f61b5b8869d1820c9"
+    },
+    "next": "Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP"
   }
 }

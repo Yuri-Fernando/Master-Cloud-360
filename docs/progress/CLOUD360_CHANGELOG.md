@@ -95,3 +95,17 @@
 - PASS em 32 testes Cloud 360, nove testes de contexto, verificação de sintaxe
   JavaScript e prova local em Microsoft Edge desktop e móvel. R$ 0 em nuvem real.
 - Próxima etapa. Validar localmente o contrato de manifesto RiskCredit → Credit Score.
+
+## PR-09 · 2026-11-30 · Manifesto RiskCredit → Credit Score
+
+- `f6f4c29` adicionou a prova offline de `model_manifest.v1` com o
+  publicador existente e armazenamento em memória.
+- PASS para os hashes do pacote, seis arquivos compartilhados, referência
+  Git de origem e paridade de duas entradas sintéticas com o scorer fixado.
+- A primeira execução do scorer ficou FAIL porque o modo isolado do
+  Python ocultou `python-dateutil`. `ed9b599` usou os pacotes locais
+  e a reexecução passou.
+- PASS em 37 testes Cloud 360 e nove testes de ferramentas. Publicação S3
+  e promoção ficaram SKIP nesta etapa. O model card segue pendente de
+  aprovação manual. R$ 0 em nuvem real.
+- Próxima etapa. Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP.

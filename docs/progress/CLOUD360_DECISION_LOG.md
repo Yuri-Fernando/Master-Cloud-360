@@ -23,3 +23,4 @@
 | 2026-11-25 | Promover o Bronze indexado com SQLite como controle de reconciliação | O hash de entrada e os registros aceitos dão rastreabilidade da compra até os agregados. |
 | 2026-11-25 | Agregar por tenant e dia UTC e armazenar valores em unidades mínimas inteiras | O recorte respeita a identidade do evento e preserva o total sem arredondamento silencioso. |
 | 2026-11-25 | Ler a última execução Gold indexada em modo histórico e validar a reconciliação antes de expor métricas | A seção reutiliza o dashboard em loopback. A origem Bronze e os hashes permitem verificar a compra sintética. PyArrow é carregado sob demanda. |
+| 2026-11-30 | Validar o manifesto RiskCredit com o publicador e o scorer dos pins em modo offline | O teste confere o ponteiro LATEST, o conjunto exato de arquivos, os SHA-256 e os resultados sintéticos. O status pendente do model card bloqueia a promoção. |

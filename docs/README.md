@@ -8,6 +8,7 @@
 | Abrir o painel local e consultar os endpoints | [Dashboard PR-05](runbooks/cloud360/DASHBOARD_LOCAL.md) |
 | Executar a jornada de atividade RetentIQ → Argus | [Runbook PR-06](runbooks/cloud360/CUSTOMER_ACTIVITY.md) |
 | Transformar a atividade Bronze em Silver e Gold | [Runbook PR-07](runbooks/cloud360/ACTIVITY_MEDALLION.md) |
+| Validar o manifesto RiskCredit → Credit Score | [Runbook PR-09](runbooks/cloud360/MODEL_MANIFEST.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |
 | Registrar documentos recebidos | [Inbox local](../handoff/README.md), [histórico de contexto](context/ROOT_CONTEXT_CHANGELOG.md) e [conflitos](context/CONFLICTS_AND_DECISIONS.md) |
 | Consultar o índice privado de clones | [Integração Jarvis](integrations/JARVIS_WORKSPACE.md) |

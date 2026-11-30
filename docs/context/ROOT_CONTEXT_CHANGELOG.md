@@ -59,6 +59,12 @@ versões e os SHA-256 permanecem no registro privado. A revisão encontrou
 zero mudanças pendentes, zero indícios de segredo e nenhum conflito novo.
 O trabalho usou o relatório e o Parquet já indexados do PR-07.
 
+## 2026-11-30 · Retomada do PR-09
+
+A varredura conferiu 23 itens, sem diff, conflito novo ou indício de
+segredo. Os checkouts autorais foram lidos pelos commits fixados. A
+divergência do HEAD do Credit Score ficou registrada na evidência.
+
 ## Uso contínuo
 
 ```powershell
