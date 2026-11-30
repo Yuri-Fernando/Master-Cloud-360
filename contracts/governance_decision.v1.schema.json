@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "governance_decision.v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "decision",
+    "risk_level",
+    "policy_ids",
+    "pii_count"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "governance_decision.v1"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "allow_with_mitigation",
+        "requires_human_review",
+        "deny"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "policy_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^POL-[0-9]{3}$"
+      }
+    },
+    "pii_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
