@@ -27,12 +27,10 @@ MAX_FILE_BYTES = 8 * 1024 * 1024
 
 PARITY_SCRIPT = """import json
 import sys
-from pathlib import Path
 from unittest.mock import patch
 
 with patch("socket.socket.connect", side_effect=RuntimeError("offline run")), \\
      patch("socket.socket.connect_ex", side_effect=RuntimeError("offline run")):
-    sys.path.insert(0, str(Path.cwd()))
     from src.mlops.scoring import LocalScorer
     import numpy as np
 
@@ -180,8 +178,8 @@ def audit():
         stage(staging / "consumer", {name: serving_bundle[name] for name in SERVING_FILES})
         stage(staging, {name: consumer_files[name] for name in SERVING_CODE})
         records = synthetic_records(verified["feature_schema.json"])
-        process = subprocess.run([sys.executable, "-I", "-c", PARITY_SCRIPT], cwd=staging,
-                                 input=json.dumps(records), text=True, capture_output=True, check=True, timeout=180)
+        process = subprocess.run([sys.executable, "-E", "-c", PARITY_SCRIPT], cwd=staging,
+                                 input=json.dumps(records), text=True, stdout=subprocess.PIPE, check=True, timeout=180)
         parity = json.loads(process.stdout)
 
     checks = {
