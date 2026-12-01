@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cloud360-local": {
+      "command": "py",
+      "args": [
+        "-3.10",
+        "-B",
+        "-S",
+        "-m",
+        "cloud360.mcp_readonly"
+      ]
+    }
+  }
+}
