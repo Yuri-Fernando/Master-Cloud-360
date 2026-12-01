@@ -1730,5 +1730,59 @@
       "sha256": "2683d1194ff485f81d5590607adb8a7368811ee459a2bbadc3ddfff12af2e732"
     },
     "next": "Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights"
+  },
+  "pr12": {
+    "status": "PASS",
+    "utc": "2026-12-01T19:41:01+00:00",
+    "source_commit": "3da7d29aae1a27e97beb6912a5255ad027ff10e0",
+    "scope": "verified PR-06 Bronze replay through Silver, Gold, SQLite and loopback HTTP",
+    "bronze_source": {
+      "run_id": "cloud360-pr06-gcp-8596e6e69d4e",
+      "run_sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82",
+      "bronze_sha256": "528ceaf1ccf16b0f3d4a3ee7ac172ac8332aace340549d8a0b8887c89dbf4b87",
+      "journal_sha256": "c300926de25584778c0db203336f4c904b9fff5ca68f60184e0ad9a2a1c2735e",
+      "event_sha256": "a6894c909c8df6869d729ef245830df9727fa781f2d18574ddb9455ffccdc91c"
+    },
+    "purchases": 1,
+    "amount_minor": "1990",
+    "gold_groups": 1,
+    "sqlite": "3.37.2",
+    "checks": {
+      "bronze_integrity": "PASS",
+      "sql_gold_reconciliation": "PASS",
+      "customer_insights": "PASS",
+      "html_and_head": "PASS",
+      "tenant_scope": "PASS",
+      "invalid_request": "PASS",
+      "read_only": "PASS"
+    },
+    "real_cloud_spend_brl": 0,
+    "base_commit": "5b5c6ed",
+    "branch": "feat/cloud360-pr12-customer360",
+    "work_version": "AWS-Project v0.4.0 + PR-12 em desenvolvimento",
+    "unit_tests": {
+      "cloud360": 49,
+      "context_tools": 9,
+      "status": "PASS"
+    },
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr12/cloud360-pr12-fabe01529f23.json",
+      "sha256": "d1de6a555a9c54f4cdcdb02d8c03e7f42af9b104fbe462dc661a8dc4eb2e1dfe"
+    },
+    "browser": {
+      "status": "PASS",
+      "scope": "Edge desktop, 390px and JSON link",
+      "screenshots": [
+        {
+          "artifact": "_private/cloud360/evidence/pr12/customer360-desktop.png",
+          "sha256": "66fd3aee12a6524b0f9063b7fdf294fe430251ebcbd730f63d2683dd7904a647"
+        },
+        {
+          "artifact": "_private/cloud360/evidence/pr12/customer360-mobile.png",
+          "sha256": "aa2fd3c258b0c920aa7604027b9ecf2e716e73aa8d63b2195b732115b0fdaa6c"
+        }
+      ]
+    },
+    "next": "Validar processamento incremental e reconciliação no Spark/Delta local"
   }
 }

@@ -78,6 +78,11 @@ no pin local coincidiram com os hashes conferidos na referência GitHub.
 A varredura conferiu 23 itens, sem diff, mudanças pendentes ou indícios
 de segredo.
 
+## 2026-12-01 · Retomada do PR-12
+
+A varredura conferiu 23 itens, sem diff, mudanças pendentes ou indícios
+de segredo. A demo reutilizou a evidência Bronze indexada do PR-06.
+
 ## Uso contínuo
 
 ```powershell

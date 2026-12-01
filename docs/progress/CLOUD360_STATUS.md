@@ -14,10 +14,12 @@
 | PR-09 · manifesto RiskCredit → Credit Score | PASS para contrato, hashes, proveniência e paridade em duas entradas sintéticas. Promoção SKIP com `PendingManualApproval`. |
 | PR-10 · Themis | PASS para contrato, cinco cenários e cadeia de auditoria. O consumidor sintético recebeu apenas a decisão de permissão sem achados. |
 | PR-11 · MCP local | PASS por stdio para catálogo, inventário histórico e evidências. O perfil anuncia quatro ferramentas de leitura. |
-| Próximas fatias | Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights. Catálogo v2 e instalação privada do Jarvis seguem pendentes. |
+| PR-12 · demo Customer360 | PASS para replay do Bronze, reconciliação SQL do Gold e endpoint por cliente com uma página de demonstração. |
+| Próximas fatias | Validar processamento incremental e reconciliação no Spark/Delta local. Catálogo v2 e instalação privada do Jarvis seguem pendentes. |
 
-Passaram 55 testes automatizados. A prova MCP negociou a sessão e
-consultou as quatro ferramentas por stdio. Ferramenta, método e argumento
-fora da interface foram rejeitados. O desembolso em nuvem real foi R$ 0.
+Passaram 58 testes automatizados. O replay confirmou 1
+compra e 1990 unidades mínimas. HTTP validou a página,
+a consulta por cliente, o escopo por tenant e a rejeição de escrita.
+O desembolso em nuvem real foi R$ 0.
 
 Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).

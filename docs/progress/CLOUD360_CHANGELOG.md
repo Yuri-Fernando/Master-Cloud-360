@@ -132,3 +132,12 @@
   da prova do protocolo. A sessão também passou com o MCP Python SDK 2.2.0.
   R$ 0 em nuvem real.
 - Próxima etapa. Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights.
+
+## PR-12 · 2026-12-01 · Demo Customer360 local
+
+- `3da7d29` adicionou replay do Bronze, reconciliação com SQLite,
+  página local e endpoint de insights por cliente.
+- PASS em 49 testes Cloud 360, nove testes de ferramentas e sete
+  verificações da prova local. O Edge passou em desktop e em 390 px.
+  R$ 0 em nuvem real.
+- Próxima etapa. Validar processamento incremental e reconciliação no Spark/Delta local.
