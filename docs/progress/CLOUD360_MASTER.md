@@ -1,8 +1,8 @@
 # Master Cloud 360 · Arquivo mestre
 
-**Versão de trabalho** AWS-Project v0.4.0 + PR-10 em desenvolvimento
+**Versão de trabalho** AWS-Project v0.4.0 + PR-11 em desenvolvimento
 **Baseline** `main@f26489b14b6892c026d9749f21764f5a6fc2afb5`
-**Branch local** `feat/cloud360-pr10-themis-governance`
+**Branch local** `feat/cloud360-pr11-mcp-readonly`
 **Orçamento autorizado em nuvem real** R$ 0
 
 A cada sessão, registre aqui a etapa, a referência Git, o resultado e o
@@ -23,6 +23,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-11-25 | PR-08 · compras Gold no dashboard | [Runbook](../runbooks/cloud360/DASHBOARD_LOCAL.md#gold-retentiq) e [evidências](../evidence/cloud360/index.json) | Validar localmente o contrato de manifesto RiskCredit → Credit Score |
 | 2026-11-30 | PR-09 · manifesto RiskCredit → Credit Score e paridade local | [Runbook](../runbooks/cloud360/MODEL_MANIFEST.md) e [evidências](../evidence/cloud360/index.json) | Validar a decisão de governança do Themis em uma integração local antes de iniciar MCP |
 | 2026-11-30 | PR-10 · contrato e encaminhamento de decisões Themis | [Runbook](../runbooks/cloud360/THEMIS_GOVERNANCE.md) e [evidências](../evidence/cloud360/index.json) | Validar o perfil MCP local de leitura com evidências do Cloud 360 |
+| 2026-12-01 | PR-11 · perfil MCP local de leitura | [Runbook](../runbooks/cloud360/MCP_LOCAL.md) e [evidências](../evidence/cloud360/index.json) | Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

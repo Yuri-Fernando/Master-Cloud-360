@@ -1,6 +1,6 @@
 # Status Cloud 360
 
-| Entrega | Estado em 30/11/2026 |
+| Entrega | Estado em 01/12/2026 |
 | --- | --- |
 | PR-00 · contexto e auditoria | Implementado localmente. Reconciliação com 11 correspondências e seis itens ausentes. |
 | PR-01 · Jarvis | 11/11 referências clonadas e verificadas em workspace ignorado. Integração com instalação privada em `PENDING_PRIVATE_JARVIS_INTEGRATION`. |
@@ -13,11 +13,11 @@
 | PR-08 · Gold no dashboard | PASS em API loopback, Parquet histórico e navegador desktop e móvel. A API esconde os valores quando a evidência está indisponível. |
 | PR-09 · manifesto RiskCredit → Credit Score | PASS para contrato, hashes, proveniência e paridade em duas entradas sintéticas. Promoção SKIP com `PendingManualApproval`. |
 | PR-10 · Themis | PASS para contrato, cinco cenários e cadeia de auditoria. O consumidor sintético recebeu apenas a decisão de permissão sem achados. |
-| Próximas fatias | Validar o perfil MCP local de leitura com evidências do Cloud 360. O catálogo v2 segue sem a fonte e a instalação privada do Jarvis segue pendente. |
+| PR-11 · MCP local | PASS por stdio para catálogo, inventário histórico e evidências. O perfil anuncia quatro ferramentas de leitura. |
+| Próximas fatias | Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights. Catálogo v2 e instalação privada do Jarvis seguem pendentes. |
 
-Passaram 51 testes automatizados. A prova local Themis registrou
-cinco decisões e encaminhou uma. Bloqueio, revisão e mitigação exigida
-ficaram retidos. O log passou na verificação em cadeia e a cópia
-adulterada foi rejeitada. O desembolso em nuvem real foi R$ 0.
+Passaram 55 testes automatizados. A prova MCP negociou a sessão e
+consultou as quatro ferramentas por stdio. Ferramenta, método e argumento
+fora da interface foram rejeitados. O desembolso em nuvem real foi R$ 0.
 
 Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).

@@ -1685,5 +1685,50 @@
       "sha256": "d487886fc4f8fb469dd83b3245918c3b97b22911ad9e7ee62af25c7b8f106a4f"
     },
     "next": "Validar o perfil MCP local de leitura com evidências do Cloud 360"
+  },
+  "pr11": {
+    "status": "PASS",
+    "scope": "local MCP stdio profile",
+    "protocol_version": "2025-06-18",
+    "utc": "2026-12-01T19:18:53+00:00",
+    "source_commit": "0ebc305a772aeaeb4665ffb2586eec5625c6744e",
+    "tools": [
+      "cloud360_catalog",
+      "cloud360_evidence",
+      "cloud360_inventory",
+      "cloud360_overview"
+    ],
+    "catalog_state": "HISTORICAL_PREVIEW",
+    "catalog_v2_state": "MISSING_SOURCE",
+    "checks": {
+      "stdio_lifecycle": "PASS",
+      "exact_read_only_toolset": "PASS",
+      "catalog": "PASS",
+      "historical_inventory": "PASS",
+      "inventory_aws_azure": "PASS",
+      "evidence_summary": "PASS",
+      "unknown_tool_rejected": "PASS",
+      "extra_arguments_rejected": "PASS",
+      "unknown_method_rejected": "PASS"
+    },
+    "real_cloud_spend_brl": 0,
+    "base_commit": "b69bc8c",
+    "branch": "feat/cloud360-pr11-mcp-readonly",
+    "work_version": "AWS-Project v0.4.0 + PR-11 em desenvolvimento",
+    "unit_tests": {
+      "cloud360": 46,
+      "context_tools": 9,
+      "status": "PASS"
+    },
+    "sdk_interop": {
+      "version": "2.2.0",
+      "status": "PASS",
+      "scope": "initialize, tools/list and evidence"
+    },
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr11/cloud360-pr11-4824b8a0b88d.json",
+      "sha256": "2683d1194ff485f81d5590607adb8a7368811ee459a2bbadc3ddfff12af2e732"
+    },
+    "next": "Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights"
   }
 }

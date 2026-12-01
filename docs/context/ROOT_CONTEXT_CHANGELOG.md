@@ -73,6 +73,11 @@ foram lidos e a varredura conferiu 23 itens. O diff voltou vazio, sem
 mudanças pendentes ou indícios de segredo. Os cinco blobs do Themis
 no pin local coincidiram com os hashes conferidos na referência GitHub.
 
+## 2026-12-01 · Retomada do PR-11
+
+A varredura conferiu 23 itens, sem diff, mudanças pendentes ou indícios
+de segredo.
+
 ## Uso contínuo
 
 ```powershell

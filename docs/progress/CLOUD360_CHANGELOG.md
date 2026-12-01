@@ -123,3 +123,12 @@
   Na retomada, a leitura, os pins e a varredura de contexto passaram.
 - OmniMind, LLM e MCP ficaram fora da prova. R$ 0 em nuvem real.
 - Próxima etapa. Validar o perfil MCP local de leitura com evidências do Cloud 360.
+
+## PR-11 · 2026-12-01 · Perfil MCP local de leitura
+
+- `0ebc305` adicionou o perfil stdio para consulta de catálogo,
+  inventário histórico e resumo das evidências.
+- PASS em 46 testes Cloud 360, nove testes de ferramentas e nove verificações
+  da prova do protocolo. A sessão também passou com o MCP Python SDK 2.2.0.
+  R$ 0 em nuvem real.
+- Próxima etapa. Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights.
