@@ -1903,5 +1903,31 @@
     "local_links_checked": 43,
     "real_cloud_spend_brl": 0,
     "next": "Validar a observabilidade local em execucao"
+  },
+  "execution_history": {
+    "status": "PASS",
+    "date_local": "2026-12-02",
+    "version": "1.0",
+    "base_commit": "4a93cc55ef68f2e65490968325c912c30aeceaae",
+    "scope": "Historico documental da auditoria F0 ao PR-14 e do planejamento pre-cloud",
+    "documents": [
+      {
+        "path": "CLOUD360_HISTORICO_EXECUCAO.md",
+        "sha256": "beb2daa3abe5bee1bc83f719be697007489035b22fa950dfaee4ad8baea0a26d"
+      }
+    ],
+    "checks": {
+      "local_links_and_anchors": "PASS",
+      "stages_and_git_references": "PASS",
+      "precloud_plan_document_hashes": "PASS",
+      "root_context_review": "PASS",
+      "local_stack_runtime": "SKIP",
+      "cloud_runtime": "SKIP"
+    },
+    "local_links_checked": 41,
+    "stages_checked": 15,
+    "git_references_checked": 38,
+    "real_cloud_spend_brl": 0,
+    "next": "Validar a observabilidade local em execucao"
   }
 }

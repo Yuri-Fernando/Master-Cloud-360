@@ -7,6 +7,7 @@ e `ecosystem/repos.json`. Use o [índice de documentação](docs/README.md)
 para localizar runbooks, evidências e histórico. Consulte o
 [plano mestre na raiz](CLOUD360_PLANO_MESTRE.md) para a sequência e o
 [roteiro de retomada](CODEX_CONTINUIDADE_CLOUD360.md) para reproduzir a etapa.
+O [histórico de execução](CLOUD360_HISTORICO_EXECUCAO.md) reúne as entregas e provas.
 
 Execute `python tools/context_ingest.py scan` e `python tools/context_ingest.py diff`.
 Revise os arquivos novos ou modificados da raiz, de `handoff/inbox/`, de

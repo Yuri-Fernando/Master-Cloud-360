@@ -25,3 +25,5 @@ a consulta por cliente, o escopo por tenant e a rejeição de escrita.
 O desembolso em nuvem real foi R$ 0.
 
 Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).
+O [histórico de execução](../../CLOUD360_HISTORICO_EXECUCAO.md) reúne as etapas
+concluídas, provas e pendências registradas de F0 a PR-14.

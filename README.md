@@ -1,6 +1,6 @@
 # ☁️ AWS Project — Master do ecossistema Argus: AWS emulada (R$ 0) e AWS real, com MCP, GitOps e contratos
 
-[Documentação do projeto](docs/README.md) · [Plano mestre Cloud 360](CLOUD360_PLANO_MESTRE.md) · [Retomada pelo Codex](CODEX_CONTINUIDADE_CLOUD360.md) · [Histórico de execução](docs/progress/CLOUD360_MASTER.md) · [Laboratório Floci S3 e Blob](docs/runbooks/cloud360/STORAGE_FLOCI.md)
+[Documentação do projeto](docs/README.md) · [Plano mestre Cloud 360](CLOUD360_PLANO_MESTRE.md) · [Retomada pelo Codex](CODEX_CONTINUIDADE_CLOUD360.md) · [Histórico de execução](CLOUD360_HISTORICO_EXECUCAO.md) · [Laboratório Floci S3 e Blob](docs/runbooks/cloud360/STORAGE_FLOCI.md)
 
 ### Terraform · AWS (EKS · ECR · VPC · IAM/OIDC · Lambda · API Gateway · DynamoDB · S3 · WAF · AMP) · floci · Kubernetes (k3s) · ArgoCD · Kustomize · Helm · Prometheus/Grafana · Docker · Python · MCP · GitHub Actions
 

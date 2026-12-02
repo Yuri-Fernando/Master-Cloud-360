@@ -100,6 +100,13 @@ e o [roteiro de retomada](../../CODEX_CONTINUIDADE_CLOUD360.md). README e
 AGENTS foram atualizados para apontar para os documentos. A revisão de
 conteúdo preserva os registros anteriores e a decisão sobre `chat.md`.
 
+## 2026-12-02 · Histórico de execução 1.0
+
+A varredura inicial encontrou 26 itens e zero pendências. O `chat.md` privado
+já tinha sido revisado por hash. A revisão desta etapa abrangeu o novo
+`CLOUD360_HISTORICO_EXECUCAO.md` e seus links em `README.md` e `AGENTS.md`.
+O registro referencia os commits, as provas e os conflitos anteriores.
+
 ## Uso contínuo
 
 ```powershell

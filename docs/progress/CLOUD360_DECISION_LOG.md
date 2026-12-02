@@ -30,3 +30,4 @@
 | 2026-12-02 | Registrar a referência de CDC no DuckDB enquanto o Docker Linux está indisponível | Os checksums do Gold permitem comparar a semântica depois de executar Spark/Delta com a entrada Customer360. |
 | 2026-12-02 | Executar a prova PostgreSQL em cluster temporário e socket Unix privado | A prova valida os binários e operações locais sem depender do daemon Docker. O desempenho reportado corresponde ao fixture. |
 | 2026-12-02 | Manter o plano mestre e a retomada do Codex na raiz | O planejamento fica acessível pelo README e pelo AGENTS. O histórico de execução, os runbooks e as provas permanecem referenciados nos caminhos existentes. |
+| 2026-12-02 | Consolidar na raiz o histórico técnico de F0 a PR-14 | A linha do tempo associa entregas, testes e falhas aos commits e às evidências originais. Relatórios completos e anexos privados ficam no workspace local. |

@@ -172,3 +172,12 @@
 - Vincula os novos documentos aos registros de execução e ao índice de
   evidências. O próximo trabalho é a observabilidade local. O orçamento
   em nuvem real continua em R$ 0.
+
+## Histórico de execução 1.0 · 2026-12-02
+
+- Adiciona o [histórico de execução na raiz](../../CLOUD360_HISTORICO_EXECUCAO.md)
+  com entregas, commits, testes, falhas, correções e limites de F0 a PR-14,
+  além da consolidação do planejamento pré-cloud.
+- Vincula cada etapa aos runbooks e ao índice de evidências. A validação desta
+  revisão cobre a documentação. A próxima prova é a observabilidade local
+  em execução. O desembolso em nuvem real foi de R$ 0.
