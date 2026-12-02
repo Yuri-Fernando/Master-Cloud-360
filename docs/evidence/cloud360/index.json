@@ -1876,5 +1876,32 @@
       "artifact": "_private/cloud360/evidence/pr14/spark-delta-wsl.json",
       "sha256": "579c5d1159cfe3ad22d074b14de78151b4c6c28c50983d474aec3a5ef6adb0a2"
     }
+  },
+  "precloud_plan": {
+    "status": "PASS",
+    "date_local": "2026-12-02",
+    "version": "1.0",
+    "base_commit": "231137507d02c1a275c70ea2ce30f97319687e43",
+    "scope": "Consolidacao documental do plano pre-cloud e roteiro de retomada",
+    "documents": [
+      {
+        "path": "CLOUD360_PLANO_MESTRE.md",
+        "sha256": "c99a6c12802fe9e723629f3030c992b1daa8f3f128451d3583543ef869c1e97b"
+      },
+      {
+        "path": "CODEX_CONTINUIDADE_CLOUD360.md",
+        "sha256": "d206f4b010389c879791039a3c5b95a61d1b8395624aecbfec3bf3342598a0cd"
+      }
+    ],
+    "checks": {
+      "local_links_and_anchors": "PASS",
+      "roadmap_and_master_items": "PASS",
+      "pr14_artifact_hashes": "PASS",
+      "root_context_review": "PASS",
+      "cloud_runtime": "SKIP"
+    },
+    "local_links_checked": 43,
+    "real_cloud_spend_brl": 0,
+    "next": "Validar a observabilidade local em execucao"
   }
 }

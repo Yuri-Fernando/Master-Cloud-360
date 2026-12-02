@@ -17,7 +17,7 @@
 | PR-12 · demo Customer360 | PASS para replay do Bronze, reconciliação SQL do Gold e endpoint por cliente com uma página de demonstração. |
 | PR-13 · CDC e pré-cloud | CDC e Gold PASS no DuckDB. Terraform e configuração Compose de observabilidade PASS em verificação estática. |
 | PR-14 · PostgreSQL local | PASS em migração, rollback, benchmark e restore de 40.000 linhas com SHA-256 idêntico. |
-| Próximas fatias | Validar a stack de observabilidade local. As pendências estão no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
+| Próximas fatias | Validar a observabilidade local, seguida de Flyway/IaC PostgreSQL, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 
 Passaram 58 testes automatizados. O replay confirmou 1
 compra e 1990 unidades mínimas. HTTP validou a página,

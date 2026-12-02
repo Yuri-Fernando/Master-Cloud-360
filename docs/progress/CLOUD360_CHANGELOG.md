@@ -161,3 +161,14 @@
   passou em /dev/shm.
 - Spark 3.5.3 e Delta 3.2.1 passaram em carga, merge, replay, tombstone
   e paridade dos hashes do Gold. Desembolso em nuvem real de R$ 0.
+
+## Planejamento pré-cloud 1.0 · 2026-12-02
+
+- Adiciona na raiz o [plano mestre](../../CLOUD360_PLANO_MESTRE.md) com
+  estado acumulado, backlog, critérios de aceite, dependências e a etapa
+  final para AWS, Azure e GCP.
+- Adiciona o [roteiro de retomada do Codex](../../CODEX_CONTINUIDADE_CLOUD360.md)
+  com preflight, comandos locais comprovados e forma de registrar evidências.
+- Vincula os novos documentos aos registros de execução e ao índice de
+  evidências. O próximo trabalho é a observabilidade local. O orçamento
+  em nuvem real continua em R$ 0.

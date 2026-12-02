@@ -92,6 +92,14 @@ revisado como contexto privado. O escopo desta etapa segue local,
 com R$ 0 e autorização específica para chamadas em conta real.
 O hash revisado é `8206ddda3f1f18cf1c3bd2b4151010fc1f79a157c4b480e72490731e3ca13cc0`.
 
+## 2026-12-02 · Planejamento pré-cloud 1.0
+
+O preflight encontrou 24 itens presentes, diff vazio e nenhuma revisão
+pendente. Foram acrescentados o [plano mestre](../../CLOUD360_PLANO_MESTRE.md)
+e o [roteiro de retomada](../../CODEX_CONTINUIDADE_CLOUD360.md). README e
+AGENTS foram atualizados para apontar para os documentos. A revisão de
+conteúdo preserva os registros anteriores e a decisão sobre `chat.md`.
+
 ## Uso contínuo
 
 ```powershell

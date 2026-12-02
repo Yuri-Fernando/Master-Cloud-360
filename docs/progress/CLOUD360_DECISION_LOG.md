@@ -29,3 +29,4 @@
 | 2026-12-01 | Servir a demo de um snapshot SQLite temporário gerado pelo replay do Bronze | O SQL valida o Gold e filtra por tenant e cliente. A API consulta o snapshot em modo somente leitura e o relatório preserva a origem do PR-06. |
 | 2026-12-02 | Registrar a referência de CDC no DuckDB enquanto o Docker Linux está indisponível | Os checksums do Gold permitem comparar a semântica depois de executar Spark/Delta com a entrada Customer360. |
 | 2026-12-02 | Executar a prova PostgreSQL em cluster temporário e socket Unix privado | A prova valida os binários e operações locais sem depender do daemon Docker. O desempenho reportado corresponde ao fixture. |
+| 2026-12-02 | Manter o plano mestre e a retomada do Codex na raiz | O planejamento fica acessível pelo README e pelo AGENTS. O histórico de execução, os runbooks e as provas permanecem referenciados nos caminhos existentes. |

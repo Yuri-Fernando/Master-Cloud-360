@@ -5,6 +5,8 @@
 **Branch local** `feat/cloud360-pr14-postgresql`
 **Orçamento autorizado em nuvem real** R$ 0
 
+[Plano mestre na raiz](../../CLOUD360_PLANO_MESTRE.md) · [Retomada pelo Codex](../../CODEX_CONTINUIDADE_CLOUD360.md)
+
 A cada sessão, registre aqui a etapa, a referência Git, o resultado e o
 próximo passo. As entradas datadas ficam no changelog e no histórico Git.
 Use [status](CLOUD360_STATUS.md) para bloqueios, [decisões](CLOUD360_DECISION_LOG.md)
@@ -27,6 +29,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-01 | PR-12 · demo Customer360 local | [Runbook](../runbooks/cloud360/CUSTOMER360.md) e [evidências](../evidence/cloud360/index.json) | Validar processamento incremental e reconciliação no Spark/Delta local |
 | 2026-12-02 | PR-13 · CDC SQL local e pendências pré-cloud | [Checklist](../runbooks/cloud360/PRE_CLOUD.md) e [evidências](../evidence/cloud360/index.json) | Executar Spark/Delta e PostgreSQL reais em ambiente local e validar o runtime de observabilidade |
 | 2026-12-02 | PR-14 · backup, restore e migração PostgreSQL local | [Checklist](../runbooks/cloud360/PRE_CLOUD.md#postgresql-local) e [evidências](../evidence/cloud360/index.json) | Validar a stack de observabilidade local |
+| 2026-12-02 | Planejamento pré-cloud · revisão 1.0 | [Plano mestre](../../CLOUD360_PLANO_MESTRE.md), [roteiro Codex](../../CODEX_CONTINUIDADE_CLOUD360.md) e [índice](../evidence/cloud360/index.json) | Executar a prova de observabilidade local |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

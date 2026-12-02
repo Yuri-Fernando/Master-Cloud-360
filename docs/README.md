@@ -2,6 +2,7 @@
 
 | Preciso de | Onde consultar |
 | --- | --- |
+| Consultar o planejamento detalhado até o MCP das nuvens | [Plano mestre](../CLOUD360_PLANO_MESTRE.md) e [retomada pelo Codex](../CODEX_CONTINUIDADE_CLOUD360.md) |
 | Retomar o trabalho e entender o estado | [Arquivo mestre](progress/CLOUD360_MASTER.md), [status](progress/CLOUD360_STATUS.md), [changelog](progress/CLOUD360_CHANGELOG.md) e [decisões](progress/CLOUD360_DECISION_LOG.md) |
 | Rodar o laboratório local de storage | [S3 e Blob](runbooks/cloud360/STORAGE_FLOCI.md), [GCS e Pub/Sub](runbooks/cloud360/GCP_FLOCI.md) e [matriz por operação](audit/FLOCI_SERVICE_MATRIX.md) |
 | Consultar o catálogo e o inventário local | [Runbook PR-04](runbooks/cloud360/CATALOG_INVENTORY.md) |

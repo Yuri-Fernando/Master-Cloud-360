@@ -4,7 +4,9 @@ Antes de editar, confira `git status --short`, branch, HEAD e submódulos. Leia
 o [arquivo mestre](docs/progress/CLOUD360_MASTER.md), o [status](docs/progress/CLOUD360_STATUS.md),
 as [decisões](docs/progress/CLOUD360_DECISION_LOG.md), a [baseline](docs/audit/BASELINE_AS_BUILT.md)
 e `ecosystem/repos.json`. Use o [índice de documentação](docs/README.md)
-para localizar runbooks, evidências e histórico.
+para localizar runbooks, evidências e histórico. Consulte o
+[plano mestre na raiz](CLOUD360_PLANO_MESTRE.md) para a sequência e o
+[roteiro de retomada](CODEX_CONTINUIDADE_CLOUD360.md) para reproduzir a etapa.
 
 Execute `python tools/context_ingest.py scan` e `python tools/context_ingest.py diff`.
 Revise os arquivos novos ou modificados da raiz, de `handoff/inbox/`, de
