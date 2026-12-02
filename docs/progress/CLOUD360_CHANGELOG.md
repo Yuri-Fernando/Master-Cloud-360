@@ -151,3 +151,13 @@
   estáticas. Spark/Delta, PostgreSQL e observabilidade em execução seguem pendentes.
 - O [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md) registra os marcos
   remanescentes. Desembolso em nuvem real de R$ 0.
+
+## PR-14 · 2026-12-02 · PostgreSQL local
+
+- `2fd41ee` adicionou uma prova em cluster temporário com socket Unix.
+- PASS em migração SQL e rollback do índice, captura de EXPLAIN e
+  backup/restore de 40.000 linhas com SHA-256 idêntico.
+- O primeiro initdb em /tmp falhou ao ler arquivos gerados. A prova
+  passou em /dev/shm.
+- Spark 3.5.3 e Delta 3.2.1 passaram em carga, merge, replay, tombstone
+  e paridade dos hashes do Gold. Desembolso em nuvem real de R$ 0.

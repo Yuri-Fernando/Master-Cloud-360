@@ -1837,5 +1837,44 @@
       "sha256": "6569014a2c1c564f695d7f94728fd6266b430a7faf4b6f4a56a7ada07c411cf4"
     },
     "next": "Executar Spark/Delta e PostgreSQL localmente e validar observabilidade"
+  },
+  "pr14": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr14-postgresql",
+    "source_commit": "2fd41ee27d895417e6dffacfae6d01b38686a64b",
+    "work_version": "AWS-Project v0.4.0 + PR-14 em desenvolvimento",
+    "postgresql": {
+      "status": "PASS",
+      "version_num": 160015,
+      "rows": 40000,
+      "csv_sha256": "e4cdfec06596a3879d3354b8b62055eba27d0c9499c20f9769eaf121479210ea",
+      "backup_sha256": "660146cdf93fbd17b9155773dfb679ad047f8401c1f9fccb332906e59eef7b42",
+      "before_ms": 2.309,
+      "after_ms": 0.135,
+      "utc": "2026-12-02T16:57:44+00:00",
+      "source_commit": "2fd41ee27d895417e6dffacfae6d01b38686a64b",
+      "method": "isolated temporary PostgreSQL and private Unix socket",
+      "real_cloud_spend_brl": 0,
+      "proof_script_sha256": "d1695b45cd2e1317a7179297faf161d1c2d88e1dd945761f5bcaf07f34d41bd7"
+    },
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr14/postgresql-0e32fd2bd605.json",
+      "sha256": "f579505eead059b298e16b2aff6a9cf6c536def8c2ea7410bdc7e16ef7b2639a"
+    },
+    "spark_delta": "PASS",
+    "checks": {
+      "sql_migration_and_rollback": "PASS",
+      "explain_before_after": "PASS",
+      "backup_restore_sha256": "PASS",
+      "flyway": "SKIP",
+      "observability_runtime": "SKIP",
+      "cloud_mcp": "SKIP"
+    },
+    "next": "Validar a stack de observabilidade local",
+    "real_cloud_spend_brl": 0,
+    "spark_proof": {
+      "artifact": "_private/cloud360/evidence/pr14/spark-delta-wsl.json",
+      "sha256": "579c5d1159cfe3ad22d074b14de78151b4c6c28c50983d474aec3a5ef6adb0a2"
+    }
   }
 }

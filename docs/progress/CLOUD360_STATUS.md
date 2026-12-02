@@ -16,7 +16,8 @@
 | PR-11 · MCP local | PASS por stdio para catálogo, inventário histórico e evidências. O perfil anuncia quatro ferramentas de leitura. |
 | PR-12 · demo Customer360 | PASS para replay do Bronze, reconciliação SQL do Gold e endpoint por cliente com uma página de demonstração. |
 | PR-13 · CDC e pré-cloud | CDC e Gold PASS no DuckDB. Terraform e configuração Compose de observabilidade PASS em verificação estática. |
-| Próximas fatias | Executar Spark/Delta e PostgreSQL reais em ambiente local e validar o runtime de observabilidade. As pendências estão no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
+| PR-14 · PostgreSQL local | PASS em migração, rollback, benchmark e restore de 40.000 linhas com SHA-256 idêntico. |
+| Próximas fatias | Validar a stack de observabilidade local. As pendências estão no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 
 Passaram 58 testes automatizados. O replay confirmou 1
 compra e 1990 unidades mínimas. HTTP validou a página,
