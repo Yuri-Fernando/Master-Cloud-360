@@ -1,6 +1,6 @@
 # Status Cloud 360
 
-| Entrega | Estado em 01/12/2026 |
+| Entrega | Estado em 02/12/2026 |
 | --- | --- |
 | PR-00 · contexto e auditoria | Implementado localmente. Reconciliação com 11 correspondências e seis itens ausentes. |
 | PR-01 · Jarvis | 11/11 referências clonadas e verificadas em workspace ignorado. Integração com instalação privada em `PENDING_PRIVATE_JARVIS_INTEGRATION`. |
@@ -15,7 +15,8 @@
 | PR-10 · Themis | PASS para contrato, cinco cenários e cadeia de auditoria. O consumidor sintético recebeu apenas a decisão de permissão sem achados. |
 | PR-11 · MCP local | PASS por stdio para catálogo, inventário histórico e evidências. O perfil anuncia quatro ferramentas de leitura. |
 | PR-12 · demo Customer360 | PASS para replay do Bronze, reconciliação SQL do Gold e endpoint por cliente com uma página de demonstração. |
-| Próximas fatias | Validar processamento incremental e reconciliação no Spark/Delta local. Catálogo v2 e instalação privada do Jarvis seguem pendentes. |
+| PR-13 · CDC e pré-cloud | CDC e Gold PASS no DuckDB. Terraform e configuração Compose de observabilidade PASS em verificação estática. |
+| Próximas fatias | Executar Spark/Delta e PostgreSQL reais em ambiente local e validar o runtime de observabilidade. As pendências estão no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 
 Passaram 58 testes automatizados. O replay confirmou 1
 compra e 1990 unidades mínimas. HTTP validou a página,

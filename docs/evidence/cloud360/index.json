@@ -1784,5 +1784,58 @@
       ]
     },
     "next": "Validar processamento incremental e reconciliação no Spark/Delta local"
+  },
+  "pr13": {
+    "status": "PASS",
+    "engine": "DuckDB",
+    "engine_version": "1.4.2",
+    "utc": "2026-12-01T20:33:30+00:00",
+    "source_commit": "45e296c0be50322bf142c707d4d96aca3835d9c7",
+    "scope": "verified Bronze seed and synthetic incremental SQL changes",
+    "bronze_source": {
+      "run_id": "cloud360-pr06-gcp-8596e6e69d4e",
+      "run_sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82",
+      "bronze_sha256": "528ceaf1ccf16b0f3d4a3ee7ac172ac8332aace340549d8a0b8887c89dbf4b87",
+      "journal_sha256": "c300926de25584778c0db203336f4c904b9fff5ca68f60184e0ad9a2a1c2735e",
+      "event_sha256": "a6894c909c8df6869d729ef245830df9727fa781f2d18574ddb9455ffccdc91c"
+    },
+    "gold_sha256": {
+      "full_load": "41a53d20a80e3a6f71d069f73effc574a7851f7a97db41997b1d831deeb5dbee",
+      "incremental": "b5590785f8145d1bf1574806750958f03cf852c1120584f46eae2ff74b94a183",
+      "after_delete": "49f991d843139cc13f4b141675cd5eaa65e86f47ae3511b37672b6956516a614"
+    },
+    "checks": {
+      "full_load": "PASS",
+      "incremental_update_and_insert": "PASS",
+      "replay": "PASS",
+      "logical_delete": "PASS",
+      "stale_change": "PASS",
+      "conflicting_batch_rollback": "PASS",
+      "gold_reconciliation": "PASS"
+    },
+    "spark_delta": "SKIP",
+    "real_cloud_spend_brl": 0,
+    "base_commit": "60a5181",
+    "branch": "feat/cloud360-pr13-precloud",
+    "work_version": "AWS-Project v0.4.0 + PR-13 em desenvolvimento",
+    "unit_tests": {
+      "cloud360": 49,
+      "context_tools": 9,
+      "status": "PASS"
+    },
+    "preflight": {
+      "docker_linux": "FAIL",
+      "spark_delta": "SKIP",
+      "postgresql": "SKIP",
+      "observability_runtime": "SKIP",
+      "terraform_fmt": "PASS",
+      "observability_compose_config": "PASS",
+      "cloud_mcp": "SKIP"
+    },
+    "proof": {
+      "artifact": "_private/cloud360/evidence/pr13/cloud360-pr13-637ce0219021.json",
+      "sha256": "6569014a2c1c564f695d7f94728fd6266b430a7faf4b6f4a56a7ada07c411cf4"
+    },
+    "next": "Executar Spark/Delta e PostgreSQL localmente e validar observabilidade"
   }
 }

@@ -83,6 +83,15 @@ de segredo.
 A varredura conferiu 23 itens, sem diff, mudanças pendentes ou indícios
 de segredo. A demo reutilizou a evidência Bronze indexada do PR-06.
 
+## 2026-12-02 · PR-13
+
+A etapa reutilizou o Bronze indexado do PR-06 e mudanças sintéticas.
+A varredura encontrou 24 itens e uma entrada nova, `chat.md`.
+O anexo trata de FinOps e propõe uma auditoria em conta real. Foi
+revisado como contexto privado. O escopo desta etapa segue local,
+com R$ 0 e autorização específica para chamadas em conta real.
+O hash revisado é `8206ddda3f1f18cf1c3bd2b4151010fc1f79a157c4b480e72490731e3ca13cc0`.
+
 ## Uso contínuo
 
 ```powershell

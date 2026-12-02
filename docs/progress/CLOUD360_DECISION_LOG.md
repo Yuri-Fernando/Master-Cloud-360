@@ -27,3 +27,4 @@
 | 2026-11-30 | Encaminhar apenas permissões sem achados após registrar a decisão mínima | A prova retém revisão, mitigação ou bloqueio. O contrato e o log guardam contagens e IDs de política. Falha de auditoria interrompe o encaminhamento. |
 | 2026-12-01 | Expor projeções fixas do catálogo, inventário e índice em um perfil stdio do Cloud 360 | A interface aceita quatro ferramentas de leitura e argumentos limitados. A saída de inventário contém contagens e os caminhos e identificadores dos recursos permanecem no workspace. |
 | 2026-12-01 | Servir a demo de um snapshot SQLite temporário gerado pelo replay do Bronze | O SQL valida o Gold e filtra por tenant e cliente. A API consulta o snapshot em modo somente leitura e o relatório preserva a origem do PR-06. |
+| 2026-12-02 | Registrar a referência de CDC no DuckDB enquanto o Docker Linux está indisponível | Os checksums do Gold permitem comparar a semântica depois de executar Spark/Delta com a entrada Customer360. |

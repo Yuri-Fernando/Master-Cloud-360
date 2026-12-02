@@ -141,3 +141,13 @@
   verificações da prova local. O Edge passou em desktop e em 390 px.
   R$ 0 em nuvem real.
 - Próxima etapa. Validar processamento incremental e reconciliação no Spark/Delta local.
+
+## PR-13 · 2026-12-01 a 2026-12-02 · CDC SQL e pré-cloud
+
+- `45e296c` provou carga inicial, mudanças incrementais, replay, tombstone,
+  evento atrasado e rollback atômico no DuckDB.
+- PASS em 58 testes das suítes e sete verificações da prova incremental.
+  Terraform e configuração Compose de observabilidade passaram em verificações
+  estáticas. Spark/Delta, PostgreSQL e observabilidade em execução seguem pendentes.
+- O [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md) registra os marcos
+  remanescentes. Desembolso em nuvem real de R$ 0.
