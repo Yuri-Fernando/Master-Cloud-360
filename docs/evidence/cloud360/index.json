@@ -2012,9 +2012,36 @@
           "mttd_s": 30.2,
           "mttr_s": 105.5
         }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-023166f0f66e",
+        "status": "PASS",
+        "mode": "approved",
+        "started_utc": "2026-12-03T15:29:42+00:00",
+        "finished_utc": "2026-12-03T15:33:18+00:00",
+        "source_commit": "19a9b5ecc047b5d2abd8c625e6ffcfab873c0e9d",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-023166f0f66e.json",
+        "sha256": "e407e2a1c2eaa6242985e5c1f8d705ecfb9fb642aba6120a33d199255e10e9e5",
+        "passed": 20,
+        "total": 20,
+        "failed_checks": [],
+        "timing": {
+          "mttd_s": 30.2,
+          "mttr_s": 110.1
+        },
+        "tracing": {
+          "traces": 50,
+          "predict_traces_linked": 50,
+          "exporter": {
+            "dropped": 0,
+            "exported": 12821,
+            "failed": 0
+          }
+        }
       }
     ],
-    "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference.",
+    "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference. Fifth reference run (20 checks, with traces) on 19a9b5e belongs to PR-16.",
     "aiops_evaluation": {
       "artifact": "_private/cloud360/evidence/pr15/aiops-evaluation-e99b8b36b407.json",
       "sha256": "5191f56801a0f551cdec58cedb00f4aaacb1c9855dd4137ecfb7aaa340d0ed5b",
@@ -2185,5 +2212,79 @@
       }
     ],
     "capacity_note": "Capacity varies between runs on this machine (2.5k-3.6k req/s at 10 VUs, bulkhead 16); values describe a synthetic single-process workload and are not a production claim. Steps flagged generator_bound are excluded from the knee."
+  },
+  "pr16": {
+    "status": "PASS",
+    "scope": "local lab on loopback; synthetic workload; dashboard in headless Chromium",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "source_commit": "19a9b5ecc047b5d2abd8c625e6ffcfab873c0e9d",
+    "utc": "2026-12-03T15:33:33+00:00",
+    "real_cloud_spend_brl": 0,
+    "observability_run": {
+      "run_id": "cloud360-pr15-obs-023166f0f66e",
+      "status": "PASS",
+      "source_commit": "19a9b5ecc047b5d2abd8c625e6ffcfab873c0e9d",
+      "worktree_dirty": false,
+      "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-023166f0f66e.json",
+      "sha256": "e407e2a1c2eaa6242985e5c1f8d705ecfb9fb642aba6120a33d199255e10e9e5",
+      "passed": 20,
+      "total": 20,
+      "timing": {
+        "mttd_s": 30.2,
+        "mttr_s": 110.1
+      },
+      "tracing": {
+        "traces": 50,
+        "predict_traces_linked": 50,
+        "exporter": {
+          "dropped": 0,
+          "exported": 12821,
+          "failed": 0
+        }
+      }
+    },
+    "dashboard_ui_run": {
+      "run_id": "cloud360-pr16-ui-4aba18bdbfa4",
+      "status": "PASS",
+      "source_commit": "19a9b5ecc047b5d2abd8c625e6ffcfab873c0e9d",
+      "worktree_dirty": false,
+      "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4.json",
+      "sha256": "f6b444d3d23c8b1c0c5f9fba576bb3be0eeb3f4c92d49a25e7302932a607f04f",
+      "checks": {
+        "desktop_sections_rendered": "PASS",
+        "desktop_no_console_or_request_errors": "PASS",
+        "desktop_no_horizontal_overflow": "PASS",
+        "mobile_sections_rendered": "PASS",
+        "mobile_no_console_or_request_errors": "PASS",
+        "mobile_no_horizontal_overflow": "PASS"
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4-desktop.png",
+          "sha256": "fd9f44cd795bd90f40cc9ca3bc3bcaf1228068f98b34706b1e151f2dbf97975e"
+        },
+        "mobile": {
+          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4-mobile.png",
+          "sha256": "8661c1314c7780798e650471dd2e3ebf684765454b9324b6cc30c0c813d3d5b9"
+        }
+      }
+    },
+    "customer360_check": {
+      "artifact": "_private/cloud360/evidence/pr12/cloud360-pr12-7da4a4ce8504.json",
+      "sha256": "f57324eb99625791647af61cb5326cfdde0cc00918d32b65308ca088ce474f5b",
+      "status": "PASS",
+      "source_commit": "5ca49b5c28bd3c26e45a9c90acb0aa34fffd028e",
+      "note": "HTTP check now also requests /metrics (route templates, no identifiers)"
+    },
+    "history_note": "First UI proof run FAIL: mobile navigation overflowed by 303 px after adding four links; fixed with flex-wrap. A 20-check E2E run on 5ca49b5 passed while UI files were being edited; the clean-tree reference is on 19a9b5e.",
+    "checks": {
+      "tracing_unit_tests": "PASS",
+      "traces_exported_to_jaeger": "PASS",
+      "error_log_links_to_trace": "PASS",
+      "customer360_metrics": "PASS",
+      "activity_ingest_metrics": "PASS",
+      "dashboard_ui_desktop_mobile": "PASS"
+    },
+    "next": "Flyway/IaC PostgreSQL (PR-17), broker->Argus->Spark/Delta, serverless lab, MLOps, multi-tenant, MCP profile contracts"
   }
 }

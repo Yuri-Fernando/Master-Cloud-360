@@ -201,3 +201,20 @@
   MCP por fase F0–F18 e auditoria `INTEGRATED_WITH_GAPS` com 0 ligações quebradas.
 - 91 testes passaram. Desembolso em nuvem real: R$ 0. Gate MCP não atingido.
 - Próxima etapa: UI do dashboard para os novos dados e traces OTLP no workload.
+
+## PR-16 · 2026-12-03 · Traces, métricas da Customer360 e telas do Command Center
+
+- `5ca49b5` adicionou tracing stdlib com W3C `traceparent`, allowlist de
+  atributos e exportação OTLP/HTTP JSON em segundo plano para o Jaeger do lab.
+  Traces com erro são sempre retidos. O workload grava `trace_id` no log, e o
+  Grafana liga o log do Loki ao trace no Jaeger.
+- A Customer360 ganhou `/metrics` com rota em template, latência de consulta,
+  resultado de lookup e linhas por estágio do medallion. O inbox do Argus conta
+  resultados por motivo de quarentena.
+- `19a9b5e` adicionou ao dashboard as telas de plataforma, observabilidade,
+  AIOps e armazenamento, com prova em Chromium headless (desktop e celular).
+  A primeira rodada falhou por rolagem horizontal de 303 px no celular,
+  corrigida com quebra de linha na navegação.
+- E2E 20/20 PASS em `19a9b5e`: 50 traces de predição encadeados, 0 spans
+  descartados, log de erro → trace com span de erro. Navegador 6/6 PASS.
+- Auditoria: 27 módulos, 0 ligações quebradas, 24 lacunas (eram 26).

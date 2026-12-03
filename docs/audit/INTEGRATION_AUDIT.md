@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 26 · ligações quebradas 0 · lacunas 26 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 27 · ligações quebradas 0 · lacunas 24 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,8 +11,8 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `sandbox` | sandbox_manager | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `provider_storage` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `provider_pubsub` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
-| `customer_activity` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | GAP |
-| `customer360` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | GAP |
+| `customer_activity` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `customer360` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `incremental_sql` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
 | `postgres_dbre` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
 | `model_manifest` | model_management | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
@@ -20,6 +20,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `mcp_readonly` | mcp_gateway_future | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `dashboard` | dashboard | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `telemetry` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `tracing` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `workload` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `loadgen` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `observability_stack` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
@@ -54,6 +55,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 - `PROVIDERS` em `cloud360/sandbox.py`, `cloud360/catalog.py`, `cloud360/dashboard.py`
 - `LOCAL_SOCKETS` em `cloud360/sandbox.py`, `tools/lab.py`
 - `MAX_BODY` em `cloud360/workload.py`, `cloud360/alert_receiver.py`
+- `LOOPBACK` em `cloud360/tracing.py`, `cloud360/aiops/engine.py`
 
 ## Pins conflitantes em requirements
 
@@ -61,8 +63,6 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 
 ## Lacunas por módulo
 
-- `customer_activity`: observability
-- `customer360`: observability
 - `incremental_sql`: tests
 - `incremental_sql`: api
 - `incremental_sql`: observability

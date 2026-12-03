@@ -52,6 +52,24 @@ py -3.10 -B -m tools.integration_audit --markdown docs/audit/INTEGRATION_AUDIT.m
 Sem `--approve-lab-remediation` a prova fica em `recommend_only`: o AIOps
 diagnostica e sugere a ação, mas não executa.
 
+## Traces
+
+O workload envia spans OTLP/HTTP JSON para o Jaeger do lab (`127.0.0.1:14318`).
+A raiz `POST /v1/predict` tem filhos `chaos.decide`, `validate_records` e `score`.
+O contexto W3C `traceparent` recebido é continuado. A amostragem padrão é 10 %
+na CLI e 20 % na prova; traces com erro são sempre exportados. Cada log JSON
+traz `trace_id`, e o Grafana abre o trace a partir do log no Loki (campo derivado
+`TraceID`). Rodar fora da prova:
+
+```powershell
+py -3.10 -B -m tools.lab up observability
+py -3.10 -B -m cloud360.workload --otlp-endpoint http://127.0.0.1:14318/v1/traces --trace-sample 0.1
+```
+
+Atributos permitidos ficam em `cloud360/tracing.py` (`ATTRIBUTES`). Payloads e
+campos de cliente nunca entram em span. O contador `cloud360_trace_spans_total`
+mostra spans exportados, descartados (fila cheia) e com falha de envio.
+
 ## SLO e alertas
 
 SLO de disponibilidade do `/v1/predict`: 99,9 %. O alerta de queima rápida usa
@@ -105,6 +123,8 @@ efêmeras com HTTP/1.0, backlog padrão 5, resolução de ~15,6 ms do
 
 ## Limites conhecidos
 
+- A Customer360 expõe `/metrics` (job `customer360`, porta 8770 com
+  `--allow-host host.docker.internal:8770`), mas a prova E2E ainda não a sobe junto.
 - Os alertas de latência e saturação existem, mas a prova E2E exercita só o
   de erros. Os dez runbooks sem laboratório estão marcados `PROCEDIMENTO`.
 - Lacunas da auditoria global (26): ver [INTEGRATION_AUDIT.md](../../audit/INTEGRATION_AUDIT.md).

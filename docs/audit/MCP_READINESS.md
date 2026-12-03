@@ -25,10 +25,10 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis | MLflow, serving monitorado, Evidently, LLMOps |
 | F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant | Lab multi-tenant com quotas e isolamento, arquitetura AWS de produção documentada |
 | F12 · Carga e capacidade | IMPLEMENTADO + TESTADO | `loadgen` (7 perfis), k6, `capacity_proof` com joelho, capacidade por réplica e Little por etapa | Soak longo, comparação com várias réplicas |
-| F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger, Grafana como código, prova E2E 18/18 | Traces da aplicação (Jaeger sobe, o workload ainda não exporta spans) |
+| F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger com traces da aplicação e log → trace, Grafana como código, prova E2E 20/20 | Exercitar os alertas de latência e saturação na prova |
 | F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado | Diagnóstico por LLM local, ADWIN, mais ações tipadas |
 | F15 · Chaos, segurança e FinOps | PARCIAL | Injeção de falha limitada, scan de segredos, Themis, relatório de armazenamento | Chaos Mesh, estimativa de custo, testes de recuperação |
-| F16 · Dashboard master | PARCIAL | API com rotas de plataforma, observabilidade e AIOps; métricas do próprio dashboard | Telas desses dados na UI `cloud360/web` |
+| F16 · Dashboard master | PARCIAL | Telas de catálogo, inventário, Gold, plataforma, observabilidade, AIOps e armazenamento, provadas em navegador desktop e celular | Topologia visual, inventário de recursos por provedor em tempo real |
 | F17 · Preparação MCP | PARCIAL | Servidor MCP local stdio somente leitura com 6 ferramentas e testes; perfis reais registrados como `REAL_CONNECTION_PENDING` | Contratos dos perfis por provedor com identidade de leitura restrita, documentação de autorização |
 | F18 · Gate | NÃO ATINGIDO | — | Depende de F17 e da sessão conjunta com o dono |
 

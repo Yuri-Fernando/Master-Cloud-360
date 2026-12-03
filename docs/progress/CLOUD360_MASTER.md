@@ -32,6 +32,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-02 | Planejamento pré-cloud · revisão 1.0 | [Plano mestre](../../CLOUD360_PLANO_MESTRE.md), [roteiro Codex](../../CODEX_CONTINUIDADE_CLOUD360.md) e [índice](../evidence/cloud360/index.json) | Executar a prova de observabilidade local |
 | 2026-12-02 | Histórico de execução · revisão 1.0 | [Entregas, commits, testes e limites de F0 a PR-14](../../CLOUD360_HISTORICO_EXECUCAO.md) e [índice](../evidence/cloud360/index.json) | Executar a prova de observabilidade local |
 | 2026-12-03 | PR-15 · registro de plataforma, observabilidade, carga, AIOps, armazenamento e auditoria global (`e99b8b3`, `2ab9af7`) | [Runbook PR-15](../runbooks/cloud360/OBSERVABILITY_AIOPS.md), [runbooks SRE](../runbooks/cloud360/SRE_RUNBOOKS.md), [auditoria](../audit/INTEGRATION_AUDIT.md), [prontidão MCP](../audit/MCP_READINESS.md) e [índice](../evidence/cloud360/index.json) | UI do dashboard para plataforma/observabilidade/AIOps e traces OTLP no workload |
+| 2026-12-03 | PR-16 · traces OTLP, métricas da Customer360 e do inbox Argus, telas do Command Center (`5ca49b5`, `19a9b5e`) | [Runbook PR-15](../runbooks/cloud360/OBSERVABILITY_AIOPS.md#traces) e [índice](../evidence/cloud360/index.json) chave `pr16` | PR-17 · Flyway e IaC PostgreSQL |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

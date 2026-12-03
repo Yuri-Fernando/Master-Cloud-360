@@ -259,7 +259,8 @@
    "evidence": [
     "pr06",
     "pr07",
-    "pr08"
+    "pr08",
+    "pr16"
    ],
    "tests": [
     "cloud360/tests/test_customer_activity.py",
@@ -296,7 +297,8 @@
     "cloud360_pipeline_records"
    ],
    "evidence": [
-    "pr12"
+    "pr12",
+    "pr16"
    ],
    "tests": [
     "cloud360/tests/test_customer360.py"
@@ -468,7 +470,8 @@
    ],
    "evidence": [
     "pr05",
-    "pr08"
+    "pr08",
+    "pr16"
    ],
    "tests": [
     "cloud360/tests/test_dashboard.py"
@@ -527,7 +530,9 @@
    "metrics": [
     "cloud360_trace_spans_total"
    ],
-   "evidence": [],
+   "evidence": [
+    "pr16"
+   ],
    "tests": [
     "cloud360/tests/test_tracing.py"
    ],
@@ -564,7 +569,8 @@
     "cloud360_trace_spans_total"
    ],
    "evidence": [
-    "pr15"
+    "pr15",
+    "pr16"
    ],
    "tests": [
     "cloud360/tests/test_workload_loadgen.py"
@@ -632,7 +638,8 @@
     "cloud360_http_request_duration_seconds"
    ],
    "evidence": [
-    "pr15"
+    "pr15",
+    "pr16"
    ],
    "tests": [
     "cloud360/tests/test_platform.py"
