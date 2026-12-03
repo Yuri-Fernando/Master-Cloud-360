@@ -343,6 +343,10 @@
 - `92d448c` tirou o runbook do RAG do corpus. Ele descreve as perguntas de
   avaliação e, indexado, respondia à pergunta de fronteira a partir da
   descrição do teste. Rodada limpa `cloud360-pr24-rag-b7dba73356bd`: 19/19.
+- `3e23a99` passou a marcar a árvore como suja também quando o corpus em
+  `docs/` mudou. Rodada limpa `cloud360-pr24-rag-71d58e0104a8`: 19/19, com o
+  corpus de 96 trechos de 23 fontes (o runbook de chaos entrou) e os mesmos
+  resultados por backend.
 
 ## PR-25 · 2026-12-03 · Chaos controlado e drill de backup/restore
 

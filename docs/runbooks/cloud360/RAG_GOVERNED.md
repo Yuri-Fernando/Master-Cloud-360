@@ -92,6 +92,8 @@ funciona, mas não medem a qualidade da busca em geral.
 | `59f3ad6a1b57` | FAIL 17/18 | Backend denso abaixo de 0,85 (ver Decisões) |
 | `af1864be00fb` | PASS 19/19 | Árvore com alterações |
 | `acef15144bab` | PASS 19/19 | Árvore limpa |
+| `b7dba73356bd` | PASS 19/19 | Árvore limpa em `2f413d8`, com este runbook fora do corpus (ele descreve as perguntas de avaliação) |
+| `71d58e0104a8` | PASS 19/19 | Árvore limpa em `3e23a99`: o corpus em `docs/` passou a contar para a árvore suja. 96 trechos de 23 fontes, mesmos resultados por backend |
 
 ## Limites
 

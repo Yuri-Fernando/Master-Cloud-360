@@ -3294,10 +3294,23 @@
         "failed_checks": [
           "omnimind_retriever_offline"
         ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-71d58e0104a8",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:21:32+00:00",
+        "finished_utc": "2026-12-03T21:22:46+00:00",
+        "source_commit": "3e23a99e61a01e302cbc8ca3b95195f479a47a60",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-71d58e0104a8.json",
+        "sha256": "976e99fe5d41016e6f265b935d64ff59b6f31892a94e3c4e698db5db069e0aeb",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": []
       }
     ],
     "next": "F15 chaos e FinOps",
-    "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
+    "source_commit": "3e23a99e61a01e302cbc8ca3b95195f479a47a60",
     "checks": {
       "pinned_sources_verified": "PASS",
       "bm25_retrieval_hit_at_3": "PASS",
@@ -3313,7 +3326,11 @@
       "every_tool_is_read_only": "PASS",
       "audit_chain_verifies_without_question_text": "PASS",
       "audit_tamper_detected": "PASS",
-      "omnimind_retriever_offline": "SKIP"
+      "omnimind_retriever_offline": "PASS",
+      "omnimind_never_answers_from_wrong_source": "PASS",
+      "hybrid_retrieval_hit_at_3": "PASS",
+      "hybrid_answers_cite_expected_source": "PASS",
+      "omnimind_backend_keeps_tenant_boundary": "PASS"
     },
     "dashboard_ui_runs": [
       {
