@@ -355,6 +355,67 @@ async function aiopsSection() {
   }
 }
 
+const eventNames = {registered: "Registrada", rejected: "Recusada", gate: "Gate avaliado", promoted: "Promovida",
+  promotion_refused: "Promoção negada", rolled_back: "Rollback", drift_alert: "Alerta de drift"};
+
+async function loadbalancerSection() {
+  const status = $("lb-status");
+  try {
+    const data = await api("loadbalancer");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da prova desconhecido.";
+      return;
+    }
+    const c = data.comparison;
+    status.textContent = `${c.vus} usuários virtuais por ${c.duration_s} s · ${data.replicas} réplicas · ${data.algorithm}`;
+    const labels = ["Alvo", "Requisições", "Req/s", "Atendidas", "Recusadas (503)", "Falhas", "p95 (ms)"];
+    const rows = [["Uma réplica", c.single_replica], ["HAProxy + 3 réplicas", c.three_replicas_haproxy]].map(
+      ([name, row]) => labelledRow(labels, [name, integerFormat.format(row.requests), decimal.format(row.rps),
+        integerFormat.format(row.ok), integerFormat.format(row.shed_503),
+        row.failed_rate ? pill(decimal.format(row.failed_rate * 100) + "%", "fail") : pill("0%", "pass"),
+        decimal.format(row.p95_ms)]));
+    $("lb-rows").replaceChildren(...rows);
+    const f = data.failover;
+    const facts = [
+      ["Atendidas a mais com o balanceador", decimal.format(c.goodput_ratio) + "×"],
+      ["Réplica caída detectada em", decimal.format(f.down_detection_s) + " s"],
+      ["Retorno da réplica em", decimal.format(f.rejoin_s) + " s"],
+      ["Falhas durante a queda", `${decimal.format((f.failed_rate ?? 0) * 100)}% de ${integerFormat.format(f.requests ?? 0)}`],
+      ["Distribuição (r1 · r2 · r3)", Object.values(data.distribution ?? {}).map((v) => integerFormat.format(v)).join(" · ")],
+      ["Imagem", data.image ?? "—"]
+    ];
+    $("lb-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("lb-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova do balanceador.";
+  }
+}
+
+async function mlopsSection() {
+  const status = $("mlops-status");
+  try {
+    const data = await api("mlops/registry");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado do registro desconhecido.";
+      return;
+    }
+    status.textContent = `Campeão ${data.champion} · prova ${data.status} · modelo real fora do escopo (${data.real_model?.approval_status ?? "—"})`;
+    const labels = ["Evento", "Quantidade"];
+    $("mlops-rows").replaceChildren(...Object.entries(data.events).map(([name, count]) =>
+      labelledRow(labels, [eventNames[name] ?? name, integerFormat.format(count)])));
+    const facts = [
+      ["Gate do candidato", `${data.gate.version} · AUC ${decimal.format(data.gate.candidate_auc)} contra ${decimal.format(data.gate.champion_auc)}`],
+      ["Motivos de recusa exercitados", data.refusals.join(", ")],
+      ...Object.entries(data.drift).map(([name, row]) =>
+        [name === "stable_window" ? "Drift · janela estável" : "Drift · janela deslocada", `${row.status} · PSI ${decimal.format(row.max_psi)}`])
+    ];
+    $("mlops-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("mlops-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar o registro de modelos.";
+  }
+}
+
 async function storageSection() {
   const status = $("storage-status");
   try {
@@ -389,4 +450,6 @@ async function storageSection() {
 platformSection();
 observabilitySection();
 aiopsSection();
+loadbalancerSection();
+mlopsSection();
 storageSection();

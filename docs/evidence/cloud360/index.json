@@ -2837,5 +2837,63 @@
       "audit_records_every_decision": "PASS",
       "audit_tamper_detected": "PASS"
     }
+  },
+  "pr22": {
+    "status": "PASS",
+    "scope": "Balanceamento: HAProxy 3.0.32 na frente de três réplicas do workload no loopback; distribuição, uma réplica contra três com k6, failover, retorno e drenagem pelo runtime API.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr22-lb-ed38b6c8bdbb",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T18:39:25+00:00",
+        "finished_utc": "2026-12-03T18:41:49+00:00",
+        "source_commit": "6edee91d7df781aba73f06bbef0a5647dc063cf1",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-ed38b6c8bdbb.json",
+        "sha256": "61fd7adca2d2b0ff87b86beb6171127f562c6f29680efa10821965a50b0ccc8a",
+        "passed": 11,
+        "total": 15,
+        "failed_checks": [
+          "round_robin_spreads_evenly",
+          "traffic_returns_to_rejoined_replica",
+          "drained_replica_gets_no_new_requests",
+          "ready_replica_gets_traffic_again"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr22-lb-8683c95ee741",
+        "status": "PASS",
+        "started_utc": "2026-12-03T18:42:29+00:00",
+        "finished_utc": "2026-12-03T18:44:52+00:00",
+        "source_commit": "6edee91d7df781aba73f06bbef0a5647dc063cf1",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-8683c95ee741.json",
+        "sha256": "00049742c92643b3acbb1c3e703274d4fedc0db50c7c63c91876f6210c2a0420",
+        "passed": 15,
+        "total": 15,
+        "failed_checks": []
+      }
+    ],
+    "next": "rodada em árvore limpa",
+    "source_commit": "6edee91d7df781aba73f06bbef0a5647dc063cf1",
+    "checks": {
+      "preflight_ports_free": "PASS",
+      "replicas_healthy": "PASS",
+      "haproxy_health_checks_up": "PASS",
+      "front_end_refuses_foreign_host": "PASS",
+      "round_robin_spreads_evenly": "PASS",
+      "single_replica_sheds_under_load": "PASS",
+      "balancer_serves_same_load_without_shedding": "PASS",
+      "dead_replica_marked_down": "PASS",
+      "restarted_replica_rejoins": "PASS",
+      "failover_keeps_errors_low": "PASS",
+      "traffic_returns_to_rejoined_replica": "PASS",
+      "drained_replica_gets_no_new_requests": "PASS",
+      "ready_replica_gets_traffic_again": "PASS",
+      "prometheus_exporter_exposes_backend": "PASS",
+      "teardown_verified": "PASS"
+    }
   }
 }

@@ -754,6 +754,42 @@
    ]
   },
   {
+   "id": "load_balancer_lab",
+   "name": "Balanceamento: HAProxy na frente de três réplicas do workload, failover e drenagem",
+   "layer": "workload_management",
+   "code": [
+    "cloud360/lb_proof.py"
+   ],
+   "status": "LOCAL_RUNTIME",
+   "capabilities": [
+    "C360-001"
+   ],
+   "api": [
+    "/api/v1/loadbalancer"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [
+    "haproxy_backend_http_responses_total",
+    "haproxy_server_status",
+    "haproxy_backend_active_servers",
+    "cloud360_http_requests_total"
+   ],
+   "evidence": [
+    "pr22"
+   ],
+   "tests": [
+    "cloud360/tests/test_loadbalancer.py"
+   ],
+   "depends_on": [
+    "workload",
+    "lab_runtime",
+    "dashboard"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",

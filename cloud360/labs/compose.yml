@@ -182,6 +182,20 @@ services:
     ports: ["127.0.0.1:14599:4599"]
     mem_limit: 512m
 
+  # --- profile: loadbalancer (PR-22) — HAProxy in front of host replicas 8791-8793 ---
+  haproxy:
+    <<: *labels
+    profiles: ["loadbalancer"]
+    image: haproxy:3.0.32-alpine
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/loadbalancer/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports: ["127.0.0.1:18090:8090", "127.0.0.1:18404:8404", "127.0.0.1:19999:9999"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+
   # --- profile: loadtest (F12) — k6 job, run on demand -------------------------
   k6:
     <<: *labels

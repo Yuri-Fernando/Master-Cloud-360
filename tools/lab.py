@@ -27,7 +27,7 @@ SOURCE = ROOT / "cloud360/labs"
 PROJECT = "cloud360-lab"
 STATE = ROOT / "_private/cloud360/lab-state"
 DEFAULT_LAB_DIR = Path("D:/Claude Temp/staging/cloud360-labs")
-PROFILES = ("observability", "data", "dbre", "floci-aws", "floci-azure", "floci-gcp", "floci-oci", "loadtest")
+PROFILES = ("observability", "data", "dbre", "floci-aws", "floci-azure", "floci-gcp", "floci-oci", "loadbalancer", "loadtest")
 LOCAL_SOCKETS = {  # the only definition; cloud360.sandbox imports it
     "npipe:////./pipe/dockerDesktopLinuxEngine", "npipe:////./pipe/docker_engine",
     "unix:///var/run/docker.sock", f"unix://{(Path.home() / '.docker/desktop/docker.sock').as_posix()}",
@@ -97,7 +97,7 @@ def config(profiles=PROFILES):
 
 def stage():
     target = lab_dir()
-    for name in ("observability", "loadtest", "dbre"):
+    for name in ("observability", "loadtest", "dbre", "loadbalancer"):
         destination = target / name
         if destination.exists():
             shutil.rmtree(destination)

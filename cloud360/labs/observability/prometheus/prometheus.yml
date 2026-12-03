@@ -33,6 +33,13 @@ scrape_configs:
           service: cloud360-dashboard
           tier: control-plane
 
+  - job_name: loadbalancer
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:18404"]
+        labels:
+          service: haproxy
+
   - job_name: customer360
     static_configs:
       - targets: ["host.docker.internal:8770"]

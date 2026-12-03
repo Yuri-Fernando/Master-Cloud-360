@@ -24,6 +24,7 @@ PLATFORM_ROUTES = {
     "/api/v1/observability": platform.observability_view,
     "/api/v1/aiops/evaluation": platform.aiops_view,
     "/api/v1/mlops/registry": platform.mlops_view,
+    "/api/v1/loadbalancer": platform.loadbalancer_view,
 }
 API_ROUTES = ("/api/v1/overview", "/api/v1/catalog/services", "/api/v1/catalog/capabilities", "/api/v1/inventory",
               "/api/v1/data/activity/gold", *PLATFORM_ROUTES)

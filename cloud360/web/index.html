@@ -18,6 +18,8 @@
         <a href="#plataforma">Plataforma</a>
         <a href="#observabilidade">Observabilidade</a>
         <a href="#aiops">AIOps</a>
+<a href="#balanceamento">Balanceamento</a>
+<a href="#mlops">MLOps</a>
         <a href="#armazenamento">Armazenamento</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
@@ -174,6 +176,45 @@
           </table>
         </div>
         <dl class="facts" id="aiops-facts"></dl>
+      </div>
+    </section>
+
+    <section id="balanceamento" aria-labelledby="lb-title">
+      <div class="section-title">
+        <h2 id="lb-title">Balanceamento · HAProxy com três réplicas</h2>
+        <p>Mesma carga contra uma réplica e contra o balanceador, queda e retorno de réplica, drenagem.</p>
+      </div>
+      <p id="lb-status" role="status">Verificando a prova do balanceador…</p>
+      <div id="lb-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de comparação de carga">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Uma réplica contra três réplicas atrás do HAProxy</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Alvo</th><th scope="col">Requisições</th><th scope="col">Req/s</th>
+              <th scope="col">Atendidas</th><th scope="col">Recusadas (503)</th><th scope="col">Falhas</th><th scope="col">p95 (ms)</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="lb-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="lb-facts"></dl>
+      </div>
+    </section>
+
+    <section id="mlops" aria-labelledby="mlops-title">
+      <div class="section-title">
+        <h2 id="mlops-title">MLOps · registro de modelos do laboratório</h2>
+        <p>Pacotes assinados, gate de promoção, recusas, rollback e drift na família sintética.</p>
+      </div>
+      <p id="mlops-status" role="status">Verificando o registro de modelos…</p>
+      <div id="mlops-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de eventos do registro">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Eventos da trilha de auditoria do registro</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Evento</th><th scope="col">Quantidade</th></tr></thead>
+            <tbody role="rowgroup" id="mlops-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="mlops-facts"></dl>
       </div>
     </section>
 

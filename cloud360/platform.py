@@ -161,6 +161,37 @@ def mlops_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def loadbalancer_view(index=None):
+    """Latest PR-22 balancer proof: distribution, single versus balanced load, failover and drain."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr22", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr22")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    facts = run["facts"]
+    keys = ("requests", "rps", "failed_rate", "p95_ms", "ok", "shed_503")
+    comparison = facts.get("comparison", {})
+    failover = facts.get("failover", {})
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "image": facts.get("image"), "replicas": 3, "algorithm": "roundrobin",
+            "distribution": facts.get("distribution", {}).get("per_replica"),
+            "comparison": {"vus": comparison.get("vus"), "duration_s": comparison.get("duration_s"),
+                           "goodput_ratio": comparison.get("goodput_ratio"),
+                           **{name: {key: (comparison.get(name) or {}).get(key) for key in keys}
+                              for name in ("single_replica", "three_replicas_haproxy")}},
+            "failover": {"down_detection_s": failover.get("down_detection_s"), "rejoin_s": failover.get("rejoin_s"),
+                         "failed_rate": (failover.get("k6") or {}).get("failed_rate"),
+                         "requests": (failover.get("k6") or {}).get("requests")},
+            "drain": facts.get("drain"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def storage_view():
     try:
         report = read_json(STORAGE_REPORT)
