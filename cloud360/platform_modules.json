@@ -396,7 +396,9 @@
    "evidence": [
     "pr13"
    ],
-   "tests": [],
+   "tests": [
+    "cloud360/tests/test_incremental_sql.py"
+   ],
    "depends_on": [
     "customer_activity"
    ]
@@ -762,6 +764,7 @@
    ],
    "status": "LOCAL_RUNTIME",
    "capabilities": [
+    "CLOUD-034",
     "C360-001"
    ],
    "api": [
@@ -945,6 +948,39 @@
     "chaos_lab",
     "multi_tenant_lab",
     "postgres_dbre"
+   ]
+  },
+  {
+   "id": "market_matrix",
+   "name": "Matriz de mercado e vagas (semente x amostra de 10 vagas x modulos provados)",
+   "layer": "capability_catalog",
+   "code": [
+    "tools/market_matrix.py",
+    "cloud360/labs/market/job_sample_2026-11-23.json",
+    "cloud360/labs/market/terms.json"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-019",
+    "C360-011"
+   ],
+   "api": [
+    "/api/v1/market"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr28"
+   ],
+   "tests": [
+    "cloud360/tests/test_market_matrix.py"
+   ],
+   "depends_on": [
+    "catalog",
+    "platform_registry"
    ]
   },
   {

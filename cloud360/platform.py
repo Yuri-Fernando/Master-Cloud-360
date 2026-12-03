@@ -12,6 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / "cloud360/platform_modules.json"
 INDEX = ROOT / "docs/evidence/cloud360/index.json"
+MARKET = ROOT / "docs/market/CLOUD360_MARKET_MATRIX.json"
 STORAGE_REPORT = ROOT / "_private/cloud360/storage/report.json"
 STATUSES = ("PLANNED", "DOCUMENTED", "NOT_IMPLEMENTED", "MOCKED", "STUBBED", "EMULATOR_API", "LOCAL_RUNTIME",
             "LOCALLY_TESTED", "CONTRACT_TESTED", "E2E_VALIDATED", "AWS_REAL_HISTORICAL",
@@ -327,6 +328,31 @@ def finops_view(index=None):
                               for name, row in (report.get("architectures") or {}).items()},
             "tenants": report.get("tenants"), "waste": report.get("waste"),
             "breakeven_rps_vs_right_sized": report.get("breakeven_rps_vs_right_sized"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def market_view(index=None):
+    """Latest PR-28 market matrix proof plus the committed matrix summary (selection of 10 postings, not a census)."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr28", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr28")
+        matrix = read_json(MARKET, run["facts"]["matrix_sha256"])
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "sample": {key: matrix["sample"][key] for key in ("collected_on", "sample_size", "method", "limitations")},
+            "families_in_sample": matrix["families_in_sample"],
+            "families_not_in_sample": matrix["families_not_in_sample"],
+            "summary": matrix["summary"], "next_up": matrix["next_up"],
+            "rows": [{key: row[key] for key in ("id", "capability", "tier", "level", "score")}
+                     | {"demand": row["demand"]["count"], "companies": row["demand"]["companies"]}
+                     for row in matrix["rows"]],
             "checks": {row["name"]: row["status"] for row in run["checks"]},
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 

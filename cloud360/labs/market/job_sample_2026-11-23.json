@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "collected_on": "2026-11-23",
+ "source": {
+  "file": "MASTER_CLOUD_360_ADENDO_VAGAS_FLOCI_FIRST_2026-11-23.txt",
+  "section": "2. Pesquisa de vagas: evidência auditável e interpretação",
+  "sha256": "a7c66e0eb14b2a92518baf29ecdf4572c87c012c8eae33a0af6d64fe33581472"
+ },
+ "method": "Seleção manual de anúncios públicos acessíveis em 23/11/2026, feita no adendo do projeto. Os requisitos abaixo são o texto do adendo, sem edição. A demanda por capacidade é a contagem de anúncios cujo texto casa com algum termo do dicionário cloud360/labs/market/terms.json; cada anúncio conta no máximo uma vez por capacidade.",
+ "sample_size": 10,
+ "deduplication": "Um anúncio por empresa e cargo; nenhum par empresa e cargo se repete.",
+ "limitations": [
+  "Seleção, não censo: a amostra não estima frequência nacional nem internacional.",
+  "Dez anúncios de sete famílias de cargo; a matriz lista as famílias do plano que a amostra não cobre.",
+  "A localização vem da URL quando ela a traz. Só a vaga da Bunge traz data de publicação no adendo; as outras ficam sem data.",
+  "O texto é o resumo de requisitos do adendo, não o anúncio integral; termos ausentes do resumo não contam como demanda.",
+  "Os anúncios podem ter sido retirados depois da coleta; as URLs não foram revisitadas nesta etapa.",
+  "O casamento por termos não separa requisito obrigatório de desejável."
+ ],
+ "postings": [
+  {"id": "J01", "company": "Bunge", "role": "DevOps Engineer", "family": "DevOps Engineer", "published": "2026-11-12", "location": "São Paulo",
+   "requirements": "AWS, Azure, GCP, Docker, Kubernetes, Terraform, CloudFormation, pipelines, Ansible, Datadog, segurança e serverless.",
+   "url": "https://jobs.bunge.com/job/Sao-Paulo-DevOps-Engineer-SP-05423-010/1447719433/www.bunge.com.br"},
+  {"id": "J02", "company": "Accenture", "role": "DevOps/Cloud Platform Engineer Pleno", "family": "Platform Engineer", "published": null, "location": "Brasília",
+   "requirements": "AWS/Azure/GCP, Docker, Kubernetes/OpenShift, GitHub Actions, ArgoCD, Azure DevOps e Terraform obrigatório.",
+   "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Brasilia-Parque-Cidade-Corporate/DevOps-Engineer---Cloud-Platform-Engineer-Pl_R00341123"},
+  {"id": "J03", "company": "SysMap", "role": "Engenheiro de Dados SR", "family": "Data Engineer", "published": null, "location": null,
+   "requirements": "Amazon S3, AWS Glue, Redshift, Lambda e Athena.",
+   "url": "https://gruposysmap.gupy.io/jobs/12770496?jobBoardSource=gupy_public_page"},
+  {"id": "J04", "company": "Itaú", "role": "Engenharia de Analytics SR", "family": "Analytics Engineer", "published": null, "location": null,
+   "requirements": "SQL, Python, Power BI/QuickSight, Athena, Glue e S3.",
+   "url": "https://carreirasinternasitau.gupy.io/job/eyJqb2JJZCI6MTI4Njk2MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D"},
+  {"id": "J05", "company": "Stefanini", "role": "Engenheiro de Dados Sênior GCP", "family": "Data Engineer", "published": null, "location": null,
+   "requirements": "BigQuery, Cloud Composer/Airflow, Dataflow, Cloud Run, Cloud Functions, Cloud Workflows, Eventarc, Pub/Sub, Python/SQL, Terraform e CI/CD.",
+   "url": "https://stefanini.gupy.io/jobs/12818260"},
+  {"id": "J06", "company": "TTEC Digital", "role": "Senior Data Engineer", "family": "Data Engineer", "published": null, "location": null,
+   "requirements": "BigQuery, GCS, Dataflow, Pub/Sub, Cloud Run, Dataproc.",
+   "url": "https://jobs.lever.co/ttecdigital/d019f79f-3a30-4827-8b5e-9c574e8e26b8"},
+  {"id": "J07", "company": "Egen", "role": "Principal Data Architect Multi-Cloud GCP/Azure", "family": "Data Architect", "published": null, "location": null,
+   "requirements": "BigQuery, GCS, BigLake, Dataplex, Synapse, Microsoft Fabric, ADLS Gen2, Azure Databricks, Composer/ADF/Airflow, Event Hubs/Kafka/PubSub, GKE/AKS.",
+   "url": "https://jobs.lever.co/egen/e588df07-2d96-41ac-889d-412e236fe8ef"},
+  {"id": "J08", "company": "Asaas", "role": "MLOps Engineer Sênior", "family": "MLOps Engineer", "published": null, "location": null,
+   "requirements": "SageMaker, features, modelo e inferência real-time.",
+   "url": "https://asaas.gupy.io/jobs/12737733?jobBoardSource=gupy_public_page"},
+  {"id": "J09", "company": "ATRA", "role": "Engenheiro de IA SR", "family": "AI Engineer", "published": null, "location": null,
+   "requirements": "AWS/Azure/GCP, MLflow/Kubeflow, Databricks/Azure ML/Vertex AI/SageMaker.",
+   "url": "https://www.atra.com.br/carreiras/engenheiroa-de-ia-sr"},
+  {"id": "J10", "company": "Coupa", "role": "AI Engineer", "family": "AI Engineer", "published": null, "location": null,
+   "requirements": "Vertex AI, BigQuery, Cloud Functions, Cloud Run, Pub/Sub, Vertex AI Pipelines.",
+   "url": "https://jobs.lever.co/coupa/7d447365-bf22-40e5-9fbd-df6abd9718be"}
+ ]
+}

@@ -1,0 +1,3778 @@
+{
+ "schema_version": 1,
+ "sample": {
+  "collected_on": "2026-11-23",
+  "source": {
+   "file": "MASTER_CLOUD_360_ADENDO_VAGAS_FLOCI_FIRST_2026-11-23.txt",
+   "section": "2. Pesquisa de vagas: evidência auditável e interpretação",
+   "sha256": "a7c66e0eb14b2a92518baf29ecdf4572c87c012c8eae33a0af6d64fe33581472"
+  },
+  "method": "Seleção manual de anúncios públicos acessíveis em 23/11/2026, feita no adendo do projeto. Os requisitos abaixo são o texto do adendo, sem edição. A demanda por capacidade é a contagem de anúncios cujo texto casa com algum termo do dicionário cloud360/labs/market/terms.json; cada anúncio conta no máximo uma vez por capacidade.",
+  "sample_size": 10,
+  "deduplication": "Um anúncio por empresa e cargo; nenhum par empresa e cargo se repete.",
+  "limitations": [
+   "Seleção, não censo: a amostra não estima frequência nacional nem internacional.",
+   "Dez anúncios de sete famílias de cargo; a matriz lista as famílias do plano que a amostra não cobre.",
+   "A localização vem da URL quando ela a traz. Só a vaga da Bunge traz data de publicação no adendo; as outras ficam sem data.",
+   "O texto é o resumo de requisitos do adendo, não o anúncio integral; termos ausentes do resumo não contam como demanda.",
+   "Os anúncios podem ter sido retirados depois da coleta; as URLs não foram revisitadas nesta etapa.",
+   "O casamento por termos não separa requisito obrigatório de desejável."
+  ]
+ },
+ "postings": [
+  {
+   "id": "J01",
+   "company": "Bunge",
+   "role": "DevOps Engineer",
+   "family": "DevOps Engineer",
+   "published": "2026-11-12",
+   "location": "São Paulo",
+   "requirements": "AWS, Azure, GCP, Docker, Kubernetes, Terraform, CloudFormation, pipelines, Ansible, Datadog, segurança e serverless.",
+   "url": "https://jobs.bunge.com/job/Sao-Paulo-DevOps-Engineer-SP-05423-010/1447719433/www.bunge.com.br"
+  },
+  {
+   "id": "J02",
+   "company": "Accenture",
+   "role": "DevOps/Cloud Platform Engineer Pleno",
+   "family": "Platform Engineer",
+   "published": null,
+   "location": "Brasília",
+   "requirements": "AWS/Azure/GCP, Docker, Kubernetes/OpenShift, GitHub Actions, ArgoCD, Azure DevOps e Terraform obrigatório.",
+   "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Brasilia-Parque-Cidade-Corporate/DevOps-Engineer---Cloud-Platform-Engineer-Pl_R00341123"
+  },
+  {
+   "id": "J03",
+   "company": "SysMap",
+   "role": "Engenheiro de Dados SR",
+   "family": "Data Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "Amazon S3, AWS Glue, Redshift, Lambda e Athena.",
+   "url": "https://gruposysmap.gupy.io/jobs/12770496?jobBoardSource=gupy_public_page"
+  },
+  {
+   "id": "J04",
+   "company": "Itaú",
+   "role": "Engenharia de Analytics SR",
+   "family": "Analytics Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "SQL, Python, Power BI/QuickSight, Athena, Glue e S3.",
+   "url": "https://carreirasinternasitau.gupy.io/job/eyJqb2JJZCI6MTI4Njk2MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D"
+  },
+  {
+   "id": "J05",
+   "company": "Stefanini",
+   "role": "Engenheiro de Dados Sênior GCP",
+   "family": "Data Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "BigQuery, Cloud Composer/Airflow, Dataflow, Cloud Run, Cloud Functions, Cloud Workflows, Eventarc, Pub/Sub, Python/SQL, Terraform e CI/CD.",
+   "url": "https://stefanini.gupy.io/jobs/12818260"
+  },
+  {
+   "id": "J06",
+   "company": "TTEC Digital",
+   "role": "Senior Data Engineer",
+   "family": "Data Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "BigQuery, GCS, Dataflow, Pub/Sub, Cloud Run, Dataproc.",
+   "url": "https://jobs.lever.co/ttecdigital/d019f79f-3a30-4827-8b5e-9c574e8e26b8"
+  },
+  {
+   "id": "J07",
+   "company": "Egen",
+   "role": "Principal Data Architect Multi-Cloud GCP/Azure",
+   "family": "Data Architect",
+   "published": null,
+   "location": null,
+   "requirements": "BigQuery, GCS, BigLake, Dataplex, Synapse, Microsoft Fabric, ADLS Gen2, Azure Databricks, Composer/ADF/Airflow, Event Hubs/Kafka/PubSub, GKE/AKS.",
+   "url": "https://jobs.lever.co/egen/e588df07-2d96-41ac-889d-412e236fe8ef"
+  },
+  {
+   "id": "J08",
+   "company": "Asaas",
+   "role": "MLOps Engineer Sênior",
+   "family": "MLOps Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "SageMaker, features, modelo e inferência real-time.",
+   "url": "https://asaas.gupy.io/jobs/12737733?jobBoardSource=gupy_public_page"
+  },
+  {
+   "id": "J09",
+   "company": "ATRA",
+   "role": "Engenheiro de IA SR",
+   "family": "AI Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "AWS/Azure/GCP, MLflow/Kubeflow, Databricks/Azure ML/Vertex AI/SageMaker.",
+   "url": "https://www.atra.com.br/carreiras/engenheiroa-de-ia-sr"
+  },
+  {
+   "id": "J10",
+   "company": "Coupa",
+   "role": "AI Engineer",
+   "family": "AI Engineer",
+   "published": null,
+   "location": null,
+   "requirements": "Vertex AI, BigQuery, Cloud Functions, Cloud Run, Pub/Sub, Vertex AI Pipelines.",
+   "url": "https://jobs.lever.co/coupa/7d447365-bf22-40e5-9fbd-df6abd9718be"
+  }
+ ],
+ "families_in_sample": {
+  "AI Engineer": 2,
+  "Analytics Engineer": 1,
+  "Data Architect": 1,
+  "Data Engineer": 3,
+  "DevOps Engineer": 1,
+  "MLOps Engineer": 1,
+  "Platform Engineer": 1
+ },
+ "families_not_in_sample": [
+  "Cloud Engineer",
+  "Cloud Architect",
+  "SRE",
+  "Data Scientist",
+  "Machine Learning Engineer",
+  "LLMOps Engineer",
+  "AIOps Engineer",
+  "Backend Engineer",
+  "Software Engineer",
+  "FinOps Engineer",
+  "Database Reliability Engineer",
+  "Cloud Security Engineer"
+ ],
+ "scoring": {
+  "weights": {
+   "demand": 0.35,
+   "reuse": 0.25,
+   "floci": 0.2,
+   "proof": 0.1,
+   "cost": 0.1
+  },
+  "formula": "soma(peso * fator) / 5 * 100; cada fator de 0 a 5",
+  "factors": {
+   "demand": "5 * anúncios da amostra que casam / maior contagem entre as capacidades",
+   "reuse": "repositórios citados na semente (planejado, não verificado), 2,5 por repositório, até 5",
+   "floci": "5 se a semente declara EXEC ou Docker, 3 se só API, 1 se nada; nas capacidades da plataforma, 5 com prova local",
+   "proof": "5 se um módulo tem prova local indexada e teste",
+   "cost": "5 com prova local ou execução local declarada, 3 com API, 1 se depende de nuvem real"
+  }
+ },
+ "levels": {
+  "D0": "catalogado",
+  "D1": "documentado no upstream (Floci); não testado aqui",
+  "D3": "prova local com dados ou efeito, indexada, com teste"
+ },
+ "summary": {
+  "seed_capabilities": 62,
+  "platform_capabilities": 13,
+  "seed_levels": {
+   "D0": 13,
+   "D1": 25,
+   "D3": 24
+  },
+  "documented_coverage": "49/62",
+  "proven_coverage": "24/62",
+  "with_demand_in_sample": 27,
+  "with_demand_and_proof": 14
+ },
+ "next_up": [
+  {
+   "id": "CLOUD-035",
+   "capability": "Registry CI/CD",
+   "score": 72.5,
+   "demand": 3,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-026",
+   "capability": "Warehouse analítico",
+   "score": 71.7,
+   "demand": 5,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-012",
+   "capability": "Containers e imagens",
+   "score": 66.7,
+   "demand": 2,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-049",
+   "capability": "Streaming analytics",
+   "score": 66.7,
+   "demand": 2,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-021",
+   "capability": "Workflows de orquestração",
+   "score": 60.8,
+   "demand": 1,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-024",
+   "capability": "Data Catalog",
+   "score": 60.5,
+   "demand": 3,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-047",
+   "capability": "Orquestração Airflow",
+   "score": 54.2,
+   "demand": 2,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-050",
+   "capability": "Governança dados",
+   "score": 48.8,
+   "demand": 1,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-032",
+   "capability": "Kubernetes gerenciado",
+   "score": 48.5,
+   "demand": 3,
+   "level": "D0"
+  },
+  {
+   "id": "CLOUD-023",
+   "capability": "Event streaming deliveries",
+   "score": 42.2,
+   "demand": 2,
+   "level": "D1"
+  },
+  {
+   "id": "CLOUD-051",
+   "capability": "Feature Store",
+   "score": 36.8,
+   "demand": 1,
+   "level": "D0"
+  },
+  {
+   "id": "CLOUD-048",
+   "capability": "Spark gerenciado",
+   "score": 36.0,
+   "demand": 3,
+   "level": "D0"
+  }
+ ],
+ "rows": [
+  {
+   "id": "C360-001",
+   "origin": "platform",
+   "domain": "SRE",
+   "capability": "Load testing e capacity planning",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": "k6 1.2, HAProxy 3.0",
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "load_balancer_lab",
+    "loadgen"
+   ],
+   "tests": [
+    "cloud360/tests/test_loadbalancer.py",
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr22"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-002",
+   "origin": "platform",
+   "domain": "AIOps",
+   "capability": "Deteccao de anomalias (AIOps)",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "aiops"
+   ],
+   "tests": [
+    "cloud360/tests/test_aiops.py"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-003",
+   "origin": "platform",
+   "domain": "AIOps",
+   "capability": "Previsao de capacidade e saturacao",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "aiops"
+   ],
+   "tests": [
+    "cloud360/tests/test_aiops.py"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-004",
+   "origin": "platform",
+   "domain": "AIOps",
+   "capability": "Root cause analysis por grafo de dependencias",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "aiops"
+   ],
+   "tests": [
+    "cloud360/tests/test_aiops.py"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-005",
+   "origin": "platform",
+   "domain": "AIOps",
+   "capability": "Self-healing governado (recommend-only, dry-run, aprovado)",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "aiops"
+   ],
+   "tests": [
+    "cloud360/tests/test_aiops.py"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-006",
+   "origin": "platform",
+   "domain": "SRE",
+   "capability": "Chaos engineering controlado",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "chaos_lab",
+    "workload"
+   ],
+   "tests": [
+    "cloud360/tests/test_chaos.py",
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr16",
+    "pr25"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-007",
+   "origin": "platform",
+   "domain": "SRE",
+   "capability": "SLI, SLO, error budget e burn-rate",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [
+     "J01"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Bunge"
+    ],
+    "families": [
+     "DevOps Engineer"
+    ]
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": "Prometheus 2.55, Grafana 11.3",
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "observability_stack",
+    "tracing"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py",
+    "cloud360/tests/test_tracing.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr16"
+   ],
+   "level": "D3",
+   "score": 58.3,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-008",
+   "origin": "platform",
+   "domain": "Plataforma",
+   "capability": "Gerenciamento de armazenamento e dependencias",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "jarvis_workspace",
+    "storage_manager"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py",
+    "tools/tests/test_jarvis_workspace.py"
+   ],
+   "evidence": [
+    "jarvis",
+    "pr15"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-009",
+   "origin": "platform",
+   "domain": "SaaS",
+   "capability": "Multi-tenancy (quotas, isolamento, medicao)",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "multi_tenant_lab",
+    "workload"
+   ],
+   "tests": [
+    "cloud360/tests/test_loadbalancer.py",
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr16",
+    "pr23"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-010",
+   "origin": "platform",
+   "domain": "Plataforma",
+   "capability": "Perfis de laboratorio independentes (Compose)",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [
+     "J01",
+     "J02"
+    ],
+    "count": 2,
+    "sample_size": 10,
+    "companies": [
+     "Accenture",
+     "Bunge"
+    ],
+    "families": [
+     "DevOps Engineer",
+     "Platform Engineer"
+    ]
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "lab_runtime"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "level": "D3",
+   "score": 64.2,
+   "factors": {
+    "demand": 1.67,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-011",
+   "origin": "platform",
+   "domain": "Plataforma",
+   "capability": "Auditoria global de integracao",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "market_matrix",
+    "platform_registry"
+   ],
+   "tests": [
+    "cloud360/tests/test_market_matrix.py",
+    "cloud360/tests/test_platform.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr28"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-012",
+   "origin": "platform",
+   "domain": "Plataforma",
+   "capability": "Prontidao MCP (contratos, permissoes, gates)",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "mcp_readonly"
+   ],
+   "tests": [
+    "cloud360/tests/test_mcp_readonly.py"
+   ],
+   "evidence": [
+    "pr11"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "C360-013",
+   "origin": "platform",
+   "domain": "Plataforma",
+   "capability": "Ingestao permanente de contexto (SHA-256, origem, status)",
+   "tier": null,
+   "providers": null,
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": null,
+   "floci_documented": null,
+   "oss_in_lab": null,
+   "proposed_lab": null,
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "context_ingest"
+   ],
+   "tests": [
+    "tools/tests/test_context_ingest.py"
+   ],
+   "evidence": [
+    "session"
+   ],
+   "level": "D3",
+   "score": 52.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-001",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Object Storage",
+   "tier": "P0",
+   "providers": {
+    "aws": "S3",
+    "azure": "Blob Storage/ADLS Gen2",
+    "gcp": "Cloud Storage (GCS)",
+    "oci": "OCI Object Storage"
+   },
+   "demand": {
+    "postings": [
+     "J03",
+     "J04",
+     "J06",
+     "J07"
+    ],
+    "count": 4,
+    "sample_size": 10,
+    "companies": [
+     "Egen",
+     "Itaú",
+     "SysMap",
+     "TTEC Digital"
+    ],
+    "families": [
+     "Analytics Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "SysMap/Experian/TTEC",
+   "floci_documented": "AWS EXEC/API; AZ EXEC/API; GCP EXEC/API; OCI EXEC/API",
+   "oss_in_lab": "Floci 2.4.0, floci-az 0.17.0, floci-gcp 0.13.0, floci-oci 0.8.0",
+   "proposed_lab": "Subir quatro buckets/containers, upload/download/versionamento, checksum e evento",
+   "planned_repos": [
+    "Argus",
+    "CreditScore"
+   ],
+   "modules": [
+    "provider_storage",
+    "sandbox"
+   ],
+   "tests": [
+    "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_gcp_pubsub.py",
+    "cloud360/tests/test_storage.py"
+   ],
+   "evidence": [
+    "pr02",
+    "pr03",
+    "pr20"
+   ],
+   "level": "D3",
+   "score": 88.3,
+   "factors": {
+    "demand": 3.33,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-002",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "IAM, identidade, roles",
+   "tier": "P0",
+   "providers": {
+    "aws": "IAM/STS",
+    "azure": "Entra ID/Managed Identity/RBAC",
+    "gcp": "IAM/Service Account Credentials",
+    "oci": "OCI IAM/Compartments"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS API; AZ API; GCP API; OCI API",
+   "oss_in_lab": null,
+   "proposed_lab": "Roles distintas por serviço, autenticação e negação explícita; testes negativos",
+   "planned_repos": [
+    "AWS-Project",
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 43.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-003",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Gestão de segredos",
+   "tier": "P0",
+   "providers": {
+    "aws": "Secrets Manager/SSM",
+    "azure": "Key Vault",
+    "gcp": "Secret Manager",
+    "oci": "Vault/Secrets"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "Todos com APIs; versões e criptografia dependem do serviço",
+   "oss_in_lab": null,
+   "proposed_lab": "Secret rotation + testes evitando vazamento em logs",
+   "planned_repos": [
+    "AWS-Project",
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 43.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-004",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Criptografia e chaves",
+   "tier": "P0",
+   "providers": {
+    "aws": "KMS",
+    "azure": "Key Vault Keys",
+    "gcp": "Cloud KMS",
+    "oci": "OCI Vault KMS"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS EXEC/API; AZ EXEC/API; GCP API; OCI EXEC/API",
+   "oss_in_lab": null,
+   "proposed_lab": "Gerar chave, cifrar/decifrar, políticas e rotação",
+   "planned_repos": [
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-005",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Redes e isolamento",
+   "tier": "P0",
+   "providers": {
+    "aws": "VPC/subnets/SG",
+    "azure": "VNet/subnets/NSG",
+    "gcp": "VPC/firewall rules",
+    "oci": "VCN/subnets/security lists"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "Principalmente API; Docker sem equivalência total de rede",
+   "oss_in_lab": null,
+   "proposed_lab": "Topologia, subnet e security policy + visualização",
+   "planned_repos": [
+    "AWS-Project",
+    "Enterprise-Automation"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 55.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-006",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Infraestrutura como código",
+   "tier": "P0",
+   "providers": {
+    "aws": "Terraform AWS Provider",
+    "azure": "azurerm provider",
+    "gcp": "google provider",
+    "oci": "oci provider"
+   },
+   "demand": {
+    "postings": [
+     "J01",
+     "J02",
+     "J05"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "Accenture",
+     "Bunge",
+     "Stefanini"
+    ],
+    "families": [
+     "Data Engineer",
+     "DevOps Engineer",
+     "Platform Engineer"
+    ]
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS/AZ/GCP/OCI control plane; compatibilidade variável",
+   "oss_in_lab": null,
+   "proposed_lab": "Plan/apply/destroy local de um recurso por provedor",
+   "planned_repos": [
+    "AWS-Project",
+    "Enterprise-Automation"
+   ],
+   "modules": [
+    "iac_postgres"
+   ],
+   "tests": [
+    "cloud360/tests/test_dbre.py"
+   ],
+   "evidence": [
+    "pr17"
+   ],
+   "level": "D3",
+   "score": 66.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-007",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Inventário de recursos",
+   "tier": "P0",
+   "providers": {
+    "aws": "Resource Groups Tagging API/Explorer",
+    "azure": "Azure Resource Graph",
+    "gcp": "Cloud Asset Inventory",
+    "oci": "Search/Compartments"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS tagging/Explorer API; Azure Resource Graph API; GCP Cloud Asset Inventory GAP; OCI parcial",
+   "oss_in_lab": null,
+   "proposed_lab": "Inventário unificado por SDK + normalização",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "catalog",
+    "inventory"
+   ],
+   "tests": [
+    "cloud360/tests/test_catalog_inventory.py"
+   ],
+   "evidence": [
+    "pr04",
+    "pr20"
+   ],
+   "level": "D3",
+   "score": 44.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-008",
+   "origin": "seed",
+   "domain": "Fundação",
+   "capability": "Tags e metadados",
+   "tier": "P0",
+   "providers": {
+    "aws": "Tagging API",
+    "azure": "ARM tags",
+    "gcp": "GCP labels",
+    "oci": "Defined/freeform tags"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS/AZ/GCP/OCI parcial por serviço",
+   "oss_in_lab": null,
+   "proposed_lab": "Policy de tags obrigatórias e relatório",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-009",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "Funções serverless",
+   "tier": "P0",
+   "providers": {
+    "aws": "Lambda",
+    "azure": "Azure Functions",
+    "gcp": "Cloud Functions",
+    "oci": "OCI Functions"
+   },
+   "demand": {
+    "postings": [
+     "J01",
+     "J03",
+     "J05",
+     "J10"
+    ],
+    "count": 4,
+    "sample_size": 10,
+    "companies": [
+     "Bunge",
+     "Coupa",
+     "Stefanini",
+     "SysMap"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Engineer",
+     "DevOps Engineer"
+    ]
+   },
+   "seed_job_evidence": "Bunge/Coupa/Stefanini",
+   "floci_documented": "AWS EXEC Docker; AZ EXEC Docker; GCP API somente; OCI EXEC Fn",
+   "oss_in_lab": null,
+   "proposed_lab": "API de scoring e tarefas HTTP idênticas no contrato com adaptador por nuvem",
+   "planned_repos": [
+    "CreditScore",
+    "RiskCredit"
+   ],
+   "modules": [
+    "serverless_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_serverless.py"
+   ],
+   "evidence": [
+    "pr19"
+   ],
+   "level": "D3",
+   "score": 88.3,
+   "factors": {
+    "demand": 3.33,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-010",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "Container serverless",
+   "tier": "P0",
+   "providers": {
+    "aws": "ECS/Fargate",
+    "azure": "Azure Container Apps",
+    "gcp": "Cloud Run",
+    "oci": "OCI Functions (não equivalente completo)"
+   },
+   "demand": {
+    "postings": [
+     "J05",
+     "J06",
+     "J10"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "Coupa",
+     "Stefanini",
+     "TTEC Digital"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini/Bunge",
+   "floci_documented": "AWS ECS EXEC Docker; AZ Container Apps EXEC Docker; GCP Cloud Run EXEC Docker; OCI Functions EXEC",
+   "oss_in_lab": null,
+   "proposed_lab": "Empacotar a mesma FastAPI; deploy local; smoke e rollback",
+   "planned_repos": [
+    "Argus",
+    "OmniMind",
+    "RetentIQ"
+   ],
+   "modules": [
+    "serverless_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_serverless.py"
+   ],
+   "evidence": [
+    "pr19"
+   ],
+   "level": "D3",
+   "score": 82.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-011",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "API gateway",
+   "tier": "P0",
+   "providers": {
+    "aws": "API Gateway HTTP/REST",
+    "azure": "API Management",
+    "gcp": "API Gateway",
+    "oci": "API Gateway OCI"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Coupa",
+   "floci_documented": "AWS API + integração Lambda; AZ APIM gateway subset; GCP GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Auth, rotas, rate limits, tracing; gateway local fallback",
+   "planned_repos": [
+    "CreditScore",
+    "QualityFabric-QA"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 43.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-012",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "Containers e imagens",
+   "tier": "P0",
+   "providers": {
+    "aws": "ECR/ECS",
+    "azure": "ACR/Container Apps",
+    "gcp": "Artifact Registry/Cloud Run",
+    "oci": "OCIR"
+   },
+   "demand": {
+    "postings": [
+     "J01",
+     "J02"
+    ],
+    "count": 2,
+    "sample_size": 10,
+    "companies": [
+     "Accenture",
+     "Bunge"
+    ],
+    "families": [
+     "DevOps Engineer",
+     "Platform Engineer"
+    ]
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS ECR Docker; AZ ACR Docker; GCP Artifact Registry GAP; OCI OCIR Docker",
+   "oss_in_lab": null,
+   "proposed_lab": "Push/pull versão assinada e deploy por digest",
+   "planned_repos": [
+    "AWS-Project",
+    "Enterprise"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 66.7,
+   "factors": {
+    "demand": 1.67,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-013",
+   "origin": "seed",
+   "domain": "Integração",
+   "capability": "Filas e DLQ",
+   "tier": "P0",
+   "providers": {
+    "aws": "SQS",
+    "azure": "Service Bus",
+    "gcp": "Pub/Sub",
+    "oci": "OCI Queue"
+   },
+   "demand": {
+    "postings": [
+     "J05",
+     "J06",
+     "J07",
+     "J10"
+    ],
+    "count": 4,
+    "sample_size": 10,
+    "companies": [
+     "Coupa",
+     "Egen",
+     "Stefanini",
+     "TTEC Digital"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini/TTEC",
+   "floci_documented": "Todos têm data plane documentado (sem mesma semântica)",
+   "oss_in_lab": "floci-oci 0.8.0 (OCI Queue com DLQ)",
+   "proposed_lab": "Publicar/processar/retry/DLQ em três provedores",
+   "planned_repos": [
+    "Argus",
+    "RetentIQ"
+   ],
+   "modules": [
+    "provider_queue_oci",
+    "sandbox"
+   ],
+   "tests": [
+    "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_gcp_pubsub.py",
+    "cloud360/tests/test_oci_queue.py",
+    "cloud360/tests/test_storage.py"
+   ],
+   "evidence": [
+    "pr02",
+    "pr03",
+    "pr20"
+   ],
+   "level": "D3",
+   "score": 72.3,
+   "factors": {
+    "demand": 3.33,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-014",
+   "origin": "seed",
+   "domain": "Integração",
+   "capability": "Eventos pub/sub",
+   "tier": "P0",
+   "providers": {
+    "aws": "SNS/EventBridge",
+    "azure": "Event Grid",
+    "gcp": "Pub/Sub/Eventarc",
+    "oci": "Notifications/Events"
+   },
+   "demand": {
+    "postings": [
+     "J05",
+     "J06",
+     "J07",
+     "J10"
+    ],
+    "count": 4,
+    "sample_size": 10,
+    "companies": [
+     "Coupa",
+     "Egen",
+     "Stefanini",
+     "TTEC Digital"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini/TTEC",
+   "floci_documented": "AWS EXEC/API; AZ Event Grid API entregas HTTP; GCP Eventarc API delivery; OCI Events API",
+   "oss_in_lab": "floci-gcp 0.13.0 (Pub/Sub)",
+   "proposed_lab": "Evento customer_activity.v1 → transformação e downstream",
+   "planned_repos": [
+    "Argus",
+    "RetentIQ"
+   ],
+   "modules": [
+    "customer_activity",
+    "provider_pubsub",
+    "sandbox"
+   ],
+   "tests": [
+    "cloud360/tests/test_activity_gold.py",
+    "cloud360/tests/test_activity_medallion.py",
+    "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_customer_activity.py",
+    "cloud360/tests/test_gcp_pubsub.py",
+    "cloud360/tests/test_storage.py"
+   ],
+   "evidence": [
+    "pr02",
+    "pr03",
+    "pr06",
+    "pr07",
+    "pr08",
+    "pr16",
+    "pr20"
+   ],
+   "level": "D3",
+   "score": 88.3,
+   "factors": {
+    "demand": 3.33,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-015",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Banco relacional Postgres",
+   "tier": "P0",
+   "providers": {
+    "aws": "RDS PostgreSQL",
+    "azure": "Azure Database for PostgreSQL Flexible",
+    "gcp": "Cloud SQL PostgreSQL",
+    "oci": "OCI Database with PostgreSQL"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DBRE John Deere / Egen",
+   "floci_documented": "Todos EXEC PostgreSQL Docker",
+   "oss_in_lab": "PostgreSQL 16, Flyway 10.10",
+   "proposed_lab": "Migrar, seed, EXPLAIN, backup/restore, fail injection",
+   "planned_repos": [
+    "Argus",
+    "Enterprise"
+   ],
+   "modules": [
+    "iac_postgres",
+    "postgres_dbre"
+   ],
+   "tests": [
+    "cloud360/tests/test_dbre.py"
+   ],
+   "evidence": [
+    "pr14",
+    "pr17"
+   ],
+   "level": "D3",
+   "score": 65.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-016",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "NoSQL documental",
+   "tier": "P0",
+   "providers": {
+    "aws": "DynamoDB",
+    "azure": "Cosmos DB NoSQL",
+    "gcp": "Firestore",
+    "oci": "OCI NoSQL Database (GAP)"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "MLOps/DatEng",
+   "floci_documented": "AWS API engine; AZ EXEC embutido; GCP EXEC/API; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Armazenar eventos/inferências com contratos e queries",
+   "planned_repos": [
+    "CreditScore",
+    "RetentIQ"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 55.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-017",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "SQL analytics serverless",
+   "tier": "P0",
+   "providers": {
+    "aws": "Athena",
+    "azure": "Synapse serverless/Fabric SQL (GAP)",
+    "gcp": "BigQuery",
+    "oci": "OCI Autonomous Data Warehouse (GAP)"
+   },
+   "demand": {
+    "postings": [
+     "J03",
+     "J04",
+     "J05",
+     "J06",
+     "J07",
+     "J10"
+    ],
+    "count": 6,
+    "sample_size": 10,
+    "companies": [
+     "Coupa",
+     "Egen",
+     "Itaú",
+     "Stefanini",
+     "SysMap",
+     "TTEC Digital"
+    ],
+    "families": [
+     "AI Engineer",
+     "Analytics Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "SysMap/Stefanini/Experian",
+   "floci_documented": "AWS Athena EXEC via DuckDB; AZ GAP; GCP BigQuery EXEC via DuckDB; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Mesmo dataset Parquet, 15 queries de referência, benchmark e limites",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [
+    "incremental_sql"
+   ],
+   "tests": [
+    "cloud360/tests/test_incremental_sql.py"
+   ],
+   "evidence": [
+    "pr13"
+   ],
+   "level": "D3",
+   "score": 87.5,
+   "factors": {
+    "demand": 5.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-018",
+   "origin": "seed",
+   "domain": "Operação",
+   "capability": "Logs e métricas",
+   "tier": "P0",
+   "providers": {
+    "aws": "CloudWatch Logs/Metrics",
+    "azure": "Azure Monitor/Log Analytics",
+    "gcp": "Cloud Logging/Monitoring",
+    "oci": "OCI Logging/Monitoring"
+   },
+   "demand": {
+    "postings": [
+     "J01"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Bunge"
+    ],
+    "families": [
+     "DevOps Engineer"
+    ]
+   },
+   "seed_job_evidence": "Bunge",
+   "floci_documented": "API nos quatro; GCP/AZ consultas em subconjunto",
+   "oss_in_lab": "Prometheus 2.55, Alertmanager 0.27, Loki 3.2, Promtail 3.2, Grafana 11.3",
+   "proposed_lab": "Trace id → logs por workload → alerta; OTel",
+   "planned_repos": [
+    "AWS-Project",
+    "ThemisAI"
+   ],
+   "modules": [
+    "observability_stack",
+    "telemetry",
+    "tracing"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py",
+    "cloud360/tests/test_tracing.py",
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr16"
+   ],
+   "level": "D3",
+   "score": 62.8,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-019",
+   "origin": "seed",
+   "domain": "Operação",
+   "capability": "Dashboard web unificado",
+   "tier": "P0",
+   "providers": {
+    "aws": "AWS Console (referência)",
+    "azure": "Azure Portal (referência)",
+    "gcp": "Cloud Console (referência)",
+    "oci": "OCI Console (referência)"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "Floci UI tem quatro provedores; sem inventário projeto/custos combinados",
+   "oss_in_lab": null,
+   "proposed_lab": "Dashboard Master: catálogo, provedores, recursos, projetos, status, API logs",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "catalog",
+    "customer360",
+    "dashboard",
+    "market_matrix"
+   ],
+   "tests": [
+    "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_customer360.py",
+    "cloud360/tests/test_dashboard.py",
+    "cloud360/tests/test_market_matrix.py"
+   ],
+   "evidence": [
+    "pr04",
+    "pr05",
+    "pr08",
+    "pr12",
+    "pr16",
+    "pr28"
+   ],
+   "level": "D3",
+   "score": 36.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-020",
+   "origin": "seed",
+   "domain": "Integração",
+   "capability": "Streams Kafka",
+   "tier": "P1",
+   "providers": {
+    "aws": "MSK/Kinesis",
+    "azure": "Event Hubs Kafka",
+    "gcp": "Managed Kafka/PubSub",
+    "oci": "OCI Streaming"
+   },
+   "demand": {
+    "postings": [
+     "J07"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Egen"
+    ],
+    "families": [
+     "Data Architect"
+    ]
+   },
+   "seed_job_evidence": "Egen/Stefanini",
+   "floci_documented": "AWS MSK Docker Redpanda; AZ EH Kafka opt-in; GCP Managed Kafka parcial; OCI streaming API",
+   "oss_in_lab": "Redpanda 24.2 (API Kafka)",
+   "proposed_lab": "RetentIQ Kafka → consumer lakehouse → DLQ",
+   "planned_repos": [
+    "Argus",
+    "RetentIQ"
+   ],
+   "modules": [
+    "activity_stream"
+   ],
+   "tests": [
+    "cloud360/tests/test_activity_stream.py",
+    "cloud360/tests/test_customer_activity.py"
+   ],
+   "evidence": [
+    "pr18"
+   ],
+   "level": "D3",
+   "score": 70.8,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-021",
+   "origin": "seed",
+   "domain": "Integração",
+   "capability": "Workflows de orquestração",
+   "tier": "P1",
+   "providers": {
+    "aws": "Step Functions",
+    "azure": "Logic Apps/Durable Functions",
+    "gcp": "Cloud Workflows",
+    "oci": "OCI Functions + Scheduler"
+   },
+   "demand": {
+    "postings": [
+     "J05"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Stefanini"
+    ],
+    "families": [
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini",
+   "floci_documented": "AWS Step Functions EXEC interpretador; AZ Logic Apps GAP; GCP Workflows GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Saga checkout→fraude→score→persistência com retries",
+   "planned_repos": [
+    "Argus",
+    "CreditScore"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 60.8,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-022",
+   "origin": "seed",
+   "domain": "Integração",
+   "capability": "Agendadores",
+   "tier": "P1",
+   "providers": {
+    "aws": "EventBridge Scheduler",
+    "azure": "Logic Apps/Functions Timer",
+    "gcp": "Cloud Scheduler",
+    "oci": "OCI Events/Scheduler parcial"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Stefanini",
+   "floci_documented": "AWS Scheduler API; AZ Timer Functions candidate; GCP Scheduler EXEC tick; OCI parcial",
+   "oss_in_lab": null,
+   "proposed_lab": "Jobs agendados de ingestão, relatórios e backups",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-023",
+   "origin": "seed",
+   "domain": "Integração",
+   "capability": "Event streaming deliveries",
+   "tier": "P1",
+   "providers": {
+    "aws": "Kinesis Firehose",
+    "azure": "Event Hubs Capture",
+    "gcp": "Dataflow streaming (GAP)",
+    "oci": "OCI Streaming"
+   },
+   "demand": {
+    "postings": [
+     "J05",
+     "J06"
+    ],
+    "count": 2,
+    "sample_size": 10,
+    "companies": [
+     "Stefanini",
+     "TTEC Digital"
+    ],
+    "families": [
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini/TTEC",
+   "floci_documented": "AWS Firehose API com entrega S3; AZ EH data plane; GCP Dataflow GAP; OCI Streaming API",
+   "oss_in_lab": null,
+   "proposed_lab": "Batch/stream event→objeto bronze com checkpoint",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.2,
+   "factors": {
+    "demand": 1.67,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-024",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Data Catalog",
+   "tier": "P1",
+   "providers": {
+    "aws": "Glue Data Catalog/Lake Formation",
+    "azure": "Purview (GAP)",
+    "gcp": "Dataplex (GAP)",
+    "oci": "OCI Data Catalog (GAP)"
+   },
+   "demand": {
+    "postings": [
+     "J03",
+     "J04",
+     "J07"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "Egen",
+     "Itaú",
+     "SysMap"
+    ],
+    "families": [
+     "Analytics Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "SysMap/Egen",
+   "floci_documented": "AWS Glue Catalog API; governança parcial; outros GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Metadados lineage, classificação PII, esquema dos datasets",
+   "planned_repos": [
+    "Argus",
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 60.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-025",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "ETL/ELT batch",
+   "tier": "P1",
+   "providers": {
+    "aws": "Glue Jobs",
+    "azure": "Azure Data Factory",
+    "gcp": "Dataflow/Dataproc",
+    "oci": "OCI Data Integration"
+   },
+   "demand": {
+    "postings": [
+     "J03",
+     "J04",
+     "J05",
+     "J06",
+     "J07"
+    ],
+    "count": 5,
+    "sample_size": 10,
+    "companies": [
+     "Egen",
+     "Itaú",
+     "Stefanini",
+     "SysMap",
+     "TTEC Digital"
+    ],
+    "families": [
+     "Analytics Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "SysMap/Stefanini/Egen",
+   "floci_documented": "Glue catálogo API, Jobs não atestados; ADF GAP; Dataflow GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Spark/PySpark real Docker+Delta, testes parametrizados",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [
+    "activity_stream",
+    "incremental_sql"
+   ],
+   "tests": [
+    "cloud360/tests/test_activity_stream.py",
+    "cloud360/tests/test_customer_activity.py",
+    "cloud360/tests/test_incremental_sql.py"
+   ],
+   "evidence": [
+    "pr13",
+    "pr18"
+   ],
+   "level": "D3",
+   "score": 73.7,
+   "factors": {
+    "demand": 4.17,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-026",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Warehouse analítico",
+   "tier": "P1",
+   "providers": {
+    "aws": "Redshift/Redshift Serverless",
+    "azure": "Synapse Dedicated/SQL Fabric",
+    "gcp": "BigQuery",
+    "oci": "Autonomous DB/ADW"
+   },
+   "demand": {
+    "postings": [
+     "J03",
+     "J05",
+     "J06",
+     "J07",
+     "J10"
+    ],
+    "count": 5,
+    "sample_size": 10,
+    "companies": [
+     "Coupa",
+     "Egen",
+     "Stefanini",
+     "SysMap",
+     "TTEC Digital"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "SysMap/Egen",
+   "floci_documented": "AWS Redshift API parcial; AZ GAP; GCP BigQuery EXEC DuckDB; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Marts dimensional (OLAP) + métricas parity",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 71.7,
+   "factors": {
+    "demand": 4.17,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-027",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Data Lakehouse",
+   "tier": "P1",
+   "providers": {
+    "aws": "S3 + Delta/Iceberg",
+    "azure": "ADLS + Databricks/Fabric",
+    "gcp": "GCS + BigLake/Iceberg",
+    "oci": "Object Storage + Spark"
+   },
+   "demand": {
+    "postings": [
+     "J07",
+     "J09"
+    ],
+    "count": 2,
+    "sample_size": 10,
+    "companies": [
+     "ATRA",
+     "Egen"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Architect"
+    ]
+   },
+   "seed_job_evidence": "TTEC/Egen",
+   "floci_documented": "Armazenamentos EXEC; Databricks/Fabric/BigLake não emulados plenamente",
+   "oss_in_lab": null,
+   "proposed_lab": "Parquet/Delta+Iceberg Spark local; CDC + lineage + qualidade",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [
+    "activity_stream",
+    "customer360",
+    "customer_activity"
+   ],
+   "tests": [
+    "cloud360/tests/test_activity_gold.py",
+    "cloud360/tests/test_activity_medallion.py",
+    "cloud360/tests/test_activity_stream.py",
+    "cloud360/tests/test_customer360.py",
+    "cloud360/tests/test_customer_activity.py"
+   ],
+   "evidence": [
+    "pr06",
+    "pr07",
+    "pr08",
+    "pr12",
+    "pr16",
+    "pr18"
+   ],
+   "level": "D3",
+   "score": 64.2,
+   "factors": {
+    "demand": 1.67,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-028",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Data Integration e migração",
+   "tier": "P1",
+   "providers": {
+    "aws": "DMS",
+    "azure": "Azure DMS",
+    "gcp": "Datastream",
+    "oci": "OCI GoldenGate"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DBRE/DatEng",
+   "floci_documented": "AWS DMS API candidata/parcial; demais GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "PostgreSQL CDC com Debezium para dados de prova",
+   "planned_repos": [
+    "Argus",
+    "Enterprise"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 43.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-029",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "NoSQL chave-valor",
+   "tier": "P1",
+   "providers": {
+    "aws": "DynamoDB",
+    "azure": "Cosmos DB Table API",
+    "gcp": "Firestore",
+    "oci": "OCI NoSQL GAP"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "MLOps",
+   "floci_documented": "AWS engine/API; AZ table/Cosmos; GCP Firestore; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "CRUD, transactions, auditoria, checksums",
+   "planned_repos": [
+    "CreditScore"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 30.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-030",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Redis cache",
+   "tier": "P1",
+   "providers": {
+    "aws": "ElastiCache",
+    "azure": "Azure Cache for Redis",
+    "gcp": "Memorystore",
+    "oci": "OCI Cache"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevOps",
+   "floci_documented": "AWS Docker Redis/Valkey; AZ Docker Valkey; GCP GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Cache-aside + invalidação + teste de latency",
+   "planned_repos": [
+    "RetentIQ"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-031",
+   "origin": "seed",
+   "domain": "Dados",
+   "capability": "Pesquisa textual e vetorial",
+   "tier": "P1",
+   "providers": {
+    "aws": "OpenSearch/S3 Vectors",
+    "azure": "Azure AI Search",
+    "gcp": "Vertex AI Search",
+    "oci": "OCI Search"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "AI Engineer",
+   "floci_documented": "AWS OpenSearch Docker + S3 Vectors API; AZ AI Search cobertura parcial; GCP GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Indexação RAG/hybrid search vs pgvector",
+   "planned_repos": [
+    "OmniMind"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-032",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "Kubernetes gerenciado",
+   "tier": "P1",
+   "providers": {
+    "aws": "EKS",
+    "azure": "AKS",
+    "gcp": "GKE",
+    "oci": "OKE"
+   },
+   "demand": {
+    "postings": [
+     "J01",
+     "J02",
+     "J07"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "Accenture",
+     "Bunge",
+     "Egen"
+    ],
+    "families": [
+     "Data Architect",
+     "DevOps Engineer",
+     "Platform Engineer"
+    ]
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "Todos mapeados a k3s; AKS pode falhar no Floci UI; GKE/OKE local",
+   "oss_in_lab": null,
+   "proposed_lab": "Deploy mesma app com Helm/GitOps; mapa workloads",
+   "planned_repos": [
+    "AWS-Project",
+    "Enterprise"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 48.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-033",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "VMs compute",
+   "tier": "P1",
+   "providers": {
+    "aws": "EC2",
+    "azure": "Azure VMs",
+    "gcp": "Compute Engine",
+    "oci": "OCI Compute"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevOps",
+   "floci_documented": "AWS Docker; AZ Mock/Docker opcional; GCP Compute API candidata; OCI Compute GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "VM lifecycle por provider e relatório de estados",
+   "planned_repos": [
+    "Enterprise"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-034",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "Load balancers e ingress",
+   "tier": "P1",
+   "providers": {
+    "aws": "ALB/NLB",
+    "azure": "Application Gateway/Front Door",
+    "gcp": "Cloud Load Balancing",
+    "oci": "OCI Load Balancer"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevOps",
+   "floci_documented": "AWS ALB management; AZ networking parcial; GCP networking API candidata; OCI parcial",
+   "oss_in_lab": "HAProxy 3.0",
+   "proposed_lab": "HTTP ingress + roteamento, TLS local com CA confiável",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "load_balancer_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_loadbalancer.py"
+   ],
+   "evidence": [
+    "pr22"
+   ],
+   "level": "D3",
+   "score": 44.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-035",
+   "origin": "seed",
+   "domain": "Compute e Serverless",
+   "capability": "Registry CI/CD",
+   "tier": "P1",
+   "providers": {
+    "aws": "CodeBuild/CodePipeline",
+    "azure": "Azure DevOps Pipelines",
+    "gcp": "Cloud Build",
+    "oci": "OCI DevOps"
+   },
+   "demand": {
+    "postings": [
+     "J01",
+     "J02",
+     "J05"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "Accenture",
+     "Bunge",
+     "Stefanini"
+    ],
+    "families": [
+     "Data Engineer",
+     "DevOps Engineer",
+     "Platform Engineer"
+    ]
+   },
+   "seed_job_evidence": "Bunge/Accenture",
+   "floci_documented": "AWS CodeBuild Docker; AZ DevOps Cloud não emulado; GCP Cloud Build GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "GitHub Actions executa build/test/push contra registry local",
+   "planned_repos": [
+    "AWS-Project",
+    "QualityFabric-QA"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 72.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-036",
+   "origin": "seed",
+   "domain": "Segurança",
+   "capability": "Auditoria",
+   "tier": "P1",
+   "providers": {
+    "aws": "CloudTrail",
+    "azure": "Azure Activity Log",
+    "gcp": "Cloud Audit Logs",
+    "oci": "OCI Audit"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevSecOps",
+   "floci_documented": "AWS CloudTrail API/log files; AZ Activity Log; GCP Cloud Logging pode receber logs; OCI logging",
+   "oss_in_lab": null,
+   "proposed_lab": "Trilha create/update/delete com autor, motivo e diff",
+   "planned_repos": [
+    "AWS-Project",
+    "ThemisAI"
+   ],
+   "modules": [
+    "governance_gate"
+   ],
+   "tests": [
+    "cloud360/tests/test_governance_gate.py"
+   ],
+   "evidence": [
+    "pr10"
+   ],
+   "level": "D3",
+   "score": 57.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-037",
+   "origin": "seed",
+   "domain": "Segurança",
+   "capability": "Policies compliance",
+   "tier": "P1",
+   "providers": {
+    "aws": "AWS Config/WAF/Inspector",
+    "azure": "Azure Policy/Defender",
+    "gcp": "Organization Policy/SCC",
+    "oci": "OCI Cloud Guard"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevSecOps",
+   "floci_documented": "AWS Config/WAF API; AZ Policy aplicação deny/audit; GCP Policy parcial; OCI governance",
+   "oss_in_lab": null,
+   "proposed_lab": "Drift de tags/publicidade, deny e relatório compliance",
+   "planned_repos": [
+    "ThemisAI"
+   ],
+   "modules": [
+    "governance_gate"
+   ],
+   "tests": [
+    "cloud360/tests/test_governance_gate.py"
+   ],
+   "evidence": [
+    "pr10"
+   ],
+   "level": "D3",
+   "score": 44.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-038",
+   "origin": "seed",
+   "domain": "Operação",
+   "capability": "OpenTelemetry tracing",
+   "tier": "P1",
+   "providers": {
+    "aws": "X-Ray",
+    "azure": "Application Insights",
+    "gcp": "Cloud Trace",
+    "oci": "OCI APM"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Bunge",
+   "floci_documented": "AWS X-Ray API parcial; demais GAP ou logs",
+   "oss_in_lab": "Jaeger 1.62 (OpenTelemetry)",
+   "proposed_lab": "Jaeger/Tempo local + OpenTelemetry Collector",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "observability_stack"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py"
+   ],
+   "evidence": [
+    "pr15",
+    "pr16"
+   ],
+   "level": "D3",
+   "score": 44.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-039",
+   "origin": "seed",
+   "domain": "Operação",
+   "capability": "FinOps custos",
+   "tier": "P1",
+   "providers": {
+    "aws": "Cost Explorer/Budgets",
+    "azure": "Azure Cost Management",
+    "gcp": "Cloud Billing",
+    "oci": "OCI Cost Analysis"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevOps",
+   "floci_documented": "AWS API estimada; GCP Billing project metadata; AZ/OCI parcial",
+   "oss_in_lab": null,
+   "proposed_lab": "Ratecard manual, custo local 0, quota, previsão e consumo real separado",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [
+    "finops_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_finops.py"
+   ],
+   "evidence": [
+    "pr26"
+   ],
+   "level": "D3",
+   "score": 44.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-040",
+   "origin": "seed",
+   "domain": "Operação",
+   "capability": "Policy as code",
+   "tier": "P1",
+   "providers": {
+    "aws": "IAM Policies/Config",
+    "azure": "Azure Policy",
+    "gcp": "OPA/Rego/GCP IAM",
+    "oci": "OCI Governance Rules"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevSecOps",
+   "floci_documented": "Floci service policy varia; OPA local disponível",
+   "oss_in_lab": null,
+   "proposed_lab": "OPA/Rego e checks com políticas + aprovador humano",
+   "planned_repos": [
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-041",
+   "origin": "seed",
+   "domain": "Operação",
+   "capability": "GitOps multi-cluster",
+   "tier": "P1",
+   "providers": {
+    "aws": "ArgoCD Flux",
+    "azure": "Flux GitOps",
+    "gcp": "ArgoCD",
+    "oci": "ArgoCD"
+   },
+   "demand": {
+    "postings": [
+     "J02"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Accenture"
+    ],
+    "families": [
+     "Platform Engineer"
+    ]
+   },
+   "seed_job_evidence": "Accenture/Bunge",
+   "floci_documented": "Open-source sobre K8s real do emulador",
+   "oss_in_lab": null,
+   "proposed_lab": "Overlay cloud, ApplicationSet, promoção Git SHA, rollback",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 24.3,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-042",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "MLOps experiment registry",
+   "tier": "P1",
+   "providers": {
+    "aws": "SageMaker Model Registry",
+    "azure": "Azure ML",
+    "gcp": "Vertex AI",
+    "oci": "OCI Data Science"
+   },
+   "demand": {
+    "postings": [
+     "J08",
+     "J09",
+     "J10"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "ATRA",
+     "Asaas",
+     "Coupa"
+    ],
+    "families": [
+     "AI Engineer",
+     "MLOps Engineer"
+    ]
+   },
+   "seed_job_evidence": "Asaas/Afya",
+   "floci_documented": "AWS SageMaker API parcial; AZ/GCP/OCI GAP para registries",
+   "oss_in_lab": null,
+   "proposed_lab": "MLflow local, model_manifest, lineage, canary e drift",
+   "planned_repos": [
+    "Argus",
+    "RiskCredit"
+   ],
+   "modules": [
+    "mlops_registry",
+    "model_manifest"
+   ],
+   "tests": [
+    "cloud360/tests/test_mlops.py",
+    "cloud360/tests/test_model_manifest.py"
+   ],
+   "evidence": [
+    "pr09",
+    "pr21"
+   ],
+   "level": "D3",
+   "score": 74.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-043",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "Serviço de inferência",
+   "tier": "P1",
+   "providers": {
+    "aws": "Lambda/SageMaker Endpoint",
+    "azure": "Azure ML online endpoint",
+    "gcp": "Vertex AI Endpoint",
+    "oci": "OCI Model Deployment"
+   },
+   "demand": {
+    "postings": [
+     "J08",
+     "J09",
+     "J10"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "ATRA",
+     "Asaas",
+     "Coupa"
+    ],
+    "families": [
+     "AI Engineer",
+     "MLOps Engineer"
+    ]
+   },
+   "seed_job_evidence": "Asaas",
+   "floci_documented": "AWS Lambda EXEC; SageMaker API/control parcial; AZ/GCP/OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Serving FastAPI em serverless equivalente Cloud Run/Container Apps",
+   "planned_repos": [
+    "CreditScore",
+    "RiskCredit"
+   ],
+   "modules": [
+    "mlops_registry",
+    "model_manifest",
+    "workload"
+   ],
+   "tests": [
+    "cloud360/tests/test_mlops.py",
+    "cloud360/tests/test_model_manifest.py",
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "evidence": [
+    "pr09",
+    "pr15",
+    "pr16",
+    "pr21"
+   ],
+   "level": "D3",
+   "score": 82.5,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-044",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "LLM e agentes",
+   "tier": "P1",
+   "providers": {
+    "aws": "Bedrock",
+    "azure": "Azure AI Foundry/Azure OpenAI",
+    "gcp": "Vertex AI Gemini",
+    "oci": "OCI Generative AI"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Coupa/ATRA",
+   "floci_documented": "AWS Bedrock Runtime stub; demais GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Ollama local / LLM mock determinístico + RAG + policy gates",
+   "planned_repos": [
+    "OmniMind",
+    "ThemisAI"
+   ],
+   "modules": [
+    "governed_rag"
+   ],
+   "tests": [
+    "cloud360/tests/test_rag.py"
+   ],
+   "evidence": [
+    "pr24"
+   ],
+   "level": "D3",
+   "score": 49.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-045",
+   "origin": "seed",
+   "domain": "BI",
+   "capability": "Dashboard executivo real",
+   "tier": "P1",
+   "providers": {
+    "aws": "QuickSight",
+    "azure": "Power BI/Fabric",
+    "gcp": "Looker/Looker Studio",
+    "oci": "Oracle Analytics"
+   },
+   "demand": {
+    "postings": [
+     "J04"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Itaú"
+    ],
+    "families": [
+     "Analytics Engineer"
+    ]
+   },
+   "seed_job_evidence": "Itaú/TTEC",
+   "floci_documented": "QuickSight metadata only; os outros dashboards não são emulados plenamente",
+   "oss_in_lab": "Grafana 11.3 sobre PostgreSQL 16",
+   "proposed_lab": "Superset/Metabase/Grafana local com PostgreSQL/Parquet",
+   "planned_repos": [
+    "AWS-Project",
+    "Argus"
+   ],
+   "modules": [
+    "bi_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_bi.py"
+   ],
+   "evidence": [
+    "pr27"
+   ],
+   "level": "D3",
+   "score": 54.8,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-046",
+   "origin": "seed",
+   "domain": "BI",
+   "capability": "Embedded analytics",
+   "tier": "P1",
+   "providers": {
+    "aws": "QuickSight embedding",
+    "azure": "Power BI Embedded",
+    "gcp": "Looker Embed",
+    "oci": "OCI Analytics"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Itaú",
+   "floci_documented": "AWS metadata embed page limitada; demais GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Embed do dashboard OSS sob RBAC, URLs e auditoria",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-047",
+   "origin": "seed",
+   "domain": "DataOps avançado",
+   "capability": "Orquestração Airflow",
+   "tier": "P2",
+   "providers": {
+    "aws": "MWAA",
+    "azure": "Azure Data Factory",
+    "gcp": "Cloud Composer",
+    "oci": "OCI Data Integration"
+   },
+   "demand": {
+    "postings": [
+     "J05",
+     "J07"
+    ],
+    "count": 2,
+    "sample_size": 10,
+    "companies": [
+     "Egen",
+     "Stefanini"
+    ],
+    "families": [
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini/Egen",
+   "floci_documented": "AWS MWAA Docker Airflow; ADF GAP; GCP Composer GAP; OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Airflow OSS local com DAG Spark+Kafka+DQ",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 54.2,
+   "factors": {
+    "demand": 1.67,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-048",
+   "origin": "seed",
+   "domain": "DataOps avançado",
+   "capability": "Spark gerenciado",
+   "tier": "P2",
+   "providers": {
+    "aws": "EMR / EMR Serverless",
+    "azure": "Azure Databricks",
+    "gcp": "Dataproc",
+    "oci": "OCI Data Flow"
+   },
+   "demand": {
+    "postings": [
+     "J06",
+     "J07",
+     "J09"
+    ],
+    "count": 3,
+    "sample_size": 10,
+    "companies": [
+     "ATRA",
+     "Egen",
+     "TTEC Digital"
+    ],
+    "families": [
+     "AI Engineer",
+     "Data Architect",
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini/TTEC",
+   "floci_documented": "AWS EMR control-plane (não Spark on EKS); outros GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "PySpark real em Docker/k3d; datasets sintéticos",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 36.0,
+   "factors": {
+    "demand": 2.5,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-049",
+   "origin": "seed",
+   "domain": "DataOps avançado",
+   "capability": "Streaming analytics",
+   "tier": "P2",
+   "providers": {
+    "aws": "Managed Apache Flink",
+    "azure": "Azure Stream Analytics",
+    "gcp": "Dataflow streaming",
+    "oci": "OCI Stream Analytics"
+   },
+   "demand": {
+    "postings": [
+     "J05",
+     "J06"
+    ],
+    "count": 2,
+    "sample_size": 10,
+    "companies": [
+     "Stefanini",
+     "TTEC Digital"
+    ],
+    "families": [
+     "Data Engineer"
+    ]
+   },
+   "seed_job_evidence": "Stefanini",
+   "floci_documented": "AWS Flink Docker real; Azure/GCP/OCI não atestados",
+   "oss_in_lab": null,
+   "proposed_lab": "Flink local com processamento e checkpoint",
+   "planned_repos": [
+    "Argus",
+    "RetentIQ"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 66.7,
+   "factors": {
+    "demand": 1.67,
+    "reuse": 5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-050",
+   "origin": "seed",
+   "domain": "DataOps avançado",
+   "capability": "Governança dados",
+   "tier": "P2",
+   "providers": {
+    "aws": "Lake Formation",
+    "azure": "Microsoft Purview",
+    "gcp": "Dataplex",
+    "oci": "OCI Data Catalog"
+   },
+   "demand": {
+    "postings": [
+     "J07"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Egen"
+    ],
+    "families": [
+     "Data Architect"
+    ]
+   },
+   "seed_job_evidence": "Egen",
+   "floci_documented": "AWS Lake Formation API; outros GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "OpenMetadata/DataHub + ThemisAI PII",
+   "planned_repos": [
+    "Argus",
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 48.8,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-051",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "Feature Store",
+   "tier": "P2",
+   "providers": {
+    "aws": "SageMaker Feature Store",
+    "azure": "Azure ML Feature Store",
+    "gcp": "Vertex AI Feature Store",
+    "oci": "OCI Feature Store"
+   },
+   "demand": {
+    "postings": [
+     "J08"
+    ],
+    "count": 1,
+    "sample_size": 10,
+    "companies": [
+     "Asaas"
+    ],
+    "families": [
+     "MLOps Engineer"
+    ]
+   },
+   "seed_job_evidence": "Asaas",
+   "floci_documented": "Não confirmado runtime funcional ponta a ponta",
+   "oss_in_lab": null,
+   "proposed_lab": "Feast local + PostgreSQL/Redis; point-in-time joins",
+   "planned_repos": [
+    "Argus",
+    "RiskCredit"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 36.8,
+   "factors": {
+    "demand": 0.83,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-052",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "Document AI / OCR",
+   "tier": "P2",
+   "providers": {
+    "aws": "Textract",
+    "azure": "Azure AI Document Intelligence",
+    "gcp": "Document AI",
+    "oci": "OCI Document Understanding"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "IQVIA/AI",
+   "floci_documented": "AWS Textract stub; outros GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "OCR real com Tesseract/PaddleOCR + payload schema",
+   "planned_repos": [
+    "OCR",
+    "OmniMind"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 31.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-053",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "Visão computacional",
+   "tier": "P2",
+   "providers": {
+    "aws": "Rekognition",
+    "azure": "Azure AI Vision",
+    "gcp": "Vision AI",
+    "oci": "OCI Vision"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "AI",
+   "floci_documented": "AWS reconhecimento stub/parcial; demais GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Pipelines locais OpenCV/YOLO, observabilidade",
+   "planned_repos": [
+    "Computer Vision",
+    "OCR"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 31.0,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-054",
+   "origin": "seed",
+   "domain": "AI/ML",
+   "capability": "Vector search",
+   "tier": "P2",
+   "providers": {
+    "aws": "S3 Vectors/OpenSearch",
+    "azure": "Azure AI Search Vector",
+    "gcp": "Vertex AI Vector Search",
+    "oci": "OCI Vector Search"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Coupa/ATRA",
+   "floci_documented": "AWS S3 Vectors API cosine + OpenSearch Docker; AZ AI Search parcial; GCP GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "RAG com pgvector ou OpenSearch + métricas retrieval",
+   "planned_repos": [
+    "OmniMind"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 42.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 5,
+    "proof": 0,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-055",
+   "origin": "seed",
+   "domain": "DevSecOps",
+   "capability": "Threat detections",
+   "tier": "P2",
+   "providers": {
+    "aws": "GuardDuty/Inspector/Security Hub",
+    "azure": "Defender for Cloud",
+    "gcp": "Security Command Center",
+    "oci": "OCI Cloud Guard"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevSecOps",
+   "floci_documented": "AWS APIs de simulação; AZ/GCP/OCI GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Políticas, alertas, achados falsos/verdadeiros e resposta",
+   "planned_repos": [
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 30.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-056",
+   "origin": "seed",
+   "domain": "DevSecOps",
+   "capability": "Backup e recovery",
+   "tier": "P2",
+   "providers": {
+    "aws": "AWS Backup",
+    "azure": "Azure Backup",
+    "gcp": "Backup and DR",
+    "oci": "OCI Backup"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DBRE",
+   "floci_documented": "AWS Backup job lifecycle simulado; demais GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Restore PostgreSQL independente, checksums e drills RPO/RTO",
+   "planned_repos": [
+    "Enterprise"
+   ],
+   "modules": [
+    "chaos_lab",
+    "postgres_dbre"
+   ],
+   "tests": [
+    "cloud360/tests/test_chaos.py",
+    "cloud360/tests/test_dbre.py"
+   ],
+   "evidence": [
+    "pr14",
+    "pr17",
+    "pr25"
+   ],
+   "level": "D3",
+   "score": 36.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 5,
+    "cost": 5
+   }
+  },
+  {
+   "id": "CLOUD-057",
+   "origin": "seed",
+   "domain": "DevSecOps",
+   "capability": "WAF/CDN",
+   "tier": "P2",
+   "providers": {
+    "aws": "WAFv2/CloudFront",
+    "azure": "Azure WAF/Front Door",
+    "gcp": "Cloud Armor/Cloud CDN",
+    "oci": "OCI WAF"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevSecOps",
+   "floci_documented": "AWS WAF/CloudFront API; demais GAP",
+   "oss_in_lab": null,
+   "proposed_lab": "Envoy/Nginx WAF local + provas de bloqueio",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 30.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  },
+  {
+   "id": "CLOUD-058",
+   "origin": "seed",
+   "domain": "DevSecOps",
+   "capability": "Autoscaling",
+   "tier": "P2",
+   "providers": {
+    "aws": "Karpenter/EKS HPA",
+    "azure": "AKS HPA/KEDA",
+    "gcp": "GKE HPA",
+    "oci": "OKE HPA"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevOps",
+   "floci_documented": "Kubernetes HPA local real parcialmente; autoscaler cloud não",
+   "oss_in_lab": null,
+   "proposed_lab": "Prometheus Adapter/KEDA local; carga, escala, rollback",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-059",
+   "origin": "seed",
+   "domain": "BI",
+   "capability": "Semantic layer e dbt",
+   "tier": "P2",
+   "providers": {
+    "aws": "Athena/QuickSight semantic",
+    "azure": "Fabric semantic model",
+    "gcp": "Looker semantic model",
+    "oci": "OCI Analytics"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Itaú/Egen",
+   "floci_documented": "Provedores BI não emulados integralmente",
+   "oss_in_lab": null,
+   "proposed_lab": "dbt Core + MetricFlow/semantic dict com parity test",
+   "planned_repos": [
+    "Argus"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-060",
+   "origin": "seed",
+   "domain": "BI",
+   "capability": "Cloud BI custo/licença",
+   "tier": "P2",
+   "providers": {
+    "aws": "QuickSight editions",
+    "azure": "Fabric capacity/licensing",
+    "gcp": "Looker licensing",
+    "oci": "Oracle Analytics"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Itaú",
+   "floci_documented": "Não emulado como cobrança real",
+   "oss_in_lab": null,
+   "proposed_lab": "Pagina capacidade por serviço e aviso sem deploy real",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-061",
+   "origin": "seed",
+   "domain": "Infra avançada",
+   "capability": "Serverless observability",
+   "tier": "P2",
+   "providers": {
+    "aws": "CloudWatch/Lambda Powertools",
+    "azure": "App Insights",
+    "gcp": "Cloud Trace",
+    "oci": "OCI APM"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "DevOps",
+   "floci_documented": "Métricas em parte via Floci; tracing OTel separado",
+   "oss_in_lab": null,
+   "proposed_lab": "Correlated traces logs errors 99p, DLQ e retry",
+   "planned_repos": [
+    "AWS-Project"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D0",
+   "score": 18.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 1,
+    "proof": 0,
+    "cost": 1
+   }
+  },
+  {
+   "id": "CLOUD-062",
+   "origin": "seed",
+   "domain": "Infra avançada",
+   "capability": "Policy multi-account",
+   "tier": "P2",
+   "providers": {
+    "aws": "Organizations/Control Tower",
+    "azure": "Management Groups",
+    "gcp": "Resource Manager/Folders",
+    "oci": "OCI Organizations"
+   },
+   "demand": {
+    "postings": [],
+    "count": 0,
+    "sample_size": 10,
+    "companies": [],
+    "families": []
+   },
+   "seed_job_evidence": "Cloud Architect",
+   "floci_documented": "AWS Floci Organizations API; AZ mgmt groups API; GCP project; OCI organizations",
+   "oss_in_lab": null,
+   "proposed_lab": "Sandbox multi-tenant separado SEM executar contas AWS reais",
+   "planned_repos": [
+    "ThemisAI"
+   ],
+   "modules": [],
+   "tests": [],
+   "evidence": [],
+   "level": "D1",
+   "score": 30.5,
+   "factors": {
+    "demand": 0.0,
+    "reuse": 2.5,
+    "floci": 3,
+    "proof": 0,
+    "cost": 3
+   }
+  }
+ ]
+}
