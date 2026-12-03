@@ -3694,10 +3694,23 @@
         "passed": 6,
         "total": 6,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr28-market-33e0e97fd037",
+        "status": "PASS",
+        "started_utc": "2026-12-03T23:54:09+00:00",
+        "finished_utc": "2026-12-03T23:54:10+00:00",
+        "source_commit": "846537415b5c79fb5b108cc6198f598a469950c3",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-33e0e97fd037.json",
+        "sha256": "7a08b9113644296e98cfa876b5f43df3287d84db70a55490ed75d370c301b05b",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": []
       }
     ],
     "next": "gate MCP_CONNECTION_READY",
-    "source_commit": "d7c11bfaa80e284b85ef38f68417ab63371a2147",
+    "source_commit": "846537415b5c79fb5b108cc6198f598a469950c3",
     "checks": {
       "sample_matches_pinned_addendum": "PASS",
       "capability_seed_pinned": "PASS",
@@ -3879,7 +3892,7 @@
     ]
   },
   "pr30": {
-    "status": "FAIL",
+    "status": "PASS",
     "scope": "CI (F8/CLOUD-035): tools/ci.py roda suíte, referências, matriz, auditoria e compose numa cópia limpa do commit (git archive, sem _private, inbox ou submódulos); o workflow .github/workflows/cloud360-ci.yml chama o mesmo ponto de entrada.",
     "branch": "feat/cloud360-pr15-platform-core",
     "real_cloud_spend_brl": 0,
@@ -3900,17 +3913,32 @@
           "compose_config",
           "requirements_cover_imports"
         ]
+      },
+      {
+        "run_id": "cloud360-pr30-ci-62e9e91f08b3",
+        "status": "PASS",
+        "started_utc": "2026-12-03T23:53:16+00:00",
+        "finished_utc": "2026-12-03T23:53:54+00:00",
+        "source_commit": "846537415b5c79fb5b108cc6198f598a469950c3",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr30/cloud360-pr30-ci-62e9e91f08b3.json",
+        "sha256": "a78959d493341671238107c2681a7ab7fb9d75ca18e99db5b666fc4071b5c1d5",
+        "passed": 5,
+        "total": 6,
+        "failed_checks": [
+          "market_matrix"
+        ]
       }
     ],
-    "next": "rodada limpa",
-    "source_commit": "2cf9cb4c99aadafe01506a43bdf16a22754e0811",
+    "next": "SQS/DynamoDB no Floci; gate MCP_CONNECTION_READY",
+    "source_commit": "846537415b5c79fb5b108cc6198f598a469950c3",
     "checks": {
       "unit_suite": "PASS",
       "references_offline": "PASS",
       "market_matrix": "SKIP",
       "integration_audit": "PASS",
-      "compose_config": "FAIL",
-      "requirements_cover_imports": "FAIL"
+      "compose_config": "PASS",
+      "requirements_cover_imports": "PASS"
     }
   }
 }

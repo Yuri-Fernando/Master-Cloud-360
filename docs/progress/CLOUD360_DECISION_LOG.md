@@ -75,3 +75,4 @@
 | 2026-12-03 | Kubernetes local com k3s em contêiner privilegiado, e não kind nem minikube | A imagem já estava no cache, e o k3s sobe em cerca de 20 s. O privilégio fica na VM do Docker Desktop, com portas só em loopback e volume descartável. |
 | 2026-12-03 | Manifesto sem `replicas` quando há HPA | Declarar réplicas faz o apply brigar com o autoscaler e aparecer como drift. Foi a causa da rodada `b5c63c196d32`. |
 | 2026-12-03 | Workload sobe em 0.0.0.0 só com `--bind` explícito | O padrão segue em loopback, e a checagem do Host continua valendo dentro do pod (403 para Host estranho). |
+| 2026-12-03 | CI com um único ponto de entrada (`tools/ci.py`), local numa cópia `git archive` e no runner com `--in-place` | A cópia limpa reproduz o checkout do GitHub sem dados privados. Prova localmente o que o workflow vai rodar, sem depender de push. |

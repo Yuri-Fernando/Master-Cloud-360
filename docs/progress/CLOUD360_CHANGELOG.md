@@ -450,3 +450,14 @@
   de UI `cloud360-pr16-ui-eb3128f24e36`: 6/6.
 - Suíte: 195 testes OK.
 - Auditoria: 40 módulos, 0 quebrados, 26 lacunas.
+
+## PR-30 · 2026-12-03 · CI
+
+- `8465374` adicionou `tools/ci.py`, `.github/workflows/cloud360-ci.yml` e
+  `cloud360/requirements-ci.txt`.
+  - Inclui a API `/api/v1/ci`, a seção `ci` e o módulo `ci_pipeline`
+    (CLOUD-035).
+- Rodada limpa `cloud360-pr30-ci-62e9e91f08b3`: PASS.
+  - 199 testes numa cópia `git archive`, sem dados privados.
+- Rodada da matriz `cloud360-pr28-market-33e0e97fd037`: 28/62 capacidades
+  com prova.

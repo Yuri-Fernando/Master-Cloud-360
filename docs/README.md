@@ -26,6 +26,7 @@
 | Chaos controlado e drill de backup/restore (RPO e RTO) | [Runbook chaos](runbooks/cloud360/CHAOS_RECOVERY.md) |
 | FinOps: consumo medido e custo hipotético por arquitetura, tenant e inferência | [Runbook FinOps](runbooks/cloud360/FINOPS.md) |
 | BI no Grafana sobre o Gold e as provas, leitor somente SELECT | [Runbook BI](runbooks/cloud360/BI.md) |
+| CI do Cloud 360 (cópia limpa do commit e GitHub Actions) | [Runbook](runbooks/cloud360/CI.md) |
 | Lab C em k3s: rollout, rollback, self-healing, drift e HPA | [Runbook](runbooks/cloud360/K8S_LAB.md) |
 | Referências do megaprompt com licença, consumidor e decisão de clone | [Referências](integrations/CLOUD360_REFERENCES.md) |
 | Matriz de mercado e vagas (semente × amostra de 10 vagas × módulos provados) | [Runbook](runbooks/cloud360/MARKET_MATRIX.md) e [matriz](market/CLOUD360_MARKET_MATRIX.md) |
