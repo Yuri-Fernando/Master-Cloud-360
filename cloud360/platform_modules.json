@@ -537,6 +537,7 @@
    "layer": "workload_management",
    "code": [
     "cloud360/loadgen.py",
+    "cloud360/capacity_proof.py",
     "cloud360/labs/loadtest/predict.js"
    ],
    "status": "LOCALLY_TESTED",

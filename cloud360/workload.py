@@ -13,7 +13,7 @@ import math
 from pathlib import Path
 import re
 from threading import BoundedSemaphore, Lock
-from time import monotonic, sleep
+from time import perf_counter, sleep
 from uuid import uuid4
 
 from cloud360.telemetry import Counter, Gauge, Histogram, JsonLog, Registry
@@ -70,7 +70,7 @@ def validate_records(payload):
 class Chaos:
     """Bounded, self-expiring fault injection. Deterministic error spacing for reproducibility."""
 
-    def __init__(self, clock=monotonic):
+    def __init__(self, clock=perf_counter):
         self.clock, self.lock = clock, Lock()
         self.state = None
         self.calls = 0
@@ -148,9 +148,15 @@ class Workload:
         return values == [f"{HOST}:{self.port}"] or (len(values) == 1 and values[0] in self.allowed_hosts)
 
 
+class LabServer(ThreadingHTTPServer):
+    request_queue_size = 128  # listen backlog; the stdlib default of 5 refuses connection bursts
+    daemon_threads = True
+
+
 def handler_for(workload):
     class Handler(BaseHTTPRequestHandler):
         server_version = "cloud360-workload"
+        protocol_version = "HTTP/1.1"  # keep-alive: avoids one TCP connection (and TIME_WAIT) per request
 
         def log_message(self, *args):
             return
@@ -162,9 +168,13 @@ def handler_for(workload):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Correlation-Id", correlation)
+            pending = self.headers.get("Content-Length", "0")
+            if not self.body_read and pending.isdecimal() and int(pending) > 0:
+                self.send_header("Connection", "close")  # unread request body: do not reuse the connection
+                self.close_connection = True
             self.end_headers()
             self.wfile.write(body)
-            elapsed = monotonic() - started
+            elapsed = perf_counter() - started
             code = str(int(status))
             workload.requests.inc(route=route, code=code if code in CODES else "500", tenant=tenant)
             workload.latency.observe(elapsed, route=route)
@@ -173,7 +183,8 @@ def handler_for(workload):
                                    correlation_id=correlation, level="error" if int(status) >= 500 else "info")
 
         def context(self):
-            started = monotonic()
+            self.body_read = False
+            started = perf_counter()
             path = self.path.split("?", 1)[0]
             route = path if path in ROUTES else "other"
             tenant = self.headers.get("X-Tenant-Id", "anonymous")
@@ -186,7 +197,9 @@ def handler_for(workload):
             length = self.headers.get("Content-Length", "")
             if not length.isdecimal() or int(length) > MAX_BODY:
                 raise OverflowError
-            return json.loads(self.rfile.read(int(length)) or b"{}")
+            data = self.rfile.read(int(length))
+            self.body_read = True
+            return json.loads(data or b"{}")
 
         def guard(self, started, route, tenant, correlation):
             if workload.host_ok(self.headers.get_all("Host") or []):
@@ -304,7 +317,7 @@ def handler_for(workload):
 
 def serve(port=8780, allowed_hosts=(), max_inflight=16, log_path=None):
     """Create a loopback server; the caller runs serve_forever()."""
-    server = ThreadingHTTPServer((HOST, port), None)
+    server = LabServer((HOST, port), None)
     workload = Workload(server.server_port, allowed_hosts, max_inflight, log_path)
     server.RequestHandlerClass = handler_for(workload)
     server.daemon_threads = True

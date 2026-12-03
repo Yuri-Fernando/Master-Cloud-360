@@ -1,8 +1,11 @@
 """Closed-model load generator for loopback Cloud 360 workloads, with safety stops.
 
 Virtual users (VUs) loop request -> response -> think time. Results are summarised per
-step (load vs latency/error curves) and checked against Little's Law (L = lambda * W),
-where L is the mean number of in-flight requests measured by the generator.
+step (load vs latency/error curves). Each step is checked with Little's Law in its
+interactive form, N = X * (R + Z): if the effective concurrency X*(R+Z) drifts from the
+configured VUs, the generator itself (not the target) limited the step and that step must
+not be read as server capacity. Python threads share a GIL, so at high VU counts the
+measured R includes client scheduling; use the k6 profile for high-concurrency latency.
 """
 
 import argparse
@@ -11,7 +14,7 @@ import json
 import random
 from statistics import mean
 from threading import Event, Lock, Thread
-from time import monotonic, sleep
+from time import perf_counter, sleep
 
 TARGET_HOSTS = ("127.0.0.1", "localhost")
 TENANT_MIX = (("tenant-small", 0.6), ("tenant-medium", 0.3), ("tenant-large", 0.1))
@@ -62,7 +65,6 @@ class Run:
         self.think_s, self.timeout_s, self.seed = think_s, timeout_s, seed
         self.stop_error_rate, self.stop_p95_s, self.window_s = stop_error_rate, stop_p95_s, window_s
         self.samples, self.lock, self.stop = [], Lock(), Event()
-        self.inflight, self.inflight_area, self.last_change = 0, 0.0, None
         self.started = None
         self.stop_reason = None
 
@@ -79,18 +81,11 @@ class Run:
                 return vus
         return 0
 
-    def track(self, delta):
-        now = monotonic()
-        with self.lock:
-            self.inflight_area += self.inflight * (now - self.last_change)
-            self.inflight += delta
-            self.last_change = now
-
     def user(self, index):
         rng = random.Random(self.seed * 1000 + index)
         connection = None
         while not self.stop.is_set():
-            t = monotonic() - self.started
+            t = perf_counter() - self.started
             if index >= self.target_vus(t):
                 if t >= self.boundaries()[-1][1]:
                     break
@@ -99,8 +94,7 @@ class Run:
             body = json.dumps({"records": [synthetic_record(rng)]})
             headers = {"Content-Type": "application/json", "X-Tenant-Id": pick_tenant(rng),
                        "X-Correlation-Id": f"load-{index:04d}-{rng.getrandbits(32):08x}"}
-            began = monotonic()
-            self.track(+1)
+            began = perf_counter()
             try:
                 if connection is None:
                     connection = HTTPConnection(self.host, self.port, timeout=self.timeout_s)
@@ -113,9 +107,7 @@ class Run:
                 if connection is not None:
                     connection.close()
                 connection = None
-            finally:
-                self.track(-1)
-            ended = monotonic()
+            ended = perf_counter()
             with self.lock:
                 self.samples.append((ended - self.started, ended - began, status))
             if self.think_s:
@@ -127,7 +119,7 @@ class Run:
         """Stop the run when recent windows exceed the local safety limits."""
         total = self.boundaries()[-1][1]
         while not self.stop.wait(1.0):
-            now = monotonic() - self.started
+            now = perf_counter() - self.started
             if now >= total + self.timeout_s:
                 return
             with self.lock:
@@ -144,7 +136,7 @@ class Run:
                 self.stop.set()
 
     def execute(self):
-        self.started = self.last_change = monotonic()
+        self.started = perf_counter()
         threads = [Thread(target=self.user, args=(index,), daemon=True)
                    for index in range(max(vus for vus, _ in self.steps))]
         guard = Thread(target=self.guard, daemon=True)
@@ -155,9 +147,8 @@ class Run:
             thread.join()
         self.stop.set()
         guard.join()
-        duration = monotonic() - self.started
-        self.track(0)
-        return summarise(self.samples, self.boundaries(), duration, self.inflight_area / duration, self.stop_reason)
+        duration = perf_counter() - self.started
+        return summarise(self.samples, self.boundaries(), duration, self.stop_reason, self.think_s)
 
 
 def stats(rows, seconds):
@@ -179,23 +170,26 @@ def _ms(value):
     return None if value is None else round(value * 1000, 2)
 
 
-def summarise(samples, boundaries, duration, mean_inflight, stop_reason):
+def summarise(samples, boundaries, duration, stop_reason, think_s=0.0, tolerance=0.10):
     overall = stats(samples, duration)
     steps = []
     for start, end, vus in boundaries:
         rows = [row for row in samples if start <= row[0] < end]
         if rows:
-            steps.append({"vus": vus, "start_s": start, "end_s": end, **stats(rows, end - start)})
-    throughput = overall["requests"] / duration if duration else 0.0
-    mean_w = overall["mean_ms"] / 1000 if overall["mean_ms"] is not None else 0.0
-    little = throughput * mean_w
+            row = {"vus": vus, "start_s": start, "end_s": end, **stats(rows, end - start)}
+            effective = row["rps"] * (row["mean_ms"] / 1000 + think_s)
+            row["little_n_effective"] = round(effective, 3)
+            row["little_ratio"] = round(effective / vus, 4)
+            row["generator_bound"] = abs(effective / vus - 1) > tolerance
+            steps.append(row)
+    valid = [row for row in steps if not row["generator_bound"]]
     return {"duration_s": round(duration, 2), "overall": overall, "steps": steps,
-            "little_law": {"lambda_rps": round(throughput, 3), "w_mean_s": round(mean_w, 5),
-                           "l_predicted": round(little, 3), "l_measured": round(mean_inflight, 3),
-                           "relative_gap": round(abs(little - mean_inflight) / mean_inflight, 4)
-                           if mean_inflight else None},
+            "little_law": {"form": "N = X * (R + Z)", "tolerance": tolerance, "think_s": think_s,
+                           "steps_consistent": len(valid), "steps_total": len(steps),
+                           "max_relative_gap": round(max((abs(row["little_ratio"] - 1) for row in steps),
+                                                         default=0.0), 4)},
             "stopped_early": stop_reason is not None, "stop_reason": stop_reason,
-            "saturation": saturation_point(steps)}
+            "saturation": saturation_point(valid)}
 
 
 def saturation_point(steps, error_limit=0.01, latency_factor=3.0):

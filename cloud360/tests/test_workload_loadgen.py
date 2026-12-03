@@ -132,7 +132,8 @@ class LoadgenTests(unittest.TestCase):
         self.assertGreater(result["overall"]["requests"], 20)
         self.assertEqual(result["overall"]["error_rate"], 0.0)
         self.assertEqual([step["vus"] for step in result["steps"]], [2, 4])
-        self.assertLess(result["little_law"]["relative_gap"], 0.25)
+        self.assertEqual(result["little_law"]["steps_consistent"], 2)
+        self.assertTrue(all(0.9 <= step["little_ratio"] <= 1.1 for step in result["steps"]))
 
 
 if __name__ == "__main__":
