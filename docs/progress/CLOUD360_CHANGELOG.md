@@ -379,3 +379,21 @@
   - Lambda: US$ 193,21/mês, mais barato só abaixo de 33,6 req/s.
   - Custo cobrado: zero em todas as linhas.
   - Dashboard 6/6 (`cloud360-pr16-ui-7e0f735504c9`). Suíte: 162 testes OK.
+
+## PR-27 · 2026-12-03 · BI sobre o Gold e as provas
+
+- `1d70801` adicionou `cloud360/bi.py`, o datasource `cloud360-bi`, o
+  dashboard Grafana `cloud360-bi` e a prova `bi_proof`.
+  - O datasource se conecta como `bi_reader`, que só tem SELECT.
+  - O dashboard tem 8 painéis SQL.
+  - Inclui a API `/api/v1/bi`, a seção `bi` do `cloud360_platform` e o módulo
+    `bi_lab`.
+- Rodada limpa `cloud360-pr27-bi-eeac98499fa0`: 12/12.
+  - Painéis consultados pela API do Grafana.
+  - Totais reconciliados com o Parquet.
+  - O leitor não consegue escrever.
+  - As recomendações de custo, arquitetura, recuperação e receita são geradas
+    em SQL.
+  - O Gold indexado tem um único grupo.
+  - Suíte: 169 testes OK.
+- Regressão da observabilidade com o datasource novo: `cloud360-pr15-obs-62e974ccecff`, 24/24 em `1d70801`.

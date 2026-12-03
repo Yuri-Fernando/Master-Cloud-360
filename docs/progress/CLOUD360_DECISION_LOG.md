@@ -66,3 +66,5 @@
 | 2026-12-03 | Drill de restore com backup lógico e duas políticas (um backup e a cada 2 s) | Mostra que o RPO depende do intervalo de backup e que o RTO é dominado pela subida e pelo restore; restore point-in-time fica como próximo passo. |
 | 2026-12-03 | Custo comercial só como estimativa hipotética, com ratecard manual de preços públicos de lista e fonte por item | O lab não tem fatura; separar `BilledCost` (sempre 0) de `ListCost` impede que uma estimativa seja lida como gasto. Nenhuma API de preços da AWS é chamada, porque ela exige credenciais. |
 | 2026-12-03 | Right-sizing a 60 % de CPU, memória 1,25 × o pico e mínimo de 2 tarefas | Deixa margem para picos e para a troca de uma tarefa sem queda; o tamanho padrão de comparação (3 × 1 vCPU / 2 GB) fica explícito no runbook. |
+| 2026-12-03 | BI no Grafana já fixado, em vez de Superset ou Metabase | Cobre SQL, painéis e permissões sem baixar imagem nova; a matriz aceita Grafana para CLOUD-045. |
+| 2026-12-03 | BI só com evidência verificada e um papel somente SELECT | O BI não cria fonte de verdade nova: lê o que as provas já verificaram por SHA-256, e o Grafana não consegue alterar os dados. |

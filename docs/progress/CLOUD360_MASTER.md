@@ -44,7 +44,8 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-03 | PR-23 · multi-tenant com quotas por plano no balanceador (`fdcc498`) | [Runbook multi-tenant](../runbooks/cloud360/MULTI_TENANT.md) e [índice](../evidence/cloud360/index.json) chave `pr23` | OmniMind/RAG |
 | 2026-12-03 | PR-24 · RAG governado sem LLM, índice por tenant e ferramentas MCP somente leitura (`1cff6ee`) | [Runbook RAG](../runbooks/cloud360/RAG_GOVERNED.md) e [índice](../evidence/cloud360/index.json) chave `pr24` | F15 Chaos |
 | 2026-12-03 | PR-25 · chaos controlado e drill de backup/restore com RPO e RTO (`2f413d8`) | [Runbook chaos](../runbooks/cloud360/CHAOS_RECOVERY.md) e [índice](../evidence/cloud360/index.json) chave `pr25` | PR-26 FinOps |
-| 2026-12-03 | PR-26 · FinOps com consumo medido e custo hipotético por arquitetura, tenant e inferência (`a921f67`) | [Runbook FinOps](../runbooks/cloud360/FINOPS.md) e [índice](../evidence/cloud360/index.json) chave `pr26` | F9 BI sobre o Gold |
+| 2026-12-03 | PR-26 · FinOps com consumo medido e custo hipotético por arquitetura, tenant e inferência (`a921f67`) | [Runbook FinOps](../runbooks/cloud360/FINOPS.md) e [índice](../evidence/cloud360/index.json) chave `pr26` | F9 BI |
+| 2026-12-03 | PR-27 · BI no Grafana sobre o Gold e as provas, leitor somente SELECT (`1d70801`) | [Runbook BI](../runbooks/cloud360/BI.md) e [índice](../evidence/cloud360/index.json) chave `pr27` | Matriz de mercado e vagas; gate MCP_CONNECTION_READY |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

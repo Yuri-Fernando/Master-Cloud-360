@@ -2192,6 +2192,35 @@
           },
           "p95_s": 0.9328411405295316
         }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-62e974ccecff",
+        "status": "PASS",
+        "mode": "recommend_only",
+        "started_utc": "2026-12-03T22:06:16+00:00",
+        "finished_utc": "2026-12-03T22:11:17+00:00",
+        "source_commit": "1d708012624411780f481abc80b26b431d8647ac",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-62e974ccecff.json",
+        "sha256": "2e92a5e08a06b9b244ad35085b915f4f796fa300d1750ced769efdd1abd55073",
+        "passed": 24,
+        "total": 24,
+        "note": "regressão após o datasource de BI (PR-27)",
+        "failed_checks": [],
+        "timing": {
+          "injected_epoch": 1796335661.7,
+          "mttd_s": 28.7,
+          "mttr_s": 66.3
+        },
+        "latency_saturation": {
+          "burst_requests": 755,
+          "inflight": 15.0,
+          "mttd_s": {
+            "Cloud360LatencyP95High": 40.6,
+            "Cloud360Saturation": 40.6
+          },
+          "p95_s": 0.9369294605809128
+        }
       }
     ],
     "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference. Fifth reference run (20 checks, with traces) on 19a9b5e belongs to PR-16.",
@@ -3567,5 +3596,71 @@
         }
       }
     ]
+  },
+  "pr27": {
+    "status": "PASS",
+    "scope": "BI (F9): schema bi no PostgreSQL descartável carregado só de evidência verificada (Gold Parquet, rodadas, FinOps hipotético, quotas, chaos), dashboard Grafana provisionado com KPIs e recomendações em SQL, consultado pela API do Grafana como leitor somente SELECT; totais reconciliados com o Parquet.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr27-bi-610a43b78da3",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T21:47:49+00:00",
+        "finished_utc": "2026-12-03T21:49:58+00:00",
+        "source_commit": "0240ed323f43de27e5ccd2b44bd191a18ce6ea4c",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr27/cloud360-pr27-bi-610a43b78da3.json",
+        "sha256": "dc7743a70dca69f0ccdf7a1ce71d928a7342525de25f104cc573b3fa622e0a0c",
+        "passed": 6,
+        "total": 8,
+        "failed_checks": [
+          "dashboard_provisioned",
+          "unexpected_error"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr27-bi-e932cb36700a",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:53:19+00:00",
+        "finished_utc": "2026-12-03T21:56:07+00:00",
+        "source_commit": "0240ed323f43de27e5ccd2b44bd191a18ce6ea4c",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr27/cloud360-pr27-bi-e932cb36700a.json",
+        "sha256": "cc318cb774638c062fbb453998bffe7e7c3ab35f37ccb6d90109af9c6f70145f",
+        "passed": 12,
+        "total": 12,
+        "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr27-bi-eeac98499fa0",
+        "status": "PASS",
+        "started_utc": "2026-12-03T22:00:44+00:00",
+        "finished_utc": "2026-12-03T22:05:23+00:00",
+        "source_commit": "1d708012624411780f481abc80b26b431d8647ac",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr27/cloud360-pr27-bi-eeac98499fa0.json",
+        "sha256": "4adc156e92fcd5629aa111a319952476d6de42b3b8f9fff7bc2e1adfa27c3044",
+        "passed": 12,
+        "total": 12,
+        "failed_checks": []
+      }
+    ],
+    "next": "matriz de mercado e vagas; gate MCP_CONNECTION_READY",
+    "source_commit": "1d708012624411780f481abc80b26b431d8647ac",
+    "checks": {
+      "preflight_ports_free": "PASS",
+      "evidence_sources_verified": "PASS",
+      "bi_schema_loaded": "PASS",
+      "reader_reads_bi": "PASS",
+      "reader_cannot_write_or_read_outside_bi": "PASS",
+      "dashboard_provisioned": "PASS",
+      "datasource_uses_read_only_reader_and_hides_secret": "PASS",
+      "every_panel_returns_rows_through_grafana": "PASS",
+      "gold_totals_reconcile_with_parquet": "PASS",
+      "recommendations_cover_cost_architecture_recovery_revenue": "PASS",
+      "cost_panel_shows_billed_zero": "PASS",
+      "teardown_verified": "PASS"
+    }
   }
 }
