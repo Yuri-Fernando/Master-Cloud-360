@@ -2902,10 +2902,23 @@
         "passed": 15,
         "total": 15,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr22-lb-bdc92bdcd949",
+        "status": "PASS",
+        "started_utc": "2026-12-03T19:24:10+00:00",
+        "finished_utc": "2026-12-03T19:26:38+00:00",
+        "source_commit": "fdcc4983f437b51f72c6cf5f578bdca07d0fb31e",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-bdc92bdcd949.json",
+        "sha256": "14e04d702d9ee01c9ffe1ae4345ad30d0701700bc19f28369ab2eb82833a0fbd",
+        "passed": 15,
+        "total": 15,
+        "failed_checks": []
       }
     ],
-    "next": "multi-tenant F11, OmniMind/RAG",
-    "source_commit": "06926442d16e51250a4175b7ff3ee53170aa3ff2",
+    "next": "multi-tenant feito no PR-23",
+    "source_commit": "fdcc4983f437b51f72c6cf5f578bdca07d0fb31e",
     "checks": {
       "preflight_ports_free": "PASS",
       "replicas_healthy": "PASS",
@@ -3024,10 +3037,23 @@
         "passed": 13,
         "total": 13,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr23-tenants-4c0eba19c309",
+        "status": "PASS",
+        "started_utc": "2026-12-03T19:21:16+00:00",
+        "finished_utc": "2026-12-03T19:24:08+00:00",
+        "source_commit": "fdcc4983f437b51f72c6cf5f578bdca07d0fb31e",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr23/cloud360-pr23-tenants-4c0eba19c309.json",
+        "sha256": "7cbda1e35624922d84922505fbc0993c414de3a310ac50b9699b53baa1c3e1e0",
+        "passed": 13,
+        "total": 13,
+        "failed_checks": []
       }
     ],
-    "next": "rodada em árvore limpa",
-    "source_commit": "20e713a853d6822cd15f8be85720fd61fc9124ab",
+    "next": "OmniMind/RAG, Chaos/FinOps",
+    "source_commit": "fdcc4983f437b51f72c6cf5f578bdca07d0fb31e",
     "checks": {
       "preflight_ports_free": "PASS",
       "replicas_healthy": "PASS",
@@ -3042,6 +3068,34 @@
       "balancer_meters_every_tenant_during_quota_phase": "PASS",
       "replicas_meter_admitted_requests_by_tenant": "PASS",
       "teardown_verified": "PASS"
-    }
+    },
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-8ec1a3f4d7ed",
+        "status": "PASS",
+        "source_commit": "fdcc4983f437b51f72c6cf5f578bdca07d0fb31e",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-8ec1a3f4d7ed.json",
+        "sha256": "d9bd6eaaa364ec5d09f82265c5e80146338569fda8170ceb84e01c30375c6c70",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "catalog_rows": 12,
+          "loadbalancer_rows": 2,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 34,
+          "storage_meters": 5,
+          "tenant_rows": 3
+        }
+      }
+    ]
   }
 }

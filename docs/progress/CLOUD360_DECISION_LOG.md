@@ -56,3 +56,4 @@
 | 2026-12-03 | Drift dispara só recomendação; rollback exercitado como drill | Reverter para o modelo anterior não corrige drift de dados, e remediação automática fica restrita a recursos descartáveis. |
 | 2026-12-03 | HAProxy oficial fixado em 3.0.32 para o lab de balanceamento | Balanceador real com health check, runtime API e exportador Prometheus nativos; imagem pública de 56 MB, sem custo. |
 | 2026-12-03 | `maxconn` por réplica igual ao bulkhead e retry só em falha de conexão ou resposta vazia | O excesso espera na fila do balanceador em vez de virar 503, e nenhum POST que chegou à réplica é repetido. |
+| 2026-12-03 | Quotas por tenant no balanceador, contando só requisições admitidas | Contém o vizinho barulhento antes das réplicas e não bloqueia por completo o tenant que excede, ao contrário de um contador sobre todas as requisições. |

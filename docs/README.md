@@ -21,6 +21,7 @@
 | Floci OCI: Object Storage, Queue e inventário | [Runbook OCI](runbooks/cloud360/OCI_FLOCI.md) |
 | Lab E MLOps: registro assinado, gate, rollback e drift | [Runbook Lab E](runbooks/cloud360/MLOPS_LAB_E.md) |
 | Balanceamento com HAProxy, failover e drenagem | [Runbook balanceamento](runbooks/cloud360/LOAD_BALANCER.md) |
+| Multi-tenant: quotas por plano e vizinho barulhento | [Runbook multi-tenant](runbooks/cloud360/MULTI_TENANT.md) |
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md); contratos e checklist da sessão conjunta em [MCP_CONNECTION_CONTRACTS](audit/MCP_CONNECTION_CONTRACTS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |

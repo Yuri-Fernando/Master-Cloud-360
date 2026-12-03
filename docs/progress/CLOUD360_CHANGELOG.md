@@ -313,3 +313,15 @@
   sozinha recusou 30,7 %, e com o balanceador nada foi recusado. A queda foi
   detectada em 1,98 s, sem nenhuma falha. Dashboard 6/6 em desktop e celular
   (`cloud360-pr16-ui-28bd74edfcf3`). Suíte: 133 testes OK.
+
+## PR-23 · 2026-12-03 · Multi-tenant com quotas por plano
+
+- `fdcc498` adicionou o front end `tenants` ao HAProxy: recusa tenant
+  desconhecido e aplica quotas de 50, 150 e 400 req/s, contadas sobre as
+  requisições admitidas. Inclui a prova `tenant_proof`, a API
+  `/api/v1/tenants`, a seção `tenants` do `cloud360_platform` e a seção
+  Multi-tenant do dashboard.
+- Rodada limpa `cloud360-pr23-tenants-4c0eba19c309`: 13/13. Cada plano foi
+  contido na própria quota. Com outro tenant inundando o sistema, o p95 da
+  vítima foi de 2,5 ms para 22,7 ms sem quota e de volta a 4,6 ms com quota.
+  LB 15/15 e dashboard 6/6 na mesma árvore. Suíte: 135 testes OK.

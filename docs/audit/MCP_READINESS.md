@@ -23,7 +23,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17) | k3s/kind, Helm, ArgoCD, CI do lab |
 | F9 · BI | PENDENTE | — | Superset/Metabase sobre o Gold |
 | F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis; Lab E com registro assinado, gate, shadow, canary, rollback e drift PSI (PR-21, 26/26) | MLflow, serving HTTP monitorado pelo registro, LLMOps |
-| F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant | Lab multi-tenant com quotas e isolamento, arquitetura AWS de produção documentada |
+| F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant; quotas por plano no balanceador, vizinho barulhento e medição por tenant (PR-23, 13/13) | Identidade autenticada por tenant, arquitetura AWS de produção documentada |
 | F12 · Carga e capacidade | IMPLEMENTADO + TESTADO | HAProxy com 3 réplicas, failover e drenagem (PR-22, 15/15); `loadgen` (7 perfis), k6, `capacity_proof` com joelho, capacidade por réplica e Little por etapa | Soak longo; réplicas em máquinas separadas |
 | F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger com traces da aplicação e log → trace, Grafana como código, prova E2E 24/24 com alertas de erro, latência e saturação | Nenhuma no lab local |
 | F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado | Diagnóstico por LLM local, ADWIN, mais ações tipadas |
