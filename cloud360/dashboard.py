@@ -16,7 +16,6 @@ ROOT = catalog.ROOT
 INDEX = ROOT / "docs/evidence/cloud360/index.json"
 WEB = Path(__file__).with_name("web")
 HOST = "127.0.0.1"
-PROVIDERS = catalog.PROVIDERS
 STAGES = ("before", "visible", "after")
 PLATFORM_ROUTES = {
     "/api/v1/platform/modules": platform.modules_view,
@@ -82,7 +81,7 @@ def inventory_view(index, provider=None, stage="visible"):
     rows = index.get("pr04", {}).get("inventory_runs", ())
     latest = {row["provider"]: row for row in sorted(rows, key=lambda row: row["started_utc"])}
     result = []
-    for label in (provider,) if provider else PROVIDERS:
+    for label in (provider,) if provider else catalog.PROVIDERS:
         ref = latest.get(label)
         view = {"provider": label, "state": "NO_EVIDENCE", "connection_state": "UNKNOWN",
                 "observations": [], "run_id": None}
@@ -138,7 +137,7 @@ def query_values(query, allowed):
 
 def select_provider(values):
     provider = values.get("provider")
-    if provider is not None and provider not in PROVIDERS:
+    if provider is not None and provider not in catalog.PROVIDERS:
         raise ValueError("invalid provider")
     return provider
 

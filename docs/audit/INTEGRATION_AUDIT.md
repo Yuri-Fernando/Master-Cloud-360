@@ -56,10 +56,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 
 ## Constantes duplicadas entre módulos
 
-- `PROVIDERS` em `cloud360/sandbox.py`, `cloud360/catalog.py`, `cloud360/dashboard.py`
-- `LOCAL_SOCKETS` em `cloud360/sandbox.py`, `tools/lab.py`
-- `MAX_BODY` em `cloud360/alert_receiver.py`, `cloud360/serverless/scoring_core.py`
-- `LOOPBACK` em `cloud360/tracing.py`, `cloud360/aiops/engine.py`
+- nenhuma
 
 ## Pins conflitantes em requirements
 

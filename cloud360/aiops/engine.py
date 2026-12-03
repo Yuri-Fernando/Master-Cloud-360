@@ -14,8 +14,8 @@ from urllib.parse import urlencode, urlsplit
 
 from cloud360.aiops import detectors, forecast, rca
 from cloud360.aiops.remediation import Remediator
+from cloud360.tracing import LOOPBACK
 
-LOOPBACK = ("127.0.0.1", "localhost")
 TOPOLOGY = {"loadgen": ["credit-workload"], "credit-workload": []}
 QUERIES = {
     "error_ratio": '(sum(rate(cloud360_http_requests_total{route="/v1/predict",code=~"5.."}[30s]))'

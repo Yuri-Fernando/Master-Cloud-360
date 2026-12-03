@@ -14,19 +14,16 @@ from uuid import uuid4
 from cloud360.gcp_pubsub import MESSAGE_HASH, run_pubsub
 from cloud360.inventory import InventoryRun
 from cloud360.storage import PAYLOAD_HASH, run_storage
+from tools.lab import LOCAL_SOCKETS
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE = ROOT / "cloud360/compose/storage.yml"
-PROVIDERS = {
+EMULATORS = {
     "aws": ("floci-aws", 4566, "floci/floci:2.4.0", ("boto3", "botocore")),
     "azure": ("floci-azure", 4577, "floci/floci-az:0.17.0", ("azure-storage-blob", "azure-core", "requests")),
     "gcp": ("floci-gcp", 4588, "floci/floci-gcp:0.13.0",
             ("google-cloud-storage", "google-cloud-pubsub", "google-auth", "grpcio", "requests")),
     "oci": ("floci-oci", 4599, "floci/floci-oci:0.8.0", ("requests",)),
-}
-LOCAL_SOCKETS = {
-    "npipe:////./pipe/dockerDesktopLinuxEngine", "npipe:////./pipe/docker_engine",
-    "unix:///var/run/docker.sock", f"unix://{(Path.home() / '.docker/desktop/docker.sock').as_posix()}",
 }
 
 
@@ -81,7 +78,7 @@ def wait_ready(port, timeout=75, path="/_floci/health"):
 
 
 def run_provider(provider, context, pull, inventory_enabled=False, activity_enabled=False):
-    service, container_port, image, packages = PROVIDERS[provider]
+    service, container_port, image, packages = EMULATORS[provider]
     stage = "pr04" if inventory_enabled else ("pr03" if provider == "gcp" else "pr02")
     if activity_enabled:
         stage = "pr06"

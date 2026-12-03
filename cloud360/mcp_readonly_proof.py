@@ -11,7 +11,8 @@ from tools.context_ingest import safe_tree_path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "mcp/cloud360-local.mcp.json"
-NAMES = {"cloud360_overview", "cloud360_catalog", "cloud360_inventory", "cloud360_evidence"}
+NAMES = {"cloud360_overview", "cloud360_catalog", "cloud360_inventory", "cloud360_evidence", "cloud360_platform",
+         "cloud360_aiops"}
 
 
 def request(number, method, **params):
@@ -40,12 +41,15 @@ def main():
         request(10, "resources/list"),
         request(11, "tools/call", name="cloud360_inventory", arguments={"provider": "azure"}),
         request(12, "tools/call", name="cloud360_inventory", arguments={"provider": "aws"}),
+        request(13, "tools/call", name="cloud360_inventory", arguments={"provider": "oci"}),
+        request(14, "tools/call", name="cloud360_platform", arguments={"section": "modules"}),
+        request(15, "tools/call", name="cloud360_aiops", arguments={"section": "evaluation"}),
     ]
     proc = subprocess.run([spec["command"], *spec["args"]], cwd=ROOT,
                           input="\n".join(map(json.dumps, wire)).encode() + b"\n",
                           capture_output=True, check=True, timeout=240)
     frames = [json.loads(line) for line in proc.stdout.decode("utf-8").splitlines()]
-    assert not proc.stderr and [frame["id"] for frame in frames] == list(range(1, 13))
+    assert not proc.stderr and [frame["id"] for frame in frames] == list(range(1, 16))
     replies = {frame["id"]: frame for frame in frames}
     assert replies[1]["error"]["code"] == -32002
     assert replies[2]["result"]["protocolVersion"] == PROTOCOL
@@ -61,10 +65,14 @@ def main():
     assert evidence["status"] == "PASS" and evidence["checks"]["contract_and_routing"] == "PASS"
     assert replies[8]["result"]["isError"] and replies[9]["result"]["isError"]
     assert replies[10]["error"]["code"] == -32601
-    for number, provider in ((11, "azure"), (12, "aws")):
+    for number, provider in ((11, "azure"), (12, "aws"), (13, "oci")):
         partner, = replies[number]["result"]["structuredContent"]["runs"]
         assert partner["provider"] == provider and partner["connection_state"] == "CLOSED"
         assert partner["observations"]
+    platform = replies[14]["result"]["structuredContent"]
+    assert not replies[14]["result"].get("isError") and platform["modules"]
+    assert all(row["status"] for row in platform["modules"])
+    assert not replies[15]["result"].get("isError") and replies[15]["result"]["structuredContent"]
     report = {
         "status": "PASS", "scope": "local MCP stdio profile", "protocol_version": PROTOCOL,
         "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -72,7 +80,8 @@ def main():
         "tools": sorted(NAMES), "catalog_state": overview["catalog"]["state"],
         "catalog_v2_state": overview["catalog"]["v2_state"],
         "checks": {name: "PASS" for name in ("stdio_lifecycle", "exact_read_only_toolset", "catalog",
-                    "historical_inventory", "inventory_aws_azure", "evidence_summary", "unknown_tool_rejected",
+                    "historical_inventory", "inventory_aws_azure_oci", "platform_modules", "aiops_evaluation",
+                    "evidence_summary", "unknown_tool_rejected",
                     "extra_arguments_rejected", "unknown_method_rejected")},
         "real_cloud_spend_brl": 0,
     }

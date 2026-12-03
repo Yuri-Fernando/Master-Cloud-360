@@ -5,12 +5,12 @@ import re
 import sys
 from urllib.parse import urlencode
 
-from cloud360 import dashboard
+from cloud360 import catalog, dashboard
 
 PROTOCOL = "2025-06-18"
 MAX_MESSAGE = 64 * 1024
 
-PROVIDER = {"type": "string", "enum": list(dashboard.PROVIDERS)}
+PROVIDER = {"type": "string", "enum": list(catalog.PROVIDERS)}
 STAGE = {"type": "string", "enum": list(dashboard.STAGES)}
 
 

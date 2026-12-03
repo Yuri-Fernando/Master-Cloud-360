@@ -7,7 +7,7 @@ import json
 from threading import Event, Lock
 
 HOST = "127.0.0.1"
-MAX_BODY = 256 * 1024
+MAX_ALERT_BODY = 256 * 1024
 KEEP = ("alertname", "service", "severity", "slo")
 
 
@@ -76,7 +76,7 @@ def serve(port=8790, allowed_hosts=()):
                 self.reply(HTTPStatus.NOT_FOUND, {"error": "not_found"})
                 return
             length = self.headers.get("Content-Length", "")
-            if not length.isdecimal() or int(length) > MAX_BODY:
+            if not length.isdecimal() or int(length) > MAX_ALERT_BODY:
                 self.reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "too_large"})
                 return
             try:
