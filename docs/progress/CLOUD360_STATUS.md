@@ -22,6 +22,7 @@
 | PR-17 · Flyway e IaC PostgreSQL | DBRE 12/12 e IaC 14/14 PASS em `7f94779` (árvore limpa). Apply e destroy do módulo no Floci AWS; provider fail-closed. |
 | PR-18 · stream integrado | 18/18 PASS em `2d4abbb`: Redpanda → inbox Argus → Bronze → Spark/Delta → Customer360, com queda de consumidor, ruído no stream e reconciliação com o PyArrow. |
 | PR-19 · Lab A serverless | 19 PASS e 2 SKIP em `71dbf6d`: plano de controle Lambda no Floci, runtime oficial Lambda via RIE, contrato Cloud Run, paridade entre adaptadores. Invocação pelo Floci bloqueada até autorizar o socket do Docker. |
+| PR-20 · Floci OCI | `f3f2302`: Object Storage, Queue com DLQ e inventário OCI verificados no emulador, sem socket do Docker. Catálogo com 6 serviços verificados. |
 | Gate MCP_CONNECTION_READY | Não atingido. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
 | Próximas fatias | UI do dashboard para plataforma, observabilidade e AIOps, traces OTLP no workload, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 

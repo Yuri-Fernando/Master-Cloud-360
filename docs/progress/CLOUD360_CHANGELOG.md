@@ -259,3 +259,15 @@
 - 19 PASS e 2 SKIP. A invocação pelo Floci fica `BLOCKED_BY_AUTHORIZATION`:
   exigiria montar o socket do Docker no emulador.
 - Auditoria: 30 módulos, 0 ligações quebradas.
+
+## PR-20 · 2026-12-03 · Floci OCI como quarto provedor
+
+- `f3f2302` adicionou `floci/floci-oci:0.8.0` ao sandbox e ao lab, só em
+  loopback, sem socket do Docker e com os serviços baseados em container em
+  modo mock.
+- Object Storage OCI no fluxo comum de storage e inventário. Fila OCI com
+  visibilidade, delete sem reentrega e DLQ após duas entregas.
+- Catálogo com `oci.object-storage` e `oci.queue` verificados (6 serviços no
+  total). Dashboard e MCP passam a mostrar o inventário OCI.
+- Rodadas em árvore limpa: storage + queue com 32 verificações e inventário,
+  ambas `DATA_PLANE_VERIFIED_LOCAL`. Suíte: 120 testes OK.

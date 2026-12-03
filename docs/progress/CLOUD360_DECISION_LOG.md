@@ -48,3 +48,5 @@
 | 2026-12-03 | Rodar o Spark/Delta na imagem do Argus com `--network none` | Reaproveita o ambiente fixado do Argus (Spark 3.5.3, Delta 3.2.1, JARs em cache) e garante que o job não alcança nada fora do container. |
 | 2026-12-03 | Não montar o socket do Docker no Floci para executar funções; executar o pacote no runtime oficial via RIE | O socket daria ao emulador controle do Docker do host. A execução fica provada no runtime oficial, e a invocação pelo Floci aguarda autorização. |
 | 2026-12-03 | Um único `scoring_core` stdlib para o workload e as funções | Evita duas cópias da fórmula; os pacotes de função não carregam dependências. |
+| 2026-12-03 | Rodar o Floci OCI sem socket do Docker e com os serviços baseados em container em modo mock | Mantém o emulador sem controle sobre o Docker do host. Object Storage, Queue e Identity rodam no processo e bastam para o quarto provedor. |
+| 2026-12-03 | Indexar as rodadas OCI em `pr02.storage_runs` e `pr04.inventory_runs` | O catálogo, o dashboard e o MCP já leem essas listas; o OCI aparece sem caminho paralelo. |

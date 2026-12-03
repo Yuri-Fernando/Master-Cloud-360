@@ -374,6 +374,29 @@
           "docker_engine"
         ],
         "teardown_verified": false
+      },
+      {
+        "run_id": "cloud360-pr02-oci-57786f2e7c03",
+        "provider": "oci",
+        "source_commit": "f3f23024c73bb17fee6871b3b063aa4928c27970",
+        "image": "floci/floci-oci:0.8.0",
+        "started_utc": "2026-12-03T17:42:39+00:00",
+        "finished_utc": "2026-12-03T17:42:58+00:00",
+        "fixture_sha256": "1031ca367e1a10a697ade327a982c008821202b937777cffafce6c7d559c8330",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-oci-57786f2e7c03.json",
+        "sha256": "7e01a78ee61f29b61f3c6c5209ca95d7e3f6e7b6de0c92404e3bdd07c293e3b5",
+        "image_digests": [
+          "floci/floci-oci@sha256:1f2905df3e1ee41e7c629006ea3a44be4ca952e853d14e72e5c207423c341619"
+        ],
+        "engine": "linux 29.8.0",
+        "sdk_versions": {
+          "requests": "2.34.2"
+        },
+        "checks_passed": 32,
+        "operations_passed": 21,
+        "checks_failed": [],
+        "teardown_verified": true
       }
     ],
     "legacy_aws_e2e": {
@@ -1159,6 +1182,52 @@
             }
           ],
           "pubsub.subscription": [
+            {
+              "stage": "before",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 0
+            },
+            {
+              "stage": "visible",
+              "status": "OBSERVED",
+              "resource_count": 1,
+              "added": 1,
+              "removed": 0,
+              "stable_on_repeat": true
+            },
+            {
+              "stage": "after",
+              "status": "OBSERVED",
+              "resource_count": 0,
+              "added": 0,
+              "removed": 1
+            }
+          ]
+        },
+        "teardown_verified": true,
+        "failures": []
+      },
+      {
+        "run_id": "cloud360-pr04-oci-ce912ef1fe58",
+        "provider": "oci",
+        "source_commit": "f3f23024c73bb17fee6871b3b063aa4928c27970",
+        "status": "DATA_PLANE_VERIFIED_LOCAL",
+        "started_utc": "2026-12-03T17:43:00+00:00",
+        "finished_utc": "2026-12-03T17:43:19+00:00",
+        "image": "floci/floci-oci:0.8.0",
+        "image_digests": [
+          "floci/floci-oci@sha256:1f2905df3e1ee41e7c629006ea3a44be4ca952e853d14e72e5c207423c341619"
+        ],
+        "sdk_versions": {
+          "requests": "2.34.2"
+        },
+        "engine": "linux 29.8.0",
+        "artifact": "_private/cloud360/evidence/pr04/cloud360-pr04-oci-ce912ef1fe58.json",
+        "sha256": "d910bf23336fa350f6cde4883a83299cc7ff075011b935542a1222ee6a842e3d",
+        "groups": {
+          "objectstorage.bucket": [
             {
               "stage": "before",
               "status": "OBSERVED",
@@ -2551,9 +2620,39 @@
     "next": "Floci OCI, BI over Gold, MLOps"
   },
   "pr20": {
-    "status": "IN_PROGRESS",
-    "scope": "Floci OCI 0.8.0 as the fourth provider",
+    "status": "PASS",
+    "scope": "floci/floci-oci:0.8.0 on 127.0.0.1, in-process services only, Docker-backed services mocked, no Docker socket",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "source_commit": "f3f23024c73bb17fee6871b3b063aa4928c27970",
+    "utc": "2026-12-03T17:43:19+00:00",
     "real_cloud_spend_brl": 0,
-    "note": "dirty-tree runs pr02 e7bc9ded3094, pr04 d7bfc5777e0d; clean reruns pending"
+    "storage_queue_run": {
+      "run_id": "cloud360-pr02-oci-57786f2e7c03",
+      "status": "DATA_PLANE_VERIFIED_LOCAL",
+      "checks_passed": 32,
+      "operations_passed": 21,
+      "artifact": "_private/cloud360/evidence/pr02/cloud360-pr02-oci-57786f2e7c03.json",
+      "sha256": "7e01a78ee61f29b61f3c6c5209ca95d7e3f6e7b6de0c92404e3bdd07c293e3b5",
+      "teardown_verified": true
+    },
+    "inventory_run": {
+      "run_id": "cloud360-pr04-oci-ce912ef1fe58",
+      "status": "DATA_PLANE_VERIFIED_LOCAL",
+      "artifact": "_private/cloud360/evidence/pr04/cloud360-pr04-oci-ce912ef1fe58.json",
+      "sha256": "d910bf23336fa350f6cde4883a83299cc7ff075011b935542a1222ee6a842e3d",
+      "groups": [
+        "objectstorage.bucket"
+      ]
+    },
+    "image_digests": [
+      "floci/floci-oci@sha256:1f2905df3e1ee41e7c629006ea3a44be4ca952e853d14e72e5c207423c341619"
+    ],
+    "catalog": "oci.object-storage (CLOUD-001) and oci.queue (CLOUD-013) proven from pr02.storage_runs",
+    "indexed_into": [
+      "pr02.storage_runs",
+      "pr04.inventory_runs"
+    ],
+    "preliminary_runs": "pr02 e7bc9ded3094 and pr04 d7bfc5777e0d on a dirty tree, superseded",
+    "next": "BI over Gold, MLOps"
   }
 }
