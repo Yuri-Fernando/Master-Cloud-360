@@ -853,6 +853,37 @@
    ]
   },
   {
+   "id": "chaos_lab",
+   "name": "Chaos controlado: experimentos com estado estável, prazo, rollback e raio de impacto; perda de dependência, OOM contido e drill de backup/restore com RPO e RTO",
+   "layer": "sandbox_manager",
+   "code": [
+    "cloud360/chaos.py",
+    "cloud360/chaos_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-006",
+    "CLOUD-056"
+   ],
+   "api": [
+    "/api/v1/chaos"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr25"
+   ],
+   "tests": [
+    "cloud360/tests/test_chaos.py"
+   ],
+   "depends_on": [
+    "postgres_dbre"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",

@@ -273,3 +273,34 @@ def rag_view(index=None):
             "refusals": facts.get("refusals"), "audit": facts.get("audit"),
             "checks": {row["name"]: row["status"] for row in run["checks"]},
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def chaos_view(index=None):
+    """Latest PR-25 chaos proof: bounded experiments, recovery times and the backup drill RPO/RTO."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr25", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr25")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    experiments = {}
+    for name, row in run["facts"].get("experiments", {}).items():
+        measured = row.get("measured") or {}
+        experiments[name] = {
+            "status": row.get("status"), "hypothesis": row.get("hypothesis"), "targets": row.get("targets"),
+            "max_seconds": row.get("max_seconds"), "rolled_back_after_s": row.get("rolled_back_after_s"),
+            "recovered_after_rollback_s": (row.get("recovered") or {}).get("after_rollback_s"),
+            "measured": {key: measured.get(key) for key in (
+                "recovery_s", "max_attempt_gap_s", "acknowledged", "committed_without_ack", "rto_s", "rpo_s",
+                "lost_rows", "backups", "backup_interval_s", "neighbour_checks", "neighbour_healthy")
+                if key in measured}}
+        if "lost_acknowledged" in measured:
+            experiments[name]["measured"]["lost_acknowledged_count"] = len(measured["lost_acknowledged"])
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "experiments": experiments, "rpo_comparison": run["facts"].get("rpo_comparison"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}

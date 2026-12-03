@@ -31,6 +31,7 @@ SECTIONS = {
     "tenant_rows": "#tenants-rows tr",
     "mlops_rows": "#mlops-rows tr",
     "rag_rows": "#rag-rows tr",
+    "chaos_rows": "#chaos-rows tr",
     "storage_meters": "#storage-disks .meter",
 }
 

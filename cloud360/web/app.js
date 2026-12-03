@@ -478,6 +478,44 @@ async function ragSection() {
   }
 }
 
+const experimentNames = {
+  dependency_loss: "Banco pausado (perda de dependência)", memory_pressure: "Pressão de memória (OOM contido)",
+  restore_drill_single: "Restore · um backup", restore_drill_periodic: "Restore · backup a cada 2 s"
+};
+
+function experimentMeasure(name, m) {
+  const seconds = (value) => value == null ? "—" : decimal.format(value) + " s";
+  if (name === "dependency_loss") return `recuperou em ${seconds(m.recovery_s)} · escritas confirmadas perdidas: ${integerFormat.format(m.lost_acknowledged_count ?? 0)} de ${integerFormat.format(m.acknowledged ?? 0)}`;
+  if (name === "memory_pressure") return `banco vizinho saudável em ${integerFormat.format(m.neighbour_healthy ?? 0)} de ${integerFormat.format(m.neighbour_checks ?? 0)} checagens`;
+  return `RTO ${seconds(m.rto_s)} · RPO ${seconds(m.rpo_s)} · ${integerFormat.format(m.lost_rows ?? 0)} linhas perdidas`;
+}
+
+async function chaosSection() {
+  const status = $("chaos-status");
+  try {
+    const data = await api("chaos");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da prova desconhecido.";
+      return;
+    }
+    status.textContent = `Prova ${data.status} · ${Object.keys(data.experiments).length} experimentos no perfil chaos, sem portas no host`;
+    const labels = ["Experimento", "Resultado", "Prazo", "Rollback após", "Medida principal"];
+    $("chaos-rows").replaceChildren(...Object.entries(data.experiments).map(([name, row]) =>
+      labelledRow(labels, [experimentNames[name] ?? name, row.status, decimal.format(row.max_seconds) + " s",
+        decimal.format(row.rolled_back_after_s) + " s", experimentMeasure(name, row.measured)])));
+    const rpo = data.rpo_comparison ?? {};
+    const facts = [
+      ["RPO com um backup", decimal.format(rpo.single_backup_rpo_s) + " s"],
+      ["RPO com backup a cada " + rpo.periodic_interval_s + " s", decimal.format(rpo.periodic_backup_rpo_s) + " s"],
+      ["Backup truncado", data.checks.truncated_backup_detected === "PASS" ? "detectado e recusado" : "não verificado"]
+    ];
+    $("chaos-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("chaos-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova de chaos.";
+  }
+}
+
 async function storageSection() {
   const status = $("storage-status");
   try {
@@ -516,4 +554,5 @@ loadbalancerSection();
 tenantsSection();
 mlopsSection();
 ragSection();
+chaosSection();
 storageSection();

@@ -22,6 +22,7 @@
 <a href="#tenants">Multi-tenant</a>
 <a href="#mlops">MLOps</a>
 <a href="#rag">RAG</a>
+<a href="#chaos">Chaos</a>
         <a href="#armazenamento">Armazenamento</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
@@ -259,6 +260,27 @@
           </table>
         </div>
         <dl class="facts" id="rag-facts"></dl>
+      </div>
+    </section>
+
+    <section id="chaos" aria-labelledby="chaos-title">
+      <div class="section-title">
+        <h2 id="chaos-title">Chaos controlado e recuperação</h2>
+        <p>Falhas com prazo e raio de impacto limitados a contêineres descartáveis do laboratório, e drill de backup e restore.</p>
+      </div>
+      <p id="chaos-status" role="status">Verificando a prova de chaos…</p>
+      <div id="chaos-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de experimentos de chaos">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Experimentos, prazo, tempo até o rollback e recuperação</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Experimento</th><th scope="col">Resultado</th><th scope="col">Prazo</th>
+              <th scope="col">Rollback após</th><th scope="col">Medida principal</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="chaos-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="chaos-facts"></dl>
       </div>
     </section>
 

@@ -196,6 +196,49 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 128m
 
+  # --- profile: chaos (PR-25) — disposable fault targets, bounded and without host ports ---
+  chaos-probe:
+    <<: *labels
+    profiles: ["chaos"]
+    image: postgres:16-alpine
+    entrypoint: ["sh", "/chaos/probe.sh"]
+    environment:
+      PGHOST: pg-dbre
+      PGUSER: postgres
+      PGDATABASE: cloud360
+      PGPASSWORD: ${CLOUD360_PG_PASSWORD:?}
+      PGCONNECT_TIMEOUT: "1"
+      PROBE_TABLE: ${CLOUD360_PROBE_TABLE:-chaos_probe}
+      PROBE_SECONDS: ${CLOUD360_PROBE_SECONDS:-60}
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/chaos:/chaos:ro
+    user: "70:70"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 64m
+
+  chaos-memory:
+    <<: *labels
+    profiles: ["chaos"]
+    image: postgres:16-alpine
+    # `tail` keeps everything after the last newline, and /dev/zero has none: it allocates ALLOC_MB
+    entrypoint: ["sh", "-c", "head -c $${ALLOC_MB}m /dev/zero | tail > /dev/null"]
+    environment:
+      ALLOC_MB: ${CLOUD360_CHAOS_ALLOC_MB:-8}
+    restart: on-failure:2
+    network_mode: none
+    user: "70:70"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 16
+    cpus: 0.5
+    mem_limit: 48m
+    memswap_limit: 48m
+
   # --- profile: loadtest (F12) — k6 job, run on demand -------------------------
   k6:
     <<: *labels
