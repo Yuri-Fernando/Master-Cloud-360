@@ -554,6 +554,80 @@ async function finopsSection() {
   }
 }
 
+function showEvidenceState(status, data) {
+  if (data.state === "HISTORICAL_EVIDENCE") return true;
+  status.textContent = evidenceStates[data.state] ?? "Estado da prova desconhecido.";
+  return false;
+}
+
+function fillFacts(id, facts) {
+  $(id).replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+}
+
+async function biSection() {
+  const status = $("bi-status");
+  try {
+    const data = await api("bi");
+    if (!showEvidenceState(status, data)) return;
+    const panels = Object.entries(data.dashboard.panels ?? {});
+    status.textContent = `Prova ${data.status} · ${panels.length} painéis consultados pela API do Grafana`;
+    $("bi-rows").replaceChildren(...panels.map(([title, rows]) => labelledRow(["Painel", "Linhas"], [title, String(rows)])));
+    const totals = data.reconciliation?.gold_parquet ?? {};
+    fillFacts("bi-facts", [
+      ["Gold (Parquet)", `${totals.groups ?? "?"} grupo(s) · ${totals.purchases ?? "?"} compra(s)`],
+      ...(data.recommendations ?? []).map((text, index) => [`Recomendação ${index + 1}`, text])
+    ]);
+    $("bi-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova de BI.";
+  }
+}
+
+async function marketSection() {
+  const status = $("mercado-status");
+  try {
+    const data = await api("market");
+    if (!showEvidenceState(status, data)) return;
+    const s = data.summary;
+    status.textContent = `Prova ${data.status} · ${s.proven_coverage} capacidades com prova local · amostra de ${data.sample.sample_size} vagas`;
+    const labels = ["Capacidade", "Demanda na amostra", "Nível", "Pontuação"];
+    $("mercado-rows").replaceChildren(...data.next_up.map(row => labelledRow(labels,
+      [`${row.id} · ${row.capability}`, `${row.demand}/${data.sample.sample_size}`, row.level, decimal.format(row.score)])));
+    fillFacts("mercado-facts", [
+      ["Cobertura documental", s.documented_coverage],
+      ["Citadas na amostra / com prova", `${s.with_demand_in_sample} / ${s.with_demand_and_proof}`],
+      ["Famílias na amostra", Object.keys(data.families_in_sample).join(", ")],
+      ["Famílias fora da amostra", data.families_not_in_sample.join(", ")]
+    ]);
+    $("mercado-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a matriz de mercado.";
+  }
+}
+
+async function k8sSection() {
+  const status = $("kubernetes-status");
+  try {
+    const data = await api("k8s");
+    if (!showEvidenceState(status, data)) return;
+    status.textContent = `Prova ${data.status} · ${data.cluster.distribution}`;
+    const labels = ["Etapa", "Requisições", "Falhas", "Duração (s)"];
+    const steps = [["Rolling update v1 → v2", data.rolling_update, "seconds"],
+                   ["Commit ruim contido e desfeito", data.bad_rollout, "seconds"],
+                   ["Pod apagado e substituído", data.self_healing, "replaced_in_s"]];
+    $("kubernetes-rows").replaceChildren(...steps.filter(([, row]) => row).map(([name, row, key]) =>
+      labelledRow(labels, [name, String(row.requests), String(row.failed), decimal.format(row[key])])));
+    fillFacts("kubernetes-facts", [
+      ["Cluster pronto / deploy", `${decimal.format(data.cluster.ready_s)} s / ${decimal.format(data.cluster.deploy_s)} s`],
+      ["Drift detectado e reconciliado", data.drift?.detected && data.drift?.reconciled ? "sim" : "não"],
+      ["HPA", `3 → ${data.autoscaling.peak_ready} réplicas em ${decimal.format(data.autoscaling.scale_out_after_s)} s`]
+    ]);
+    $("kubernetes-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova do k3s.";
+  }
+}
+
 async function storageSection() {
   const status = $("storage-status");
   try {
@@ -594,4 +668,7 @@ mlopsSection();
 ragSection();
 chaosSection();
 finopsSection();
+biSection();
+marketSection();
+k8sSection();
 storageSection();

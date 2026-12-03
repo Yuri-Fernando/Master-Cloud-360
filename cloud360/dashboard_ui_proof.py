@@ -33,6 +33,9 @@ SECTIONS = {
     "rag_rows": "#rag-rows tr",
     "chaos_rows": "#chaos-rows tr",
     "finops_rows": "#finops-rows tr",
+    "bi_rows": "#bi-rows tr",
+    "market_rows": "#mercado-rows tr",
+    "k8s_rows": "#kubernetes-rows tr",
     "storage_meters": "#storage-disks .meter",
 }
 

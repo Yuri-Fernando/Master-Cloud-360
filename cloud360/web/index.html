@@ -24,6 +24,9 @@
 <a href="#rag">RAG</a>
 <a href="#chaos">Chaos</a>
 <a href="#finops">FinOps</a>
+<a href="#bi">BI</a>
+<a href="#mercado">Mercado</a>
+<a href="#kubernetes">Kubernetes</a>
         <a href="#armazenamento">Armazenamento</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
@@ -303,6 +306,60 @@
           </table>
         </div>
         <dl class="facts" id="finops-facts"></dl>
+      </div>
+    </section>
+
+    <section id="bi" aria-labelledby="bi-title">
+      <div class="section-title">
+        <h2 id="bi-title">BI · Gold e provas</h2>
+        <p>Painéis SQL no Grafana sobre o schema bi, lidos por um papel somente SELECT. Fonte: evidência verificada.</p>
+      </div>
+      <p id="bi-status" role="status">Verificando a prova de BI…</p>
+      <div id="bi-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Linhas devolvidas por painel do dashboard de BI">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Linhas devolvidas por painel do dashboard de BI</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Painel</th><th scope="col">Linhas</th></tr></thead>
+            <tbody role="rowgroup" id="bi-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="bi-facts"></dl>
+      </div>
+    </section>
+
+    <section id="mercado" aria-labelledby="mercado-title">
+      <div class="section-title">
+        <h2 id="mercado-title">Mercado · capacidades e vagas</h2>
+        <p>Amostra de 10 vagas (seleção, não censo) cruzada com as capacidades e com o que tem prova local.</p>
+      </div>
+      <p id="mercado-status" role="status">Verificando a matriz de mercado…</p>
+      <div id="mercado-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Próximas implementações sugeridas pela matriz">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Próximas implementações sugeridas pela matriz</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Capacidade</th><th scope="col">Demanda na amostra</th><th scope="col">Nível</th><th scope="col">Pontuação</th></tr></thead>
+            <tbody role="rowgroup" id="mercado-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="mercado-facts"></dl>
+      </div>
+    </section>
+
+    <section id="kubernetes" aria-labelledby="kubernetes-title">
+      <div class="section-title">
+        <h2 id="kubernetes-title">Kubernetes · Lab C em k3s</h2>
+        <p>Cluster k3s descartável: rollout, rollback, self-healing, drift e HPA, com tráfego contínuo.</p>
+      </div>
+      <p id="kubernetes-status" role="status">Verificando a prova do k3s…</p>
+      <div id="kubernetes-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Etapas da prova do k3s com tráfego contínuo">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Etapas da prova do k3s com tráfego contínuo</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Etapa</th><th scope="col">Requisições</th><th scope="col">Falhas</th><th scope="col">Duração (s)</th></tr></thead>
+            <tbody role="rowgroup" id="kubernetes-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="kubernetes-facts"></dl>
       </div>
     </section>
 
