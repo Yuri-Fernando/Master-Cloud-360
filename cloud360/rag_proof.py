@@ -302,7 +302,8 @@ class Proof:
 
     def finish(self, started):
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "cloud360", "tools"], cwd=ROOT,
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "cloud360", "tools", "docs/runbooks",
+                                     "docs/audit/MCP_CONNECTION_CONTRACTS.md"], cwd=ROOT,  # the corpus lives in docs
                                     capture_output=True, text=True).stdout.strip())
         status = "PASS" if self.checks and all(r["status"] in ("PASS", "SKIP") for r in self.checks) else "FAIL"
         record = {"run_id": self.run_id, "status": status, "started_utc": started, "finished_utc": utc(),
