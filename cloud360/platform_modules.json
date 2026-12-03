@@ -1227,10 +1227,11 @@
   },
   {
    "id": "ecosystem_repos",
-   "name": "Comunicacao com os repositorios do ecossistema (pins x HEAD)",
+   "name": "Comunicacao com os repositorios do ecossistema (pins x HEAD) e referencias do megaprompt com licenca",
    "layer": "jarvis_integration",
    "code": [
-    "tools/repos.py"
+    "tools/repos.py",
+    "tools/references.py"
    ],
    "status": "DOCUMENTED",
    "capabilities": [
@@ -1240,7 +1241,9 @@
    "mcp_tools": [],
    "metrics": [],
    "evidence": [],
-   "tests": [],
+   "tests": [
+    "cloud360/tests/test_references.py"
+   ],
    "depends_on": []
   },
   {
