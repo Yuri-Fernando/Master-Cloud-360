@@ -30,6 +30,7 @@ EVIDENCE = ROOT / "_private/cloud360/evidence/pr15"
 PROM = "http://127.0.0.1:19090"
 WORKLOAD_PORT, RECEIVER_PORT = 8780, 8790
 ALERT = "Cloud360ErrorBudgetFastBurn"
+LATENCY_ALERT, SATURATION_ALERT = "Cloud360LatencyP95High", "Cloud360Saturation"
 OTLP = "http://127.0.0.1:14318/v1/traces"
 TRACE_SAMPLE = 0.2  # head sampling for successes; error traces are always kept
 
@@ -162,6 +163,7 @@ class Proof:
             self.check("alertmanager_webhook_delivers_resolved",
                        receiver.inbox.wait_for(ALERT, "resolved", 120) is not None)
             self.facts["timing"] = {"injected_epoch": round(injected_epoch, 1), "mttd_s": mttd, "mttr_s": mttr}
+            self.latency_and_saturation(service, receiver)
 
             count = wait_until(lambda: self.loki_errors(), 90, 5.0)
             self.check("loki_ingests_error_logs_with_correlation", bool(count), **(count or {}))
@@ -186,6 +188,41 @@ class Proof:
                 self.facts["tracing"] = dict(self.exporter.stats)
             self.teardown()
         return self.finish(started)
+
+    def latency_and_saturation(self, service, receiver):
+        """Slow every request and add load until the bulkhead fills; both alerts must fire and resolve."""
+        burst = loadgen.Run("127.0.0.1", WORKLOAD_PORT, [(12, 600)], think_s=0.0, stop_error_rate=0.99,
+                            stop_p95_s=60.0)
+        started = monotonic()
+        service.workload.chaos.configure(error_rate=0.0, latency_ms=800, duration_s=300)
+        service.workload.refresh_chaos()
+        service.workload.log.write("chaos_configured", level="warning", fault="latency_ms=800", run_id=self.run_id)
+        Thread(target=burst.execute, daemon=True).start()
+        try:
+            detected = {}
+            for name in (LATENCY_ALERT, SATURATION_ALERT):
+                firing = wait_until(lambda: alert_state(name) == "firing", 180)
+                detected[name] = round(monotonic() - started, 1) if firing else None
+            p95 = prom_value('cloud360:latency:p95_30s{service="credit-workload"}')
+            inflight = prom_value("sum(cloud360_inflight_requests)")
+            self.check("latency_alert_fires", detected[LATENCY_ALERT] is not None,
+                       mttd_s=detected[LATENCY_ALERT], p95_s=p95)
+            self.check("saturation_alert_fires", detected[SATURATION_ALERT] is not None,
+                       mttd_s=detected[SATURATION_ALERT], inflight=inflight)
+            self.check("alertmanager_delivers_latency_and_saturation",
+                       all(receiver.inbox.wait_for(name, "firing", 90) is not None
+                           for name in (LATENCY_ALERT, SATURATION_ALERT)))
+        finally:
+            burst.stop.set()
+            service.workload.chaos.clear()
+            service.workload.refresh_chaos()
+        cleared = monotonic()
+        resolved = {name: wait_until(lambda: alert_state(name) == "inactive", 240, 3.0)
+                    for name in (LATENCY_ALERT, SATURATION_ALERT)}
+        self.check("latency_and_saturation_resolve", all(resolved.values()),
+                   seconds_after_clear=round(monotonic() - cleared, 1))
+        self.facts["latency_saturation"] = {"mttd_s": detected, "p95_s": p95, "inflight": inflight,
+                                            "burst_requests": len(burst.samples)}
 
     def loki_errors(self):
         params = {"query": '{job="cloud360", level="error"}', "limit": "5",
