@@ -84,7 +84,7 @@ TOOLS = {
     "cloud360_inventory": (inventory, "Show verified historical inventory counts by provider and phase.",
                            {"provider": PROVIDER, "stage": STAGE}, ["provider"]),
     "cloud360_evidence": (evidence, "Show indexed status and checks for a Cloud 360 stage.",
-                          {"stage": {"type": "string", "enum": [f"pr{n:02}" for n in range(2, 16)]}}, ["stage"]),
+                          {"stage": {"type": "string", "enum": [f"pr{n:02}" for n in range(2, 41)]}}, ["stage"]),
     "cloud360_platform": (platform_state, "Show platform modules, the module topology or the storage report.",
                           {"section": {"type": "string", "enum": ["modules", "topology", "storage"]}}, []),
     "cloud360_aiops": (aiops, "Show the AIOps evaluation or the last observed incident proof (read-only).",

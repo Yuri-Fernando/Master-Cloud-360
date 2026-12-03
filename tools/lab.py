@@ -27,7 +27,7 @@ SOURCE = ROOT / "cloud360/labs"
 PROJECT = "cloud360-lab"
 STATE = ROOT / "_private/cloud360/lab-state"
 DEFAULT_LAB_DIR = Path("D:/Claude Temp/staging/cloud360-labs")
-PROFILES = ("observability", "data", "floci-aws", "floci-azure", "floci-gcp", "loadtest")
+PROFILES = ("observability", "data", "dbre", "floci-aws", "floci-azure", "floci-gcp", "loadtest")
 LOCAL_SOCKETS = {"npipe:////./pipe/dockerDesktopLinuxEngine", "npipe:////./pipe/docker_engine",
                  "unix:///var/run/docker.sock"}
 SECRET_NAMES = ("CLOUD360_GRAFANA_PASSWORD", "CLOUD360_PG_PASSWORD")
@@ -95,7 +95,7 @@ def config(profiles=PROFILES):
 
 def stage():
     target = lab_dir()
-    for name in ("observability", "loadtest"):
+    for name in ("observability", "loadtest", "dbre"):
         destination = target / name
         if destination.exists():
             shutil.rmtree(destination)

@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 27 · ligações quebradas 0 · lacunas 24 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 28 · ligações quebradas 0 · lacunas 24 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,8 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `customer_activity` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `customer360` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `incremental_sql` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
-| `postgres_dbre` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
+| `postgres_dbre` | data_integration | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | GAP |
+| `iac_postgres` | infrastructure_as_code | EMULATOR_API | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `model_manifest` | model_management | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `governance_gate` | security_policy | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `mcp_readonly` | mcp_gateway_future | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
@@ -66,9 +67,9 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 - `incremental_sql`: tests
 - `incremental_sql`: api
 - `incremental_sql`: observability
-- `postgres_dbre`: tests
 - `postgres_dbre`: api
 - `postgres_dbre`: observability
+- `iac_postgres`: api
 - `model_manifest`: api
 - `governance_gate`: api
 - `mcp_readonly`: api

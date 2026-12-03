@@ -337,6 +337,10 @@
    "name": "PostgreSQL local: migracao, rollback, restore",
    "layer": "data_integration",
    "code": [
+    "cloud360/flyway_proof.py",
+    "cloud360/labs/dbre/migrations/V1__create_purchases.sql",
+    "cloud360/labs/dbre/migrations/V2__index_purchases_customer.sql",
+    "cloud360/labs/dbre/migrations/V3__add_currency.sql",
     "cloud360/postgres_proof.py",
     "cloud360/postgres_proof.sh"
    ],
@@ -351,10 +355,47 @@
    ],
    "metrics": [],
    "evidence": [
-    "pr14"
+    "pr14",
+    "pr17"
    ],
-   "tests": [],
-   "depends_on": []
+   "tests": [
+    "cloud360/tests/test_dbre.py"
+   ],
+   "depends_on": [
+    "lab_runtime"
+   ]
+  },
+  {
+   "id": "iac_postgres",
+   "name": "IaC PostgreSQL/RDS fail-closed (Terraform no Floci AWS)",
+   "layer": "infrastructure_as_code",
+   "code": [
+    "cloud360/iac/postgres/main.tf",
+    "cloud360/iac/postgres/provider.tf",
+    "cloud360/iac/postgres/variables.tf",
+    "cloud360/iac/postgres/outputs.tf",
+    "cloud360/iac/postgres/versions.tf",
+    "cloud360/iac_proof.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-001"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr17"
+   ],
+   "tests": [
+    "cloud360/tests/test_dbre.py"
+   ],
+   "depends_on": [
+    "postgres_dbre",
+    "sandbox"
+   ]
   },
   {
    "id": "model_manifest",

@@ -110,6 +110,35 @@ services:
     volumes: [postgres_data:/var/lib/postgresql/data]
     mem_limit: 512m
 
+  # --- profile: dbre (F7) — ephemeral PostgreSQL in tmpfs; Flyway runs on demand ------
+  pg-dbre:
+    <<: *labels
+    profiles: ["dbre"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${CLOUD360_PG_PASSWORD:?}
+      POSTGRES_DB: cloud360
+    tmpfs: ["/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cloud360"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 512m
+
+  flyway:
+    <<: *labels
+    profiles: ["migrate"]
+    image: flyway/flyway:10.10.0
+    environment:
+      FLYWAY_USER: postgres
+      FLYWAY_PASSWORD: ${CLOUD360_PG_PASSWORD:?}
+      FLYWAY_CONNECT_RETRIES: "10"
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/dbre/migrations:/flyway/sql:ro
+      - ${CLOUD360_LAB_DIR:?}/dbre/negative:/flyway/negative:ro
+    mem_limit: 512m
+
   # --- profiles: floci-* (F2) — same pins as cloud360/compose/storage.yml -----
   floci-aws:
     <<: *labels

@@ -2286,5 +2286,12 @@
       "dashboard_ui_desktop_mobile": "PASS"
     },
     "next": "Flyway/IaC PostgreSQL (PR-17), broker->Argus->Spark/Delta, serverless lab, MLOps, multi-tenant, MCP profile contracts"
+  },
+  "pr17": {
+    "status": "IN_PROGRESS",
+    "scope": "Flyway 10.10.0 + PostgreSQL 16 ephemeral lab; Terraform PostgreSQL/RDS module against Floci AWS 2.4.0 on loopback",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "note": "preliminary runs on a dirty tree (dbre f72e5f2fe3e7 12/12, iac e889ad6cb7e9 14/14); clean-commit reruns pending"
   }
 }
