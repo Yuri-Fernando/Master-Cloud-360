@@ -238,3 +238,155 @@ async function gold() {
 }
 
 gold();
+
+const statusLabels = {
+  LOCALLY_TESTED: "Testado localmente", EMULATOR_API: "API emulada", DOCUMENTED: "Documentado",
+  REAL_CONNECTION_PENDING: "Conexão real pendente", AWS_REAL_HISTORICAL: "AWS real (histórico)",
+  PLANNED: "Planejado", NOT_SUPPORTED: "Não suportado"
+};
+const decimal = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 3});
+
+function labelledRow(labels, values, classes = []) {
+  const tr = element("tr");
+  tr.setAttribute("role", "row");
+  values.forEach((value, index) => {
+    const cell = element("td");
+    cell.setAttribute("role", "cell");
+    cell.dataset.label = labels[index];
+    if (value instanceof Node) cell.append(value); else cell.textContent = value;
+    if (classes[index]) cell.className = classes[index];
+    tr.append(cell);
+  });
+  return tr;
+}
+
+function pill(text, kind) {
+  return element("span", text, "pill" + (kind ? " " + kind : ""));
+}
+
+let platformModules = [];
+function renderModules() {
+  const layer = $("platform-layer").value;
+  const labels = ["Módulo", "Camada", "Estado", "Evidência", "Depende de"];
+  const rows = platformModules.filter((m) => !layer || m.layer === layer).map((m) => {
+    const name = element("div");
+    name.append(element("strong", m.id), element("small", m.name));
+    const state = pill(statusLabels[m.status] ?? m.status, m.status === "LOCALLY_TESTED" ? "pass" :
+      m.status === "REAL_CONNECTION_PENDING" ? "warn" : "");
+    return labelledRow(labels, [name, m.layer, state, (m.evidence || []).join(", ") || "—",
+      (m.depends_on || []).join(", ") || "—"]);
+  });
+  $("platform-rows").replaceChildren(...rows);
+}
+
+async function platformSection() {
+  try {
+    const data = await api("platform/modules");
+    platformModules = data.modules;
+    $("platform-status").textContent = `${data.modules.length} módulos em ${Object.keys(data.layers).length} camadas · ambiente ${data.environment}`;
+    $("platform-counts").replaceChildren(...Object.entries(data.status_counts).map(([status, count]) => {
+      const box = element("div");
+      box.append(element("dt", statusLabels[status] ?? status), element("dd", count));
+      return box;
+    }));
+    const select = $("platform-layer");
+    for (const [layer, members] of Object.entries(data.layers)) {
+      if (members.length) select.append(new Option(`${layer} (${members.length})`, layer));
+    }
+    select.addEventListener("change", renderModules);
+    renderModules();
+  } catch {
+    $("platform-status").textContent = "Não foi possível consultar o registro de módulos.";
+  }
+}
+
+async function observabilitySection() {
+  const status = $("obs-status");
+  try {
+    const data = await api("observability");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da evidência desconhecido.";
+      return;
+    }
+    const checks = Object.entries(data.checks);
+    const passed = checks.filter(([, value]) => value === "PASS").length;
+    status.textContent = "Evidência histórica verificada por SHA-256 · laboratório local, workload sintético";
+    $("obs-result").textContent = `${passed}/${checks.length}`;
+    $("obs-mttd").textContent = data.timing?.mttd_s != null ? decimal.format(data.timing.mttd_s) + " s" : "—";
+    $("obs-mttr").textContent = data.timing?.mttr_s != null ? decimal.format(data.timing.mttr_s) + " s" : "—";
+    $("obs-cause").textContent = data.aiops?.incident?.probable_cause ?? "—";
+    $("obs-checks").replaceChildren(...checks.map(([name, value]) =>
+      element("li", name.replaceAll("_", " "), value === "PASS" ? "" : "fail")));
+    $("obs-meta").textContent = `Execução ${data.run_id} · modo ${data.mode} · commit ${data.source_commit.substring(0, 7)} · `
+      + dateFormat.format(new Date(data.finished_utc)) + " (Brasília)";
+    $("obs-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova de observabilidade.";
+  }
+}
+
+async function aiopsSection() {
+  const status = $("aiops-status");
+  try {
+    const data = await api("aiops/evaluation");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da avaliação desconhecido.";
+      return;
+    }
+    status.textContent = `${data.scenarios} cenários sintéticos · ${data.scope}`;
+    const labels = ["Detector", "Família", "Precisão", "Recall", "F1", "MTTD (s)"];
+    const rows = Object.entries(data.detection).sort((a, b) => b[1].f1 - a[1].f1).map(([name, row]) =>
+      labelledRow(labels, [name === data.best_detector ? pill(name, "pass") : name, row.family,
+        decimal.format(row.precision), decimal.format(row.recall), decimal.format(row.f1),
+        row.mttd_s == null ? "—" : decimal.format(row.mttd_s)]));
+    $("aiops-rows").replaceChildren(...rows);
+    const facts = [
+      ["RCA top-1 (grafo + tempo)", decimal.format(data.rca.graph_temporal.top1)],
+      ["RCA top-1 (só temporal)", decimal.format(data.rca.temporal_only_baseline.top1)],
+      ["Melhor forecast (MASE)", `${data.forecast.best} · ${decimal.format(data.forecast.mean_mase[data.forecast.best])}`],
+      ["Aviso de saturação a tempo", Object.entries(data.forecast.saturation_warning_in_time_rate)
+        .map(([name, rate]) => `${name} ${decimal.format(rate * 100)}%`).join(" · ")],
+      ["Supera o limiar estático", data.improves_on_traditional ? "Sim" : "Não"]
+    ];
+    $("aiops-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("aiops-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a avaliação AIOps.";
+  }
+}
+
+async function storageSection() {
+  const status = $("storage-status");
+  try {
+    const data = await api("platform/storage");
+    if (data.state !== "REPORT") {
+      status.textContent = "Nenhum relatório de armazenamento. Rode tools.storage_manager report.";
+      return;
+    }
+    status.textContent = "Relatório gerado em " + dateFormat.format(new Date(data.generated_utc)) + " (Brasília)";
+    $("storage-disks").replaceChildren(...Object.entries(data.disks).map(([disk, row]) => {
+      const line = element("div", undefined, "meter");
+      const bar = element("progress");
+      bar.max = row.total_gb;
+      bar.value = row.used_gb;
+      bar.setAttribute("aria-label", `Disco ${disk}: ${row.used_gb} de ${row.total_gb} GB usados`);
+      line.append(element("strong", disk + ":"), bar, element("span", `${decimal.format(row.free_gb)} GB livres`));
+      return line;
+    }));
+    const facts = [];
+    for (const [kind, row] of Object.entries(data.docker?.types ?? {})) {
+      facts.push(["Docker · " + kind, `${row.size} (recuperável ${row.reclaimable})`]);
+    }
+    if (data.jarvis_pool) {
+      facts.push(["Pool de referências", `${data.jarvis_pool.repos} repositórios · orçamento ${data.jarvis_pool.budget_gb} GB`]);
+    }
+    $("storage-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+  } catch {
+    status.textContent = "Não foi possível consultar o relatório de armazenamento.";
+  }
+}
+
+platformSection();
+observabilitySection();
+aiopsSection();
+storageSection();

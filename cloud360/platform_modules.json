@@ -443,16 +443,20 @@
    "layer": "dashboard",
    "code": [
     "cloud360/dashboard.py",
-    "cloud360/web/index.html",
-    "cloud360/web/app.js"
+    "cloud360/dashboard_ui_proof.py",
+    "cloud360/web/app.js",
+    "cloud360/web/index.html"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
     "CLOUD-019"
    ],
    "api": [
+    "/api/v1/aiops/evaluation",
+    "/api/v1/observability",
     "/api/v1/overview",
     "/api/v1/platform/modules",
+    "/api/v1/platform/storage",
     "/metrics"
    ],
    "mcp_tools": [

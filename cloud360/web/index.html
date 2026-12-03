@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cloud 360 · Catálogo e inventário</title>
+  <title>Cloud 360 · Command Center local</title>
   <link rel="stylesheet" href="/app.css">
   <script src="/app.js" defer></script>
 </head>
@@ -15,6 +15,10 @@
         <a href="#catalogo">Catálogo</a>
         <a href="#inventario">Inventário</a>
         <a href="#gold">Gold RetentIQ</a>
+        <a href="#plataforma">Plataforma</a>
+        <a href="#observabilidade">Observabilidade</a>
+        <a href="#aiops">AIOps</a>
+        <a href="#armazenamento">Armazenamento</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
     </div>
@@ -110,6 +114,77 @@
           <dl id="gold-provenance"></dl>
         </details>
       </div>
+    </section>
+
+    <section id="plataforma" aria-labelledby="platform-title">
+      <div class="section-title">
+        <h2 id="platform-title">Plataforma · módulos integrados</h2>
+        <p>Cada capacidade registrada com camada, estado, evidência e dependências.</p>
+      </div>
+      <p id="platform-status" role="status">Carregando registro de módulos…</p>
+      <dl class="stats" id="platform-counts" aria-label="Módulos por estado"></dl>
+      <div class="controls">
+        <label>Camada <select id="platform-layer"><option value="">Todas</option></select></label>
+      </div>
+      <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de módulos">
+        <table role="table" class="cells-labelled">
+          <caption class="sr-only">Módulos da plataforma</caption>
+          <thead role="rowgroup"><tr role="row">
+            <th scope="col">Módulo</th><th scope="col">Camada</th><th scope="col">Estado</th>
+            <th scope="col">Evidência</th><th scope="col">Depende de</th>
+          </tr></thead>
+          <tbody role="rowgroup" id="platform-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="observabilidade" aria-labelledby="obs-title">
+      <div class="section-title">
+        <h2 id="obs-title">Observabilidade e incidente controlado</h2>
+        <p>Última prova de ponta a ponta: métricas, logs, traces, alerta SLO e remediação governada.</p>
+      </div>
+      <p id="obs-status" role="status">Verificando a prova de observabilidade…</p>
+      <div id="obs-content" hidden>
+        <dl class="stats" aria-label="Resumo do incidente">
+          <div><dt>Resultado</dt><dd id="obs-result"></dd></div>
+          <div><dt>MTTD</dt><dd id="obs-mttd"></dd></div>
+          <div><dt>MTTR</dt><dd id="obs-mttr"></dd></div>
+          <div><dt>Causa provável</dt><dd id="obs-cause" class="small-value"></dd></div>
+        </dl>
+        <ul class="checklist" id="obs-checks"></ul>
+        <p class="run-meta" id="obs-meta"></p>
+      </div>
+    </section>
+
+    <section id="aiops" aria-labelledby="aiops-title">
+      <div class="section-title">
+        <h2 id="aiops-title">AIOps · avaliação em cenários sintéticos</h2>
+        <p>Detectores, diagnóstico de causa raiz e previsão comparados com rótulos conhecidos.</p>
+      </div>
+      <p id="aiops-status" role="status">Verificando a avaliação AIOps…</p>
+      <div id="aiops-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de detectores">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Detectores ordenados por F1</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Detector</th><th scope="col">Família</th><th scope="col">Precisão</th>
+              <th scope="col">Recall</th><th scope="col">F1</th><th scope="col">MTTD (s)</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="aiops-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="aiops-facts"></dl>
+      </div>
+    </section>
+
+    <section id="armazenamento" aria-labelledby="storage-title">
+      <div class="section-title">
+        <h2 id="storage-title">Armazenamento e dependências</h2>
+        <p>Espaço por disco, uso do Docker e orçamento do pool de referências. Nada é removido automaticamente.</p>
+      </div>
+      <p id="storage-status" role="status">Verificando o relatório de armazenamento…</p>
+      <div id="storage-disks" class="meters"></div>
+      <dl class="facts" id="storage-facts"></dl>
     </section>
   </main>
 </body>
