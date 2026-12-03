@@ -271,3 +271,11 @@
   total). Dashboard e MCP passam a mostrar o inventário OCI.
 - Rodadas em árvore limpa: storage + queue com 32 verificações e inventário,
   ambas `DATA_PLANE_VERIFIED_LOCAL`. Suíte: 120 testes OK.
+
+## 2026-12-03 · Constantes duplicadas e prova MCP
+
+- `3758ce8` eliminou as quatro constantes duplicadas apontadas pela auditoria
+  (`PROVIDERS`, `LOCAL_SOCKETS`, `MAX_BODY`, `LOOPBACK`). Onde o significado era
+  o mesmo, ficou uma definição importada; onde era diferente, o nome mudou.
+- A prova do MCP local esperava 4 ferramentas desde o PR-15. Foi atualizada
+  para as 6 e para o inventário OCI e passou em árvore limpa.

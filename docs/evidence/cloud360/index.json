@@ -1798,7 +1798,35 @@
       "artifact": "_private/cloud360/evidence/pr11/cloud360-pr11-4824b8a0b88d.json",
       "sha256": "2683d1194ff485f81d5590607adb8a7368811ee459a2bbadc3ddfff12af2e732"
     },
-    "next": "Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights"
+    "next": "Fechar a demo Customer360 local em um comando, com consulta SQL e endpoint de insights",
+    "rerun_2026_12_03": {
+      "status": "PASS",
+      "source_commit": "3758ce8a453e3421a371f9d44e332b575cc7efec",
+      "artifact": "_private/cloud360/evidence/pr11/cloud360-pr11-f6d0f789b890.json",
+      "sha256": "cef323f0487ddd6a50d1ef058daf68370895e0566101a5acaa1938e8019f74e4",
+      "tools": [
+        "cloud360_aiops",
+        "cloud360_catalog",
+        "cloud360_evidence",
+        "cloud360_inventory",
+        "cloud360_overview",
+        "cloud360_platform"
+      ],
+      "checks": {
+        "stdio_lifecycle": "PASS",
+        "exact_read_only_toolset": "PASS",
+        "catalog": "PASS",
+        "historical_inventory": "PASS",
+        "inventory_aws_azure_oci": "PASS",
+        "platform_modules": "PASS",
+        "aiops_evaluation": "PASS",
+        "evidence_summary": "PASS",
+        "unknown_tool_rejected": "PASS",
+        "extra_arguments_rejected": "PASS",
+        "unknown_method_rejected": "PASS"
+      },
+      "note": "proof expected 4 tools since PR-15 added cloud360_platform and cloud360_aiops; updated to 6 plus OCI inventory"
+    }
   },
   "pr12": {
     "status": "PASS",
@@ -2654,5 +2682,15 @@
     ],
     "preliminary_runs": "pr02 e7bc9ded3094 and pr04 d7bfc5777e0d on a dirty tree, superseded",
     "next": "BI over Gold, MLOps"
+  },
+  "duplicated_constants_2026_12_03": {
+    "source_commit": "3758ce8a453e3421a371f9d44e332b575cc7efec",
+    "before": [
+      "PROVIDERS",
+      "LOCAL_SOCKETS",
+      "MAX_BODY",
+      "LOOPBACK"
+    ],
+    "after": []
   }
 }
