@@ -46,3 +46,5 @@
 | 2026-12-03 | Gravar cada poll do Kafka numa transação SQLite e só depois confirmar o offset | Mantém at-least-once com deduplicação no inbox e evita o fsync por mensagem (~130 ms no disco de staging). |
 | 2026-12-03 | Consumidor da prova com atribuição explícita de partições e offsets no grupo | Com inscrição no grupo, o membro que caiu segura partições até o session timeout e a prova vira dependente de tempo. |
 | 2026-12-03 | Rodar o Spark/Delta na imagem do Argus com `--network none` | Reaproveita o ambiente fixado do Argus (Spark 3.5.3, Delta 3.2.1, JARs em cache) e garante que o job não alcança nada fora do container. |
+| 2026-12-03 | Não montar o socket do Docker no Floci para executar funções; executar o pacote no runtime oficial via RIE | O socket daria ao emulador controle do Docker do host. A execução fica provada no runtime oficial, e a invocação pelo Floci aguarda autorização. |
+| 2026-12-03 | Um único `scoring_core` stdlib para o workload e as funções | Evita duas cópias da fórmula; os pacotes de função não carregam dependências. |

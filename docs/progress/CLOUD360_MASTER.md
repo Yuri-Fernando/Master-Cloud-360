@@ -35,6 +35,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-03 | PR-16 · traces OTLP, métricas da Customer360 e do inbox Argus, telas do Command Center (`5ca49b5`, `19a9b5e`) | [Runbook PR-15](../runbooks/cloud360/OBSERVABILITY_AIOPS.md#traces) e [índice](../evidence/cloud360/index.json) chave `pr16` | PR-17 · Flyway e IaC PostgreSQL |
 | 2026-12-03 | PR-17 · migrações Flyway e módulo Terraform PostgreSQL fail-closed (`7f94779`) | [Runbook DBRE/IaC](../runbooks/cloud360/DBRE_IAC.md) e [índice](../evidence/cloud360/index.json) chave `pr17` | Broker Redpanda → Argus → Spark/Delta → Customer360 |
 | 2026-12-03 | PR-18 · stream integrado Redpanda → Argus → Spark/Delta → Customer360 (`2d4abbb`) | [Runbook stream](../runbooks/cloud360/STREAM_DELTA.md) e [índice](../evidence/cloud360/index.json) chave `pr18` | Lab A serverless no Floci |
+| 2026-12-03 | PR-19 · Lab A serverless: núcleo de scoring em Lambda, Cloud Run e Azure Functions (`71dbf6d`) | [Runbook Lab A](../runbooks/cloud360/SERVERLESS_LAB_A.md) e [índice](../evidence/cloud360/index.json) chave `pr19` | Floci OCI, BI sobre o Gold, MLOps |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

@@ -2487,9 +2487,67 @@
     "next": "Serverless Lab A in Floci (Lambda / Functions / Cloud Run)"
   },
   "pr19": {
-    "status": "IN_PROGRESS",
-    "scope": "Serverless Lab A",
+    "status": "PASS",
+    "scope": "Floci AWS 2.4.0 Lambda control plane; official Lambda python3.11 image via RIE and python:3.10-slim under the Cloud Run contract, both hardened on loopback",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "source_commit": "71dbf6d4a2e7c24c09a1a23c4ad3bfd6e543e10f",
+    "utc": "2026-12-03T17:24:41+00:00",
     "real_cloud_spend_brl": 0,
-    "note": "dirty-tree run 19 PASS / 2 SKIP; clean rerun pending"
+    "serverless_run": {
+      "run_id": "cloud360-pr19-serverless-c0436074052d",
+      "status": "PASS",
+      "worktree_dirty": false,
+      "artifact": "_private/cloud360/evidence/pr19/cloud360-pr19-serverless-c0436074052d.json",
+      "sha256": "d3539c59d432a9bf519f70ada1ce8cb1fae86b1dbcbb2192b4c95ba29c3db3ce",
+      "passed": 19,
+      "skipped": 2,
+      "total": 21,
+      "checks": {
+        "core_output_matches_contract": "PASS",
+        "floci_create_function": "PASS",
+        "floci_versions_alias_shift_and_rollback": "PASS",
+        "floci_reserved_concurrency": "PASS",
+        "floci_invoke": "SKIP",
+        "floci_delete_function": "PASS",
+        "lambda_runtime_started": "PASS",
+        "lambda_runtime_scores_with_contract": "PASS",
+        "lambda_rejects_invalid_records": "PASS",
+        "lambda_rejects_wrong_method": "PASS",
+        "lambda_rejects_oversize_body": "PASS",
+        "lambda_rejects_bad_base64": "PASS",
+        "lambda_container_is_hardened": "PASS",
+        "cloud_run_container_started": "PASS",
+        "cloud_run_scores_with_contract": "PASS",
+        "cloud_run_error_paths": "PASS",
+        "cloud_run_graceful_sigterm": "PASS",
+        "azure_functions_shape": "PASS",
+        "azure_functions_host_execution": "SKIP",
+        "same_output_on_every_adapter": "PASS",
+        "teardown_verified": "PASS"
+      }
+    },
+    "facts": {
+      "package_sha256": "f8fabbbcc55af56bb756b6cdb4f2263b215712407e5725c8d10dddb62ba02190",
+      "images": {
+        "public.ecr.aws/lambda/python:3.11": "sha256:35bda623df4117335f9fdb1ee5af4ffae6e87b19ee9f602766f5cdcbaef428a2",
+        "python:3.10-slim": "sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d"
+      },
+      "lambda_latency_ms": {
+        "calls": 20,
+        "first": 240.1,
+        "warm_max": 27.8,
+        "warm_p50": 3.7
+      },
+      "floci_invoke": {
+        "body": "{\"errorMessage\":\"Failed to start Lambda container: Docker is not reachable (No such file or directory). Lambda functions run in Docker containers.\",\"errorType\":\"Lambda.InitError\"}",
+        "function_error": "Unhandled",
+        "status": 200
+      }
+    },
+    "blocked": {
+      "floci_lambda_invoke": "BLOCKED_BY_AUTHORIZATION: Floci starts function containers through the Docker socket; mounting it would give the emulator control of the host Docker",
+      "azure_functions_host": "not executed locally"
+    },
+    "next": "Floci OCI, BI over Gold, MLOps"
   }
 }

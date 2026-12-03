@@ -246,3 +246,16 @@
 - Correção: o módulo `iac_postgres` apontava para CLOUD-001 (Object Storage no
   catálogo); passou a CLOUD-006 (IaC) e CLOUD-015 (PostgreSQL).
 - Auditoria: 29 módulos, 0 ligações quebradas, 25 lacunas.
+
+## PR-19 · 2026-12-03 · Lab A serverless
+
+- `71dbf6d` extraiu o scorecard para `cloud360/serverless/scoring_core.py`
+  (stdlib) e criou adaptadores Lambda, Cloud Run e Azure Functions.
+- Plano de controle Lambda no Floci AWS: versões, alias, rollback e
+  concorrência reservada. Execução do mesmo pacote no runtime oficial Lambda
+  python3.11 (RIE) e no contrato Cloud Run com SIGTERM gracioso.
+- Saída idêntica nos quatro caminhos. Containers read-only, sem
+  capabilities, só em loopback e sem o socket do Docker.
+- 19 PASS e 2 SKIP. A invocação pelo Floci fica `BLOCKED_BY_AUTHORIZATION`:
+  exigiria montar o socket do Docker no emulador.
+- Auditoria: 30 módulos, 0 ligações quebradas.

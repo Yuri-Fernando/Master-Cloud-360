@@ -18,7 +18,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F3 · Catálogo e matriz de mercado | PARCIAL | Catálogo v1 (prévia histórica), extensões C360-001..013 | Catálogo v2 (fonte ausente), matriz de mercado e vagas |
 | F4 · SDKs, APIs e adaptadores | PARCIAL | S3, Blob, GCS, Pub/Sub por SDK oficial | Demais serviços por operação (filas, tabelas, funções) |
 | F5 · Inventário e topologia | IMPLEMENTADO + TESTADO | Inventário dos 3 provedores com snapshots e diff; topologia de módulos em `/api/v1/platform/topology` | Topologia de recursos cloud (hoje é de módulos) |
-| F6 · Serverless e aplicações | PENDENTE | — | Lab A: Lambda / Functions / Cloud Run no Floci |
+| F6 · Serverless e aplicações | PARCIAL | Plano de controle Lambda no Floci, execução no runtime oficial Lambda (RIE), contrato Cloud Run e forma Azure Functions com saída idêntica (PR-19) | Invocar pelo Floci (exige autorizar o socket do Docker), host Azure Functions, API Gateway |
 | F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local, Flyway com prova de upgrade/checksum/falha atômica/restore (PR-17), stream Redpanda → Argus → Spark/Delta → Customer360 com reconciliação (PR-18) | Orquestração (Airflow), CDC do PostgreSQL para o stream |
 | F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17) | k3s/kind, Helm, ArgoCD, CI do lab |
 | F9 · BI | PENDENTE | — | Superset/Metabase sobre o Gold |
