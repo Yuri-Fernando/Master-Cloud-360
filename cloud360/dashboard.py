@@ -29,6 +29,7 @@ PLATFORM_ROUTES = {
     "/api/v1/rag": platform.rag_view,
     "/api/v1/chaos": platform.chaos_view,
     "/api/v1/finops": platform.finops_view,
+    "/api/v1/bi": platform.bi_view,
 }
 API_ROUTES = ("/api/v1/overview", "/api/v1/catalog/services", "/api/v1/catalog/capabilities", "/api/v1/inventory",
               "/api/v1/data/activity/gold", *PLATFORM_ROUTES)

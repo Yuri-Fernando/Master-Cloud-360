@@ -33,7 +33,7 @@ LOCAL_SOCKETS = {  # the only definition; cloud360.sandbox imports it
     "npipe:////./pipe/dockerDesktopLinuxEngine", "npipe:////./pipe/docker_engine",
     "unix:///var/run/docker.sock", f"unix://{(Path.home() / '.docker/desktop/docker.sock').as_posix()}",
 }
-SECRET_NAMES = ("CLOUD360_GRAFANA_PASSWORD", "CLOUD360_PG_PASSWORD")
+SECRET_NAMES = ("CLOUD360_GRAFANA_PASSWORD", "CLOUD360_PG_PASSWORD", "CLOUD360_BI_READER_PASSWORD")
 
 
 def lab_dir():

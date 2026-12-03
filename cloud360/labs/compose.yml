@@ -77,6 +77,8 @@ services:
     image: grafana/grafana:11.3.1
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${CLOUD360_GRAFANA_PASSWORD:?}
+      # read-only BI role on pg-dbre (PR-27); the datasource reads it, it is never written to a file
+      CLOUD360_BI_READER_PASSWORD: ${CLOUD360_BI_READER_PASSWORD:?}
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       GF_ANALYTICS_REPORTING_ENABLED: "false"

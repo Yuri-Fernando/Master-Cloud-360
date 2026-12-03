@@ -26,3 +26,17 @@ datasources:
     access: proxy
     url: http://jaeger:16686
     editable: false
+  # PR-27 BI: SELECT-only role on the schema `bi` of the disposable pg-dbre (profile dbre)
+  - name: Cloud 360 BI
+    uid: cloud360-bi
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: pg-dbre:5432
+    user: bi_reader
+    editable: false
+    jsonData:
+      database: cloud360
+      sslmode: disable
+      postgresVersion: 1600
+    secureJsonData:
+      password: $CLOUD360_BI_READER_PASSWORD

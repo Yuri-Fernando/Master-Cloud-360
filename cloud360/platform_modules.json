@@ -915,6 +915,39 @@
    ]
   },
   {
+   "id": "bi_lab",
+   "name": "BI: schema bi no PostgreSQL descartável carregado só de evidência verificada, dashboard Grafana com KPIs e recomendações em SQL, leitor somente SELECT",
+   "layer": "dashboard",
+   "code": [
+    "cloud360/bi.py",
+    "cloud360/bi_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-045"
+   ],
+   "api": [
+    "/api/v1/bi"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr27"
+   ],
+   "tests": [
+    "cloud360/tests/test_bi.py"
+   ],
+   "depends_on": [
+    "finops_lab",
+    "chaos_lab",
+    "multi_tenant_lab",
+    "postgres_dbre"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",

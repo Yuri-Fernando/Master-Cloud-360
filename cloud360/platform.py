@@ -329,3 +329,28 @@ def finops_view(index=None):
             "breakeven_rps_vs_right_sized": report.get("breakeven_rps_vs_right_sized"),
             "checks": {row["name"]: row["status"] for row in run["checks"]},
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def bi_view(index=None):
+    """Latest PR-27 BI proof: Grafana dashboard over schema bi, panel row counts and SQL recommendations."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr27", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr27")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    facts = run["facts"]
+    panels = facts.get("panels") or {}
+    recommendations = (panels.get("Recomendações calculadas em SQL") or {}).get("sample") or []
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "dashboard": {"uid": "cloud360-bi", "url": "http://127.0.0.1:13000/d/cloud360-bi",
+                          "panels": {title: row.get("rows") for title, row in panels.items()}},
+            "rows_loaded": facts.get("rows"), "sources": facts.get("sources"),
+            "reconciliation": facts.get("reconciliation"),
+            "recommendations": [row.get("Recomendação") for row in recommendations],
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
