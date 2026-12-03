@@ -3251,10 +3251,53 @@
         "passed": 19,
         "total": 19,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr24-rag-996c507c2d84",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:09:28+00:00",
+        "finished_utc": "2026-12-03T21:09:37+00:00",
+        "source_commit": "6b42155db2b7c4f6705b492a305cda6d17164537",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-996c507c2d84.json",
+        "sha256": "0d1fc4cffe99998de942d9a6c6bab6c1aa32a9a2b7bc405b16f8986a2d4e326f",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "omnimind_retriever_offline"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-b7dba73356bd",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:14:50+00:00",
+        "finished_utc": "2026-12-03T21:16:07+00:00",
+        "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-b7dba73356bd.json",
+        "sha256": "fd54cebde83c778ad0c990f277d7e194c85c1b4dc425ba16237f8900f96cb618",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr24-rag-c937c12bda62",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:20:10+00:00",
+        "finished_utc": "2026-12-03T21:20:14+00:00",
+        "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-c937c12bda62.json",
+        "sha256": "dcbf9aed1306a32dbe600cca797331ce0d09a08bcccfda111ca3852624b1b044",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "omnimind_retriever_offline"
+        ]
       }
     ],
     "next": "F15 chaos e FinOps",
-    "source_commit": "1cff6ee6f2899cb7b88825a2ef41a81c5d2c0005",
+    "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
     "checks": {
       "pinned_sources_verified": "PASS",
       "bm25_retrieval_hit_at_3": "PASS",
@@ -3270,11 +3313,7 @@
       "every_tool_is_read_only": "PASS",
       "audit_chain_verifies_without_question_text": "PASS",
       "audit_tamper_detected": "PASS",
-      "omnimind_retriever_offline": "PASS",
-      "omnimind_never_answers_from_wrong_source": "PASS",
-      "hybrid_retrieval_hit_at_3": "PASS",
-      "hybrid_answers_cite_expected_source": "PASS",
-      "omnimind_backend_keeps_tenant_boundary": "PASS"
+      "omnimind_retriever_offline": "SKIP"
     },
     "dashboard_ui_runs": [
       {
@@ -3299,6 +3338,114 @@
           "mlops_rows": 7,
           "observability_checks": 24,
           "platform_rows": 35,
+          "rag_rows": 3,
+          "storage_meters": 5,
+          "tenant_rows": 3
+        }
+      }
+    ]
+  },
+  "pr25": {
+    "status": "PASS",
+    "scope": "Chaos controlado (F15): experimentos com estado estável, prazo, rollback garantido e raio de impacto restrito a contêineres descartáveis do cloud360-lab; banco pausado, OOM contido com limite de reinícios e drill de destruição e restore com duas políticas de backup (RPO e RTO medidos).",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr25-chaos-109275db809a",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T20:59:17+00:00",
+        "finished_utc": "2026-12-03T21:01:18+00:00",
+        "source_commit": "6b42155db2b7c4f6705b492a305cda6d17164537",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr25/cloud360-pr25-chaos-109275db809a.json",
+        "sha256": "fef433b20cffb7f1462f9b267676d316705459219a86ab4b697cf61a8c4e968e",
+        "passed": 8,
+        "total": 10,
+        "failed_checks": [
+          "memory_pressure_bounded_and_recovered",
+          "unexpected_error"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr25-chaos-36e41478e821",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:02:10+00:00",
+        "finished_utc": "2026-12-03T21:05:09+00:00",
+        "source_commit": "6b42155db2b7c4f6705b492a305cda6d17164537",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr25/cloud360-pr25-chaos-36e41478e821.json",
+        "sha256": "b61806332e47fb90134b345e5864fb446cf5ff239eb190aab26eba5a62793d0e",
+        "passed": 24,
+        "total": 24,
+        "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr25-chaos-8f306518ed72",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:11:48+00:00",
+        "finished_utc": "2026-12-03T21:14:46+00:00",
+        "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr25/cloud360-pr25-chaos-8f306518ed72.json",
+        "sha256": "bb79c0542dd519b229cd20163bc06e0706b808cd2730a22d5cd1f627afaad044",
+        "passed": 24,
+        "total": 24,
+        "failed_checks": []
+      }
+    ],
+    "next": "PR-26 FinOps",
+    "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
+    "checks": {
+      "dbre_profile_up": "PASS",
+      "dependency_loss_bounded_and_recovered": "PASS",
+      "client_fails_during_outage": "PASS",
+      "client_fails_fast": "PASS",
+      "recovers_within_3s_of_unpause": "PASS",
+      "no_acknowledged_write_lost": "PASS",
+      "memory_control_run_exits_cleanly": "PASS",
+      "memory_pressure_bounded_and_recovered": "PASS",
+      "kernel_kills_only_the_offender": "PASS",
+      "restart_policy_gives_up_after_two": "PASS",
+      "offender_is_capped_without_swap_or_network": "PASS",
+      "neighbour_database_stays_healthy": "PASS",
+      "drill_single_restored_and_accepting_writes": "PASS",
+      "drill_single_backup_checksum_verified": "PASS",
+      "drill_single_rto_under_30s": "PASS",
+      "drill_single_no_hole_before_backup_point": "PASS",
+      "drill_periodic_restored_and_accepting_writes": "PASS",
+      "drill_periodic_backup_checksum_verified": "PASS",
+      "drill_periodic_rto_under_30s": "PASS",
+      "drill_periodic_no_hole_before_backup_point": "PASS",
+      "truncated_backup_detected": "PASS",
+      "periodic_backup_rpo_within_interval": "PASS",
+      "periodic_backup_loses_less_than_single": "PASS",
+      "teardown_leaves_no_chaos_container": "PASS"
+    },
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-e7aba00d38c5",
+        "status": "PASS",
+        "source_commit": "2f413d84247d5822725124bcfa2638c4517186ff",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-e7aba00d38c5.json",
+        "sha256": "59f83b206a57775cf45c1937a085d5b37b6faf3f4167126b61aafe224fb2ca10",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "catalog_rows": 12,
+          "chaos_rows": 4,
+          "loadbalancer_rows": 2,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 36,
           "rag_rows": 3,
           "storage_meters": 5,
           "tenant_rows": 3

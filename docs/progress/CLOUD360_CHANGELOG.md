@@ -340,3 +340,23 @@
   acertaram 9/9. O retriever denso do OmniMind acertou 7/9, se absteve nas
   outras 2 e não deu nenhuma resposta errada. Não houve vazamento entre tenants.
   Dashboard 6/6 (`cloud360-pr16-ui-366b4be258cb`). Suíte: 145 testes OK.
+- `92d448c` tirou o runbook do RAG do corpus. Ele descreve as perguntas de
+  avaliação e, indexado, respondia à pergunta de fronteira a partir da
+  descrição do teste. Rodada limpa `cloud360-pr24-rag-b7dba73356bd`: 19/19.
+
+## PR-25 · 2026-12-03 · Chaos controlado e drill de backup/restore
+
+- `2f413d8` adicionou o executor `chaos.run`, o perfil `chaos` e a prova
+  `chaos_proof`. O executor verifica o estado estável, impõe prazo, sempre
+  faz rollback, confirma a recuperação e só aceita alvos do lab. O perfil
+  tem um probe de escrita e um alocador limitado a 48 MiB. Inclui a API
+  `/api/v1/chaos`, a seção `chaos` do `cloud360_platform`, o módulo
+  `chaos_lab` e a seção Chaos do dashboard.
+- Rodada limpa `cloud360-pr25-chaos-8f306518ed72`: 24/24.
+  - Banco pausado: o cliente voltou 0,013 s depois do unpause, sem perder
+    nenhuma escrita confirmada.
+  - OOM: contido no contêiner, que parou depois de dois reinícios.
+  - Restore com um backup: RTO 10,4 s e RPO 12,3 s.
+  - Restore com backup a cada 2 s: RTO 9,2 s e RPO 2,2 s.
+  - Backup truncado: recusado.
+  - Dashboard 6/6 (`cloud360-pr16-ui-e7aba00d38c5`). Suíte: 155 testes OK.

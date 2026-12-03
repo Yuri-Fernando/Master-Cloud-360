@@ -42,7 +42,8 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-03 | PR-21 · Lab E MLOps: registro assinado, gate, rollback e drift (`e25aac9`) | [Runbook Lab E](../runbooks/cloud360/MLOPS_LAB_E.md) e [índice](../evidence/cloud360/index.json) chave `pr21` | OmniMind/RAG com governança, multi-tenant |
 | 2026-12-03 | PR-22 · balanceamento com HAProxy e telas de LB e MLOps (`d801d46`, `0692644`) | [Runbook balanceamento](../runbooks/cloud360/LOAD_BALANCER.md) e [índice](../evidence/cloud360/index.json) chave `pr22` | Multi-tenant F11, OmniMind/RAG |
 | 2026-12-03 | PR-23 · multi-tenant com quotas por plano no balanceador (`fdcc498`) | [Runbook multi-tenant](../runbooks/cloud360/MULTI_TENANT.md) e [índice](../evidence/cloud360/index.json) chave `pr23` | OmniMind/RAG |
-| 2026-12-03 | PR-24 · RAG governado sem LLM, índice por tenant e ferramentas MCP somente leitura (`1cff6ee`) | [Runbook RAG](../runbooks/cloud360/RAG_GOVERNED.md) e [índice](../evidence/cloud360/index.json) chave `pr24` | F15 Chaos/FinOps, F9 BI |
+| 2026-12-03 | PR-24 · RAG governado sem LLM, índice por tenant e ferramentas MCP somente leitura (`1cff6ee`) | [Runbook RAG](../runbooks/cloud360/RAG_GOVERNED.md) e [índice](../evidence/cloud360/index.json) chave `pr24` | F15 Chaos |
+| 2026-12-03 | PR-25 · chaos controlado e drill de backup/restore com RPO e RTO (`2f413d8`) | [Runbook chaos](../runbooks/cloud360/CHAOS_RECOVERY.md) e [índice](../evidence/cloud360/index.json) chave `pr25` | PR-26 FinOps, F9 BI |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados
