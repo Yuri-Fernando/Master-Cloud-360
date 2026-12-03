@@ -40,3 +40,6 @@
 | 2026-12-03 | Usar o pool real do JARVIS (`repository_pool` do control plane) como fonte de referências e não clonar nada novo nesta etapa | O pool já tem 212 repositórios. Clones novos acima do orçamento de 30 GB vão para `Q:/Cloud360/references`, nunca para o Drive. Duplicatas apenas reportadas. |
 | 2026-12-03 | Implementar tracing em stdlib com exportação OTLP/HTTP JSON em vez de instalar o SDK OpenTelemetry | Mantém o workload sem dependência nova e no mesmo padrão da telemetria. O formato OTLP é o mesmo que o SDK enviaria, então trocar por SDK depois não muda o coletor. |
 | 2026-12-03 | Amostrar traces no início e reter sempre os que terminam em erro | Limita o volume no Jaeger e garante que todo log de erro tenha trace correspondente. |
+| 2026-12-03 | Provider Terraform fail-closed: endpoint loopback obrigatório sem default, credenciais literais `test`, ambiente sem `AWS_*` | Um erro de configuração não consegue alcançar a AWS real; a validação recusa antes de qualquer chamada. |
+| 2026-12-03 | Ler `validationSuccessful` no JSON do Flyway em vez do exit code | O Flyway 10.10.0 com `-outputType=json` sai com 0 mesmo quando o validate falha. |
+| 2026-12-03 | Aceitar no lab os achados Trivy AWS-0133, AWS-0177 e AWS-0178 | Mantêm o lab destrutível e mínimo. Ficam documentados para ligar em ambiente real; AWS-0176 foi corrigido. |

@@ -128,4 +128,4 @@ efêmeras com HTTP/1.0, backlog padrão 5, resolução de ~15,6 ms do
 - Os alertas de latência e saturação existem, mas a prova E2E exercita só o
   de erros. Os dez runbooks sem laboratório estão marcados `PROCEDIMENTO`.
 - Lacunas da auditoria global (26): ver [INTEGRATION_AUDIT.md](../../audit/INTEGRATION_AUDIT.md).
-- `trivy config` dos labs ficou SKIP nesta rodada. Repetir antes de abrir o PR.
+- `trivy config` dos labs: sem achados no PR-17 ([DBRE/IaC](DBRE_IAC.md)).

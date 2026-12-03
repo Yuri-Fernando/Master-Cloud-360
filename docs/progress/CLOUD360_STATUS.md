@@ -19,6 +19,7 @@
 | PR-14 · PostgreSQL local | PASS em migração, rollback, benchmark e restore de 40.000 linhas com SHA-256 idêntico. |
 | PR-15 · plataforma, observabilidade, carga e AIOps | Observabilidade + AIOps E2E PASS 18/18 em `2ab9af7` (MTTD 30,2 s, MTTR 105,5 s). Capacidade PASS 6/6 com k6. Avaliação AIOps em 40 cenários. Auditoria global `INTEGRATED_WITH_GAPS`: 26 módulos, 0 ligações quebradas, 26 lacunas. |
 | PR-16 · traces, métricas de dados e telas | E2E 20/20 PASS em `19a9b5e` com traces no Jaeger e log → trace. Customer360 e inbox Argus com métricas. Dashboard com telas de plataforma, observabilidade, AIOps e armazenamento, 6/6 PASS em navegador desktop e celular. |
+| PR-17 · Flyway e IaC PostgreSQL | DBRE 12/12 e IaC 14/14 PASS em `7f94779` (árvore limpa). Apply e destroy do módulo no Floci AWS; provider fail-closed. |
 | Gate MCP_CONNECTION_READY | Não atingido. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
 | Próximas fatias | UI do dashboard para plataforma, observabilidade e AIOps, traces OTLP no workload, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 

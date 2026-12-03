@@ -19,8 +19,8 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F4 · SDKs, APIs e adaptadores | PARCIAL | S3, Blob, GCS, Pub/Sub por SDK oficial | Demais serviços por operação (filas, tabelas, funções) |
 | F5 · Inventário e topologia | IMPLEMENTADO + TESTADO | Inventário dos 3 provedores com snapshots e diff; topologia de módulos em `/api/v1/platform/topology` | Topologia de recursos cloud (hoje é de módulos) |
 | F6 · Serverless e aplicações | PENDENTE | — | Lab A: Lambda / Functions / Cloud Run no Floci |
-| F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local (migração, restore) | Spark/Delta real, broker Redpanda integrado, Flyway/IaC PostgreSQL |
-| F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, Terraform estático, imagens fixadas | k3s/kind, Helm, ArgoCD, CI do lab |
+| F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local, Flyway com prova de upgrade/checksum/falha atômica/restore (PR-17) | Spark/Delta real, broker Redpanda integrado |
+| F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17) | k3s/kind, Helm, ArgoCD, CI do lab |
 | F9 · BI | PENDENTE | — | Superset/Metabase sobre o Gold |
 | F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis | MLflow, serving monitorado, Evidently, LLMOps |
 | F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant | Lab multi-tenant com quotas e isolamento, arquitetura AWS de produção documentada |

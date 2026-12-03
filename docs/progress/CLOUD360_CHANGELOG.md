@@ -218,3 +218,16 @@
 - E2E 20/20 PASS em `19a9b5e`: 50 traces de predição encadeados, 0 spans
   descartados, log de erro → trace com span de erro. Navegador 6/6 PASS.
 - Auditoria: 27 módulos, 0 ligações quebradas, 24 lacunas (eram 26).
+
+## PR-17 · 2026-12-03 · Migrações Flyway e IaC PostgreSQL fail-closed
+
+- `7f94779` adicionou o perfil `dbre` (PostgreSQL 16 em tmpfs, sem porta no host)
+  e o Flyway 10.10.0 com migrações V1–V3 e um caso negativo V4 fora da location.
+- Prova DBRE 12/12 PASS: upgrade com 40.000 linhas preservadas, troca de plano
+  pelo índice novo, checksum de script editado, falha atômica do V4,
+  dump/restore com histórico e rebuild com o mesmo schema.
+- Módulo Terraform PostgreSQL/RDS com provider que só aceita endpoint loopback
+  e credenciais falsas. Prova IaC 14/14 PASS: guardas de variável, Trivy sem
+  achado HIGH/CRITICAL, plan, apply e destroy no Floci AWS 2.4.0.
+- Trivy dos arquivos do lab sem achados (fecha o SKIP do PR-15).
+- Auditoria: 28 módulos, 0 ligações quebradas, 24 lacunas.

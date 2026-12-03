@@ -2288,10 +2288,134 @@
     "next": "Flyway/IaC PostgreSQL (PR-17), broker->Argus->Spark/Delta, serverless lab, MLOps, multi-tenant, MCP profile contracts"
   },
   "pr17": {
-    "status": "IN_PROGRESS",
-    "scope": "Flyway 10.10.0 + PostgreSQL 16 ephemeral lab; Terraform PostgreSQL/RDS module against Floci AWS 2.4.0 on loopback",
+    "status": "PASS",
+    "scope": "Flyway 10.10.0 + PostgreSQL 16 ephemeral lab (tmpfs, no host ports); Terraform PostgreSQL/RDS module against Floci AWS 2.4.0 on loopback with no credentials in the environment",
     "branch": "feat/cloud360-pr15-platform-core",
+    "source_commit": "7f94779a52dfaadfe3c9543a9a4dc770568ee012",
     "real_cloud_spend_brl": 0,
-    "note": "preliminary runs on a dirty tree (dbre f72e5f2fe3e7 12/12, iac e889ad6cb7e9 14/14); clean-commit reruns pending"
+    "dbre_run": {
+      "run_id": "cloud360-pr17-dbre-04a2efeade34",
+      "status": "PASS",
+      "source_commit": "7f94779a52dfaadfe3c9543a9a4dc770568ee012",
+      "worktree_dirty": false,
+      "artifact": "_private/cloud360/evidence/pr17/cloud360-pr17-dbre-04a2efeade34.json",
+      "sha256": "b8b11bca0bdef74f4c1bf51e90fee81493634fc3666788a8482980ebd11cea5a",
+      "passed": 12,
+      "total": 12,
+      "checks": {
+        "dbre_profile_up": "PASS",
+        "empty_base_migrates_to_v1": "PASS",
+        "populated_base_upgrades_to_latest": "PASS",
+        "rows_preserved_after_upgrade": "PASS",
+        "index_migration_changes_plan": "PASS",
+        "rerun_applies_nothing": "PASS",
+        "validate_passes_on_untouched_scripts": "PASS",
+        "edited_migration_detected_by_checksum": "PASS",
+        "invalid_migration_fails_atomically": "PASS",
+        "backup_restore_keeps_rows_and_history": "PASS",
+        "rebuild_from_scratch_matches_schema": "PASS",
+        "teardown_verified": "PASS"
+      },
+      "facts": {
+        "engine": "16.15",
+        "history": [
+          [
+            "1",
+            "t",
+            "-276548294"
+          ],
+          [
+            "2",
+            "t",
+            "-123677851"
+          ],
+          [
+            "3",
+            "t",
+            "86709737"
+          ]
+        ],
+        "rows": 40000
+      }
+    },
+    "iac_run": {
+      "run_id": "cloud360-pr17-iac-40e5d1bd0006",
+      "status": "PASS",
+      "source_commit": "7f94779a52dfaadfe3c9543a9a4dc770568ee012",
+      "worktree_dirty": false,
+      "artifact": "_private/cloud360/evidence/pr17/cloud360-pr17-iac-40e5d1bd0006.json",
+      "sha256": "2411a5e82afd9634852c15a4e3c403f054b6ba7c339e12d949067ffdd8e8dce7",
+      "passed": 14,
+      "total": 14,
+      "checks": {
+        "terraform_fmt": "PASS",
+        "terraform_init_from_cache": "PASS",
+        "terraform_validate": "PASS",
+        "trivy_config_module": "PASS",
+        "trivy_config_labs": "PASS",
+        "rejects_real_aws_endpoint": "PASS",
+        "rejects_open_ingress_cidr": "PASS",
+        "rejects_disabled_backups": "PASS",
+        "rejects_unsupported_engine": "PASS",
+        "plan_against_floci": "PASS",
+        "plan_enforces_db_controls": "PASS",
+        "apply_in_floci": "PASS",
+        "destroy_in_floci": "PASS",
+        "teardown_verified": "PASS"
+      },
+      "facts": {
+        "trivy_module": {
+          "findings": [
+            "LOW AWS-0133",
+            "MEDIUM AWS-0177",
+            "MEDIUM AWS-0178"
+          ],
+          "severities": {
+            "LOW": 1,
+            "MEDIUM": 2
+          }
+        },
+        "plan_creates": [
+          "aws_db_instance.this",
+          "aws_db_parameter_group.this",
+          "aws_db_subnet_group.this",
+          "aws_security_group.db",
+          "aws_subnet.db[0]",
+          "aws_subnet.db[1]",
+          "aws_vpc.this",
+          "aws_vpc_security_group_ingress_rule.app"
+        ],
+        "apply_state": [
+          "data.aws_availability_zones.available",
+          "aws_db_instance.this",
+          "aws_db_parameter_group.this",
+          "aws_db_subnet_group.this",
+          "aws_security_group.db",
+          "aws_subnet.db[0]",
+          "aws_subnet.db[1]",
+          "aws_vpc.this",
+          "aws_vpc_security_group_ingress_rule.app"
+        ],
+        "db": {
+          "backup_retention_period": 7,
+          "engine": "postgres",
+          "engine_version": "16.4",
+          "instance_class": "db.t4g.micro",
+          "manage_master_user_password": true,
+          "publicly_accessible": false,
+          "storage_encrypted": true
+        }
+      }
+    },
+    "accepted_findings": {
+      "AWS-0133": "LOW Performance Insights off: lab cost/footprint; enable in a real environment",
+      "AWS-0177": "MEDIUM deletion protection off by design so the lab can destroy; variable to flip for real use",
+      "AWS-0178": "MEDIUM VPC flow logs not implemented in the module; tracked as gap"
+    },
+    "fixed_findings": {
+      "AWS-0176": "IAM database authentication enabled"
+    },
+    "preliminary_runs": "dbre f72e5f2fe3e7 12/12 and iac e889ad6cb7e9 14/14 on a dirty tree, superseded",
+    "next": "Broker (Redpanda) -> Argus -> Spark/Delta -> Customer360 integrated run"
   }
 }
