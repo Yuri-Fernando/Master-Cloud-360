@@ -3693,5 +3693,22 @@
       "d3_only_with_indexed_proof_and_test": "PASS",
       "sample_limits_declared": "PASS"
     }
+  },
+  "f1_references": {
+    "status": "PASS",
+    "scope": "F1: 86 referências do megaprompt com licença (gh api, somente leitura), classe de risco, consumidor, presença no pool JARVIS e decisão de clone; nenhum clone; invariantes offline em cloud360/tests/test_references.py (7 testes).",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "artifact": "ecosystem/references.json",
+    "sha256": "0d0dbcc1b94aca25e3ca612d479b83a0c596e99d331a7ff96d816c5cbc111419",
+    "source_commit": "298896d56298647b14717501880024819d53a71d",
+    "fetched_on": "2026-12-03",
+    "cloned": 0,
+    "checks": {
+      "invariants": "PASS",
+      "markdown_current": "PASS",
+      "unit_tests": "PASS"
+    },
+    "next": "F8 Kubernetes se viável; gate MCP_CONNECTION_READY"
   }
 }

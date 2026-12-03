@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 39 · ligações quebradas 0 · lacunas 27 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 39 · ligações quebradas 0 · lacunas 26 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `platform_registry` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `context_ingest` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | GAP | GAP | PASS | PASS | N/A |
 | `jarvis_workspace` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | GAP | GAP | PASS | PASS | N/A |
-| `ecosystem_repos` | jarvis_integration | DOCUMENTED | PASS | GAP | GAP | GAP | GAP | PASS | N/A |
+| `ecosystem_repos` | jarvis_integration | DOCUMENTED | PASS | PASS | GAP | GAP | GAP | PASS | N/A |
 | `mcp_real_profiles` | mcp_gateway_future | REAL_CONNECTION_PENDING | PASS | GAP | GAP | GAP | PASS | PASS | N/A |
 | `aws_real_records` | resource_inventory | AWS_REAL_HISTORICAL | PASS | GAP | GAP | GAP | GAP | PASS | N/A |
 
@@ -88,7 +88,6 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 - `context_ingest`: mcp_ready
 - `jarvis_workspace`: api
 - `jarvis_workspace`: mcp_ready
-- `ecosystem_repos`: tests
 - `ecosystem_repos`: api
 - `ecosystem_repos`: mcp_ready
 - `ecosystem_repos`: evidence

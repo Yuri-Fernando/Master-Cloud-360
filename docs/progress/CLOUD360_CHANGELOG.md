@@ -414,3 +414,18 @@
   e vínculo do `load_balancer_lab` a CLOUD-034.
 - Suíte: 182 testes OK.
 - Auditoria: 39 módulos, 0 quebrados, 27 lacunas.
+
+## F1 · 2026-12-03 · Referências do megaprompt
+
+- `298896d` adicionou `tools/references.py`, `ecosystem/references.json` e
+  `docs/integrations/CLOUD360_REFERENCES.md`.
+- 86 repositórios registrados: 13 próprios e 73 de terceiros.
+  - Cada um traz licença, classe, módulos consumidores, presença no pool e
+    decisão de clone.
+  - O lab usa 12 por imagem ou pacote fixado, e 9 já estão no pool.
+  - Nenhum clone foi feito.
+- Licenças que o GitHub não classifica foram lidas à mão: Metabase, MCP
+  servers, FOCUS, loghub e Argus.
+- `onnx/onnxruntime` e `river-ml/river` são URLs do megaprompt que não existem.
+- Suíte: 189 testes OK.
+- Auditoria: 39 módulos, 0 quebrados, 26 lacunas.

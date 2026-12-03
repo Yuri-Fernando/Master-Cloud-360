@@ -70,3 +70,5 @@
 | 2026-12-03 | BI só com evidência verificada e um papel somente SELECT | O BI não cria fonte de verdade nova: lê o que as provas já verificaram por SHA-256, e o Grafana não consegue alterar os dados. |
 | 2026-12-03 | Demanda de mercado medida só sobre a amostra do adendo, por dicionário de termos versionado | Dá rastreabilidade e reprodução sem inventar frequência. A pesquisa ampla fica como amostra nova, em arquivo próprio. |
 | 2026-12-03 | D3 exige status de prova, evidência indexada e teste no módulo | Impede que documentação ou um módulo sem teste conte como prova. Foi isso que expôs o `incremental_sql` sem teste. |
+| 2026-12-03 | F1 sem clone novo: referências registradas por metadados do GitHub e remotes do pool | O lab consome por imagem ou pacote com versão fixada, então clonar só ocuparia disco. Um clone passa a ser decidido na fase que precisar do código. |
+| 2026-12-03 | AGPL aceita só como imagem publicada rodando local, nunca como pacote ligado ao código | Grafana, k6 e Loki rodam sem modificação. O teste falha se um pacote AGPL ou um código sem licença for ligado ao lab. |

@@ -13,7 +13,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | Fase | Estado | O que existe | O que falta |
 | --- | --- | --- | --- |
 | F0 · Contexto e auditoria | IMPLEMENTADO + TESTADO | Ingestão da raiz por SHA-256, baseline AWS, megaprompt e adendo revisados (`ROOT_CONTEXT_CHANGELOG`) | — |
-| F1 · Repositórios e dependências | PARCIAL | Pool real do JARVIS localizado (212 repos), `storage_manager` com plano de clone shallow/partial/sparse, overflow `Q:/Cloud360/references` | Registrar as referências do megaprompt no manifesto JARVIS com licença e consumidor; nenhum clone novo foi feito |
+| F1 · Repositórios e dependências | PARCIAL | Pool real do JARVIS localizado (212 repos), `storage_manager` com plano de clone shallow/partial/sparse, overflow `Q:/Cloud360/references` | Consolidar as duplicatas do pool (decisão do dono); escolher a licença dos repositórios próprios sem licença (decisão do dono). As 86 referências do megaprompt estão registradas com licença, consumidor e decisão de clone, e nenhum clone foi feito |
 | F2 · Floci e sandboxes | IMPLEMENTADO + TESTADO | AWS 2.4.0, Azure 0.17.0, GCP 0.13.0 e OCI 0.8.0 com teardown verificado; perfis no lab | Serviços OCI baseados em container (exigem o socket do Docker) |
 | F3 · Catálogo e matriz de mercado | PARCIAL | Catálogo v1 (prévia histórica), extensões C360-001..013, matriz de mercado com amostra de 10 vagas, níveis D0/D1/D3 e próximas implementações (PR-28, 6/6) | Catálogo v2 (fonte ausente), pesquisa ampla de vagas nas 18 famílias do plano |
 | F4 · SDKs, APIs e adaptadores | PARCIAL | S3, Blob, GCS, Pub/Sub por SDK oficial | Demais serviços por operação (filas, tabelas, funções) |

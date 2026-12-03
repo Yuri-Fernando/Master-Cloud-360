@@ -45,6 +45,20 @@ de projetos pessoais ficaram somente como referências. Os MCPs clonados
 são referências com execução desabilitada no registro.
 
 
+**Atualização 03/12/2026 (F1).** As 86 referências do megaprompt estão em
+[CLOUD360_REFERENCES.md](CLOUD360_REFERENCES.md), geradas por
+`tools/references.py` a partir de `ecosystem/references.json`. Cada uma traz:
+
+- licença;
+- classe de risco;
+- módulos consumidores;
+- presença no pool;
+- decisão de clone.
+
+Nenhum clone novo foi feito. O lab usa 12 delas por imagem ou pacote com
+versão fixada, e 9 já estão no pool do JARVIS. O GitHub classifica a licença
+do `aws-emulator`, antes marcado como MANUAL_REVIEW, como CC0-1.0.
+
 ## Referências registradas em 23/11/2026
 
 | Repositório | SHA | Licença | Estado |
