@@ -227,12 +227,14 @@ class Proof:
         rejoin = self.wait_state("r2", "UP")
         self.check("restarted_replica_rejoins", rejoin is not None, seconds=rejoin)
         load.join(240)
-        after = self.served()
+        during = self.served()["r2"]
+        codes, shares = self.burst(90)
         self.facts["failover"] = {"k6": result, "down_detection_s": down, "rejoin_s": rejoin,
-                                  "r2_requests_after_restart": after["r2"]}
+                                  "r2_requests_during_load_after_restart": during, "burst_after_rejoin": shares}
         self.check("failover_keeps_errors_low", bool(result) and result["failed_rate"] < 0.01,
                    failed_rate=result.get("failed_rate"), requests=result.get("requests"))
-        self.check("traffic_returns_to_rejoined_replica", (after["r2"] or 0) > 0, r2_requests=after["r2"])
+        self.check("traffic_returns_to_rejoined_replica", codes == {200: 90} and shares["r2"] >= 25,
+                   burst_after_rejoin=shares, r2_during_load=during)
 
     def drain(self):
         reply = runtime("set server workload/r3 state drain")
