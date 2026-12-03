@@ -28,6 +28,7 @@ SECTIONS = {
     "observability_checks": "#obs-checks li",
     "aiops_rows": "#aiops-rows tr",
     "loadbalancer_rows": "#lb-rows tr",
+    "tenant_rows": "#tenants-rows tr",
     "mlops_rows": "#mlops-rows tr",
     "storage_meters": "#storage-disks .meter",
 }

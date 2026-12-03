@@ -66,7 +66,7 @@ def evidence(stage):
 def platform_state(section="modules"):
     view = read_view({"modules": "platform/modules", "topology": "platform/topology",
                       "storage": "platform/storage", "mlops": "mlops/registry",
-                      "loadbalancer": "loadbalancer"}[section])
+                      "loadbalancer": "loadbalancer", "tenants": "tenants"}[section])
     if section == "modules":
         return {"status_counts": view["status_counts"], "environment": view["environment"],
                 "modules": [{key: row[key] for key in ("id", "layer", "status", "api", "mcp_tools")}
@@ -87,9 +87,9 @@ TOOLS = {
     "cloud360_evidence": (evidence, "Show indexed status and checks for a Cloud 360 stage.",
                           {"stage": {"type": "string", "enum": [f"pr{n:02}" for n in range(2, 41)]}}, ["stage"]),
     "cloud360_platform": (platform_state, "Show platform modules, the module topology, the storage report "
-                          "or the MLOps registry and load-balancer proofs.",
+                          "or the MLOps, load-balancer and multi-tenant proofs.",
                           {"section": {"type": "string", "enum": ["modules", "topology", "storage", "mlops",
-                                                                  "loadbalancer"]}}, []),
+                                                                  "loadbalancer", "tenants"]}}, []),
     "cloud360_aiops": (aiops, "Show the AIOps evaluation or the last observed incident proof (read-only).",
                        {"section": {"type": "string", "enum": ["evaluation", "incident"]}}, []),
 }

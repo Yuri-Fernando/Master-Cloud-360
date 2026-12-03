@@ -192,6 +192,37 @@ def loadbalancer_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def tenants_view(index=None):
+    """Latest PR-23 multi-tenant proof: quota per plan, noisy neighbour and metering."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr23", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr23")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    facts = run["facts"]
+    neighbour = facts.get("noisy_neighbour", {})
+
+    def victim(key):
+        row = (neighbour.get(key) or {}).get("victim", {}) if key != "victim_alone" else neighbour.get(key) or {}
+        return {name: row.get(name) for name in ("p95_ms", "failed_rate", "ok", "quota_429")}
+
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "plans": {tenant: {key: row.get(key) for key in ("quota_rps", "admitted_rps", "ok", "quota_429")}
+                      for tenant, row in facts.get("quotas", {}).items()},
+            "noisy_neighbour": {"victim_rate_rps": neighbour.get("victim_rate_rps"),
+                                "flood_vus": neighbour.get("flood_vus"),
+                                "victim_alone": victim("victim_alone"), "without_quota": victim("without_quota"),
+                                "with_quota": victim("with_quota")},
+            "metering": facts.get("metering"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def storage_view():
     try:
         report = read_json(STORAGE_REPORT)

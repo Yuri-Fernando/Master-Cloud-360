@@ -391,6 +391,34 @@ async function loadbalancerSection() {
   }
 }
 
+async function tenantsSection() {
+  const status = $("tenants-status");
+  try {
+    const data = await api("tenants");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da prova desconhecido.";
+      return;
+    }
+    status.textContent = `Prova ${data.status} · quotas aplicadas pelo HAProxy por X-Tenant-Id`;
+    const labels = ["Tenant", "Quota (req/s)", "Admitidas (req/s)", "Atendidas", "Recusadas (429)"];
+    $("tenants-rows").replaceChildren(...Object.entries(data.plans).map(([tenant, row]) =>
+      labelledRow(labels, [tenant, integerFormat.format(row.quota_rps), decimal.format(row.admitted_rps),
+        integerFormat.format(row.ok), integerFormat.format(row.quota_429)])));
+    const n = data.noisy_neighbour;
+    const facts = [
+      ["Vítima (tenant-medium)", `${integerFormat.format(n.victim_rate_rps)} req/s fixas contra ${n.flood_vus} VUs do tenant-small`],
+      ["p95 da vítima sozinha", decimal.format(n.victim_alone.p95_ms) + " ms"],
+      ["p95 da vítima, inundação sem quota", decimal.format(n.without_quota.p95_ms) + " ms"],
+      ["p95 da vítima, inundação com quota", decimal.format(n.with_quota.p95_ms) + " ms"],
+      ["Falhas da vítima com quota", decimal.format((n.with_quota.failed_rate ?? 0) * 100) + "%"]
+    ];
+    $("tenants-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("tenants-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova multi-tenant.";
+  }
+}
+
 async function mlopsSection() {
   const status = $("mlops-status");
   try {
@@ -451,5 +479,6 @@ platformSection();
 observabilitySection();
 aiopsSection();
 loadbalancerSection();
+tenantsSection();
 mlopsSection();
 storageSection();

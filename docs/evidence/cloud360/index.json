@@ -2975,5 +2975,73 @@
         }
       }
     ]
+  },
+  "pr23": {
+    "status": "PASS",
+    "scope": "Multi-tenant: quotas por plano no HAProxy (stick-table com contador de admitidas), recusa de tenant desconhecido, vizinho barulhento com e sem quota e medição por tenant no balanceador e nas réplicas.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr23-tenants-f369f415d52b",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T19:08:40+00:00",
+        "finished_utc": "2026-12-03T19:11:33+00:00",
+        "source_commit": "20e713a853d6822cd15f8be85720fd61fc9124ab",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr23/cloud360-pr23-tenants-f369f415d52b.json",
+        "sha256": "f0b5dc6596e45c6ade48df33a60eb787bb581d632dc393da2f635c98d8a2b52e",
+        "passed": 12,
+        "total": 13,
+        "failed_checks": [
+          "balancer_meters_every_tenant"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr23-tenants-fc33661a9f44",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T19:13:17+00:00",
+        "finished_utc": "2026-12-03T19:16:10+00:00",
+        "source_commit": "20e713a853d6822cd15f8be85720fd61fc9124ab",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr23/cloud360-pr23-tenants-fc33661a9f44.json",
+        "sha256": "ba191b25002c16e6f99fe158f4ee06e22545b27d9452253d2cedaae6b03b2c47",
+        "passed": 12,
+        "total": 13,
+        "failed_checks": [
+          "balancer_meters_every_tenant_during_quota_phase"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr23-tenants-40b06396398a",
+        "status": "PASS",
+        "started_utc": "2026-12-03T19:16:39+00:00",
+        "finished_utc": "2026-12-03T19:19:26+00:00",
+        "source_commit": "20e713a853d6822cd15f8be85720fd61fc9124ab",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr23/cloud360-pr23-tenants-40b06396398a.json",
+        "sha256": "28b5c7986560e3181bd849eaff1826aeaa42e592dbe65469e9d1ba6de6e9f379",
+        "passed": 13,
+        "total": 13,
+        "failed_checks": []
+      }
+    ],
+    "next": "rodada em árvore limpa",
+    "source_commit": "20e713a853d6822cd15f8be85720fd61fc9124ab",
+    "checks": {
+      "preflight_ports_free": "PASS",
+      "replicas_healthy": "PASS",
+      "haproxy_health_checks_up": "PASS",
+      "front_end_refuses_foreign_host": "PASS",
+      "unknown_or_missing_tenant_refused": "PASS",
+      "each_plan_is_held_near_its_quota": "PASS",
+      "refusals_are_429_not_errors": "PASS",
+      "victim_alone_is_served": "PASS",
+      "flood_hurts_victim_without_quota": "PASS",
+      "quota_protects_victim": "PASS",
+      "balancer_meters_every_tenant_during_quota_phase": "PASS",
+      "replicas_meter_admitted_requests_by_tenant": "PASS",
+      "teardown_verified": "PASS"
+    }
   }
 }

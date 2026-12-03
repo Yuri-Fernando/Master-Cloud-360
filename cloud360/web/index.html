@@ -19,6 +19,7 @@
         <a href="#observabilidade">Observabilidade</a>
         <a href="#aiops">AIOps</a>
 <a href="#balanceamento">Balanceamento</a>
+<a href="#tenants">Multi-tenant</a>
 <a href="#mlops">MLOps</a>
         <a href="#armazenamento">Armazenamento</a>
       </nav>
@@ -197,6 +198,27 @@
           </table>
         </div>
         <dl class="facts" id="lb-facts"></dl>
+      </div>
+    </section>
+
+    <section id="tenants" aria-labelledby="tenants-title">
+      <div class="section-title">
+        <h2 id="tenants-title">Multi-tenant · quotas por plano</h2>
+        <p>Cada plano limitado no balanceador; um tenant inundando o sistema, com e sem quota.</p>
+      </div>
+      <p id="tenants-status" role="status">Verificando a prova multi-tenant…</p>
+      <div id="tenants-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de quotas por plano">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Quota e vazão admitida por tenant</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Tenant</th><th scope="col">Quota (req/s)</th><th scope="col">Admitidas (req/s)</th>
+              <th scope="col">Atendidas</th><th scope="col">Recusadas (429)</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="tenants-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="tenants-facts"></dl>
       </div>
     </section>
 

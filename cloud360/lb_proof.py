@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "_private/cloud360/evidence/pr22"
 REPLICAS = {"r1": 8791, "r2": 8792, "r3": 8793}
 VHOST = "host.docker.internal:8790"
-LB_PORT, STATS_PORT, RUNTIME_PORT = 18090, 18404, 19999
+LB_PORT, STATS_PORT, RUNTIME_PORT, TENANT_PORT = 18090, 18404, 19999, 18091
+PORTS = (*REPLICAS.values(), LB_PORT, TENANT_PORT, STATS_PORT, RUNTIME_PORT)
 IMAGE = "haproxy:3.0.32-alpine"
 BODY = json.dumps({"records": [{"debt_ratio": 0.4, "delinquencies": 1, "utilization": 0.3,
                                 "income_k": 80, "tenure_years": 4}]}).encode()
@@ -39,11 +40,11 @@ def utc():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def request(port, method, path, body=None, host=None, timeout=5):
+def request(port, method, path, body=None, host=None, timeout=5, tenant="tenant-small"):
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=timeout)
     try:
         connection.request(method, path, body=body, headers={
-            "Host": host or f"127.0.0.1:{port}", "Content-Type": "application/json", "X-Tenant-Id": "tenant-small"})
+            "Host": host or f"127.0.0.1:{port}", "Content-Type": "application/json", **({"X-Tenant-Id": tenant} if tenant else {})})
         response = connection.getresponse()
         return response.status, response.read()
     finally:
@@ -68,8 +69,13 @@ def server_states():
 
 
 class Proof:
+    evidence = EVIDENCE
+    prefix = "cloud360-pr22-lb"
+    scope = ("loopback; HAProxy 3.0.32 container in front of three single-process workload replicas "
+             "on this machine; k6 in a container; synthetic requests")
+
     def __init__(self, duration, vus):
-        self.run_id = f"cloud360-pr22-lb-{uuid4().hex[:12]}"
+        self.run_id = f"{self.prefix}-{uuid4().hex[:12]}"
         self.duration, self.vus = duration, vus
         self.checks, self.facts, self.processes = [], {}, {}
 
@@ -116,11 +122,11 @@ class Proof:
                 counts[name] = None
         return counts
 
-    def burst(self, count):
+    def burst(self, count, port=LB_PORT, tenant="tenant-small"):
         before = self.served()
         codes = {}
         for _ in range(count):
-            status = request(LB_PORT, "POST", "/v1/predict", BODY)[0]
+            status = request(port, "POST", "/v1/predict", BODY, tenant=tenant)[0]
             codes[status] = codes.get(status, 0) + 1
         after = self.served()
         return codes, {name: (after[name] or 0) - (before[name] or 0) for name in REPLICAS}
@@ -134,11 +140,12 @@ class Proof:
         return None
 
     # k6 ------------------------------------------------------------------------------------
-    def k6(self, target, host, vus, duration):
+    def k6(self, target, host, vus, duration, tenant=None, rate=None):
         completed = subprocess.run(
             ["docker", "compose", "-f", str(lab.COMPOSE), "-p", lab.PROJECT, "--profile", "loadtest",
              "--profile", "loadbalancer", "run", "--rm", "--no-deps", "-e", f"TARGET={target}",
-             "-e", f"HOST_HEADER={host}", "-e", f"VUS={vus}", "-e", f"DURATION={duration}s", "k6",
+             "-e", f"HOST_HEADER={host}", "-e", f"VUS={vus}", "-e", f"DURATION={duration}s",
+             *(["-e", f"TENANT={tenant}"] if tenant else []), *(["-e", f"RATE={rate}"] if rate else []), "k6",
              "run", "--quiet", "/scripts/lb.js"],
             cwd=ROOT, env=lab.environment(), capture_output=True, text=True, timeout=duration + 180)
         line = next((row for row in (completed.stdout + completed.stderr).splitlines()
@@ -153,7 +160,7 @@ class Proof:
         started, lb_up = utc(), False
         try:
             lab.require_local_docker()
-            busy = [port for port in (*REPLICAS.values(), LB_PORT, STATS_PORT, RUNTIME_PORT) if not lab.port_free(port)]
+            busy = [port for port in PORTS if not lab.port_free(port)]
             if not self.check("preflight_ports_free", not busy, busy=busy):
                 return self.finish(started)
             for name in REPLICAS:
@@ -167,15 +174,7 @@ class Proof:
             self.check("haproxy_health_checks_up", all(value is not None for value in waits.values()), waits=waits)
             self.check("front_end_refuses_foreign_host",
                        request(LB_PORT, "GET", "/healthz", host="evil.example:80")[0] == 403)
-            self.distribution()
-            self.compare()
-            self.failover()
-            self.drain()
-            metrics = request(STATS_PORT, "GET", "/metrics")[1].decode()
-            names = sorted({line.split("{")[0] for line in metrics.splitlines()
-                            if line.startswith(("haproxy_backend_http_responses_total", "haproxy_server_status",
-                                                "haproxy_backend_active_servers"))})
-            self.check("prometheus_exporter_exposes_backend", len(names) == 3, metrics=names)
+            self.scenarios()
         except Exception as error:  # record and continue to teardown
             self.check("unexpected_error", False, error=f"{type(error).__name__}: {str(error)[:400]}")
         finally:
@@ -190,9 +189,20 @@ class Proof:
                 except RuntimeError as error:
                     left = [f"teardown error: {str(error)[-200:]}"]
                     sleep(3)
-            ports = [port for port in (*REPLICAS.values(), LB_PORT, STATS_PORT, RUNTIME_PORT) if not lab.port_free(port)]
+            ports = [port for port in PORTS if not lab.port_free(port)]
             self.check("teardown_verified", not left and not ports, containers=left, ports=ports)
         return self.finish(started)
+
+    def scenarios(self):
+        self.distribution()
+        self.compare()
+        self.failover()
+        self.drain()
+        metrics = request(STATS_PORT, "GET", "/metrics")[1].decode()
+        names = sorted({line.split("{")[0] for line in metrics.splitlines()
+                        if line.startswith(("haproxy_backend_http_responses_total", "haproxy_server_status",
+                                            "haproxy_backend_active_servers"))})
+        self.check("prometheus_exporter_exposes_backend", len(names) == 3, metrics=names)
 
     def distribution(self):
         codes, shares = self.burst(600)
@@ -253,12 +263,11 @@ class Proof:
         status = "PASS" if self.checks and all(row["status"] == "PASS" for row in self.checks) else "FAIL"
         record = {"run_id": self.run_id, "status": status, "started_utc": started, "finished_utc": utc(),
                   "source_commit": commit, "worktree_dirty": dirty, "real_cloud_spend_brl": 0,
-                  "scope": "loopback; HAProxy 3.0.32 container in front of three single-process workload replicas "
-                           "on this machine; k6 in a container; synthetic requests",
+                  "scope": self.scope,
                   "checks": self.checks, "facts": self.facts}
-        EVIDENCE.mkdir(parents=True, exist_ok=True)
+        self.evidence.mkdir(parents=True, exist_ok=True)
         data = json.dumps(record, indent=2, sort_keys=True, default=str).encode()
-        path = EVIDENCE / f"{self.run_id}.json"
+        path = self.evidence / f"{self.run_id}.json"
         path.write_bytes(data)
         print(json.dumps({"status": status, "artifact": path.relative_to(ROOT).as_posix(),
                           "sha256": sha256(data).hexdigest(),

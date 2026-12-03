@@ -790,6 +790,39 @@
    ]
   },
   {
+   "id": "multi_tenant_lab",
+   "name": "Multi-tenant: quotas por plano no balanceador, vizinho barulhento e medição por tenant",
+   "layer": "workload_management",
+   "code": [
+    "cloud360/tenant_proof.py"
+   ],
+   "status": "LOCAL_RUNTIME",
+   "capabilities": [
+    "C360-009"
+   ],
+   "api": [
+    "/api/v1/tenants"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total",
+    "haproxy_backend_http_responses_total"
+   ],
+   "evidence": [
+    "pr23"
+   ],
+   "tests": [
+    "cloud360/tests/test_loadbalancer.py"
+   ],
+   "depends_on": [
+    "load_balancer_lab",
+    "workload"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",
