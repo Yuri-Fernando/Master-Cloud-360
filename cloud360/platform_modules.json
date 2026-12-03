@@ -793,6 +793,42 @@
    ]
   },
   {
+   "id": "k8s_lab",
+   "name": "Lab C k3s: rollout com probes, rollout quebrado contido e desfeito, self-healing, drift declarativo e HPA",
+   "layer": "workload_management",
+   "code": [
+    "cloud360/k8s_proof.py",
+    "cloud360/labs/k8s/namespace.yaml",
+    "cloud360/labs/k8s/workload.yaml"
+   ],
+   "status": "LOCAL_RUNTIME",
+   "capabilities": [
+    "CLOUD-032",
+    "CLOUD-058",
+    "CLOUD-012"
+   ],
+   "api": [
+    "/api/v1/k8s"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total"
+   ],
+   "evidence": [
+    "pr29"
+   ],
+   "tests": [
+    "cloud360/tests/test_k8s.py"
+   ],
+   "depends_on": [
+    "workload",
+    "lab_runtime"
+   ]
+  },
+  {
    "id": "multi_tenant_lab",
    "name": "Multi-tenant: quotas por plano no balanceador, vizinho barulhento e medição por tenant",
    "layer": "workload_management",

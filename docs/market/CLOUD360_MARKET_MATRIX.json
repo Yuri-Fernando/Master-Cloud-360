@@ -170,14 +170,14 @@
   "seed_capabilities": 62,
   "platform_capabilities": 13,
   "seed_levels": {
-   "D0": 13,
-   "D1": 25,
-   "D3": 24
+   "D0": 11,
+   "D1": 24,
+   "D3": 27
   },
-  "documented_coverage": "49/62",
-  "proven_coverage": "24/62",
+  "documented_coverage": "51/62",
+  "proven_coverage": "27/62",
   "with_demand_in_sample": 27,
-  "with_demand_and_proof": 14
+  "with_demand_and_proof": 16
  },
  "next_up": [
   {
@@ -192,13 +192,6 @@
    "capability": "Warehouse analítico",
    "score": 71.7,
    "demand": 5,
-   "level": "D1"
-  },
-  {
-   "id": "CLOUD-012",
-   "capability": "Containers e imagens",
-   "score": 66.7,
-   "demand": 2,
    "level": "D1"
   },
   {
@@ -237,13 +230,6 @@
    "level": "D1"
   },
   {
-   "id": "CLOUD-032",
-   "capability": "Kubernetes gerenciado",
-   "score": 48.5,
-   "demand": 3,
-   "level": "D0"
-  },
-  {
    "id": "CLOUD-023",
    "capability": "Event streaming deliveries",
    "score": 42.2,
@@ -262,6 +248,13 @@
    "capability": "Spark gerenciado",
    "score": 36.0,
    "demand": 3,
+   "level": "D0"
+  },
+  {
+   "id": "CLOUD-041",
+   "capability": "GitOps multi-cluster",
+   "score": 24.3,
+   "demand": 1,
    "level": "D0"
   }
  ],
@@ -1383,16 +1376,22 @@
     "AWS-Project",
     "Enterprise"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D1",
-   "score": 66.7,
+   "modules": [
+    "k8s_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_k8s.py"
+   ],
+   "evidence": [
+    "pr29"
+   ],
+   "level": "D3",
+   "score": 76.7,
    "factors": {
     "demand": 1.67,
     "reuse": 5,
     "floci": 5,
-    "proof": 0,
+    "proof": 5,
     "cost": 5
    }
   },
@@ -2418,17 +2417,23 @@
     "AWS-Project",
     "Enterprise"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D0",
-   "score": 48.5,
+   "modules": [
+    "k8s_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_k8s.py"
+   ],
+   "evidence": [
+    "pr29"
+   ],
+   "level": "D3",
+   "score": 66.5,
    "factors": {
     "demand": 2.5,
     "reuse": 5,
     "floci": 1,
-    "proof": 0,
-    "cost": 1
+    "proof": 5,
+    "cost": 5
    }
   },
   {
@@ -3605,17 +3610,23 @@
    "planned_repos": [
     "AWS-Project"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D0",
-   "score": 18.5,
+   "modules": [
+    "k8s_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_k8s.py"
+   ],
+   "evidence": [
+    "pr29"
+   ],
+   "level": "D3",
+   "score": 36.5,
    "factors": {
     "demand": 0.0,
     "reuse": 2.5,
     "floci": 1,
-    "proof": 0,
-    "cost": 1
+    "proof": 5,
+    "cost": 5
    }
   },
   {

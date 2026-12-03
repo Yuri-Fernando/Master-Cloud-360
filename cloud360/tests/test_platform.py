@@ -53,6 +53,7 @@ class EvidenceViewTests(unittest.TestCase):
         self.assertEqual(platform.finops_view({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.bi_view({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.market_view({})["state"], "NO_EVIDENCE")
+        self.assertEqual(platform.k8s_view({})["state"], "NO_EVIDENCE")
         ref = {"run_id": "x", "started_utc": "2026-12-03T00:00:00+00:00", "sha256": "0" * 64,
                "artifact": "_private/cloud360/evidence/pr15/missing.json"}
         self.assertEqual(platform.observability_view({"pr15": {"observability_runs": [ref]}})["state"],
@@ -98,7 +99,7 @@ class DashboardIntegrationTests(unittest.TestCase):
                       "/api/v1/platform/topology", "/api/v1/platform/storage", "/api/v1/observability",
                       "/api/v1/aiops/evaluation", "/api/v1/mlops/registry",
                       "/api/v1/loadbalancer", "/api/v1/tenants", "/api/v1/rag", "/api/v1/chaos", "/api/v1/finops", "/api/v1/bi",
-                      "/api/v1/market"):
+                      "/api/v1/market", "/api/v1/k8s"):
             with self.subTest(route=route):
                 status, body = self.get(route)
                 self.assertIn(status, (200, 503))
@@ -129,6 +130,7 @@ class McpToolTests(unittest.TestCase):
                                 ("cloud360_platform", {"section": "finops"}),
                                 ("cloud360_platform", {"section": "bi"}),
                                 ("cloud360_platform", {"section": "market"}),
+                                ("cloud360_platform", {"section": "k8s"}),
                                 ("cloud360_aiops", {"section": "evaluation"}),
                                 ("cloud360_aiops", {"section": "incident"})):
             with self.subTest(tool=name, arguments=arguments):

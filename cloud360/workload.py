@@ -302,9 +302,17 @@ def handler_for(workload):
     return Handler
 
 
-def serve(port=8780, allowed_hosts=(), max_inflight=16, log_path=None, tracer=None):
-    """Create a loopback server; the caller runs serve_forever()."""
-    server = LabServer((HOST, port), None)
+BINDS = (HOST, "0.0.0.0")  # 0.0.0.0 only inside a container network namespace (k3s pod, PR-29)
+
+
+def serve(port=8780, allowed_hosts=(), max_inflight=16, log_path=None, tracer=None, bind=HOST):
+    """Create a loopback server (or, inside a pod, one bound to all interfaces); the caller runs serve_forever().
+
+    The Host header check still applies: only 127.0.0.1:<port> and the explicitly allowed values pass.
+    """
+    if bind not in BINDS:
+        raise ValueError("bind address must be 127.0.0.1 or 0.0.0.0")
+    server = LabServer((bind, port), None)
     workload = Workload(server.server_port, allowed_hosts, max_inflight, log_path, tracer)
     server.RequestHandlerClass = handler_for(workload)
     server.daemon_threads = True
@@ -321,6 +329,8 @@ def main():
     parser.add_argument("--log", type=Path, help="JSON lines file for the log collector")
     parser.add_argument("--otlp-endpoint", help="loopback OTLP/HTTP traces URL, e.g. http://127.0.0.1:14318/v1/traces")
     parser.add_argument("--trace-sample", type=float, default=0.1, help="head sampling ratio; errors are always kept")
+    parser.add_argument("--bind", choices=BINDS, default=HOST,
+                        help="listen address; 0.0.0.0 is for a container network namespace only (k3s lab)")
     args = parser.parse_args()
     if not 1 <= args.max_inflight <= 256 or not 0 <= args.port <= 65535:
         parser.error("invalid port or inflight limit")
@@ -329,7 +339,7 @@ def main():
         parser.error("allowed hosts are limited to loopback and the Docker Desktop host alias")
     exporter = OtlpHttpExporter(args.otlp_endpoint) if args.otlp_endpoint else None
     tracer = Tracer(SERVICE, exporter, args.trace_sample if exporter else 0.0)
-    with serve(args.port, args.allow_host, args.max_inflight, args.log, tracer) as server:
+    with serve(args.port, args.allow_host, args.max_inflight, args.log, tracer, bind=args.bind) as server:
         if exporter:
             exporter.on_outcome = server.workload.span_outcome
         print(f"http://{HOST}:{server.server_port}/", flush=True)

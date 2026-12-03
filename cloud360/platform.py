@@ -332,6 +332,30 @@ def finops_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def k8s_view(index=None):
+    """Latest PR-29 k3s proof: rollout, held bad rollout + undo, self-healing, drift and HPA."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr29", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr29")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    facts = run["facts"]
+    autoscaling = facts.get("autoscaling") or {}
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "cluster": {"distribution": "k3s v1.33.1 (single node, disposable)", "ready_s": facts.get("cluster_ready_s"),
+                        "deploy_s": facts.get("deploy_s")},
+            "rolling_update": facts.get("rolling_update"), "bad_rollout": facts.get("bad_rollout"),
+            "self_healing": facts.get("self_healing"), "drift": facts.get("drift"),
+            "autoscaling": {key: autoscaling.get(key) for key in ("peak_ready", "scale_out_after_s", "samples")},
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def market_view(index=None):
     """Latest PR-28 market matrix proof plus the committed matrix summary (selection of 10 postings, not a census)."""
     index = index if index is not None else read_json(INDEX)

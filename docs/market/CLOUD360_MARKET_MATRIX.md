@@ -35,9 +35,9 @@ Famílias do plano fora da amostra: Cloud Engineer, Cloud Architect, SRE, Data S
 ## Resumo
 
 - Capacidades da semente: 62; capacidades próprias da plataforma: 13.
-- Níveis da semente: D0 13, D1 25, D3 24.
-- Cobertura documental (D1 ou mais): 49/62; funcionalidade comprovada (D3): 24/62.
-- Capacidades da semente citadas em ao menos um anúncio: 27; dessas, com prova local: 14.
+- Níveis da semente: D0 11, D1 24, D3 27.
+- Cobertura documental (D1 ou mais): 51/62; funcionalidade comprovada (D3): 27/62.
+- Capacidades da semente citadas em ao menos um anúncio: 27; dessas, com prova local: 16.
 
 ## Próximas implementações sugeridas
 
@@ -47,16 +47,15 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 | --- | --- | --- | --- | --- | --- |
 | 1 | CLOUD-035 | Registry CI/CD | 3/10 | D1 | 72.5 |
 | 2 | CLOUD-026 | Warehouse analítico | 5/10 | D1 | 71.7 |
-| 3 | CLOUD-012 | Containers e imagens | 2/10 | D1 | 66.7 |
-| 4 | CLOUD-049 | Streaming analytics | 2/10 | D1 | 66.7 |
-| 5 | CLOUD-021 | Workflows de orquestração | 1/10 | D1 | 60.8 |
-| 6 | CLOUD-024 | Data Catalog | 3/10 | D1 | 60.5 |
-| 7 | CLOUD-047 | Orquestração Airflow | 2/10 | D1 | 54.2 |
-| 8 | CLOUD-050 | Governança dados | 1/10 | D1 | 48.8 |
-| 9 | CLOUD-032 | Kubernetes gerenciado | 3/10 | D0 | 48.5 |
-| 10 | CLOUD-023 | Event streaming deliveries | 2/10 | D1 | 42.2 |
-| 11 | CLOUD-051 | Feature Store | 1/10 | D0 | 36.8 |
-| 12 | CLOUD-048 | Spark gerenciado | 3/10 | D0 | 36.0 |
+| 3 | CLOUD-049 | Streaming analytics | 2/10 | D1 | 66.7 |
+| 4 | CLOUD-021 | Workflows de orquestração | 1/10 | D1 | 60.8 |
+| 5 | CLOUD-024 | Data Catalog | 3/10 | D1 | 60.5 |
+| 6 | CLOUD-047 | Orquestração Airflow | 2/10 | D1 | 54.2 |
+| 7 | CLOUD-050 | Governança dados | 1/10 | D1 | 48.8 |
+| 8 | CLOUD-023 | Event streaming deliveries | 2/10 | D1 | 42.2 |
+| 9 | CLOUD-051 | Feature Store | 1/10 | D0 | 36.8 |
+| 10 | CLOUD-048 | Spark gerenciado | 3/10 | D0 | 36.0 |
+| 11 | CLOUD-041 | GitOps multi-cluster | 1/10 | D0 | 24.3 |
 
 ## Matriz
 
@@ -86,7 +85,7 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 | CLOUD-009 | Funções serverless | P0 | 4/10 | Bunge, Coupa, Stefanini, SysMap | Lambda · Azure Functions · Cloud Functions · OCI Functions | AWS EXEC Docker; AZ EXEC Docker; GCP API somente; OCI EXEC Fn | — | CreditScore, RiskCredit | `test_serverless.py` | pr19 | D3 | 88.3 |
 | CLOUD-010 | Container serverless | P0 | 3/10 | Coupa, Stefanini, TTEC Digital | ECS/Fargate · Azure Container Apps · Cloud Run · OCI Functions (não equivalente completo) | AWS ECS EXEC Docker; AZ Container Apps EXEC Docker; GCP Cloud Run EXEC Docker; OCI Functions EXEC | — | Argus, OmniMind, RetentIQ | `test_serverless.py` | pr19 | D3 | 82.5 |
 | CLOUD-011 | API gateway | P0 | 0/10 | — | API Gateway HTTP/REST · API Management · API Gateway · API Gateway OCI | AWS API + integração Lambda; AZ APIM gateway subset; GCP GAP; OCI GAP | — | CreditScore, QualityFabric-QA | — | — | D1 | 43.0 |
-| CLOUD-012 | Containers e imagens | P0 | 2/10 | Accenture, Bunge | ECR/ECS · ACR/Container Apps · Artifact Registry/Cloud Run · OCIR | AWS ECR Docker; AZ ACR Docker; GCP Artifact Registry GAP; OCI OCIR Docker | — | AWS-Project, Enterprise | — | — | D1 | 66.7 |
+| CLOUD-012 | Containers e imagens | P0 | 2/10 | Accenture, Bunge | ECR/ECS · ACR/Container Apps · Artifact Registry/Cloud Run · OCIR | AWS ECR Docker; AZ ACR Docker; GCP Artifact Registry GAP; OCI OCIR Docker | — | AWS-Project, Enterprise | `test_k8s.py` | pr29 | D3 | 76.7 |
 | CLOUD-013 | Filas e DLQ | P0 | 4/10 | Coupa, Egen, Stefanini, TTEC Digital | SQS · Service Bus · Pub/Sub · OCI Queue | Todos têm data plane documentado (sem mesma semântica) | floci-oci 0.8.0 (OCI Queue com DLQ) | Argus, RetentIQ | `test_catalog_inventory.py`, `test_gcp_pubsub.py`, `test_oci_queue.py`, `test_storage.py` | pr02, pr03, pr20 | D3 | 72.3 |
 | CLOUD-014 | Eventos pub/sub | P0 | 4/10 | Coupa, Egen, Stefanini, TTEC Digital | SNS/EventBridge · Event Grid · Pub/Sub/Eventarc · Notifications/Events | AWS EXEC/API; AZ Event Grid API entregas HTTP; GCP Eventarc API delivery; OCI Events API | floci-gcp 0.13.0 (Pub/Sub) | Argus, RetentIQ | `test_activity_gold.py`, `test_activity_medallion.py`, `test_catalog_inventory.py`, `test_customer_activity.py`, `test_gcp_pubsub.py`, `test_storage.py` | pr02, pr03, pr06, pr07, pr08, pr16, pr20 | D3 | 88.3 |
 | CLOUD-015 | Banco relacional Postgres | P0 | 0/10 | — | RDS PostgreSQL · Azure Database for PostgreSQL Flexible · Cloud SQL PostgreSQL · OCI Database with PostgreSQL | Todos EXEC PostgreSQL Docker | PostgreSQL 16, Flyway 10.10 | Argus, Enterprise | `test_dbre.py` | pr14, pr17 | D3 | 65.0 |
@@ -106,7 +105,7 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 | CLOUD-029 | NoSQL chave-valor | P1 | 0/10 | — | DynamoDB · Cosmos DB Table API · Firestore · OCI NoSQL GAP | AWS engine/API; AZ table/Cosmos; GCP Firestore; OCI GAP | — | CreditScore | — | — | D1 | 30.5 |
 | CLOUD-030 | Redis cache | P1 | 0/10 | — | ElastiCache · Azure Cache for Redis · Memorystore · OCI Cache | AWS Docker Redis/Valkey; AZ Docker Valkey; GCP GAP; OCI GAP | — | RetentIQ | — | — | D1 | 42.5 |
 | CLOUD-031 | Pesquisa textual e vetorial | P1 | 0/10 | — | OpenSearch/S3 Vectors · Azure AI Search · Vertex AI Search · OCI Search | AWS OpenSearch Docker + S3 Vectors API; AZ AI Search cobertura parcial; GCP GAP; OCI GAP | — | OmniMind | — | — | D1 | 42.5 |
-| CLOUD-032 | Kubernetes gerenciado | P1 | 3/10 | Accenture, Bunge, Egen | EKS · AKS · GKE · OKE | Todos mapeados a k3s; AKS pode falhar no Floci UI; GKE/OKE local | — | AWS-Project, Enterprise | — | — | D0 | 48.5 |
+| CLOUD-032 | Kubernetes gerenciado | P1 | 3/10 | Accenture, Bunge, Egen | EKS · AKS · GKE · OKE | Todos mapeados a k3s; AKS pode falhar no Floci UI; GKE/OKE local | — | AWS-Project, Enterprise | `test_k8s.py` | pr29 | D3 | 66.5 |
 | CLOUD-033 | VMs compute | P1 | 0/10 | — | EC2 · Azure VMs · Compute Engine · OCI Compute | AWS Docker; AZ Mock/Docker opcional; GCP Compute API candidata; OCI Compute GAP | — | Enterprise | — | — | D1 | 42.5 |
 | CLOUD-034 | Load balancers e ingress | P1 | 0/10 | — | ALB/NLB · Application Gateway/Front Door · Cloud Load Balancing · OCI Load Balancer | AWS ALB management; AZ networking parcial; GCP networking API candidata; OCI parcial | HAProxy 3.0 | AWS-Project | `test_loadbalancer.py` | pr22 | D3 | 44.5 |
 | CLOUD-035 | Registry CI/CD | P1 | 3/10 | Accenture, Bunge, Stefanini | CodeBuild/CodePipeline · Azure DevOps Pipelines · Cloud Build · OCI DevOps | AWS CodeBuild Docker; AZ DevOps Cloud não emulado; GCP Cloud Build GAP; OCI GAP | — | AWS-Project, QualityFabric-QA | — | — | D1 | 72.5 |
@@ -132,7 +131,7 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 | CLOUD-055 | Threat detections | P2 | 0/10 | — | GuardDuty/Inspector/Security Hub · Defender for Cloud · Security Command Center · OCI Cloud Guard | AWS APIs de simulação; AZ/GCP/OCI GAP | — | ThemisAI | — | — | D1 | 30.5 |
 | CLOUD-056 | Backup e recovery | P2 | 0/10 | — | AWS Backup · Azure Backup · Backup and DR · OCI Backup | AWS Backup job lifecycle simulado; demais GAP | — | Enterprise | `test_chaos.py`, `test_dbre.py` | pr14, pr17, pr25 | D3 | 36.5 |
 | CLOUD-057 | WAF/CDN | P2 | 0/10 | — | WAFv2/CloudFront · Azure WAF/Front Door · Cloud Armor/Cloud CDN · OCI WAF | AWS WAF/CloudFront API; demais GAP | — | AWS-Project | — | — | D1 | 30.5 |
-| CLOUD-058 | Autoscaling | P2 | 0/10 | — | Karpenter/EKS HPA · AKS HPA/KEDA · GKE HPA · OKE HPA | Kubernetes HPA local real parcialmente; autoscaler cloud não | — | AWS-Project | — | — | D0 | 18.5 |
+| CLOUD-058 | Autoscaling | P2 | 0/10 | — | Karpenter/EKS HPA · AKS HPA/KEDA · GKE HPA · OKE HPA | Kubernetes HPA local real parcialmente; autoscaler cloud não | — | AWS-Project | `test_k8s.py` | pr29 | D3 | 36.5 |
 | CLOUD-059 | Semantic layer e dbt | P2 | 0/10 | — | Athena/QuickSight semantic · Fabric semantic model · Looker semantic model · OCI Analytics | Provedores BI não emulados integralmente | — | Argus | — | — | D0 | 18.5 |
 | CLOUD-060 | Cloud BI custo/licença | P2 | 0/10 | — | QuickSight editions · Fabric capacity/licensing · Looker licensing · Oracle Analytics | Não emulado como cobrança real | — | AWS-Project | — | — | D0 | 18.5 |
 | CLOUD-061 | Serverless observability | P2 | 0/10 | — | CloudWatch/Lambda Powertools · App Insights · Cloud Trace · OCI APM | Métricas em parte via Floci; tracing OTel separado | — | AWS-Project | — | — | D0 | 18.5 |
