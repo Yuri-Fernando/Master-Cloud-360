@@ -43,3 +43,6 @@
 | 2026-12-03 | Provider Terraform fail-closed: endpoint loopback obrigatório sem default, credenciais literais `test`, ambiente sem `AWS_*` | Um erro de configuração não consegue alcançar a AWS real; a validação recusa antes de qualquer chamada. |
 | 2026-12-03 | Ler `validationSuccessful` no JSON do Flyway em vez do exit code | O Flyway 10.10.0 com `-outputType=json` sai com 0 mesmo quando o validate falha. |
 | 2026-12-03 | Aceitar no lab os achados Trivy AWS-0133, AWS-0177 e AWS-0178 | Mantêm o lab destrutível e mínimo. Ficam documentados para ligar em ambiente real; AWS-0176 foi corrigido. |
+| 2026-12-03 | Gravar cada poll do Kafka numa transação SQLite e só depois confirmar o offset | Mantém at-least-once com deduplicação no inbox e evita o fsync por mensagem (~130 ms no disco de staging). |
+| 2026-12-03 | Consumidor da prova com atribuição explícita de partições e offsets no grupo | Com inscrição no grupo, o membro que caiu segura partições até o session timeout e a prova vira dependente de tempo. |
+| 2026-12-03 | Rodar o Spark/Delta na imagem do Argus com `--network none` | Reaproveita o ambiente fixado do Argus (Spark 3.5.3, Delta 3.2.1, JARs em cache) e garante que o job não alcança nada fora do container. |

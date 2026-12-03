@@ -16,6 +16,7 @@
 | Executar a demo Customer360 em um comando | [Runbook PR-12](runbooks/cloud360/CUSTOMER360.md) |
 | Subir observabilidade, rodar carga e o AIOps local | [Runbook PR-15](runbooks/cloud360/OBSERVABILITY_AIOPS.md) e [runbooks SRE](runbooks/cloud360/SRE_RUNBOOKS.md) |
 | Migrações Flyway e IaC PostgreSQL no Floci | [Runbook DBRE/IaC](runbooks/cloud360/DBRE_IAC.md) |
+| Stream Redpanda → Argus → Spark/Delta → Customer360 | [Runbook stream](runbooks/cloud360/STREAM_DELTA.md) |
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |

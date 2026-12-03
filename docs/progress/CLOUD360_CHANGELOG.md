@@ -231,3 +231,18 @@
   achado HIGH/CRITICAL, plan, apply e destroy no Floci AWS 2.4.0.
 - Trivy dos arquivos do lab sem achados (fecha o SKIP do PR-15).
 - Auditoria: 28 módulos, 0 ligações quebradas, 24 lacunas.
+
+## PR-18 · 2026-12-03 · Stream Redpanda → Argus → Spark/Delta → Customer360
+
+- `2d4abbb` adicionou a prova integrada do caminho de dados: dois lotes
+  sintéticos no Redpanda, inbox do Argus com commit do offset depois da
+  gravação, Bronze pelas funções fixadas do Argus, Silver/Gold em Delta na
+  imagem `argus-spark-delta:3.5` sem rede, e Customer360 servindo o Silver Delta.
+- Negativos: consumidor que cai sem commit, republicações, conflito de
+  identidade, schema desconhecido, JSON inválido, mensagem grande, regras do
+  Silver (não compra, 3 casas decimais, sem pedido) e coluna extra no Delta.
+- 18/18 PASS em árvore limpa. Gold e Silver Delta iguais ao medallion PyArrow.
+- `Inbox.ingest_many` grava um lote por transação antes do offset.
+- Correção: o módulo `iac_postgres` apontava para CLOUD-001 (Object Storage no
+  catálogo); passou a CLOUD-006 (IaC) e CLOUD-015 (PostgreSQL).
+- Auditoria: 29 módulos, 0 ligações quebradas, 25 lacunas.

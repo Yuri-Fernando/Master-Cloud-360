@@ -2419,9 +2419,71 @@
     "next": "Broker (Redpanda) -> Argus -> Spark/Delta -> Customer360 integrated run"
   },
   "pr18": {
-    "status": "IN_PROGRESS",
-    "scope": "Redpanda -> Argus inbox -> Bronze -> Spark/Delta -> Customer360, local and synthetic",
+    "status": "PASS",
+    "scope": "Redpanda v24.2.7 on loopback, Argus inbox and Bronze, Spark 3.5 + Delta 3.2 in argus-spark-delta:3.5 without network, Customer360 on loopback; synthetic events",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "source_commit": "2d4abbb9b63776c9869b52fafd8cb997efba08fa",
+    "utc": "2026-12-03T17:10:58+00:00",
     "real_cloud_spend_brl": 0,
-    "note": "dirty-tree run d7fe31980a47 18/18; clean-commit rerun pending"
+    "stream_run": {
+      "run_id": "cloud360-pr18-stream-8a0a38e2e9f1",
+      "status": "PASS",
+      "worktree_dirty": false,
+      "artifact": "_private/cloud360/evidence/pr18/cloud360-pr18-stream-8a0a38e2e9f1.json",
+      "sha256": "d229844b2fcea8e09dd20af67717bbd7809a3cbc18f77edd028fcc1c9324e732",
+      "passed": 18,
+      "total": 18,
+      "checks": {
+        "topic_created": "PASS",
+        "batch1_published": "PASS",
+        "consumer_crash_leaves_offsets_uncommitted": "PASS",
+        "redelivery_after_crash_is_deduplicated": "PASS",
+        "consumer_lag_zero_after_commit": "PASS",
+        "inbox_accepts_each_identity_once": "PASS",
+        "inbox_quarantines_stream_noise": "PASS",
+        "spark_quarantines_silver_rule_breaks": "PASS",
+        "delta_schema_enforcement_refuses_extra_column": "PASS",
+        "replay_of_batch1_inserts_nothing": "PASS",
+        "batch2_consumed_from_committed_offsets": "PASS",
+        "batch2_merges_incrementally": "PASS",
+        "delta_time_travel_reads_first_version": "PASS",
+        "delta_gold_matches_pyarrow_medallion": "PASS",
+        "delta_silver_matches_pyarrow_row_by_row": "PASS",
+        "customer360_serves_delta_silver": "PASS",
+        "topic_removed": "PASS",
+        "teardown_verified": "PASS"
+      }
+    },
+    "facts": {
+      "messages_batch1": 1537,
+      "accepted": 1503,
+      "silver_rows": 2000,
+      "gold_rows": 9,
+      "gold_sha256": "349bba33e4bd2839b89f655a74cdea9994d62c645bc0265733baf77b7ec4924b",
+      "spark": "3.5.3",
+      "spark_image_id": "sha256:ffa343b67672c1b07f9636398e7cbe08caaaa991690c834fe728079fdbdec018",
+      "argus_bronze_source": {
+        "commit": "beffdbbdadc3a54d494bbf20ee8f0e471299d33c",
+        "project": "argus",
+        "sha256": "b24184908a651b4f8559a7d201a356931546d86f65782988dbd429c3f9357866",
+        "source": "lakehouse/bronze/common.py"
+      },
+      "ingest_metrics": {
+        "accepted/none": 1503.0,
+        "duplicate/none": 230.0,
+        "quarantined/IDENTITY_CONFLICT": 1.0,
+        "quarantined/INVALID_JSON": 1.0,
+        "quarantined/SCHEMA_REJECTED": 1.0,
+        "quarantined/SIZE_LIMIT": 1.0
+      }
+    },
+    "failed_attempts": [
+      "kafka-python 3 has no list_consumer_group_offsets (lag read via KafkaConsumer.committed)",
+      "Spark under --network none could not resolve the container hostname (fixed with --hostname localhost and SPARK_LOCAL_IP)",
+      "group subscription left a partition with the dead member until session timeout (switched to explicit assignment)",
+      "per-message SQLite fsync ~130 ms on the staging disk exhausted the 120 s window (switched to one transaction per poll)"
+    ],
+    "preliminary_runs": "d7fe31980a47 18/18 on a dirty tree, superseded",
+    "next": "Serverless Lab A in Floci (Lambda / Functions / Cloud Run)"
   }
 }
