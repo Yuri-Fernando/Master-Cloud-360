@@ -2485,5 +2485,11 @@
     ],
     "preliminary_runs": "d7fe31980a47 18/18 on a dirty tree, superseded",
     "next": "Serverless Lab A in Floci (Lambda / Functions / Cloud Run)"
+  },
+  "pr19": {
+    "status": "IN_PROGRESS",
+    "scope": "Serverless Lab A",
+    "real_cloud_spend_brl": 0,
+    "note": "dirty-tree run 19 PASS / 2 SKIP; clean rerun pending"
   }
 }

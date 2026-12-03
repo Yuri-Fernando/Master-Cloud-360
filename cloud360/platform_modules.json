@@ -657,6 +657,37 @@
    ]
   },
   {
+   "id": "serverless_lab",
+   "name": "Lab A serverless: um núcleo de scoring em Lambda, Cloud Run e Azure Functions",
+   "layer": "workload_management",
+   "code": [
+    "cloud360/serverless/scoring_core.py",
+    "cloud360/serverless/adapters.py",
+    "cloud360/serverless_proof.py"
+   ],
+   "status": "LOCAL_RUNTIME",
+   "capabilities": [
+    "CLOUD-009",
+    "CLOUD-010"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr19"
+   ],
+   "tests": [
+    "cloud360/tests/test_serverless.py"
+   ],
+   "depends_on": [
+    "workload",
+    "sandbox",
+    "lab_runtime"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",

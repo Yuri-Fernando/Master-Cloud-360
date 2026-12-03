@@ -16,56 +16,20 @@ from threading import BoundedSemaphore, Lock
 from time import perf_counter, sleep
 from uuid import uuid4
 
+from cloud360.serverless.scoring_core import (  # noqa: F401  re-exported for existing callers
+    COEFFICIENTS, FEATURES, MAX_BODY, MAX_RECORDS, MODEL_VERSION, band, score, validate_records)
 from cloud360.telemetry import Counter, Gauge, Histogram, JsonLog, Registry
 from cloud360.tracing import OtlpHttpExporter, Tracer
 
 HOST = "127.0.0.1"
 SERVICE = "credit-workload"
-MODEL_VERSION = "lab-scorecard-1.0.0"
 TENANTS = ("tenant-small", "tenant-medium", "tenant-large", "anonymous")
 ROUTES = ("/v1/predict", "/v1/chaos", "/healthz", "/metrics", "other")
 CODES = ("200", "400", "403", "404", "405", "413", "429", "500", "503")
 BANDS = ("A", "B", "C", "D", "E", "F")
 FAULTS = ("errors", "latency")
-MAX_BODY = 16 * 1024
-MAX_RECORDS = 32
 CORRELATION = re.compile(r"[A-Za-z0-9-]{8,64}")
-COEFFICIENTS = {"intercept": -2.2, "debt_ratio": 3.1, "delinquencies": 0.55,
-                "utilization": 1.4, "income_k": -0.012, "tenure_years": -0.08}
-FEATURES = {"debt_ratio": (0.0, 5.0), "delinquencies": (0, 50), "utilization": (0.0, 1.5),
-            "income_k": (0.0, 2000.0), "tenure_years": (0.0, 60.0)}
 CHAOS_LIMITS = {"error_rate": (0.0, 0.5), "latency_ms": (0, 2000), "duration_s": (1, 600)}
-
-
-def score(record):
-    """Return probability of default for one validated record."""
-    z = COEFFICIENTS["intercept"] + sum(COEFFICIENTS[name] * record[name] for name in FEATURES)
-    return 1.0 / (1.0 + math.exp(-z))
-
-
-def band(pd):
-    for limit, label in ((0.05, "A"), (0.10, "B"), (0.20, "C"), (0.35, "D"), (0.55, "E")):
-        if pd < limit:
-            return label
-    return "F"
-
-
-def validate_records(payload):
-    records = payload.get("records") if isinstance(payload, dict) else None
-    if not isinstance(records, list) or not 1 <= len(records) <= MAX_RECORDS:
-        raise ValueError("records must be a list of 1 to 32 items")
-    clean = []
-    for record in records:
-        if not isinstance(record, dict) or set(record) != set(FEATURES):
-            raise ValueError("each record needs exactly the scorecard features")
-        row = {}
-        for name, (low, high) in FEATURES.items():
-            value = record[name]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
-                raise ValueError(f"{name} outside [{low}, {high}]")
-            row[name] = float(value)
-        clean.append(row)
-    return clean
 
 
 class Chaos:

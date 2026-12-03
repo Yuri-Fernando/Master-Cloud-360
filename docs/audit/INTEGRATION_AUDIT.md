@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 29 · ligações quebradas 0 · lacunas 25 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 30 · ligações quebradas 0 · lacunas 27 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `telemetry` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `tracing` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `workload` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `serverless_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | GAP | PASS | PASS | PASS | GAP |
 | `loadgen` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `observability_stack` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `aiops` | aiops | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
@@ -56,7 +57,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 
 - `PROVIDERS` em `cloud360/sandbox.py`, `cloud360/catalog.py`, `cloud360/dashboard.py`
 - `LOCAL_SOCKETS` em `cloud360/sandbox.py`, `tools/lab.py`
-- `MAX_BODY` em `cloud360/workload.py`, `cloud360/alert_receiver.py`
+- `MAX_BODY` em `cloud360/alert_receiver.py`, `cloud360/serverless/scoring_core.py`
 - `LOOPBACK` em `cloud360/tracing.py`, `cloud360/aiops/engine.py`
 
 ## Pins conflitantes em requirements
@@ -75,6 +76,8 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 - `model_manifest`: api
 - `governance_gate`: api
 - `mcp_readonly`: api
+- `serverless_lab`: api
+- `serverless_lab`: observability
 - `context_ingest`: api
 - `context_ingest`: mcp_ready
 - `jarvis_workspace`: api
