@@ -29,8 +29,8 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado | Diagnóstico por LLM local, ADWIN, mais ações tipadas |
 | F15 · Chaos, segurança e FinOps | PARCIAL | Injeção de falha limitada, scan de segredos, Themis, relatório de armazenamento | Chaos Mesh, estimativa de custo, testes de recuperação |
 | F16 · Dashboard master | PARCIAL | Telas de catálogo, inventário, Gold, plataforma, observabilidade, AIOps e armazenamento, provadas em navegador desktop e celular | Topologia visual, inventário de recursos por provedor em tempo real |
-| F17 · Preparação MCP | PARCIAL | Servidor MCP local stdio somente leitura com 6 ferramentas e testes; perfis reais registrados como `REAL_CONNECTION_PENDING` | Contratos dos perfis por provedor com identidade de leitura restrita, documentação de autorização |
-| F18 · Gate | NÃO ATINGIDO | — | Depende de F17 e da sessão conjunta com o dono |
+| F17 · Preparação MCP | IMPLEMENTADO (documental) | Servidor MCP local stdio somente leitura com 6 ferramentas e testes; [contratos por provedor e checklist de autorização](MCP_CONNECTION_CONTRACTS.md) | Nenhuma no repositório: o restante é a sessão conjunta |
+| F18 · Gate | AGUARDANDO SESSÃO CONJUNTA | Pré-requisitos locais prontos | Checklist de autorização com o dono, um provedor por vez |
 
 ## Integração global (adendo obrigatório)
 
