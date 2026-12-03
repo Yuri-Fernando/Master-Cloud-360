@@ -26,6 +26,7 @@
 | PR-21 · Lab E MLOps | 26/26 em `e25aac9` (árvore limpa): registro assinado, recusas, gate, shadow, canary, rollback e drift PSI na família sintética `lab-scorecard`. |
 | PR-22 · balanceamento | 15/15 em `0692644` (árvore limpa): HAProxy com 3 réplicas, sem recusas sob a carga que faz uma réplica sozinha recusar 30,7 %, failover sem erro, drenagem. Dashboard com seções de balanceamento e MLOps. |
 | PR-23 · multi-tenant | 13/13 em `fdcc498` (árvore limpa): quotas 50/150/400 req/s cumpridas, vizinho barulhento contido (p95 da vítima 22,7 → 4,6 ms), medição por tenant. |
+| PR-26 · FinOps | 14/14 em `a921f67` (árvore limpa): consumo medido e precificado com ratecard hipotético; right-sizing de US$ 108 para US$ 18/mês; Lambda mais barato só abaixo de 33,6 req/s; custo cobrado zero. |
 | PR-25 · chaos e restore | 24/24 em `2f413d8` (árvore limpa): banco pausado sem perda de escrita confirmada, OOM contido, restore com RTO de cerca de 10 s e RPO de 12,3 s (um backup) contra 2,2 s (backup a cada 2 s). |
 | PR-24 · RAG governado | 19/19 em `1cff6ee` e de novo em `2f413d8` (árvore limpa): BM25 e híbrido 9/9, denso OmniMind 7/9 sem resposta errada, fronteira de tenant, quarentena, PII e auditoria. Sem LLM. |
 | F13 · latência e saturação | E2E 24/24 em `9bca93b` (árvore limpa): alertas de erro, latência e saturação disparam, são entregues e resolvem. |

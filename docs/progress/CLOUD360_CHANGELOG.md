@@ -364,3 +364,18 @@
   - Restore com backup a cada 2 s: RTO 9,2 s e RPO 2,2 s.
   - Backup truncado: recusado.
   - Dashboard 6/6 (`cloud360-pr16-ui-e7aba00d38c5`). Suíte: 155 testes OK.
+
+## PR-26 · 2026-12-03 · FinOps com consumo medido e custo hipotético
+
+- `a921f67` adicionou o ratecard manual (preços públicos de lista de Lambda e
+  Fargate, com fonte e data, rotulados como hipotéticos), o modelo
+  `cloud360/finops.py` e a prova `finops_proof`. Inclui a API
+  `/api/v1/finops`, a seção `finops` do `cloud360_platform`, o módulo
+  `finops_lab` e a seção FinOps do dashboard.
+- Rodada limpa `cloud360-pr26-finops-3ab1b0bb2b66`: 14/14.
+  - Medido: 360 req/s com 0,20 núcleo de CPU.
+  - Tamanho padrão do Fargate: US$ 108,12/mês hipotéticos, com 6,7 % da CPU usada.
+  - Fargate com right-sizing: US$ 18,02/mês.
+  - Lambda: US$ 193,21/mês, mais barato só abaixo de 33,6 req/s.
+  - Custo cobrado: zero em todas as linhas.
+  - Dashboard 6/6 (`cloud360-pr16-ui-7e0f735504c9`). Suíte: 162 testes OK.

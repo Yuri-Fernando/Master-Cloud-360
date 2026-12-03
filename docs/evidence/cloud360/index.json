@@ -3469,5 +3469,103 @@
         }
       }
     ]
+  },
+  "pr26": {
+    "status": "PASS",
+    "scope": "FinOps (F15): consumo medido no lab (CPU, memória, requisições por tenant, fase ociosa) precificado com ratecard manual de preços públicos de lista, rotulado como hipotético; Lambda, Fargate padrão e right-sizing, rateio por tenant, custo por milhão de inferências, desperdício e ponto de equilíbrio; custo cobrado 0, colunas FOCUS.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr26-finops-fa535a5f9e5a",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T21:29:58+00:00",
+        "finished_utc": "2026-12-03T21:31:32+00:00",
+        "source_commit": "01d2498e5078e9c1d5fb6d96180e810946becac1",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr26/cloud360-pr26-finops-fa535a5f9e5a.json",
+        "sha256": "e22ff72668b82fa8386ebdd945cdf9784f062ada33b3995d350b6d301611baba",
+        "passed": 13,
+        "total": 14,
+        "failed_checks": [
+          "cost_per_inference_reported"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr26-finops-2161c7ddfee7",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:32:01+00:00",
+        "finished_utc": "2026-12-03T21:33:37+00:00",
+        "source_commit": "01d2498e5078e9c1d5fb6d96180e810946becac1",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr26/cloud360-pr26-finops-2161c7ddfee7.json",
+        "sha256": "d5ba5d2f573f06816948f668028c7a5e614714511e01c81a5e3f97d1e6c2be5f",
+        "passed": 14,
+        "total": 14,
+        "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr26-finops-3ab1b0bb2b66",
+        "status": "PASS",
+        "started_utc": "2026-12-03T21:36:42+00:00",
+        "finished_utc": "2026-12-03T21:38:16+00:00",
+        "source_commit": "a921f67c884a68c5cd71f904f5298c4129a6547e",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr26/cloud360-pr26-finops-3ab1b0bb2b66.json",
+        "sha256": "96cd40e644de11ab4484c9607d86afa7b63484a95de4eb10393bc4ca4f159a85",
+        "passed": 14,
+        "total": 14,
+        "failed_checks": []
+      }
+    ],
+    "next": "F9 BI sobre o Gold",
+    "source_commit": "a921f67c884a68c5cd71f904f5298c4129a6547e",
+    "checks": {
+      "preflight_ports_free": "PASS",
+      "replicas_healthy": "PASS",
+      "haproxy_health_checks_up": "PASS",
+      "front_end_refuses_foreign_host": "PASS",
+      "ratecard_labelled_hypothetical_with_sources": "PASS",
+      "tenants_served_at_their_rates": "PASS",
+      "cpu_and_memory_measured": "PASS",
+      "every_row_billed_zero_and_priced_hypothetically": "PASS",
+      "tenant_allocation_adds_up": "PASS",
+      "right_sizing_never_costs_more": "PASS",
+      "breakeven_rate_is_consistent": "PASS",
+      "cost_per_inference_reported": "PASS",
+      "no_cloud_sdk_loaded": "PASS",
+      "teardown_verified": "PASS"
+    },
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-7e0f735504c9",
+        "status": "PASS",
+        "source_commit": "a921f67c884a68c5cd71f904f5298c4129a6547e",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-7e0f735504c9.json",
+        "sha256": "52a41adb9b9ab89cef6cefbe1ea4a2972a79124846547f11394b23ab1a2118e3",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "catalog_rows": 12,
+          "chaos_rows": 4,
+          "finops_rows": 3,
+          "loadbalancer_rows": 2,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 37,
+          "rag_rows": 3,
+          "storage_meters": 5,
+          "tenant_rows": 3
+        }
+      }
+    ]
   }
 }

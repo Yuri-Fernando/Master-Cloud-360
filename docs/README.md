@@ -24,6 +24,7 @@
 | Multi-tenant: quotas por plano e vizinho barulhento | [Runbook multi-tenant](runbooks/cloud360/MULTI_TENANT.md) |
 | RAG governado sem LLM: índice por tenant, citações, quarentena e PII | [Runbook RAG](runbooks/cloud360/RAG_GOVERNED.md) |
 | Chaos controlado e drill de backup/restore (RPO e RTO) | [Runbook chaos](runbooks/cloud360/CHAOS_RECOVERY.md) |
+| FinOps: consumo medido e custo hipotético por arquitetura, tenant e inferência | [Runbook FinOps](runbooks/cloud360/FINOPS.md) |
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md); contratos e checklist da sessão conjunta em [MCP_CONNECTION_CONTRACTS](audit/MCP_CONNECTION_CONTRACTS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |
