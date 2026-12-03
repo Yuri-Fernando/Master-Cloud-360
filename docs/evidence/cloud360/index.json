@@ -2874,10 +2874,38 @@
         "passed": 15,
         "total": 15,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr22-lb-240df7ad1d4e",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T18:55:01+00:00",
+        "finished_utc": "2026-12-03T18:57:29+00:00",
+        "source_commit": "c3d716fc7826c48fb1e60ad0033f982024e6d5de",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-240df7ad1d4e.json",
+        "sha256": "bfaa5e0c379258d54e86292da056012019f3e22cdbb0e6a5a288507a019648d7",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "traffic_returns_to_rejoined_replica"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr22-lb-182043bb12cf",
+        "status": "PASS",
+        "started_utc": "2026-12-03T18:58:04+00:00",
+        "finished_utc": "2026-12-03T19:00:30+00:00",
+        "source_commit": "06926442d16e51250a4175b7ff3ee53170aa3ff2",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-182043bb12cf.json",
+        "sha256": "2080a4aac56398917377929b9bafa25b53e7e3102e82f27c10b2ac1b2f149541",
+        "passed": 15,
+        "total": 15,
+        "failed_checks": []
       }
     ],
-    "next": "rodada em árvore limpa",
-    "source_commit": "6edee91d7df781aba73f06bbef0a5647dc063cf1",
+    "next": "multi-tenant F11, OmniMind/RAG",
+    "source_commit": "06926442d16e51250a4175b7ff3ee53170aa3ff2",
     "checks": {
       "preflight_ports_free": "PASS",
       "replicas_healthy": "PASS",
@@ -2894,6 +2922,58 @@
       "ready_replica_gets_traffic_again": "PASS",
       "prometheus_exporter_exposes_backend": "PASS",
       "teardown_verified": "PASS"
-    }
+    },
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-b380d659280d",
+        "status": "PASS",
+        "source_commit": "6edee91d7df781aba73f06bbef0a5647dc063cf1",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-b380d659280d.json",
+        "sha256": "2ef60053c9db6b083e1d6d26f1ece73cffce505710d2622a9e006e83d48edc53",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "catalog_rows": 12,
+          "loadbalancer_rows": 2,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 33,
+          "storage_meters": 5
+        }
+      },
+      {
+        "run_id": "cloud360-pr16-ui-28bd74edfcf3",
+        "status": "PASS",
+        "source_commit": "06926442d16e51250a4175b7ff3ee53170aa3ff2",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-28bd74edfcf3.json",
+        "sha256": "b07ec633e45855ac9867ca184b2678575642a5f5812fb28e839675fcb7e8585e",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "catalog_rows": 12,
+          "loadbalancer_rows": 2,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 33,
+          "storage_meters": 5
+        }
+      }
+    ]
   }
 }

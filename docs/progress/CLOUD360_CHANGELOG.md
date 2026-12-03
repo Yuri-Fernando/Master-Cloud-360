@@ -300,3 +300,16 @@
   Registro de plataforma com 32 módulos, sem ligações quebradas.
 - Rodada limpa `cloud360-pr21-mlops-8a05b0e5076a`: 26/26. Suíte: 128 testes OK.
   O RiskCredit real segue fora do escopo, com `PendingManualApproval`.
+
+## PR-22 · 2026-12-03 · Balanceamento com HAProxy e telas no dashboard
+
+- `d801d46` adicionou o perfil `loadbalancer` (HAProxy 3.0.32 endurecido, só no
+  loopback) na frente de três réplicas do workload, a prova com k6, a API
+  `/api/v1/loadbalancer`, a seção `loadbalancer` do `cloud360_platform`, o job
+  Prometheus do HAProxy e as seções Balanceamento e MLOps do dashboard.
+- `c3d716f` e `0692644` deixaram resilientes o reinício da réplica, o teardown
+  e a verificação de retorno.
+- Rodada limpa `cloud360-pr22-lb-182043bb12cf`: 15/15. Com 30 VUs, a réplica
+  sozinha recusou 30,7 %, e com o balanceador nada foi recusado. A queda foi
+  detectada em 1,98 s, sem nenhuma falha. Dashboard 6/6 em desktop e celular
+  (`cloud360-pr16-ui-28bd74edfcf3`). Suíte: 133 testes OK.

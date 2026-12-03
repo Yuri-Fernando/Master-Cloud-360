@@ -24,6 +24,7 @@
 | PR-19 · Lab A serverless | 19 PASS e 2 SKIP em `71dbf6d`: plano de controle Lambda no Floci, runtime oficial Lambda via RIE, contrato Cloud Run, paridade entre adaptadores. Invocação pelo Floci bloqueada até autorizar o socket do Docker. |
 | PR-20 · Floci OCI | `f3f2302`: Object Storage, Queue com DLQ e inventário OCI verificados no emulador, sem socket do Docker. Catálogo com 6 serviços verificados. |
 | PR-21 · Lab E MLOps | 26/26 em `e25aac9` (árvore limpa): registro assinado, recusas, gate, shadow, canary, rollback e drift PSI na família sintética `lab-scorecard`. |
+| PR-22 · balanceamento | 15/15 em `0692644` (árvore limpa): HAProxy com 3 réplicas, sem recusas sob a carga que faz uma réplica sozinha recusar 30,7 %, failover sem erro, drenagem. Dashboard com seções de balanceamento e MLOps. |
 | F13 · latência e saturação | E2E 24/24 em `9bca93b` (árvore limpa): alertas de erro, latência e saturação disparam, são entregues e resolvem. |
 | F17 · contratos MCP | Contratos por provedor e checklist de autorização em [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md). |
 | Gate MCP_CONNECTION_READY | Pré-requisitos locais prontos; aguarda a sessão conjunta. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
