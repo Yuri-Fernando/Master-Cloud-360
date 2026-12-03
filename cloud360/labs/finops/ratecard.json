@@ -1,0 +1,42 @@
+{
+ "_doc": "Manual ratecard for HYPOTHETICAL commercial estimates (PR-26). Public on-demand list prices, us-east-1, Linux/x86, without free tier, Savings Plans or Spot. Nothing here comes from a bill or from an AWS account, and nothing is ever charged: the lab's billed cost is always 0. Confirm each price on its source page before quoting it.",
+ "currency": "USD",
+ "region": "us-east-1",
+ "retrieved": "2026-12-03",
+ "status": "HYPOTHETICAL_PUBLIC_LIST_PRICE",
+ "items": {
+  "lambda_request": {
+   "service": "AWS Lambda",
+   "unit": "request",
+   "unit_price": 0.0000002,
+   "as_published": "USD 0.20 per 1M requests",
+   "source_url": "https://aws.amazon.com/lambda/pricing/"
+  },
+  "lambda_gb_second": {
+   "service": "AWS Lambda",
+   "unit": "GB-second",
+   "unit_price": 0.0000166667,
+   "as_published": "USD 0.0000166667 per GB-second (x86, first pricing tier)",
+   "source_url": "https://aws.amazon.com/lambda/pricing/"
+  },
+  "fargate_vcpu_hour": {
+   "service": "AWS Fargate",
+   "unit": "vCPU-hour",
+   "unit_price": 0.04048,
+   "as_published": "USD 0.04048 per vCPU-hour (Linux/x86)",
+   "source_url": "https://aws.amazon.com/fargate/pricing/"
+  },
+  "fargate_gb_hour": {
+   "service": "AWS Fargate",
+   "unit": "GB-hour",
+   "unit_price": 0.004445,
+   "as_published": "USD 0.004445 per GB-hour (Linux/x86)",
+   "source_url": "https://aws.amazon.com/fargate/pricing/"
+  }
+ },
+ "assumptions": [
+  "Lambda is invoked through a function URL, which has no separate charge; API Gateway, load balancer, data transfer, logs and storage are not priced.",
+  "Fargate tasks run 730 hours a month; ephemeral storage within the included 20 GB.",
+  "The free tier is excluded so that the estimate does not depend on the account's other usage."
+ ]
+}

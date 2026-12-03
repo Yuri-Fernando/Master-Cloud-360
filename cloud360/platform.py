@@ -304,3 +304,28 @@ def chaos_view(index=None):
             "experiments": experiments, "rpo_comparison": run["facts"].get("rpo_comparison"),
             "checks": {row["name"]: row["status"] for row in run["checks"]},
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def finops_view(index=None):
+    """Latest PR-26 FinOps proof: measured usage and hypothetical list-price estimates (billed cost 0)."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr26", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr26")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    report = run["facts"].get("report") or {}
+    keys = ("cost", "cost_per_million_inferences", "tasks", "vcpu", "gb", "memory_mb", "billed_ms")
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "billed_cost_brl": 0, "basis": report.get("basis"), "measured": report.get("measured"),
+            "projection": report.get("projection"),
+            "architectures": {name: {key: row.get(key) for key in keys if key in row}
+                              for name, row in (report.get("architectures") or {}).items()},
+            "tenants": report.get("tenants"), "waste": report.get("waste"),
+            "breakeven_rps_vs_right_sized": report.get("breakeven_rps_vs_right_sized"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}

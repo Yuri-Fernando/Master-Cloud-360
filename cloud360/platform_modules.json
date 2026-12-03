@@ -884,6 +884,37 @@
    ]
   },
   {
+   "id": "finops_lab",
+   "name": "FinOps: consumo medido no lab, ratecard manual hipotético, custo por arquitetura, tenant e inferência, desperdício, right-sizing e ponto de equilíbrio (custo cobrado 0)",
+   "layer": "finops",
+   "code": [
+    "cloud360/finops.py",
+    "cloud360/finops_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-039"
+   ],
+   "api": [
+    "/api/v1/finops"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr26"
+   ],
+   "tests": [
+    "cloud360/tests/test_finops.py"
+   ],
+   "depends_on": [
+    "load_balancer_lab",
+    "multi_tenant_lab"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",

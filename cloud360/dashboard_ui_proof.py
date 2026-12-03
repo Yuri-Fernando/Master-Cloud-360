@@ -32,6 +32,7 @@ SECTIONS = {
     "mlops_rows": "#mlops-rows tr",
     "rag_rows": "#rag-rows tr",
     "chaos_rows": "#chaos-rows tr",
+    "finops_rows": "#finops-rows tr",
     "storage_meters": "#storage-disks .meter",
 }
 

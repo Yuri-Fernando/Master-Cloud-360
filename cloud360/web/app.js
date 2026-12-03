@@ -516,6 +516,44 @@ async function chaosSection() {
   }
 }
 
+const architectureNames = {
+  fargate_baseline: "Fargate · tamanho padrão", fargate_right_sized: "Fargate · right-sizing", lambda: "Lambda"
+};
+const usd = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "USD", maximumFractionDigits: 2});
+const usdSmall = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "USD", maximumFractionDigits: 4});
+
+async function finopsSection() {
+  const status = $("finops-status");
+  try {
+    const data = await api("finops");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da prova desconhecido.";
+      return;
+    }
+    const m = data.measured;
+    status.textContent = `Prova ${data.status} · custo cobrado R$ 0 · ${decimal.format(m.rps)} req/s medidas, projetadas para 730 h`;
+    const labels = ["Arquitetura", "Dimensionamento", "US$/mês (hipotético)", "US$ por milhão de inferências"];
+    $("finops-rows").replaceChildren(...Object.entries(data.architectures).map(([name, row]) =>
+      labelledRow(labels, [architectureNames[name] ?? name,
+        row.tasks ? `${row.tasks} × ${decimal.format(row.vcpu)} vCPU / ${decimal.format(row.gb)} GB` : `${row.memory_mb} MB · ${row.billed_ms} ms por requisição`,
+        usd.format(row.cost), usdSmall.format(row.cost_per_million_inferences)])));
+    const w = data.waste;
+    const facts = [
+      ["CPU medida sob carga", `${decimal.format(m.cores_under_load)} núcleo · ociosa ${decimal.format(m.cores_idle)}`],
+      ["Uso de CPU no tamanho padrão", decimal.format(w.baseline_cpu_utilisation * 100) + "%"],
+      ["Capacidade paga e não usada (padrão)", usd.format(w.baseline_unused_capacity_cost) + "/mês"],
+      ["Economia do right-sizing", usd.format(w.right_sizing_saving) + "/mês"],
+      ["Lambda fica mais barato abaixo de", decimal.format(data.breakeven_rps_vs_right_sized) + " req/s"],
+      ...Object.entries(data.tenants ?? {}).map(([tenant, row]) =>
+        [`Rateio · ${tenant}`, `${decimal.format(row.share * 100)}% · ${usd.format(row.fargate_right_sized)}/mês no right-sizing`])
+    ];
+    $("finops-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("finops-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova de FinOps.";
+  }
+}
+
 async function storageSection() {
   const status = $("storage-status");
   try {
@@ -555,4 +593,5 @@ tenantsSection();
 mlopsSection();
 ragSection();
 chaosSection();
+finopsSection();
 storageSection();
