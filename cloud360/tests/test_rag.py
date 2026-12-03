@@ -49,6 +49,9 @@ class RagTests(unittest.TestCase):
         self.assertTrue(all(len(chunk.source_sha256) == 64 for chunk in self.chunks))
         self.assertTrue(any("· Azure" in chunk.section for chunk in self.chunks))  # ### subsections are chunks
 
+    def test_rag_runbook_is_not_indexed(self):
+        self.assertFalse(any(chunk.source.endswith("RAG_GOVERNED.md") for chunk in self.chunks))
+
     def test_each_tenant_index_excludes_the_other_tenant(self):
         for tenant, other in (("tenant-a", "tenant-b"), ("tenant-b", "tenant-a")):
             self.assertFalse(any(chunk.tenant == other for chunk in rag.visible(self.chunks, tenant)))

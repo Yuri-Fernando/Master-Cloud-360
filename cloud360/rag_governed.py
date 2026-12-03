@@ -21,7 +21,11 @@ from time import perf_counter
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPUS = (*sorted((ROOT / "docs/runbooks/cloud360").glob("*.md")), ROOT / "docs/audit/MCP_CONNECTION_CONTRACTS.md")
+# The RAG runbook describes the evaluation questions themselves; indexing it would let the assistant answer
+# a test question from the description of the test, so it stays out of the corpus.
+EXCLUDED = {"RAG_GOVERNED.md"}
+CORPUS = (*sorted(path for path in (ROOT / "docs/runbooks/cloud360").glob("*.md") if path.name not in EXCLUDED),
+          ROOT / "docs/audit/MCP_CONNECTION_CONTRACTS.md")
 FIXTURES = tuple(sorted((ROOT / "cloud360/labs/rag").glob("*.md")))
 TENANTS = ("tenant-a", "tenant-b")
 STOPWORDS = set("""a o as os um uma uns umas de do da dos das em no na nos nas por para pelo pela com sem e ou que
