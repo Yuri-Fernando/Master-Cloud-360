@@ -241,3 +241,35 @@ def storage_view():
                              for name, row in report.get("lab_profiles", {}).items() if isinstance(row, dict)
                              and "images" in row},
             "policy": report.get("policy")}
+
+
+def rag_view(index=None):
+    """Latest PR-24 governed RAG proof: retrieval quality per backend, boundaries, refusals and audit.
+
+    Only aggregates and reasons are exposed: answer texts stay in the private evidence."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr24", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr24")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    facts = run["facts"]
+    backends = {name[len("grounded_"):]: {key: facts[name].get(key)
+                                         for key in ("hit_at_3", "answer_accuracy", "latency_ms_p50", "latency_ms_max", "answered")}
+                for name in sorted(facts) if name.startswith("grounded_")}
+    for name, row in backends.items():
+        row["cases"] = len(facts[f"grounded_{name}"].get("cases", {}))
+        row["wrong_answers"] = len(facts[f"grounded_{name}"].get("wrong_answers", []))
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"], "llm": run.get("llm"),
+            "corpus": facts.get("corpus"), "backends": backends,
+            "omnimind_backend": facts.get("omnimind_backend"),
+            "boundary_refusal": ((facts.get("tenant_boundary") or {}).get("tenant_a_asking") or {}).get("refused"),
+            "poisoned_quarantined": len((facts.get("poisoned") or {}).get("quarantined") or []),
+            "pii_redactions": (facts.get("pii_redaction") or {}).get("redactions"),
+            "refusals": facts.get("refusals"), "audit": facts.get("audit"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}

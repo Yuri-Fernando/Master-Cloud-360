@@ -21,6 +21,7 @@
 <a href="#balanceamento">Balanceamento</a>
 <a href="#tenants">Multi-tenant</a>
 <a href="#mlops">MLOps</a>
+<a href="#rag">RAG</a>
         <a href="#armazenamento">Armazenamento</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
@@ -237,6 +238,27 @@
           </table>
         </div>
         <dl class="facts" id="mlops-facts"></dl>
+      </div>
+    </section>
+
+    <section id="rag" aria-labelledby="rag-title">
+      <div class="section-title">
+        <h2 id="rag-title">RAG governado · sem LLM</h2>
+        <p>Respostas extraídas dos runbooks com citação por frase, índice por tenant, injeção em quarentena e PII redigido.</p>
+      </div>
+      <p id="rag-status" role="status">Verificando a prova de RAG…</p>
+      <div id="rag-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de qualidade por backend de busca">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Qualidade da busca e das respostas por backend</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Backend</th><th scope="col">Perguntas</th><th scope="col">Acerto no top 3</th>
+              <th scope="col">Respostas corretas</th><th scope="col">Respostas erradas</th><th scope="col">Latência p50</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="rag-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="rag-facts"></dl>
       </div>
     </section>
 

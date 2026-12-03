@@ -444,6 +444,40 @@ async function mlopsSection() {
   }
 }
 
+const backendNames = {bm25: "BM25 (stdlib)", omnimind: "Denso · retriever OmniMind (Chroma)", hybrid: "Híbrido · RRF"};
+const refusalNames = {
+  prompt_injection: "injeção", action_requires_human_review: "ação → revisão humana",
+  pii_in_question: "PII na pergunta", unknown_tenant_or_role: "tenant desconhecido"
+};
+
+async function ragSection() {
+  const status = $("rag-status");
+  try {
+    const data = await api("rag");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = evidenceStates[data.state] ?? "Estado da prova desconhecido.";
+      return;
+    }
+    status.textContent = `Prova ${data.status} · ${integerFormat.format(data.corpus.chunks)} trechos de ${integerFormat.format(data.corpus.sources)} fontes · nenhum LLM`;
+    const labels = ["Backend", "Perguntas", "Acerto no top 3", "Respostas corretas", "Respostas erradas", "Latência p50"];
+    const percent = (value) => decimal.format(value * 100) + "%";
+    $("rag-rows").replaceChildren(...Object.entries(data.backends).map(([name, row]) =>
+      labelledRow(labels, [backendNames[name] ?? name, integerFormat.format(row.cases), percent(row.hit_at_3),
+        percent(row.answer_accuracy), integerFormat.format(row.wrong_answers ?? 0), decimal.format(row.latency_ms_p50) + " ms"])));
+    const facts = [
+      ["Pergunta sobre dados de outro tenant", data.boundary_refusal === "no_supporting_source" ? "abstenção, sem fonte" : String(data.boundary_refusal)],
+      ["Trechos com injeção em quarentena", integerFormat.format(data.poisoned_quarantined)],
+      ["PII redigido na resposta", integerFormat.format(data.pii_redactions ?? 0)],
+      ["Recusas exercitadas", Object.values(data.refusals ?? {}).map((r) => refusalNames[r] ?? r).join(", ")],
+      ["Trilha de auditoria", `${integerFormat.format(data.audit?.entries ?? 0)} entradas encadeadas por hash`]
+    ];
+    $("rag-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
+    $("rag-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova de RAG.";
+  }
+}
+
 async function storageSection() {
   const status = $("storage-status");
   try {
@@ -481,4 +515,5 @@ aiopsSection();
 loadbalancerSection();
 tenantsSection();
 mlopsSection();
+ragSection();
 storageSection();

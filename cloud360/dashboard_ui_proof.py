@@ -30,6 +30,7 @@ SECTIONS = {
     "loadbalancer_rows": "#lb-rows tr",
     "tenant_rows": "#tenants-rows tr",
     "mlops_rows": "#mlops-rows tr",
+    "rag_rows": "#rag-rows tr",
     "storage_meters": "#storage-disks .meter",
 }
 

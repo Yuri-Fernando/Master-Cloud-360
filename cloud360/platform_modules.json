@@ -823,6 +823,36 @@
    ]
   },
   {
+   "id": "governed_rag",
+   "name": "RAG governado: índice por tenant, citações por frase, quarentena de injeção, PII redigido, ferramentas MCP somente leitura e auditoria encadeada (sem LLM)",
+   "layer": "model_management",
+   "code": [
+    "cloud360/rag_governed.py",
+    "cloud360/rag_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-044"
+   ],
+   "api": [
+    "/api/v1/rag"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr24"
+   ],
+   "tests": [
+    "cloud360/tests/test_rag.py"
+   ],
+   "depends_on": [
+    "mcp_readonly"
+   ]
+  },
+  {
    "id": "loadgen",
    "name": "Gerador de carga e capacity planning (Lei de Little)",
    "layer": "workload_management",
