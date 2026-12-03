@@ -17,6 +17,7 @@ from time import perf_counter, sleep
 from uuid import uuid4
 
 from cloud360.telemetry import Counter, Gauge, Histogram, JsonLog, Registry
+from cloud360.tracing import OtlpHttpExporter, Tracer
 
 HOST = "127.0.0.1"
 SERVICE = "credit-workload"
@@ -118,7 +119,7 @@ class Chaos:
 
 
 class Workload:
-    def __init__(self, port, allowed_hosts=(), max_inflight=16, log_path=None):
+    def __init__(self, port, allowed_hosts=(), max_inflight=16, log_path=None, tracer=None):
         self.registry = Registry()
         labels = {"route": ROUTES}
         self.requests = Counter(self.registry, "cloud360_http_requests_total", "HTTP requests by route, code and tenant",
@@ -138,6 +139,12 @@ class Workload:
         self.allowed_hosts = set(allowed_hosts)
         self.slots = BoundedSemaphore(max_inflight)
         self.log = JsonLog(SERVICE, log_path)
+        self.spans = Counter(self.registry, "cloud360_trace_spans_total", "Spans handed to the trace exporter",
+                             {"outcome": ("exported", "dropped", "failed")})
+        self.tracer = tracer or Tracer(SERVICE, None, 0.0)
+
+    def span_outcome(self, outcome, count):
+        self.spans.inc(count, outcome=outcome)
 
     def refresh_chaos(self):
         state = self.chaos.active() or {}
@@ -168,6 +175,7 @@ def handler_for(workload):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Correlation-Id", correlation)
+            self.send_header("X-Trace-Id", self.span.trace_id)
             pending = self.headers.get("Content-Length", "0")
             if not self.body_read and pending.isdecimal() and int(pending) > 0:
                 self.send_header("Connection", "close")  # unread request body: do not reuse the connection
@@ -178,9 +186,14 @@ def handler_for(workload):
             code = str(int(status))
             workload.requests.inc(route=route, code=code if code in CODES else "500", tenant=tenant)
             workload.latency.observe(elapsed, route=route)
+            self.span.set(http__response__status_code=int(status), cloud360__tenant=tenant)
+            if int(status) >= 500:
+                self.span.fail(f"http_{int(status)}")
+            self.span.end()
             if route != "/metrics":
                 workload.log.write("request", route=route, status=int(status), duration_ms=round(elapsed * 1000, 2),
-                                   correlation_id=correlation, level="error" if int(status) >= 500 else "info")
+                                   correlation_id=correlation, trace_id=self.span.trace_id,
+                                   level="error" if int(status) >= 500 else "info")
 
         def context(self):
             self.body_read = False
@@ -191,6 +204,9 @@ def handler_for(workload):
             tenant = tenant if tenant in TENANTS else "anonymous"
             supplied = self.headers.get("X-Correlation-Id", "")
             correlation = supplied if CORRELATION.fullmatch(supplied) else uuid4().hex
+            self.span = workload.tracer.start(f"{self.command} {route}", traceparent=self.headers.get("traceparent"),
+                                              http__request__method=self.command, http__route=route,
+                                              cloud360__correlation_id=correlation)
             return started, route, tenant, correlation
 
         def body(self):
@@ -267,25 +283,32 @@ def handler_for(workload):
                 return
             workload.inflight.inc()
             try:
-                delay, inject = workload.chaos.decide()
-                if delay:
-                    sleep(delay)
+                with self.span.child("chaos.decide") as span:
+                    delay, inject = workload.chaos.decide()
+                    if delay:
+                        span.set(cloud360__fault="latency")
+                        sleep(delay)
+                    if inject:
+                        span.set(cloud360__fault="errors")
                 if inject:
                     self.reply(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "injected_fault"}, route, tenant, started,
                                correlation)
                     return
                 try:
-                    records = validate_records(payload)
+                    with self.span.child("validate_records") as span:
+                        records = validate_records(payload)
+                        span.set(cloud360__records=len(records))
                 except ValueError as error:
                     workload.rejected.inc(reason="invalid")
                     self.reply(HTTPStatus.BAD_REQUEST, {"error": "invalid_records", "detail": str(error)}, route,
                                tenant, started, correlation)
                     return
                 results = []
-                for record in records:
-                    pd = round(score(record), 6)
-                    results.append({"pd": pd, "risk_band": band(pd)})
-                    workload.inferences.inc(risk_band=results[-1]["risk_band"])
+                with self.span.child("score", cloud360__model_version=MODEL_VERSION, cloud360__records=len(records)):
+                    for record in records:
+                        pd = round(score(record), 6)
+                        results.append({"pd": pd, "risk_band": band(pd)})
+                        workload.inferences.inc(risk_band=results[-1]["risk_band"])
                 self.reply(HTTPStatus.OK, {"model_version": MODEL_VERSION, "results": results}, route, tenant,
                            started, correlation)
             finally:
@@ -315,10 +338,10 @@ def handler_for(workload):
     return Handler
 
 
-def serve(port=8780, allowed_hosts=(), max_inflight=16, log_path=None):
+def serve(port=8780, allowed_hosts=(), max_inflight=16, log_path=None, tracer=None):
     """Create a loopback server; the caller runs serve_forever()."""
     server = LabServer((HOST, port), None)
-    workload = Workload(server.server_port, allowed_hosts, max_inflight, log_path)
+    workload = Workload(server.server_port, allowed_hosts, max_inflight, log_path, tracer)
     server.RequestHandlerClass = handler_for(workload)
     server.daemon_threads = True
     server.workload = workload
@@ -332,18 +355,27 @@ def main():
     parser.add_argument("--allow-host", action="append", default=[],
                         help="extra Host header value, e.g. host.docker.internal:8780 for the lab scraper")
     parser.add_argument("--log", type=Path, help="JSON lines file for the log collector")
+    parser.add_argument("--otlp-endpoint", help="loopback OTLP/HTTP traces URL, e.g. http://127.0.0.1:14318/v1/traces")
+    parser.add_argument("--trace-sample", type=float, default=0.1, help="head sampling ratio; errors are always kept")
     args = parser.parse_args()
     if not 1 <= args.max_inflight <= 256 or not 0 <= args.port <= 65535:
         parser.error("invalid port or inflight limit")
     if any(not re.fullmatch(r"(host\.docker\.internal|127\.0\.0\.1|localhost):[0-9]{1,5}", host)
            for host in args.allow_host):
         parser.error("allowed hosts are limited to loopback and the Docker Desktop host alias")
-    with serve(args.port, args.allow_host, args.max_inflight, args.log) as server:
+    exporter = OtlpHttpExporter(args.otlp_endpoint) if args.otlp_endpoint else None
+    tracer = Tracer(SERVICE, exporter, args.trace_sample if exporter else 0.0)
+    with serve(args.port, args.allow_host, args.max_inflight, args.log, tracer) as server:
+        if exporter:
+            exporter.on_outcome = server.workload.span_outcome
         print(f"http://{HOST}:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if exporter:
+                exporter.close()
 
 
 if __name__ == "__main__":

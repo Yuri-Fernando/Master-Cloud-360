@@ -195,14 +195,16 @@ def api_view(path, query):
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
+    request_counter, latency_histogram = REQUESTS, LATENCY
+
     def log_request(self, code="-", size="-"):
         self.log_message("%s %s", self.command, code)
 
     def send_content(self, status, content, content_type):
         route = getattr(self, "metric_route", "other")
-        REQUESTS.inc(route=route, code=f"{int(status) // 100}xx" if 200 <= int(status) < 600 else "5xx")
+        self.request_counter.inc(route=route, code=f"{int(status) // 100}xx" if 200 <= int(status) < 600 else "5xx")
         if hasattr(self, "started"):
-            LATENCY.observe(monotonic() - self.started, route=route)
+            self.latency_histogram.observe(monotonic() - self.started, route=route)
         self.send_response(status)
         self.send_header("Content-Type", f"{content_type}; charset=utf-8")
         self.send_header("Content-Length", str(len(content)))

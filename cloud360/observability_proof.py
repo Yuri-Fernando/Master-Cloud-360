@@ -21,7 +21,7 @@ from urllib.parse import urlencode
 from uuid import uuid4
 import base64
 
-from cloud360 import alert_receiver, loadgen, workload
+from cloud360 import alert_receiver, loadgen, tracing, workload
 from cloud360.aiops import engine
 from tools import lab
 
@@ -30,6 +30,8 @@ EVIDENCE = ROOT / "_private/cloud360/evidence/pr15"
 PROM = "http://127.0.0.1:19090"
 WORKLOAD_PORT, RECEIVER_PORT = 8780, 8790
 ALERT = "Cloud360ErrorBudgetFastBurn"
+OTLP = "http://127.0.0.1:14318/v1/traces"
+TRACE_SAMPLE = 0.2  # head sampling for successes; error traces are always kept
 
 
 def utc():
@@ -87,7 +89,7 @@ class Proof:
     def execute(self):
         started = utc()
         log_file = lab.lab_dir() / "logs" / "credit-workload.jsonl"
-        servers, load = [], None
+        servers, load, self.exporter = [], None, None
         EVIDENCE.mkdir(parents=True, exist_ok=True)
         try:
             lab.require_local_docker()
@@ -100,7 +102,10 @@ class Proof:
                        services=sorted(row["service"] for row in lab.status()))
             log_file.parent.mkdir(parents=True, exist_ok=True)
             receiver = alert_receiver.serve(RECEIVER_PORT, (f"host.docker.internal:{RECEIVER_PORT}",))
-            service = workload.serve(WORKLOAD_PORT, (f"host.docker.internal:{WORKLOAD_PORT}",), 16, log_file)
+            self.exporter = tracing.OtlpHttpExporter(OTLP)
+            tracer = tracing.Tracer(workload.SERVICE, self.exporter, TRACE_SAMPLE)
+            service = workload.serve(WORKLOAD_PORT, (f"host.docker.internal:{WORKLOAD_PORT}",), 16, log_file, tracer)
+            self.exporter.on_outcome = service.workload.span_outcome
             servers = [receiver, service]
             for server in servers:
                 Thread(target=server.serve_forever, daemon=True).start()
@@ -165,6 +170,7 @@ class Proof:
                        labels=labels.get("data"))
             series = prom_value("count(cloud360_http_requests_total)")
             self.check("metric_cardinality_bounded", series is not None and series <= 60, series=series)
+            self.traces()
             self.grafana()
         except Exception as error:  # record and continue to teardown
             self.check("unexpected_error", False, error=f"{type(error).__name__}: {str(error)[:300]}")
@@ -175,6 +181,9 @@ class Proof:
             for server in servers:
                 server.shutdown()
                 server.server_close()
+            if self.exporter is not None:
+                self.exporter.close()
+                self.facts["tracing"] = dict(self.exporter.stats)
             self.teardown()
         return self.finish(started)
 
@@ -188,6 +197,46 @@ class Proof:
         sample = lines[0]
         return {"lines_sampled": len(lines), "has_correlation_id": bool(sample.get("correlation_id")),
                 "sample_status": sample.get("status")}
+
+    def traces(self):
+        self.exporter.flush()
+        traces = wait_until(lambda: self.jaeger_traces(), 60, 3.0)
+        self.check("traces_exported_to_jaeger", bool(traces), **(traces or {}), exporter=dict(self.exporter.stats))
+        linked = wait_until(lambda: self.log_trace_link(), 60, 3.0)
+        self.check("error_log_links_to_trace", bool(linked), **(linked or {}))
+
+    def jaeger_traces(self):
+        status, payload = get_json(16686, "/api/traces", {"service": workload.SERVICE, "limit": "50",
+                                                          "lookback": "1h"})
+        rows = (payload or {}).get("data") or []
+        if status != 200 or not rows:
+            return None
+        predict = [trace for trace in rows if any(span["operationName"] == "POST /v1/predict"
+                                                  for span in trace["spans"])]
+        complete = [trace for trace in predict if len(trace["spans"]) >= 2 and all(
+            span["references"][0]["spanID"] in {other["spanID"] for other in trace["spans"]}
+            for span in trace["spans"] if span["references"])]
+        operations = sorted({span["operationName"] for trace in rows for span in trace["spans"]})
+        return {"traces": len(rows), "predict_traces_linked": len(complete),
+                "operations": operations[:12]} if complete else None
+
+    def log_trace_link(self):
+        params = {"query": '{job="cloud360", level="error"} |= "trace_id"', "limit": "20",
+                  "start": str(int((time() - 900) * 1e9)), "end": str(int(time() * 1e9))}
+        status, payload = get_json(13100, "/loki/api/v1/query_range", params)
+        lines = [json.loads(value[1]) for stream in (payload or {}).get("data", {}).get("result", [])
+                 for value in stream["values"]]
+        for line in lines:
+            trace_id = line.get("trace_id")
+            if not trace_id:
+                continue
+            status, found = get_json(16686, f"/api/traces/{trace_id}")
+            spans = ((found or {}).get("data") or [{}])[0].get("spans", [])
+            errors = [span for span in spans if any(tag["key"] == "error" and tag["value"] in (True, "true")
+                                                    for tag in span.get("tags", []))]
+            if status == 200 and errors:
+                return {"log_status": line.get("status"), "spans_in_trace": len(spans), "error_spans": len(errors)}
+        return None
 
     def grafana(self):
         status, health = get_json(13000, "/api/health")

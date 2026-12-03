@@ -14,6 +14,12 @@ datasources:
     access: proxy
     url: http://loki:3100
     editable: false
+    jsonData:
+      derivedFields:
+        - name: TraceID
+          matcherRegex: '"trace_id":\s*"([0-9a-f]{32})"'
+          url: "$${__value.raw}"
+          datasourceUid: cloud360-jaeger
   - name: Jaeger
     uid: cloud360-jaeger
     type: jaeger

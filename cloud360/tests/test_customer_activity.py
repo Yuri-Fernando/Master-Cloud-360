@@ -52,6 +52,19 @@ class CustomerActivityTests(unittest.TestCase):
             self.assertEqual(inbox.accepted(), [EVENT, other_tenant])
             self.assertEqual(inbox.rejected_reasons(), ["IDENTITY_CONFLICT"])
 
+    def test_ingest_outcomes_are_counted_by_bounded_reason(self):
+        before = {key: value for _, key, value in activity.INGEST.samples()}
+        with TemporaryDirectory() as folder:
+            inbox = activity.Inbox(Path(folder) / "inbox.sqlite")
+            inbox.ingest(activity.canonical(EVENT))
+            inbox.ingest(activity.canonical(EVENT))
+            inbox.ingest(b"not json")
+        after = {key: value for _, key, value in activity.INGEST.samples()}
+        delta = {dict(key)["outcome"] + "/" + dict(key)["reason"]: value - before.get(key, 0.0)
+                 for key, value in after.items() if value != before.get(key, 0.0)}
+        self.assertEqual(delta, {"accepted/none": 1.0, "duplicate/none": 1.0, "quarantined/INVALID_JSON": 1.0})
+        self.assertNotIn("tenant-01", activity.METRICS.render().decode())
+
     def test_authorial_source_with_unreviewed_digest_is_rejected(self):
         with TemporaryDirectory() as folder:
             base = Path(folder)

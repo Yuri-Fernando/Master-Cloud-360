@@ -253,7 +253,9 @@
    "mcp_tools": [
     "cloud360_evidence"
    ],
-   "metrics": [],
+   "metrics": [
+    "cloud360_activity_ingest_total"
+   ],
    "evidence": [
     "pr06",
     "pr07",
@@ -281,12 +283,18 @@
     "CLOUD-027"
    ],
    "api": [
-    "/api/v1/data/activity/gold"
+    "/api/v1/data/activity/gold",
+    "/metrics"
    ],
    "mcp_tools": [
     "cloud360_evidence"
    ],
-   "metrics": [],
+   "metrics": [
+    "cloud360_http_requests_total",
+    "cloud360_customer360_lookups_total",
+    "cloud360_customer360_query_seconds",
+    "cloud360_pipeline_records"
+   ],
    "evidence": [
     "pr12"
    ],
@@ -495,6 +503,35 @@
    "depends_on": []
   },
   {
+   "id": "tracing",
+   "name": "Tracing stdlib (W3C traceparent + OTLP/HTTP JSON para Jaeger)",
+   "layer": "observability",
+   "code": [
+    "cloud360/tracing.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-018",
+    "C360-007"
+   ],
+   "api": [
+    "/metrics"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [
+    "cloud360_trace_spans_total"
+   ],
+   "evidence": [],
+   "tests": [
+    "cloud360/tests/test_tracing.py"
+   ],
+   "depends_on": [
+    "telemetry"
+   ]
+  },
+  {
    "id": "workload",
    "name": "Workload de inferencia de credito (scoring_result.v1) com chaos",
    "layer": "workload_management",
@@ -514,12 +551,13 @@
     "cloud360_platform"
    ],
    "metrics": [
-    "cloud360_http_requests_total",
+    "cloud360_chaos_active",
     "cloud360_http_request_duration_seconds",
+    "cloud360_http_requests_total",
     "cloud360_inference_total",
     "cloud360_inflight_requests",
-    "cloud360_chaos_active",
-    "cloud360_rejected_total"
+    "cloud360_rejected_total",
+    "cloud360_trace_spans_total"
    ],
    "evidence": [
     "pr15"
@@ -596,8 +634,9 @@
     "cloud360/tests/test_platform.py"
    ],
    "depends_on": [
-    "workload",
-    "lab_runtime"
+    "lab_runtime",
+    "tracing",
+    "workload"
    ]
   },
   {

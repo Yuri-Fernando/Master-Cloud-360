@@ -13,15 +13,30 @@ import sqlite3
 import subprocess
 from tempfile import TemporaryDirectory
 from threading import Thread
+from time import monotonic, perf_counter
 from urllib.parse import quote, urlencode, urlsplit
 from uuid import uuid4
 
 from cloud360.activity_medallion import ROOT, load_bronze, to_gold, to_silver
 from cloud360.dashboard import DashboardHandler, HOST, WEB, query_values
+from cloud360.telemetry import Counter, Gauge, Histogram, Registry
 from tools.context_ingest import safe_tree_path
 
 IDENTIFIER = r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
 CUSTOMER_ROUTE = re.compile(rf"/customer/({IDENTIFIER})/insights")
+# Route labels are templates: customer and tenant identifiers never become label values.
+ROUTES = ("/", "/app.css", "/customer/{id}/insights", "/metrics", "other")
+METRICS = Registry()
+REQUESTS = Counter(METRICS, "cloud360_http_requests_total", "Customer360 requests by route and status class",
+                   {"route": ROUTES, "code": ("2xx", "4xx", "5xx")})
+LATENCY = Histogram(METRICS, "cloud360_http_request_duration_seconds", "Customer360 request latency",
+                    {"route": ROUTES})
+QUERY = Histogram(METRICS, "cloud360_customer360_query_seconds", "SQLite insights query latency", {},
+                  buckets=(0.0005, 0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.5))
+LOOKUPS = Counter(METRICS, "cloud360_customer360_lookups_total", "Insights lookups by result",
+                  {"result": ("found", "not_found", "invalid", "unavailable")})
+PIPELINE = Gauge(METRICS, "cloud360_pipeline_records", "Rows per medallion stage in the served replay",
+                 {"stage": ("bronze", "silver", "gold")})
 CREATE = """
 CREATE TABLE purchases (
     tenant_id TEXT NOT NULL, event_id TEXT NOT NULL, customer_id TEXT NOT NULL,
@@ -56,8 +71,10 @@ def build_snapshot(path, silver, gold):
 
 
 def insights(database, tenant_id, customer_id):
+    started = perf_counter()
     with closing(sqlite3.connect(database, uri=True)) as db:
         purchases, amount, days, first, last = db.execute(INSIGHTS, (tenant_id, customer_id)).fetchone()
+    QUERY.observe(perf_counter() - started)
     if purchases == 0:
         return None
     return {"tenant_id": tenant_id, "customer_id": customer_id, "purchases": purchases,
@@ -92,8 +109,20 @@ def demo_html(data):
 </section></main></body></html>""".encode("utf-8")
 
 
+def record_pipeline(events, silver, gold):
+    PIPELINE.set(len(events), stage="bronze")
+    PIPELINE.set(len(silver), stage="silver")
+    PIPELINE.set(len(gold), stage="gold")
+
+
 class Customer360Handler(DashboardHandler):
+    request_counter, latency_histogram = REQUESTS, LATENCY
+
     def do_GET(self):
+        self.started = monotonic()
+        path = self.path.split("?", 1)[0]
+        self.metric_route = (path if path in ("/", "/app.css", "/metrics") else
+                             "/customer/{id}/insights" if CUSTOMER_ROUTE.fullmatch(path) else "other")
         if not self.host_allowed():
             self.send_json(403, {"error": "host_not_allowed"})
             return
@@ -107,6 +136,9 @@ class Customer360Handler(DashboardHandler):
             if target.path == "/app.css" and not target.query:
                 self.send_content(200, (WEB / "app.css").read_bytes(), "text/css")
                 return
+            if target.path == "/metrics" and not target.query:
+                self.send_content(200, METRICS.render(), "text/plain; version=0.0.4")
+                return
             match = CUSTOMER_ROUTE.fullmatch(target.path)
             if not match:
                 self.send_json(404, {"error": "not_found"})
@@ -116,11 +148,14 @@ class Customer360Handler(DashboardHandler):
                 raise ValueError("invalid tenant")
             data = insights(self.server.database, tenant, match[1])
         except ValueError:
+            LOOKUPS.inc(result="invalid")
             self.send_json(400, {"error": "invalid_target_or_tenant"})
             return
         except (OSError, sqlite3.Error):
+            LOOKUPS.inc(result="unavailable")
             self.send_json(503, {"error": "snapshot_unavailable"})
             return
+        LOOKUPS.inc(result="found" if data else "not_found")
         self.send_json(200 if data else 404, data or {"error": "customer_not_found"})
 
     do_HEAD = do_GET
@@ -142,6 +177,7 @@ def http_check(server, expected):
             raise ValueError("insights response differs from verified replay")
         for method, target, status, marker in (
             ("GET", "/", 200, b"Insights do cliente"),
+            ("GET", "/metrics", 200, b"cloud360_customer360_lookups_total"),
             ("HEAD", path, 200, b""),
             ("GET", api_path("unknown-tenant", server.example[1]), 404, b"customer_not_found"),
             ("GET", path.split("?")[0], 400, b"invalid_target_or_tenant"),
@@ -186,9 +222,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--check", action="store_true", help="run local HTTP checks and exit")
+    parser.add_argument("--allow-host", action="append", default=[],
+                        help="extra Host value for the lab scraper, e.g. host.docker.internal:8770")
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error("invalid port")
+    if any(not re.fullmatch(r"host\.docker\.internal:[0-9]{1,5}", host) for host in args.allow_host):
+        parser.error("extra hosts are limited to the Docker Desktop host alias")
     try:
         events, source = load_bronze()
         silver = to_silver(events)
@@ -196,8 +236,10 @@ def main():
         with TemporaryDirectory(prefix="cloud360-customer360-") as scratch:
             snapshot = Path(scratch) / "customer360.sqlite"
             build_snapshot(snapshot, silver, gold)
+            record_pipeline(events, silver, gold)
             with ThreadingHTTPServer((HOST, args.port), Customer360Handler) as server:
                 server.database = snapshot.as_uri() + "?mode=ro&immutable=1"
+                server.allowed_hosts = set(args.allow_host)
                 server.example = (silver[0]["tenant_id"], silver[0]["customer_id"])
                 if args.check:
                     row = silver[0]

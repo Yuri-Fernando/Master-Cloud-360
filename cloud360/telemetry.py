@@ -140,7 +140,7 @@ class Registry:
 class JsonLog:
     """Append-only JSON lines with a fixed field allowlist (no payloads, no PII)."""
 
-    FIELDS = {"service", "event", "route", "status", "duration_ms", "correlation_id", "run_id",
+    FIELDS = {"service", "event", "route", "status", "duration_ms", "correlation_id", "trace_id", "run_id",
               "fault", "level", "detail"}
 
     def __init__(self, service, path=None):

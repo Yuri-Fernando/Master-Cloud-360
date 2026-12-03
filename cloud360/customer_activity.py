@@ -15,6 +15,7 @@ from time import monotonic, sleep
 from uuid import uuid4
 
 from cloud360.gcp_pubsub import ACK_DEADLINE, PROJECT, pubsub_clients
+from cloud360.telemetry import Counter, Registry
 from contracts.validate import validate
 from tools.context_ingest import safe_tree_path
 
@@ -29,6 +30,10 @@ AUDITED_SOURCES = {
     BRONZE: "b24184908a651b4f8559a7d201a356931546d86f65782988dbd429c3f9357866",
 }
 MAX_EVENT_BYTES = 64 * 1024
+REASONS = ("none", "SIZE_LIMIT", "INVALID_JSON", "SCHEMA_REJECTED", "IDENTITY_CONFLICT")
+METRICS = Registry()
+INGEST = Counter(METRICS, "cloud360_activity_ingest_total", "Argus Bronze inbox outcomes by reason",
+                 {"outcome": ("accepted", "duplicate", "quarantined"), "reason": REASONS})
 
 
 def canonical(event):
@@ -67,12 +72,18 @@ class Inbox:
                     PRIMARY KEY (body_sha256, reason));
             """)
 
-    @staticmethod
-    def reject(db, raw, reason):
+    def reject(self, db, raw, reason):
         db.execute("INSERT OR IGNORE INTO quarantine VALUES (?, ?)", (sha256(raw).hexdigest(), reason))
+        self.reason = reason
         return "quarantined"
 
     def ingest(self, raw):
+        self.reason = "none"
+        outcome = self._ingest(raw)
+        INGEST.inc(outcome=outcome, reason=self.reason)
+        return outcome
+
+    def _ingest(self, raw):
         with closing(sqlite3.connect(self.path)) as db, db:
             if len(raw) > MAX_EVENT_BYTES:
                 return self.reject(db, raw, "SIZE_LIMIT")
@@ -284,6 +295,8 @@ def run_customer_activity(port, check, out):
         "contract": CONTRACT, "native_event": "order.created", "sources": provenance,
         "event_sha256": sha256(body).hexdigest(), "accepted": 1, "duplicates_on_redelivery": 1,
         "quarantined": 1, "bronze_rows": 1,
+        "ingest_metrics": {f"{outcome}/{reason}": value for _, key, value in INGEST.samples()
+                           for outcome, reason in [(dict(key)["outcome"], dict(key)["reason"])]},
         "artifacts": [{"path": path.relative_to(ROOT).as_posix(), "sha256": sha256(path.read_bytes()).hexdigest()}
                       for path in (inbox.path, parquet)],
     }

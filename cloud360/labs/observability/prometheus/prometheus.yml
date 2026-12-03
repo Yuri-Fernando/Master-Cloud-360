@@ -32,3 +32,10 @@ scrape_configs:
         labels:
           service: cloud360-dashboard
           tier: control-plane
+
+  - job_name: customer360
+    static_configs:
+      - targets: ["host.docker.internal:8770"]
+        labels:
+          service: customer360
+          tier: data-product
