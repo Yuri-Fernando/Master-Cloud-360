@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "_private/cloud360/evidence/pr04"
-STORAGE_KIND = {"aws": "s3.bucket", "azure": "blob.container", "gcp": "gcs.bucket"}
+STORAGE_KIND = {"aws": "s3.bucket", "azure": "blob.container", "gcp": "gcs.bucket", "oci": "objectstorage.bucket"}
 
 
 class InventoryRun:

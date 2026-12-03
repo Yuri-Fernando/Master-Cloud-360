@@ -23,12 +23,16 @@ PROVIDERS = ("aws", "azure", "gcp", "oci")
 LINKS = {
     "aws.object-storage": "CLOUD-001", "azure.object-storage": "CLOUD-001",
     "gcp.object-storage": "CLOUD-001", "gcp.publish-subscribe": "CLOUD-014",
+    "oci.object-storage": "CLOUD-001", "oci.queue": "CLOUD-013",
 }
 STORAGE = ("create_container", "list_containers", "upload", "list_objects", "download_sha256",
            "delete_object", "verify_object_removed", "delete_container", "verify_container_removed")
 PUBSUB = ("create_topic", "create_subscription", "publish_message", "pull_message",
           "verify_message_sha256", "acknowledge_message", "verify_no_redelivery", "delete_subscription",
           "verify_subscription_removed", "delete_topic", "verify_topic_removed")
+QUEUE = ("create_queue", "verify_queue_listed", "put_message", "get_message", "verify_message_sha256",
+         "delete_message", "verify_no_redelivery", "put_poison_message", "deliveries_exhausted_without_delete",
+         "verify_message_in_dlq", "delete_queue", "verify_queue_removed")
 LIMIT = 2 * 1024 * 1024
 
 
@@ -112,10 +116,12 @@ def operation_proofs(index):
         passed = {step["name"] for step in raw["checks"] if step["status"] == "PASS"}
         if "verify_docker_teardown" not in passed:
             continue
-        if provider in ("aws", "azure", "gcp") and set(STORAGE).issubset(passed):
+        if provider in PROVIDERS and set(STORAGE).issubset(passed):
             proofs[f"{provider}.object-storage"] = describe_proof(raw, row, STORAGE)
         if provider == "gcp" and set(PUBSUB).issubset(passed):
             proofs["gcp.publish-subscribe"] = describe_proof(raw, row, PUBSUB)
+        if provider == "oci" and set(QUEUE).issubset(passed):
+            proofs["oci.queue"] = describe_proof(raw, row, QUEUE)
     return proofs
 
 

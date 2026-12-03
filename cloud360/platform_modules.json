@@ -138,7 +138,8 @@
    ],
    "metrics": [],
    "evidence": [
-    "pr04"
+    "pr04",
+    "pr20"
    ],
    "tests": [
     "cloud360/tests/test_catalog_inventory.py"
@@ -149,7 +150,7 @@
   },
   {
    "id": "sandbox",
-   "name": "Sandbox Floci (AWS, Azure, GCP) com teardown verificado",
+   "name": "Sandbox Floci (AWS, Azure, GCP, OCI) com teardown verificado",
    "layer": "sandbox_manager",
    "code": [
     "cloud360/sandbox.py",
@@ -158,6 +159,7 @@
    "status": "EMULATOR_API",
    "capabilities": [
     "CLOUD-001",
+    "CLOUD-013",
     "CLOUD-014"
    ],
    "api": [
@@ -169,17 +171,19 @@
    "metrics": [],
    "evidence": [
     "pr02",
-    "pr03"
+    "pr03",
+    "pr20"
    ],
    "tests": [
     "cloud360/tests/test_storage.py",
-    "cloud360/tests/test_gcp_pubsub.py"
+    "cloud360/tests/test_gcp_pubsub.py",
+    "cloud360/tests/test_catalog_inventory.py"
    ],
    "depends_on": []
   },
   {
    "id": "provider_storage",
-   "name": "Adaptadores de object storage (S3, Blob, GCS)",
+   "name": "Adaptadores de object storage (S3, Blob, GCS, OCI)",
    "layer": "provider_adapters",
    "code": [
     "cloud360/storage.py"
@@ -196,7 +200,8 @@
    ],
    "metrics": [],
    "evidence": [
-    "pr02"
+    "pr02",
+    "pr20"
    ],
    "tests": [
     "cloud360/tests/test_storage.py"
@@ -231,6 +236,35 @@
    ],
    "depends_on": [
     "sandbox"
+   ]
+  },
+  {
+   "id": "provider_queue_oci",
+   "name": "Adaptador OCI Queue (visibilidade e DLQ)",
+   "layer": "provider_adapters",
+   "code": [
+    "cloud360/oci_queue.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-013"
+   ],
+   "api": [
+    "/api/v1/catalog/services"
+   ],
+   "mcp_tools": [
+    "cloud360_catalog"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr20"
+   ],
+   "tests": [
+    "cloud360/tests/test_oci_queue.py"
+   ],
+   "depends_on": [
+    "sandbox",
+    "provider_storage"
    ]
   },
   {

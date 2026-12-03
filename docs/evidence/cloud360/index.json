@@ -2549,5 +2549,11 @@
       "azure_functions_host": "not executed locally"
     },
     "next": "Floci OCI, BI over Gold, MLOps"
+  },
+  "pr20": {
+    "status": "IN_PROGRESS",
+    "scope": "Floci OCI 0.8.0 as the fourth provider",
+    "real_cloud_spend_brl": 0,
+    "note": "dirty-tree runs pr02 e7bc9ded3094, pr04 d7bfc5777e0d; clean reruns pending"
   }
 }

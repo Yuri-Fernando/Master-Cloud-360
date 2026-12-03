@@ -28,6 +28,29 @@ services:
         host_ip: 127.0.0.1
     networks: [sandbox]
 
+  # OCI: in-process services only. Every Docker-backed service runs in mock mode and the
+  # container never receives the Docker socket.
+  floci-oci:
+    profiles: [oci]
+    image: floci/floci-oci:0.8.0
+    environment:
+      FLOCI_OCI_STORAGE_MODE: memory
+      FLOCI_OCI_SERVICES_STREAMING_MOCK: "true"
+      FLOCI_OCI_SERVICES_FUNCTIONS_MOCK: "true"
+      FLOCI_OCI_SERVICES_ARTIFACTS_MOCK: "true"
+      FLOCI_OCI_SERVICES_OKE_MOCK: "true"
+      FLOCI_OCI_SERVICES_CONTAINERINSTANCES_MOCK: "true"
+      FLOCI_OCI_SERVICES_COMPUTE_MOCK: "true"
+      FLOCI_OCI_SERVICES_PSQL_MOCK: "true"
+      FLOCI_OCI_SERVICES_MYSQL_MOCK: "true"
+      FLOCI_OCI_SERVICES_DATABASE_MOCK: "true"
+      FLOCI_OCI_SERVICES_REDIS_MOCK: "true"
+      FLOCI_OCI_SERVICES_LOADBALANCER_MOCK: "true"
+    ports:
+      - target: 4599
+        host_ip: 127.0.0.1
+    networks: [sandbox]
+
 networks:
   sandbox:
     driver: bridge

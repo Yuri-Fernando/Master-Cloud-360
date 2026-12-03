@@ -1,4 +1,4 @@
-"""Exercise one synthetic object through S3, Azure Blob or GCS SDKs on loopback."""
+"""Exercise one synthetic object through S3, Azure Blob, GCS or OCI Object Storage on loopback."""
 
 from contextlib import ExitStack
 from hashlib import sha256
@@ -10,6 +10,8 @@ from cloud360.inventory import STORAGE_KIND
 PAYLOAD = b"cloud360 object storage fixture v1\n"
 PAYLOAD_HASH = sha256(PAYLOAD).hexdigest()
 OBJECT = "fixture.txt"
+# Default tenancy floci-oci assigns to unsigned requests; a fixed local identifier, not a real OCID.
+OCI_TENANCY = "ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000"
 
 
 def require_local_url(url, port):
@@ -120,6 +122,44 @@ def gcs_operations(port, name, stack):
     }
 
 
+def oci_session(port):
+    """requests session pinned to this run's loopback origin (no proxies, no redirects)."""
+    from requests import Session
+
+    session = Session()
+    session.trust_env = False
+    session.max_redirects = 0
+    base = f"http://127.0.0.1:{port}"
+
+    def call(method, path, **kwargs):
+        response = session.request(method, base + path, timeout=10, allow_redirects=False, **kwargs)
+        require_local_url(response.url, port)
+        response.raise_for_status()
+        return response
+
+    return session, call
+
+
+def oci_operations(port, name, stack):
+    session, call = oci_session(port)
+    stack.callback(session.close)
+    namespace = call("GET", "/n/").json()
+    bucket, compartment = f"/n/{namespace}/b/{name}", {"compartmentId": OCI_TENANCY}
+
+    def download():
+        return call("GET", f"{bucket}/o/{OBJECT}").content[:len(PAYLOAD) + 1]
+
+    return {
+        "create_container": lambda: call("POST", f"/n/{namespace}/b/", json={"name": name, **compartment}),
+        "list_containers": lambda: {row["name"] for row in call("GET", f"/n/{namespace}/b/", params=compartment).json()},
+        "upload": lambda: call("PUT", f"{bucket}/o/{OBJECT}", data=PAYLOAD),
+        "list_objects": lambda: {row["name"] for row in call("GET", f"{bucket}/o").json()["objects"]},
+        "download": download,
+        "delete_object": lambda: call("DELETE", f"{bucket}/o/{OBJECT}"),
+        "delete_container": lambda: call("DELETE", bucket),
+    }
+
+
 def prove_storage(ops, name, check, observe=None):
     def contains(operation, item, expected=True):
         if (item in ops[operation]()) != expected:
@@ -153,7 +193,8 @@ def prove_storage(ops, name, check, observe=None):
 def run_storage(provider, port, check, inventory=None):
     name = f"cloud360-{uuid4().hex[:16]}"
     with ExitStack() as stack:
-        factory = {"aws": s3_operations, "azure": blob_operations, "gcp": gcs_operations}[provider]
+        factory = {"aws": s3_operations, "azure": blob_operations, "gcp": gcs_operations,
+                   "oci": oci_operations}[provider]
         from cloud360.inventory import STORAGE_KIND
 
         operations = factory(port, name, stack)

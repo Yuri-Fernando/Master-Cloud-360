@@ -161,6 +161,27 @@ services:
     ports: ["127.0.0.1:14588:4588"]
     mem_limit: 768m
 
+  # OCI: in-process services only; Docker-backed services mocked, no Docker socket.
+  floci-oci:
+    <<: *labels
+    profiles: ["floci-oci"]
+    image: floci/floci-oci:0.8.0
+    environment:
+      FLOCI_OCI_STORAGE_MODE: memory
+      FLOCI_OCI_SERVICES_STREAMING_MOCK: "true"
+      FLOCI_OCI_SERVICES_FUNCTIONS_MOCK: "true"
+      FLOCI_OCI_SERVICES_ARTIFACTS_MOCK: "true"
+      FLOCI_OCI_SERVICES_OKE_MOCK: "true"
+      FLOCI_OCI_SERVICES_CONTAINERINSTANCES_MOCK: "true"
+      FLOCI_OCI_SERVICES_COMPUTE_MOCK: "true"
+      FLOCI_OCI_SERVICES_PSQL_MOCK: "true"
+      FLOCI_OCI_SERVICES_MYSQL_MOCK: "true"
+      FLOCI_OCI_SERVICES_DATABASE_MOCK: "true"
+      FLOCI_OCI_SERVICES_REDIS_MOCK: "true"
+      FLOCI_OCI_SERVICES_LOADBALANCER_MOCK: "true"
+    ports: ["127.0.0.1:14599:4599"]
+    mem_limit: 512m
+
   # --- profile: loadtest (F12) — k6 job, run on demand -------------------------
   k6:
     <<: *labels

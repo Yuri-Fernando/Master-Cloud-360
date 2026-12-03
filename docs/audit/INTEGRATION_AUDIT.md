@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 30 · ligações quebradas 0 · lacunas 27 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 31 · ligações quebradas 0 · lacunas 27 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `sandbox` | sandbox_manager | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `provider_storage` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `provider_pubsub` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `provider_queue_oci` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `customer_activity` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `customer360` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `activity_stream` | data_integration | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | PASS |

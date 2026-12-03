@@ -22,6 +22,7 @@ PROVIDERS = {
     "azure": ("floci-azure", 4577, "floci/floci-az:0.17.0", ("azure-storage-blob", "azure-core", "requests")),
     "gcp": ("floci-gcp", 4588, "floci/floci-gcp:0.13.0",
             ("google-cloud-storage", "google-cloud-pubsub", "google-auth", "grpcio", "requests")),
+    "oci": ("floci-oci", 4599, "floci/floci-oci:0.8.0", ("requests",)),
 }
 LOCAL_SOCKETS = {
     "npipe:////./pipe/dockerDesktopLinuxEngine", "npipe:////./pipe/docker_engine",
@@ -157,6 +158,10 @@ def run_provider(provider, context, pull, inventory_enabled=False, activity_enab
                 finally:
                     if provider == "gcp":
                         check("pubsub_workflow", lambda: run_pubsub(port, check, inventory))
+                    if provider == "oci":
+                        from cloud360.oci_queue import run_queue
+
+                        check("queue_workflow", lambda: run_queue(port, check))
         finally:
             try:
                 check("compose_down", lambda: compose("down", "--volumes", "--remove-orphans"))
@@ -180,7 +185,7 @@ def run_provider(provider, context, pull, inventory_enabled=False, activity_enab
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider", choices=["aws", "azure", "gcp", "both"], default="both")
+    parser.add_argument("--provider", choices=["aws", "azure", "gcp", "oci", "both"], default="both")
     parser.add_argument("--docker-context", default="desktop-linux" if os.name == "nt" else "default")
     parser.add_argument("--pull", action="store_true", help="fetch only the pinned public emulator images")
     mode = parser.add_mutually_exclusive_group()
