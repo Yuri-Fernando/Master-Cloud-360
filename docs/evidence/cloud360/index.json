@@ -2417,5 +2417,11 @@
     },
     "preliminary_runs": "dbre f72e5f2fe3e7 12/12 and iac e889ad6cb7e9 14/14 on a dirty tree, superseded",
     "next": "Broker (Redpanda) -> Argus -> Spark/Delta -> Customer360 integrated run"
+  },
+  "pr18": {
+    "status": "IN_PROGRESS",
+    "scope": "Redpanda -> Argus inbox -> Bronze -> Spark/Delta -> Customer360, local and synthetic",
+    "real_cloud_spend_brl": 0,
+    "note": "dirty-tree run d7fe31980a47 18/18; clean-commit rerun pending"
   }
 }

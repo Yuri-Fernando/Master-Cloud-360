@@ -83,26 +83,45 @@ class Inbox:
         INGEST.inc(outcome=outcome, reason=self.reason)
         return outcome
 
+    def ingest_many(self, raws):
+        """Ingest a delivery batch in one transaction; returns [(outcome, reason)] in order.
+
+        The caller commits broker offsets only after this returns, so a crash before the commit
+        leaves nothing written and the whole batch is delivered again.
+        """
+        results = []
+        with closing(sqlite3.connect(self.path)) as db, db:
+            for raw in raws:
+                self.reason = "none"
+                outcome = self._ingest_in(db, raw)
+                results.append((outcome, self.reason))
+        for outcome, reason in results:
+            INGEST.inc(outcome=outcome, reason=reason)
+        return results
+
     def _ingest(self, raw):
         with closing(sqlite3.connect(self.path)) as db, db:
-            if len(raw) > MAX_EVENT_BYTES:
-                return self.reject(db, raw, "SIZE_LIMIT")
-            try:
-                event = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
-                encoded = canonical(event)
-            except (UnicodeError, ValueError, RecursionError):
-                return self.reject(db, raw, "INVALID_JSON")
-            if validate(CONTRACT, event):
-                return self.reject(db, raw, "SCHEMA_REJECTED")
+            return self._ingest_in(db, raw)
 
-            key = (event["tenant_id"], event["event_id"])
-            cursor = db.execute("INSERT OR IGNORE INTO accepted VALUES (?, ?, ?)", (*key, encoded))
-            if cursor.rowcount == 1:
-                return "accepted"
-            existing = db.execute("SELECT event_json FROM accepted WHERE tenant_id=? AND event_id=?", key).fetchone()
-            if existing[0] != encoded:
-                return self.reject(db, raw, "IDENTITY_CONFLICT")
-            return "duplicate"
+    def _ingest_in(self, db, raw):
+        if len(raw) > MAX_EVENT_BYTES:
+            return self.reject(db, raw, "SIZE_LIMIT")
+        try:
+            event = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+            encoded = canonical(event)
+        except (UnicodeError, ValueError, RecursionError):
+            return self.reject(db, raw, "INVALID_JSON")
+        if validate(CONTRACT, event):
+            return self.reject(db, raw, "SCHEMA_REJECTED")
+
+        key = (event["tenant_id"], event["event_id"])
+        cursor = db.execute("INSERT OR IGNORE INTO accepted VALUES (?, ?, ?)", (*key, encoded))
+        if cursor.rowcount == 1:
+            return "accepted"
+        existing = db.execute("SELECT event_json FROM accepted WHERE tenant_id=? AND event_id=?", key).fetchone()
+        if existing[0] != encoded:
+            return self.reject(db, raw, "IDENTITY_CONFLICT")
+        return "duplicate"
 
     def accepted(self):
         with closing(sqlite3.connect(self.path)) as db:
@@ -237,7 +256,7 @@ def deliver(pub, sub, inbox, body, check):
     check("activity_verify_topic_removed", lambda: absent(pub.get_topic, topic=topic))
 
 
-def bronze_artifact(inbox, source, scratch, out):
+def bronze_artifact(inbox, source, scratch, out, events=None):
     import pandas as pd
 
     path = scratch / "argus_bronze_common.py"
@@ -246,7 +265,7 @@ def bronze_artifact(inbox, source, scratch, out):
     common = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(common)
     common.BRONZE_ROOT = out / "bronze"
-    events = inbox.accepted()
+    events = inbox.accepted() if events is None else events
     rows = [{**{key: value for key, value in event.items() if key != "payload"},
              "payload_json": canonical(event["payload"]).decode() if "payload" in event else None} for event in events]
     frame = common.add_ingestion_columns(pd.DataFrame(rows), source_name="retentiq")

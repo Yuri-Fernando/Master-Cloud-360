@@ -308,6 +308,41 @@
    ]
   },
   {
+   "id": "activity_stream",
+   "name": "Stream integrado: Redpanda -> inbox Argus -> Bronze -> Spark/Delta -> Customer360",
+   "layer": "data_integration",
+   "code": [
+    "cloud360/activity_stream_proof.py",
+    "cloud360/labs/spark/activity_delta.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-020",
+    "CLOUD-025",
+    "CLOUD-027"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [
+    "cloud360_activity_ingest_total",
+    "cloud360_pipeline_records"
+   ],
+   "evidence": [
+    "pr18"
+   ],
+   "tests": [
+    "cloud360/tests/test_activity_stream.py",
+    "cloud360/tests/test_customer_activity.py"
+   ],
+   "depends_on": [
+    "customer_activity",
+    "customer360",
+    "lab_runtime"
+   ]
+  },
+  {
    "id": "incremental_sql",
    "name": "CDC incremental em DuckDB",
    "layer": "data_integration",
@@ -379,7 +414,8 @@
    ],
    "status": "EMULATOR_API",
    "capabilities": [
-    "CLOUD-001"
+    "CLOUD-006",
+    "CLOUD-015"
    ],
    "api": [],
    "mcp_tools": [

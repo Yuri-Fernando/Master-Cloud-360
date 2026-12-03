@@ -65,6 +65,34 @@ class CustomerActivityTests(unittest.TestCase):
         self.assertEqual(delta, {"accepted/none": 1.0, "duplicate/none": 1.0, "quarantined/INVALID_JSON": 1.0})
         self.assertNotIn("tenant-01", activity.METRICS.render().decode())
 
+    def test_batch_ingest_matches_single_ingest_and_sees_its_own_writes(self):
+        conflict = activity.canonical({**EVENT, "payload": {"amount": 999}})
+        batch = [activity.canonical(EVENT), activity.canonical(EVENT), conflict, b"not json"]
+        with TemporaryDirectory() as folder:
+            inbox = activity.Inbox(Path(folder) / "inbox.sqlite")
+            self.assertEqual(inbox.ingest_many(batch), [("accepted", "none"), ("duplicate", "none"),
+                                                        ("quarantined", "IDENTITY_CONFLICT"),
+                                                        ("quarantined", "INVALID_JSON")])
+            self.assertEqual(inbox.accepted(), [EVENT])
+            self.assertEqual(inbox.ingest_many(batch[:1]), [("duplicate", "none")])
+
+    def test_batch_ingest_is_atomic_when_the_transaction_fails(self):
+        with TemporaryDirectory() as folder:
+            inbox = activity.Inbox(Path(folder) / "inbox.sqlite")
+            real = inbox._ingest_in
+            calls = []
+
+            def failing(db, raw):
+                calls.append(raw)
+                if len(calls) == 2:
+                    raise OSError("simulated crash mid-batch")
+                return real(db, raw)
+
+            other = activity.canonical({**EVENT, "event_id": "fixture-event-02"})
+            with patch.object(inbox, "_ingest_in", side_effect=failing), self.assertRaises(OSError):
+                inbox.ingest_many([activity.canonical(EVENT), other])
+            self.assertEqual(inbox.accepted(), [])
+
     def test_authorial_source_with_unreviewed_digest_is_rejected(self):
         with TemporaryDirectory() as folder:
             base = Path(folder)
