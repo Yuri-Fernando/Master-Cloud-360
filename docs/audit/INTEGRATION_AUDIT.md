@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 39 · ligações quebradas 0 · lacunas 26 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 40 · ligações quebradas 0 · lacunas 26 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `workload` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `serverless_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | GAP | PASS | PASS | PASS | GAP |
 | `load_balancer_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `k8s_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `multi_tenant_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `governed_rag` | model_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `chaos_lab` | sandbox_manager | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |

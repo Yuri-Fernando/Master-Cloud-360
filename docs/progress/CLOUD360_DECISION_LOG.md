@@ -72,3 +72,6 @@
 | 2026-12-03 | D3 exige status de prova, evidência indexada e teste no módulo | Impede que documentação ou um módulo sem teste conte como prova. Foi isso que expôs o `incremental_sql` sem teste. |
 | 2026-12-03 | F1 sem clone novo: referências registradas por metadados do GitHub e remotes do pool | O lab consome por imagem ou pacote com versão fixada, então clonar só ocuparia disco. Um clone passa a ser decidido na fase que precisar do código. |
 | 2026-12-03 | AGPL aceita só como imagem publicada rodando local, nunca como pacote ligado ao código | Grafana, k6 e Loki rodam sem modificação. O teste falha se um pacote AGPL ou um código sem licença for ligado ao lab. |
+| 2026-12-03 | Kubernetes local com k3s em contêiner privilegiado, e não kind nem minikube | A imagem já estava no cache, e o k3s sobe em cerca de 20 s. O privilégio fica na VM do Docker Desktop, com portas só em loopback e volume descartável. |
+| 2026-12-03 | Manifesto sem `replicas` quando há HPA | Declarar réplicas faz o apply brigar com o autoscaler e aparecer como drift. Foi a causa da rodada `b5c63c196d32`. |
+| 2026-12-03 | Workload sobe em 0.0.0.0 só com `--bind` explícito | O padrão segue em loopback, e a checagem do Host continua valendo dentro do pod (403 para Host estranho). |

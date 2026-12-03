@@ -74,6 +74,12 @@ O código entrou no commit `339e92a`, e a rodada
   Cloud Security, LLMOps, AIOps, Backend, Software Engineer, Cloud Engineer,
   Data Scientist e ML Engineer não aparecem nela.
 
+Depois do PR-29 (k3s), a rodada `cloud360-pr28-market-03e94a9199f5`, em
+`d7c11bf`, mostra 27/62 capacidades em D3 e 51/62 documentadas, com 16 das 27
+citadas na amostra provadas. Kubernetes (CLOUD-032), autoscaling (CLOUD-058) e
+containers e imagens (CLOUD-012) passaram a D3, e CI/CD (CLOUD-035) assumiu o
+topo da lista de próximas.
+
 ## O que a matriz corrigiu
 
 - O `incremental_sql` (CDC em DuckDB, PR-13) não tinha teste unitário.

@@ -429,3 +429,24 @@
 - `onnx/onnxruntime` e `river-ml/river` são URLs do megaprompt que não existem.
 - Suíte: 189 testes OK.
 - Auditoria: 39 módulos, 0 quebrados, 26 lacunas.
+
+## PR-29 · 2026-12-03 · Lab C em k3s
+
+- `d7c11bf` adicionou o perfil `k8s` (k3s v1.33.1), os manifestos em
+  `cloud360/labs/k8s` e a prova `k8s_proof`.
+  - Inclui a API `/api/v1/k8s`, a seção `k8s` do `cloud360_platform` e o
+    módulo `k8s_lab`.
+  - O workload ganhou `--bind 0.0.0.0`, só para o pod.
+- Rodada limpa `cloud360-pr29-k8s-3ac25949030b`: 19/19.
+  - Rolling update com 1.047 requisições e 0 falhas.
+  - Rollout quebrado contido por readiness e desfeito, com 1.681 requisições
+    e 0 falhas.
+  - Pod substituído em 10,7 s.
+  - Drift detectado e reconciliado.
+  - HPA de 3 para 6 em 35 s.
+- Rodada da matriz `cloud360-pr28-market-03e94a9199f5`: 27/62 capacidades com
+  prova, após o k3s.
+- `3df6e28` adicionou as seções BI, Mercado e Kubernetes ao dashboard. Rodada
+  de UI `cloud360-pr16-ui-eb3128f24e36`: 6/6.
+- Suíte: 195 testes OK.
+- Auditoria: 40 módulos, 0 quebrados, 26 lacunas.

@@ -3681,10 +3681,23 @@
         "passed": 6,
         "total": 6,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr28-market-03e94a9199f5",
+        "status": "PASS",
+        "started_utc": "2026-12-03T23:37:18+00:00",
+        "finished_utc": "2026-12-03T23:37:19+00:00",
+        "source_commit": "d7c11bfaa80e284b85ef38f68417ab63371a2147",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-03e94a9199f5.json",
+        "sha256": "108a5c815beb03c0fda70994ef92ec3569ede63234ca191e1f24cce1ff1447ef",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": []
       }
     ],
-    "next": "referências F1 com licenças; F8 Kubernetes se viável; gate MCP_CONNECTION_READY",
-    "source_commit": "339e92a5086b5d75d040c5b447be0ca2a844e0b5",
+    "next": "gate MCP_CONNECTION_READY",
+    "source_commit": "d7c11bfaa80e284b85ef38f68417ab63371a2147",
     "checks": {
       "sample_matches_pinned_addendum": "PASS",
       "capability_seed_pinned": "PASS",
@@ -3710,5 +3723,159 @@
       "unit_tests": "PASS"
     },
     "next": "F8 Kubernetes se viável; gate MCP_CONNECTION_READY"
+  },
+  "pr29": {
+    "status": "PASS",
+    "scope": "Lab C (F8): k3s v1.33.1 descartável em Docker (portas loopback), workload de crédito com imagem importada por digest, Pod Security restricted, rolling update e rollout quebrado contido por readiness e desfeito sem requisição falha, self-healing, drift declarativo (kubectl diff) reconciliado e HPA escalando sob CPU.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr29-k8s-4a8f83bb11eb",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T23:14:40+00:00",
+        "finished_utc": "2026-12-03T23:15:52+00:00",
+        "source_commit": "2a28d456573c84665dd63aac97a2de1a9feeeb2e",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-4a8f83bb11eb.json",
+        "sha256": "4f1cc1b5c3055d5acac7438c8af3b6bba7d3c9f5a9479f12a5826b9a94c22012",
+        "passed": 4,
+        "total": 5,
+        "failed_checks": [
+          "image_imported_by_digest_without_pull"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr29-k8s-7c3d2d481b60",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T23:16:23+00:00",
+        "finished_utc": "2026-12-03T23:18:22+00:00",
+        "source_commit": "2a28d456573c84665dd63aac97a2de1a9feeeb2e",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-7c3d2d481b60.json",
+        "sha256": "757a8be9df07a82e7615932900651cbe33e7ba5742965eaadd3b39cc6dd68453",
+        "passed": 7,
+        "total": 8,
+        "failed_checks": [
+          "workload_rolled_out_three_ready"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr29-k8s-bea08d160326",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T23:19:10+00:00",
+        "finished_utc": "2026-12-03T23:20:46+00:00",
+        "source_commit": "2a28d456573c84665dd63aac97a2de1a9feeeb2e",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-bea08d160326.json",
+        "sha256": "05f693b5e4ed46ef80c38c9c5147ee36be34f8b79f34f51e51f2f3429a2e901f",
+        "passed": 9,
+        "total": 11,
+        "failed_checks": [
+          "pods_run_the_pinned_image_digest",
+          "unexpected_error"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr29-k8s-b5c63c196d32",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T23:21:15+00:00",
+        "finished_utc": "2026-12-03T23:26:05+00:00",
+        "source_commit": "2a28d456573c84665dd63aac97a2de1a9feeeb2e",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-b5c63c196d32.json",
+        "sha256": "5079ee183558b789f2258a63502d7066c000addfc8ae1e00d8b908b081717a06",
+        "passed": 16,
+        "total": 19,
+        "failed_checks": [
+          "live_state_matches_desired_after_undo",
+          "deleted_pod_replaced_without_failed_requests",
+          "drift_detected_and_reconciled_from_desired_state"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr29-k8s-258b1a5e018e",
+        "status": "PASS",
+        "started_utc": "2026-12-03T23:26:41+00:00",
+        "finished_utc": "2026-12-03T23:30:33+00:00",
+        "source_commit": "2a28d456573c84665dd63aac97a2de1a9feeeb2e",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-258b1a5e018e.json",
+        "sha256": "964c6f0dab3b85b8b317c919890b1fe05a1f297a3c3910915fdc75b6108f29c1",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr29-k8s-3ac25949030b",
+        "status": "PASS",
+        "started_utc": "2026-12-03T23:33:20+00:00",
+        "finished_utc": "2026-12-03T23:37:00+00:00",
+        "source_commit": "d7c11bfaa80e284b85ef38f68417ab63371a2147",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-3ac25949030b.json",
+        "sha256": "c8f3311bd778c14859eca3bb19b1067c1af369ac9f76b7442c50319513c26cbb",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": []
+      }
+    ],
+    "next": "gate MCP_CONNECTION_READY",
+    "source_commit": "d7c11bfaa80e284b85ef38f68417ab63371a2147",
+    "checks": {
+      "preflight_ports_free": "PASS",
+      "workload_image_cached_with_pinned_digest": "PASS",
+      "cluster_ready": "PASS",
+      "image_imported_by_digest_without_pull": "PASS",
+      "namespace_restricted_with_quota": "PASS",
+      "privileged_pod_rejected_by_pod_security": "PASS",
+      "workload_rolled_out_three_ready": "PASS",
+      "pods_run_the_imported_image": "PASS",
+      "service_serves_through_nodeport": "PASS",
+      "host_header_check_still_enforced_in_pod": "PASS",
+      "workload_metrics_exposed": "PASS",
+      "rolling_update_without_failed_requests": "PASS",
+      "bad_rollout_held_by_readiness_and_rolled_back": "PASS",
+      "live_state_matches_desired_after_undo": "PASS",
+      "deleted_pod_replaced_without_failed_requests": "PASS",
+      "drift_detected_and_reconciled_from_desired_state": "PASS",
+      "pod_metrics_available": "PASS",
+      "hpa_scaled_out_under_cpu_load": "PASS",
+      "teardown_verified": "PASS"
+    },
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-eb3128f24e36",
+        "status": "PASS",
+        "source_commit": "3df6e28190899c8846a9803d50044e5ee0ffdfc3",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-eb3128f24e36.json",
+        "sha256": "c25321d46bf0406aea8a7f46232cfcf769fade289a2856e8412dd2137de2f5e1",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "bi_rows": 8,
+          "catalog_rows": 12,
+          "chaos_rows": 4,
+          "finops_rows": 3,
+          "k8s_rows": 3,
+          "loadbalancer_rows": 2,
+          "market_rows": 11,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 40,
+          "rag_rows": 3,
+          "storage_meters": 5,
+          "tenant_rows": 3
+        }
+      }
+    ]
   }
 }

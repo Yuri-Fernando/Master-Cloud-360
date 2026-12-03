@@ -29,6 +29,7 @@
 | PR-27 · BI | 12/12 em `1d70801` (árvore limpa): Grafana sobre o schema `bi` (Gold, rodadas, FinOps, quotas, chaos), leitor somente SELECT, totais reconciliados, recomendações em SQL. Gold com 1 grupo. |
 | PR-28 · Matriz de mercado | 6/6 em `339e92a` (árvore limpa): 24/62 capacidades com prova local (D3), 49/62 documentadas, 27 citadas na amostra de 10 vagas (seleção, não censo). Pesquisa ampla de vagas pendente. |
 | F1 · Referências | 86 registradas em `298896d`, 0 clonadas: 60 com licença permissiva, 6 AGPL (só a imagem publicada roda), 3 de terceiros sem licença (somente leitura), 9 repositórios próprios sem licença (decisão do dono), 1 URL não resolvida. |
+| PR-29 · k3s | 19/19 em `d7c11bf` (árvore limpa): rolling update, rollout quebrado contido e desfeito, self-healing com 0 requisições falhas, drift reconciliado, HPA 3 → 6. Matriz atualizada: 27/62 com prova. UI com BI, Mercado e Kubernetes (`eb3128f24e36`). |
 | PR-26 · FinOps | 14/14 em `a921f67` (árvore limpa): consumo medido e precificado com ratecard hipotético; right-sizing de US$ 108 para US$ 18/mês; Lambda mais barato só abaixo de 33,6 req/s; custo cobrado zero. |
 | PR-25 · chaos e restore | 24/24 em `2f413d8` (árvore limpa): banco pausado sem perda de escrita confirmada, OOM contido, restore com RTO de cerca de 10 s e RPO de 12,3 s (um backup) contra 2,2 s (backup a cada 2 s). |
 | PR-24 · RAG governado | 19/19 em `1cff6ee` e de novo em `2f413d8` (árvore limpa): BM25 e híbrido 9/9, denso OmniMind 7/9 sem resposta errada, fronteira de tenant, quarentena, PII e auditoria. Sem LLM. |

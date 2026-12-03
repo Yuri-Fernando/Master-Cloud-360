@@ -20,7 +20,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F5 · Inventário e topologia | IMPLEMENTADO + TESTADO | Inventário dos 3 provedores com snapshots e diff; topologia de módulos em `/api/v1/platform/topology` | Topologia de recursos cloud (hoje é de módulos) |
 | F6 · Serverless e aplicações | PARCIAL | Plano de controle Lambda no Floci, execução no runtime oficial Lambda (RIE), contrato Cloud Run e forma Azure Functions com saída idêntica (PR-19) | Invocar pelo Floci (exige autorizar o socket do Docker), host Azure Functions, API Gateway |
 | F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local, Flyway com prova de upgrade/checksum/falha atômica/restore (PR-17), stream Redpanda → Argus → Spark/Delta → Customer360 com reconciliação (PR-18) | Orquestração (Airflow), CDC do PostgreSQL para o stream |
-| F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17) | k3s/kind, Helm, ArgoCD, CI do lab |
+| F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17); Lab C em k3s com Pod Security restricted, rolling update e rollout quebrado desfeito sem requisição falha, self-healing, drift declarativo e HPA (PR-29, 19/19) | Helm, controlador GitOps de pull (Argo CD/Flux), CI do lab |
 | F9 · BI | PARCIAL | Schema `bi` carregado só de evidência verificada, dashboard Grafana com 8 painéis e recomendações em SQL, leitor somente SELECT, totais reconciliados com o Parquet (PR-27, 12/12) | Gold maior (persistir o do stream), camada semântica (dbt), analytics embarcado com RBAC |
 | F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis; Lab E com registro assinado, gate, shadow, canary, rollback e drift PSI (PR-21, 26/26); RAG governado sem LLM com índice por tenant, citação por frase, quarentena de injeção, PII redigido e auditoria (PR-24, 19/19) | MLflow, serving HTTP monitorado pelo registro, geração por LLM e avaliação de LLMOps |
 | F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant; quotas por plano no balanceador, vizinho barulhento e medição por tenant (PR-23, 13/13) | Identidade autenticada por tenant, arquitetura AWS de produção documentada |
@@ -28,7 +28,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger com traces da aplicação e log → trace, Grafana como código, prova E2E 24/24 com alertas de erro, latência e saturação | Nenhuma no lab local |
 | F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado; assistente RAG consulta as ferramentas MCP somente leitura por papel e tenant, e pedidos de ação vão para revisão humana (PR-24) | Diagnóstico por LLM local, ADWIN, mais ações tipadas |
 | F15 · Chaos, segurança e FinOps | PARCIAL | Injeção de falha limitada, scan de segredos, Themis, relatório de armazenamento; executor de chaos com raio de impacto, perda de dependência, OOM contido e drill de restore com RPO e RTO (PR-25, 24/24); FinOps com consumo medido, ratecard hipotético, right-sizing, rateio por tenant e ponto de equilíbrio, custo cobrado 0 (PR-26, 14/14) | Restore point-in-time, Chaos Mesh (exige Kubernetes), políticas como código (OPA/Kyverno), scan de imagens |
-| F16 · Dashboard master | PARCIAL | Seções de balanceamento e MLOps (PR-22); Telas de catálogo, inventário, Gold, plataforma, observabilidade, AIOps e armazenamento, provadas em navegador desktop e celular | Topologia visual, inventário de recursos por provedor em tempo real |
+| F16 · Dashboard master | PARCIAL | Telas de catálogo, inventário, Gold, plataforma, observabilidade, AIOps, balanceamento, multi-tenant, MLOps, RAG, chaos, FinOps, BI, mercado, Kubernetes e armazenamento, provadas em navegador desktop e celular (UI `eb3128f24e36`) | Topologia visual, inventário de recursos por provedor em tempo real |
 | F17 · Preparação MCP | IMPLEMENTADO (documental) | Servidor MCP local stdio somente leitura com 6 ferramentas e testes; [contratos por provedor e checklist de autorização](MCP_CONNECTION_CONTRACTS.md) | Nenhuma no repositório: o restante é a sessão conjunta |
 | F18 · Gate | AGUARDANDO SESSÃO CONJUNTA | Pré-requisitos locais prontos | Checklist de autorização com o dono, um provedor por vez |
 
@@ -36,7 +36,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 
 `tools/integration_audit.py` cruza o registro de módulos com código, testes,
 rotas, ferramentas MCP, evidências, catálogo e métricas. Resultado atual:
-`INTEGRATED_WITH_GAPS`. São 26 módulos, sem ligações quebradas, sem código órfão
+`INTEGRATED_WITH_GAPS`. São 40 módulos, sem ligações quebradas, sem código órfão
 e com 26 lacunas listadas em [INTEGRATION_AUDIT.md](INTEGRATION_AUDIT.md).
 Constantes duplicadas a consolidar: `PROVIDERS` (sandbox, catalog, dashboard),
 `LOCAL_SOCKETS` (sandbox, lab) e `MAX_BODY` (workload, alert_receiver).
