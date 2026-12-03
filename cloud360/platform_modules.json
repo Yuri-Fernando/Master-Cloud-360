@@ -829,6 +829,39 @@
    ]
   },
   {
+   "id": "ci_pipeline",
+   "name": "CI do Cloud 360: suite e gates offline numa copia limpa do commit (local e GitHub Actions)",
+   "layer": "infrastructure_as_code",
+   "code": [
+    "tools/ci.py",
+    ".github/workflows/cloud360-ci.yml",
+    "cloud360/requirements-ci.txt"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-035"
+   ],
+   "api": [
+    "/api/v1/ci"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr30"
+   ],
+   "tests": [
+    "cloud360/tests/test_ci.py"
+   ],
+   "depends_on": [
+    "platform_registry",
+    "market_matrix",
+    "ecosystem_repos"
+   ]
+  },
+  {
    "id": "multi_tenant_lab",
    "name": "Multi-tenant: quotas por plano no balanceador, vizinho barulhento e medição por tenant",
    "layer": "workload_management",

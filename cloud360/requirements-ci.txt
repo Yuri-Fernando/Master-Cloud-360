@@ -1,0 +1,11 @@
+# Cloud 360 CI (PR-30): the packages cloud360/ and tools/ import directly and the unit suite loads,
+# pinned to the versions of the canonical local Python 3.10. tools/ci.py fails if one is missing here.
+cryptography==50.0.0
+duckdb==1.4.2
+jsonschema==4.23.0
+numpy==2.2.6
+pandas==2.2.3
+psutil==7.0.0
+pyarrow==22.0.0
+PyYAML==6.0.3
+scikit-learn==1.7.2

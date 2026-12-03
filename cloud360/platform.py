@@ -332,6 +332,25 @@ def finops_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def ci_view(index=None):
+    """Latest PR-30 CI run: the gates of tools/ci.py on a clean copy of the commit."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr30", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr30")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    gates = {row["name"]: {key: row.get(key) for key in ("status", "ran", "skipped", "reason", "broken")
+                           if row.get(key) is not None} for row in run["checks"]}
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "workflow": ".github/workflows/cloud360-ci.yml", "python": run.get("python"), "gates": gates,
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def k8s_view(index=None):
     """Latest PR-29 k3s proof: rollout, held bad rollout + undo, self-healing, drift and HPA."""
     index = index if index is not None else read_json(INDEX)

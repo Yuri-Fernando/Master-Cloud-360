@@ -171,22 +171,15 @@
   "platform_capabilities": 13,
   "seed_levels": {
    "D0": 11,
-   "D1": 24,
-   "D3": 27
+   "D1": 23,
+   "D3": 28
   },
   "documented_coverage": "51/62",
-  "proven_coverage": "27/62",
+  "proven_coverage": "28/62",
   "with_demand_in_sample": 27,
-  "with_demand_and_proof": 16
+  "with_demand_and_proof": 17
  },
  "next_up": [
-  {
-   "id": "CLOUD-035",
-   "capability": "Registry CI/CD",
-   "score": 72.5,
-   "demand": 3,
-   "level": "D1"
-  },
   {
    "id": "CLOUD-026",
    "capability": "Warehouse analítico",
@@ -2559,16 +2552,22 @@
     "AWS-Project",
     "QualityFabric-QA"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D1",
-   "score": 72.5,
+   "modules": [
+    "ci_pipeline"
+   ],
+   "tests": [
+    "cloud360/tests/test_ci.py"
+   ],
+   "evidence": [
+    "pr30"
+   ],
+   "level": "D3",
+   "score": 82.5,
    "factors": {
     "demand": 2.5,
     "reuse": 5,
     "floci": 5,
-    "proof": 0,
+    "proof": 5,
     "cost": 5
    }
   },

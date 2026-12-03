@@ -35,9 +35,9 @@ Famílias do plano fora da amostra: Cloud Engineer, Cloud Architect, SRE, Data S
 ## Resumo
 
 - Capacidades da semente: 62; capacidades próprias da plataforma: 13.
-- Níveis da semente: D0 11, D1 24, D3 27.
-- Cobertura documental (D1 ou mais): 51/62; funcionalidade comprovada (D3): 27/62.
-- Capacidades da semente citadas em ao menos um anúncio: 27; dessas, com prova local: 16.
+- Níveis da semente: D0 11, D1 23, D3 28.
+- Cobertura documental (D1 ou mais): 51/62; funcionalidade comprovada (D3): 28/62.
+- Capacidades da semente citadas em ao menos um anúncio: 27; dessas, com prova local: 17.
 
 ## Próximas implementações sugeridas
 
@@ -45,17 +45,16 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 
 | # | ID | Capacidade | Demanda | Nível | Pontuação |
 | --- | --- | --- | --- | --- | --- |
-| 1 | CLOUD-035 | Registry CI/CD | 3/10 | D1 | 72.5 |
-| 2 | CLOUD-026 | Warehouse analítico | 5/10 | D1 | 71.7 |
-| 3 | CLOUD-049 | Streaming analytics | 2/10 | D1 | 66.7 |
-| 4 | CLOUD-021 | Workflows de orquestração | 1/10 | D1 | 60.8 |
-| 5 | CLOUD-024 | Data Catalog | 3/10 | D1 | 60.5 |
-| 6 | CLOUD-047 | Orquestração Airflow | 2/10 | D1 | 54.2 |
-| 7 | CLOUD-050 | Governança dados | 1/10 | D1 | 48.8 |
-| 8 | CLOUD-023 | Event streaming deliveries | 2/10 | D1 | 42.2 |
-| 9 | CLOUD-051 | Feature Store | 1/10 | D0 | 36.8 |
-| 10 | CLOUD-048 | Spark gerenciado | 3/10 | D0 | 36.0 |
-| 11 | CLOUD-041 | GitOps multi-cluster | 1/10 | D0 | 24.3 |
+| 1 | CLOUD-026 | Warehouse analítico | 5/10 | D1 | 71.7 |
+| 2 | CLOUD-049 | Streaming analytics | 2/10 | D1 | 66.7 |
+| 3 | CLOUD-021 | Workflows de orquestração | 1/10 | D1 | 60.8 |
+| 4 | CLOUD-024 | Data Catalog | 3/10 | D1 | 60.5 |
+| 5 | CLOUD-047 | Orquestração Airflow | 2/10 | D1 | 54.2 |
+| 6 | CLOUD-050 | Governança dados | 1/10 | D1 | 48.8 |
+| 7 | CLOUD-023 | Event streaming deliveries | 2/10 | D1 | 42.2 |
+| 8 | CLOUD-051 | Feature Store | 1/10 | D0 | 36.8 |
+| 9 | CLOUD-048 | Spark gerenciado | 3/10 | D0 | 36.0 |
+| 10 | CLOUD-041 | GitOps multi-cluster | 1/10 | D0 | 24.3 |
 
 ## Matriz
 
@@ -108,7 +107,7 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 | CLOUD-032 | Kubernetes gerenciado | P1 | 3/10 | Accenture, Bunge, Egen | EKS · AKS · GKE · OKE | Todos mapeados a k3s; AKS pode falhar no Floci UI; GKE/OKE local | — | AWS-Project, Enterprise | `test_k8s.py` | pr29 | D3 | 66.5 |
 | CLOUD-033 | VMs compute | P1 | 0/10 | — | EC2 · Azure VMs · Compute Engine · OCI Compute | AWS Docker; AZ Mock/Docker opcional; GCP Compute API candidata; OCI Compute GAP | — | Enterprise | — | — | D1 | 42.5 |
 | CLOUD-034 | Load balancers e ingress | P1 | 0/10 | — | ALB/NLB · Application Gateway/Front Door · Cloud Load Balancing · OCI Load Balancer | AWS ALB management; AZ networking parcial; GCP networking API candidata; OCI parcial | HAProxy 3.0 | AWS-Project | `test_loadbalancer.py` | pr22 | D3 | 44.5 |
-| CLOUD-035 | Registry CI/CD | P1 | 3/10 | Accenture, Bunge, Stefanini | CodeBuild/CodePipeline · Azure DevOps Pipelines · Cloud Build · OCI DevOps | AWS CodeBuild Docker; AZ DevOps Cloud não emulado; GCP Cloud Build GAP; OCI GAP | — | AWS-Project, QualityFabric-QA | — | — | D1 | 72.5 |
+| CLOUD-035 | Registry CI/CD | P1 | 3/10 | Accenture, Bunge, Stefanini | CodeBuild/CodePipeline · Azure DevOps Pipelines · Cloud Build · OCI DevOps | AWS CodeBuild Docker; AZ DevOps Cloud não emulado; GCP Cloud Build GAP; OCI GAP | — | AWS-Project, QualityFabric-QA | `test_ci.py` | pr30 | D3 | 82.5 |
 | CLOUD-036 | Auditoria | P1 | 0/10 | — | CloudTrail · Azure Activity Log · Cloud Audit Logs · OCI Audit | AWS CloudTrail API/log files; AZ Activity Log; GCP Cloud Logging pode receber logs; OCI logging | — | AWS-Project, ThemisAI | `test_governance_gate.py` | pr10 | D3 | 57.0 |
 | CLOUD-037 | Policies compliance | P1 | 0/10 | — | AWS Config/WAF/Inspector · Azure Policy/Defender · Organization Policy/SCC · OCI Cloud Guard | AWS Config/WAF API; AZ Policy aplicação deny/audit; GCP Policy parcial; OCI governance | — | ThemisAI | `test_governance_gate.py` | pr10 | D3 | 44.5 |
 | CLOUD-038 | OpenTelemetry tracing | P1 | 0/10 | — | X-Ray · Application Insights · Cloud Trace · OCI APM | AWS X-Ray API parcial; demais GAP ou logs | Jaeger 1.62 (OpenTelemetry) | AWS-Project | `test_platform.py` | pr15, pr16 | D3 | 44.5 |

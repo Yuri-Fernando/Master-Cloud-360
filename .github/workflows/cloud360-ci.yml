@@ -1,0 +1,37 @@
+# Cloud 360 · unit suite and offline gates on every change (PR-30).
+# No cloud account, no secret, no deploy: the same entrypoint that runs locally (tools/ci.py).
+name: cloud360-ci
+
+on:
+  pull_request:
+    paths: ["cloud360/**", "tools/**", "ecosystem/**", "docs/evidence/**", "docs/market/**",
+            "docs/integrations/CLOUD360_REFERENCES.md", ".github/workflows/cloud360-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["cloud360/**", "tools/**", "ecosystem/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud360-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: cloud360/requirements-ci.txt
+      - name: Dependências fixadas
+        run: python -m pip install -r cloud360/requirements-ci.txt
+      - name: Suíte, referências, matriz, auditoria e compose
+        run: python -B -m tools.ci --in-place

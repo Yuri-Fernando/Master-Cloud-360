@@ -3877,5 +3877,40 @@
         }
       }
     ]
+  },
+  "pr30": {
+    "status": "FAIL",
+    "scope": "CI (F8/CLOUD-035): tools/ci.py roda suíte, referências, matriz, auditoria e compose numa cópia limpa do commit (git archive, sem _private, inbox ou submódulos); o workflow .github/workflows/cloud360-ci.yml chama o mesmo ponto de entrada.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr30-ci-0a2402010065",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T23:45:40+00:00",
+        "finished_utc": "2026-12-03T23:46:18+00:00",
+        "source_commit": "2cf9cb4c99aadafe01506a43bdf16a22754e0811",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr30/cloud360-pr30-ci-0a2402010065.json",
+        "sha256": "208d86096e555c43aa5275892309133e4445209ace6ee1692082e0282b158d0e",
+        "passed": 3,
+        "total": 6,
+        "failed_checks": [
+          "market_matrix",
+          "compose_config",
+          "requirements_cover_imports"
+        ]
+      }
+    ],
+    "next": "rodada limpa",
+    "source_commit": "2cf9cb4c99aadafe01506a43bdf16a22754e0811",
+    "checks": {
+      "unit_suite": "PASS",
+      "references_offline": "PASS",
+      "market_matrix": "SKIP",
+      "integration_audit": "PASS",
+      "compose_config": "FAIL",
+      "requirements_cover_imports": "FAIL"
+    }
   }
 }
