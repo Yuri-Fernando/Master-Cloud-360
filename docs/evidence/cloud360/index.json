@@ -2136,6 +2136,62 @@
             "failed": 0
           }
         }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-d32270c3a318",
+        "status": "PASS",
+        "mode": "approved",
+        "started_utc": "2026-12-03T17:57:36+00:00",
+        "finished_utc": "2026-12-03T18:03:10+00:00",
+        "source_commit": "7d7f37bd17e207db35038aee78d355b4a1b462d0",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-d32270c3a318.json",
+        "sha256": "6a0ef5f4a0e7d91014082405115875026a27373c05262d7eb1203fbd6eadd274",
+        "passed": 24,
+        "total": 24,
+        "failed_checks": [],
+        "timing": {
+          "injected_epoch": 1796320736.9,
+          "mttd_s": 34.3,
+          "mttr_s": 109.5
+        },
+        "latency_saturation": {
+          "burst_requests": 794,
+          "inflight": 16.0,
+          "mttd_s": {
+            "Cloud360LatencyP95High": 50.4,
+            "Cloud360Saturation": 50.4
+          },
+          "p95_s": 0.93744918699187
+        }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-8c009836c284",
+        "status": "PASS",
+        "mode": "approved",
+        "started_utc": "2026-12-03T18:06:54+00:00",
+        "finished_utc": "2026-12-03T18:12:17+00:00",
+        "source_commit": "9bca93b273806c43ab92e938ca0968cf2e4cbe41",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-8c009836c284.json",
+        "sha256": "94ea2cb969e1a27a549d67d55c43b9b2cc97269c7e5ba7d0fdc2149c6c3fb5ac",
+        "passed": 24,
+        "total": 24,
+        "failed_checks": [],
+        "timing": {
+          "injected_epoch": 1796321295.4,
+          "mttd_s": 30.2,
+          "mttr_s": 105.5
+        },
+        "latency_saturation": {
+          "burst_requests": 945,
+          "inflight": 16.0,
+          "mttd_s": {
+            "Cloud360LatencyP95High": 44.3,
+            "Cloud360Saturation": 44.3
+          },
+          "p95_s": 0.9328411405295316
+        }
       }
     ],
     "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference. Fifth reference run (20 checks, with traces) on 19a9b5e belongs to PR-16.",
@@ -2692,5 +2748,15 @@
       "LOOPBACK"
     ],
     "after": []
+  },
+  "f13_latency_saturation_2026_12_03": {
+    "status": "PASS",
+    "scope": "Alertas Cloud360LatencyP95High e Cloud360Saturation exercitados na prova E2E (caos 800 ms + rajada 12 VUs), entrega no Alertmanager e resolução",
+    "code_commit": "9a0bc9f",
+    "clean_run": "cloud360-pr15-obs-8c009836c284",
+    "dirty_run": "cloud360-pr15-obs-d32270c3a318",
+    "index": "pr15.observability_runs",
+    "real_cloud_spend_brl": 0,
+    "next": "Gate MCP_CONNECTION_READY: sessão conjunta"
   }
 }

@@ -50,3 +50,5 @@
 | 2026-12-03 | Um único `scoring_core` stdlib para o workload e as funções | Evita duas cópias da fórmula; os pacotes de função não carregam dependências. |
 | 2026-12-03 | Rodar o Floci OCI sem socket do Docker e com os serviços baseados em container em modo mock | Mantém o emulador sem controle sobre o Docker do host. Object Storage, Queue e Identity rodam no processo e bastam para o quarto provedor. |
 | 2026-12-03 | Indexar as rodadas OCI em `pr02.storage_runs` e `pr04.inventory_runs` | O catálogo, o dashboard e o MCP já leem essas listas; o OCI aparece sem caminho paralelo. |
+| 2026-12-03 | Exercitar latência e saturação com caos de 800 ms e rajada de 12 VUs sem pausa | Com 800 ms por requisição, 12 VUs enchem o bulkhead (16 em andamento) e passam o p95 de 0,5 s sem depender de carga alta no gerador Python. |
+| 2026-12-03 | Exigir identidade somente leitura com barreira no provedor e credencial de curta duração para qualquer MCP real | A flag `--read-only` do cliente esconde ferramentas mas não protege a conta; a política do provedor é a barreira que vale. |

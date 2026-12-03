@@ -121,11 +121,24 @@ As tentativas que falharam ficam no índice com a causa: TIME_WAIT de portas
 efêmeras com HTTP/1.0, backlog padrão 5, resolução de ~15,6 ms do
 `time.monotonic` no Windows e cliente e servidor no mesmo processo.
 
+## Alertas de latência e saturação na prova
+
+Desde `9a0bc9f`, a prova E2E tem 24 verificações. Depois da fase de erros, ela
+injeta 800 ms de latência e dispara uma rajada de 12 VUs sem pausa. Em seguida
+espera `Cloud360LatencyP95High` (p95 em 30 s acima de 0,5 s por 30 s) e
+`Cloud360Saturation` (16 requisições em andamento, perto do limite do bulkhead)
+dispararem e chegarem ao Alertmanager. Por fim, remove a carga e o caos e
+confirma que os dois alertas resolvem.
+
+Rodada em árvore limpa `cloud360-pr15-obs-8c009836c284` (`9bca93b`): 24/24,
+p95 de 0,93 s, os dois alertas em 44,3 s e resolução 66,4 s após a limpeza.
+Esses tempos incluem o `for: 30s` das regras e o intervalo de avaliação do
+Prometheus. Eles valem para esta máquina.
+
 ## Limites conhecidos
 
 - A Customer360 expõe `/metrics` (job `customer360`, porta 8770 com
   `--allow-host host.docker.internal:8770`), mas a prova E2E ainda não a sobe junto.
-- Os alertas de latência e saturação existem, mas a prova E2E exercita só o
-  de erros. Os dez runbooks sem laboratório estão marcados `PROCEDIMENTO`.
+- Os dez runbooks sem laboratório estão marcados `PROCEDIMENTO`.
 - Lacunas da auditoria global (26): ver [INTEGRATION_AUDIT.md](../../audit/INTEGRATION_AUDIT.md).
 - `trivy config` dos labs: sem achados no PR-17 ([DBRE/IaC](DBRE_IAC.md)).

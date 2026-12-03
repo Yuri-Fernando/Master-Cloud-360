@@ -23,7 +23,9 @@
 | PR-18 · stream integrado | 18/18 PASS em `2d4abbb`: Redpanda → inbox Argus → Bronze → Spark/Delta → Customer360, com queda de consumidor, ruído no stream e reconciliação com o PyArrow. |
 | PR-19 · Lab A serverless | 19 PASS e 2 SKIP em `71dbf6d`: plano de controle Lambda no Floci, runtime oficial Lambda via RIE, contrato Cloud Run, paridade entre adaptadores. Invocação pelo Floci bloqueada até autorizar o socket do Docker. |
 | PR-20 · Floci OCI | `f3f2302`: Object Storage, Queue com DLQ e inventário OCI verificados no emulador, sem socket do Docker. Catálogo com 6 serviços verificados. |
-| Gate MCP_CONNECTION_READY | Não atingido. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
+| F13 · latência e saturação | E2E 24/24 em `9bca93b` (árvore limpa): alertas de erro, latência e saturação disparam, são entregues e resolvem. |
+| F17 · contratos MCP | Contratos por provedor e checklist de autorização em [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md). |
+| Gate MCP_CONNECTION_READY | Pré-requisitos locais prontos; aguarda a sessão conjunta. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
 | Próximas fatias | UI do dashboard para plataforma, observabilidade e AIOps, traces OTLP no workload, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 
 Passaram 91 testes automatizados (82 em `cloud360/tests` e 9 em `tools/tests`). O replay confirmou 1

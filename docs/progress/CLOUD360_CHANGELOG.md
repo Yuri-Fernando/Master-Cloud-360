@@ -279,3 +279,13 @@
   o mesmo, ficou uma definição importada; onde era diferente, o nome mudou.
 - A prova do MCP local esperava 4 ferramentas desde o PR-15. Foi atualizada
   para as 6 e para o inventário OCI e passou em árvore limpa.
+
+## 2026-12-03 · Alertas de latência e saturação e contratos MCP (F13, F17)
+
+- `9a0bc9f` levou a prova E2E de observabilidade a 24 verificações: latência
+  injetada com rajada de carga dispara `Cloud360LatencyP95High` e
+  `Cloud360Saturation`, que chegam ao Alertmanager e resolvem após a limpeza.
+  Rodada limpa `cloud360-pr15-obs-8c009836c284`: 24/24. Suíte: 120 testes OK.
+- `9bca93b` adicionou os contratos de conexão MCP por provedor e o checklist da
+  sessão conjunta ([MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md)).
+  Nada foi instalado, ativado ou conectado.
