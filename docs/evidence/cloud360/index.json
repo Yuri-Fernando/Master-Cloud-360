@@ -3662,5 +3662,36 @@
       "cost_panel_shows_billed_zero": "PASS",
       "teardown_verified": "PASS"
     }
+  },
+  "pr28": {
+    "status": "PASS",
+    "scope": "Matriz de mercado e vagas (F3): semente de 62 capacidades (SHA fixado) x amostra de 10 vagas do adendo (seleção, não censo) x módulos com prova; níveis D0/D1/D3; offline, sem rede e sem conta de nuvem.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr28-market-c89f8e91a648",
+        "status": "PASS",
+        "started_utc": "2026-12-03T22:33:36+00:00",
+        "finished_utc": "2026-12-03T22:33:40+00:00",
+        "source_commit": "339e92a5086b5d75d040c5b447be0ca2a844e0b5",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-c89f8e91a648.json",
+        "sha256": "2343370f0a48137a5f116b0913cb7d5ab739c353f305f69046a11848f5ddde56",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": []
+      }
+    ],
+    "next": "referências F1 com licenças; F8 Kubernetes se viável; gate MCP_CONNECTION_READY",
+    "source_commit": "339e92a5086b5d75d040c5b447be0ca2a844e0b5",
+    "checks": {
+      "sample_matches_pinned_addendum": "PASS",
+      "capability_seed_pinned": "PASS",
+      "committed_matrix_is_current": "PASS",
+      "demand_counts_only_sample_postings": "PASS",
+      "d3_only_with_indexed_proof_and_test": "PASS",
+      "sample_limits_declared": "PASS"
+    }
   }
 }

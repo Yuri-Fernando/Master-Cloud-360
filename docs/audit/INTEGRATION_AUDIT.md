@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 31 · ligações quebradas 0 · lacunas 27 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 39 · ligações quebradas 0 · lacunas 27 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,10 +15,11 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `customer_activity` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `customer360` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `activity_stream` | data_integration | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | PASS |
-| `incremental_sql` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
+| `incremental_sql` | data_integration | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | GAP |
 | `postgres_dbre` | data_integration | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | GAP |
 | `iac_postgres` | infrastructure_as_code | EMULATOR_API | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `model_manifest` | model_management | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
+| `mlops_registry` | model_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `governance_gate` | security_policy | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `mcp_readonly` | mcp_gateway_future | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
 | `dashboard` | dashboard | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
@@ -26,6 +27,13 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `tracing` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `workload` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `serverless_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | GAP | PASS | PASS | PASS | GAP |
+| `load_balancer_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `multi_tenant_lab` | workload_management | LOCAL_RUNTIME | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `governed_rag` | model_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `chaos_lab` | sandbox_manager | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `finops_lab` | finops | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `bi_lab` | dashboard | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | GAP |
+| `market_matrix` | capability_catalog | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `loadgen` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `observability_stack` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | `aiops` | aiops | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
@@ -65,7 +73,6 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 ## Lacunas por módulo
 
 - `activity_stream`: api
-- `incremental_sql`: tests
 - `incremental_sql`: api
 - `incremental_sql`: observability
 - `postgres_dbre`: api
@@ -76,6 +83,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 - `mcp_readonly`: api
 - `serverless_lab`: api
 - `serverless_lab`: observability
+- `bi_lab`: observability
 - `context_ingest`: api
 - `context_ingest`: mcp_ready
 - `jarvis_workspace`: api

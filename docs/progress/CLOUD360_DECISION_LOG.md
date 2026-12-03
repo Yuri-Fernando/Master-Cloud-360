@@ -68,3 +68,5 @@
 | 2026-12-03 | Right-sizing a 60 % de CPU, memória 1,25 × o pico e mínimo de 2 tarefas | Deixa margem para picos e para a troca de uma tarefa sem queda; o tamanho padrão de comparação (3 × 1 vCPU / 2 GB) fica explícito no runbook. |
 | 2026-12-03 | BI no Grafana já fixado, em vez de Superset ou Metabase | Cobre SQL, painéis e permissões sem baixar imagem nova; a matriz aceita Grafana para CLOUD-045. |
 | 2026-12-03 | BI só com evidência verificada e um papel somente SELECT | O BI não cria fonte de verdade nova: lê o que as provas já verificaram por SHA-256, e o Grafana não consegue alterar os dados. |
+| 2026-12-03 | Demanda de mercado medida só sobre a amostra do adendo, por dicionário de termos versionado | Dá rastreabilidade e reprodução sem inventar frequência. A pesquisa ampla fica como amostra nova, em arquivo próprio. |
+| 2026-12-03 | D3 exige status de prova, evidência indexada e teste no módulo | Impede que documentação ou um módulo sem teste conte como prova. Foi isso que expôs o `incremental_sql` sem teste. |

@@ -26,6 +26,7 @@
 | Chaos controlado e drill de backup/restore (RPO e RTO) | [Runbook chaos](runbooks/cloud360/CHAOS_RECOVERY.md) |
 | FinOps: consumo medido e custo hipotético por arquitetura, tenant e inferência | [Runbook FinOps](runbooks/cloud360/FINOPS.md) |
 | BI no Grafana sobre o Gold e as provas, leitor somente SELECT | [Runbook BI](runbooks/cloud360/BI.md) |
+| Matriz de mercado e vagas (semente × amostra de 10 vagas × módulos provados) | [Runbook](runbooks/cloud360/MARKET_MATRIX.md) e [matriz](market/CLOUD360_MARKET_MATRIX.md) |
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md); contratos e checklist da sessão conjunta em [MCP_CONNECTION_CONTRACTS](audit/MCP_CONNECTION_CONTRACTS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |

@@ -397,3 +397,20 @@
   - O Gold indexado tem um único grupo.
   - Suíte: 169 testes OK.
 - Regressão da observabilidade com o datasource novo: `cloud360-pr15-obs-62e974ccecff`, 24/24 em `1d70801`.
+
+## PR-28 · 2026-12-03 · Matriz de mercado e vagas
+
+- `339e92a` adicionou `tools/market_matrix.py`, a amostra de vagas, o
+  dicionário de termos e a matriz em `docs/market/`.
+  - A matriz cruza a semente de 62 capacidades (SHA fixado) com 10 vagas do
+    adendo e com os módulos que têm prova.
+  - Inclui a API `/api/v1/market`, a seção `market` do `cloud360_platform` e o
+    módulo `market_matrix`.
+- Rodada limpa `cloud360-pr28-market-c89f8e91a648`: 6/6.
+  - Níveis: 24 em D3, 25 em D1 e 13 em D0.
+  - 27 capacidades citadas na amostra, 14 delas com prova.
+  - A primeira da lista de próximas é SQL analytics serverless (CLOUD-017).
+- Testes unitários do CDC incremental (`incremental_sql`, que não tinha teste)
+  e vínculo do `load_balancer_lab` a CLOUD-034.
+- Suíte: 182 testes OK.
+- Auditoria: 39 módulos, 0 quebrados, 27 lacunas.
