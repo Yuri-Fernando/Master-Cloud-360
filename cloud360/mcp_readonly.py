@@ -63,6 +63,20 @@ def evidence(stage):
     return result
 
 
+def platform_state(section="modules"):
+    view = read_view({"modules": "platform/modules", "topology": "platform/topology",
+                      "storage": "platform/storage"}[section])
+    if section == "modules":
+        return {"status_counts": view["status_counts"], "environment": view["environment"],
+                "modules": [{key: row[key] for key in ("id", "layer", "status", "api", "mcp_tools")}
+                            for row in view["modules"]]}
+    return view
+
+
+def aiops(section="evaluation"):
+    return read_view({"evaluation": "aiops/evaluation", "incident": "observability"}[section])
+
+
 TOOLS = {
     "cloud360_overview": (overview, "Show the state of the local catalog and verified service count.", {}, []),
     "cloud360_catalog": (services, "List up to 25 catalog entries and their evidence status.",
@@ -70,7 +84,11 @@ TOOLS = {
     "cloud360_inventory": (inventory, "Show verified historical inventory counts by provider and phase.",
                            {"provider": PROVIDER, "stage": STAGE}, ["provider"]),
     "cloud360_evidence": (evidence, "Show indexed status and checks for a Cloud 360 stage.",
-                          {"stage": {"type": "string", "enum": [f"pr{n:02}" for n in range(2, 11)]}}, ["stage"]),
+                          {"stage": {"type": "string", "enum": [f"pr{n:02}" for n in range(2, 16)]}}, ["stage"]),
+    "cloud360_platform": (platform_state, "Show platform modules, the module topology or the storage report.",
+                          {"section": {"type": "string", "enum": ["modules", "topology", "storage"]}}, []),
+    "cloud360_aiops": (aiops, "Show the AIOps evaluation or the last observed incident proof (read-only).",
+                       {"section": {"type": "string", "enum": ["evaluation", "incident"]}}, []),
 }
 
 

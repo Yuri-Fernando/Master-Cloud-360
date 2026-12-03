@@ -1,0 +1,150 @@
+# Cloud 360 lab runtime: one Compose project, independent profiles.
+# Start only what a lab needs:  py -3.10 -B tools/lab.py up observability
+# Every port binds to 127.0.0.1. Images are pinned and reuse the local cache.
+# Configs are staged by tools/lab.py into CLOUD360_LAB_DIR (a non-synced local disk),
+# because Docker Desktop bind mounts from the Google Drive volume are unreliable.
+name: cloud360-lab
+
+x-labels: &labels
+  labels:
+    cloud360.lab: "true"
+    cloud360.owner: "tools/lab.py"
+
+services:
+  # --- profile: observability (Lab F, F13) -----------------------------------
+  prometheus:
+    <<: *labels
+    profiles: ["observability"]
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+      - --storage.tsdb.retention.size=1GB
+      - --web.enable-lifecycle
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/observability/prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    ports: ["127.0.0.1:19090:9090"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    mem_limit: 768m
+
+  alertmanager:
+    <<: *labels
+    profiles: ["observability"]
+    image: prom/alertmanager:v0.27.0
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/observability/alertmanager:/etc/alertmanager:ro
+    ports: ["127.0.0.1:19093:9093"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    mem_limit: 128m
+
+  loki:
+    <<: *labels
+    profiles: ["observability"]
+    image: grafana/loki:3.2.1
+    command: -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/observability/loki:/etc/loki:ro
+      - loki_data:/loki
+    ports: ["127.0.0.1:13100:3100"]
+    mem_limit: 512m
+
+  promtail:
+    <<: *labels
+    profiles: ["observability"]
+    image: grafana/promtail:3.2.1
+    command: -config.file=/etc/promtail/promtail-config.yml
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/observability/promtail:/etc/promtail:ro
+      - ${CLOUD360_LAB_DIR:?}/logs:/var/log/cloud360:ro
+    depends_on: [loki]
+    mem_limit: 128m
+
+  jaeger:
+    <<: *labels
+    profiles: ["observability"]
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["127.0.0.1:16686:16686", "127.0.0.1:14318:4318"]
+    mem_limit: 384m
+
+  grafana:
+    <<: *labels
+    profiles: ["observability"]
+    image: grafana/grafana:11.3.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${CLOUD360_GRAFANA_PASSWORD:?}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports: ["127.0.0.1:13000:3000"]
+    depends_on: [prometheus, loki]
+    mem_limit: 384m
+
+  # --- profile: data (Lab B/D) -------------------------------------------------
+  redpanda:
+    <<: *labels
+    profiles: ["data"]
+    image: redpandadata/redpanda:v24.2.7
+    command: ["redpanda", "start", "--overprovisioned", "--smp", "1", "--memory", "512M", "--reserve-memory", "0M",
+              "--node-id", "0", "--check=false", "--kafka-addr", "PLAINTEXT://0.0.0.0:9092",
+              "--advertise-kafka-addr", "PLAINTEXT://127.0.0.1:19092"]
+    ports: ["127.0.0.1:19092:9092"]
+    mem_limit: 768m
+
+  postgres:
+    <<: *labels
+    profiles: ["data"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${CLOUD360_PG_PASSWORD:?}
+      POSTGRES_DB: cloud360
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    mem_limit: 512m
+
+  # --- profiles: floci-* (F2) — same pins as cloud360/compose/storage.yml -----
+  floci-aws:
+    <<: *labels
+    profiles: ["floci-aws"]
+    image: floci/floci:2.4.0
+    ports: ["127.0.0.1:14566:4566"]
+    mem_limit: 1g
+
+  floci-azure:
+    <<: *labels
+    profiles: ["floci-azure"]
+    image: floci/floci-az:0.17.0
+    ports: ["127.0.0.1:14577:4577"]
+    mem_limit: 512m
+
+  floci-gcp:
+    <<: *labels
+    profiles: ["floci-gcp"]
+    image: floci/floci-gcp:0.13.0
+    ports: ["127.0.0.1:14588:4588"]
+    mem_limit: 768m
+
+  # --- profile: loadtest (F12) — k6 job, run on demand -------------------------
+  k6:
+    <<: *labels
+    profiles: ["loadtest"]
+    image: grafana/k6:1.2.3
+    command: ["run", "/scripts/predict.js"]
+    environment:
+      TARGET: http://host.docker.internal:8780
+    volumes:
+      - ${CLOUD360_LAB_DIR:?}/loadtest:/scripts:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    mem_limit: 256m
+
+volumes:
+  prometheus_data:
+  loki_data:
+  postgres_data:

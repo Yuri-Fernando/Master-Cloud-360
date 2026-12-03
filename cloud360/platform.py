@@ -1,0 +1,152 @@
+"""Cloud 360 platform core: module registry and read views for the dashboard and MCP tools.
+
+Views only read the versioned registry, the evidence index and pinned private artifacts.
+They never start labs or scan disks on a request.
+"""
+
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULES = ROOT / "cloud360/platform_modules.json"
+INDEX = ROOT / "docs/evidence/cloud360/index.json"
+STORAGE_REPORT = ROOT / "_private/cloud360/storage/report.json"
+STATUSES = ("PLANNED", "DOCUMENTED", "NOT_IMPLEMENTED", "MOCKED", "STUBBED", "EMULATOR_API", "LOCAL_RUNTIME",
+            "LOCALLY_TESTED", "CONTRACT_TESTED", "E2E_VALIDATED", "AWS_REAL_HISTORICAL",
+            "REAL_CONNECTION_PENDING", "BLOCKED", "NOT_SUPPORTED")
+ENVIRONMENTS = ("LOCAL", "FLOCI_AWS", "FLOCI_AZURE", "FLOCI_GCP", "FLOCI_OCI", "CLOUD_REAL_DISCONNECTED",
+                "CLOUD_REAL_CONNECTED", "HISTORICAL_EVIDENCE")
+LIMIT = 4 * 1024 * 1024
+
+
+def read_json(path, expected_sha=None):
+    data = Path(path).read_bytes()
+    if len(data) > LIMIT:
+        raise ValueError("artifact exceeds the platform size limit")
+    if expected_sha is not None and sha256(data).hexdigest() != expected_sha:
+        raise ValueError(f"unexpected SHA-256 for {Path(path).name}")
+    return json.loads(data.decode("utf-8-sig"))
+
+
+def load_registry(path=MODULES):
+    registry = read_json(path)
+    layers = set(registry["layers"])
+    capability_ids = {row["id"] for row in registry["capability_extensions"]}
+    seen = set()
+    for module in registry["modules"]:
+        key = module["id"]
+        if not re.fullmatch(r"[a-z0-9_]{2,40}", key) or key in seen:
+            raise ValueError(f"invalid or duplicate module id: {key}")
+        seen.add(key)
+        if module["layer"] not in layers:
+            raise ValueError(f"{key}: unknown layer {module['layer']}")
+        if module["status"] not in STATUSES:
+            raise ValueError(f"{key}: unknown status {module['status']}")
+        for capability in module["capabilities"]:
+            if not (re.fullmatch(r"CLOUD-[0-9]{3}", capability) or capability in capability_ids):
+                raise ValueError(f"{key}: unknown capability {capability}")
+        for field in ("code", "api", "mcp_tools", "metrics", "evidence", "tests", "depends_on"):
+            if not isinstance(module.get(field), list):
+                raise ValueError(f"{key}: {field} must be a list")
+    for module in registry["modules"]:
+        missing = set(module["depends_on"]) - seen
+        if missing:
+            raise ValueError(f"{module['id']}: unknown dependencies {sorted(missing)}")
+    return registry
+
+
+def modules_view():
+    registry = load_registry()
+    by_layer, by_status = {}, {}
+    for module in registry["modules"]:
+        by_layer.setdefault(module["layer"], []).append(module["id"])
+        by_status[module["status"]] = by_status.get(module["status"], 0) + 1
+    return {"modules": [{key: module[key] for key in ("id", "name", "layer", "status", "capabilities", "api",
+                                                       "mcp_tools", "evidence", "depends_on")}
+                        for module in registry["modules"]],
+            "layers": {layer: by_layer.get(layer, []) for layer in registry["layers"]},
+            "status_counts": by_status, "capability_extensions": registry["capability_extensions"],
+            "environment": "LOCAL", "environments": list(ENVIRONMENTS)}
+
+
+def topology_view():
+    """Dependency graph of platform modules (nodes and edges) for the Cloud Topology screen."""
+    registry = load_registry()
+    nodes = [{"id": module["id"], "layer": module["layer"], "status": module["status"]}
+             for module in registry["modules"]]
+    edges = [{"from": module["id"], "to": dependency} for module in registry["modules"]
+             for dependency in module["depends_on"]]
+    return {"nodes": nodes, "edges": edges}
+
+
+def _latest(index, stage, key):
+    rows = index.get(stage, {}).get(key, [])
+    return max(rows, key=lambda row: row["started_utc"]) if rows else None
+
+
+def _artifact(ref, prefix):
+    relative = Path(ref["artifact"])
+    if relative.is_absolute() or ".." in relative.parts or relative.parts[:4] != ("_private", "cloud360", "evidence",
+                                                                                     prefix):
+        raise ValueError("evidence outside its stage directory")
+    return read_json(ROOT / relative, ref["sha256"])
+
+
+def observability_view(index=None):
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr15", "observability_runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr15")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING", "run_id": ref["run_id"]}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID", "run_id": ref["run_id"]}
+    return {"state": "HISTORICAL_EVIDENCE", "environment": "LOCAL", "run_id": run["run_id"], "status": run["status"],
+            "mode": run["mode"], "finished_utc": run["finished_utc"], "source_commit": run["source_commit"],
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "timing": run["facts"].get("timing"), "aiops": run["facts"].get("aiops"),
+            "evidence_sha256": ref["sha256"]}
+
+
+def aiops_view(index=None):
+    index = index if index is not None else read_json(INDEX)
+    ref = index.get("pr15", {}).get("aiops_evaluation")
+    if not ref:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        report = _artifact(ref, "pr15")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    return {"state": "HISTORICAL_EVIDENCE", "scope": report["scope"], "scenarios": report["scenarios"],
+            "best_detector": report["best_detector"], "improves_on_traditional": report["improves_on_traditional"],
+            "detection": {name: {key: row[key] for key in ("family", "precision", "recall", "f1", "mttd_s")}
+                          for name, row in report["detection"].items()},
+            "rca": report["rca"], "forecast": {key: report["forecast"][key] for key in (
+                "mean_mase", "best", "beats_naive", "saturation_warning_in_time_rate")},
+            "evidence_sha256": ref["sha256"], "source_commit": ref.get("source_commit")}
+
+
+def storage_view():
+    try:
+        report = read_json(STORAGE_REPORT)
+    except FileNotFoundError:
+        return {"state": "NO_REPORT", "hint": "run tools/storage_manager.py report"}
+    except ValueError:
+        return {"state": "REPORT_INVALID"}
+    pool = report.get("jarvis_pool", {})
+    return {"state": "REPORT", "generated_utc": report["generated_utc"], "disks": report["disks"],
+            "docker": report["docker"], "jarvis_pool": {key: pool.get(key) for key in (
+                "path", "repos", "budget_gb", "measured_gb", "budget_remaining_gb", "complete")},
+            "duplicates": len(report.get("duplicates", {})),
+            "lab_profiles": {name: {"mem_limit_mib": row.get("mem_limit_mib"),
+                                    "uncached_images": [image for image, size in row.get("images", {}).items()
+                                                        if size == "NOT_CACHED"]}
+                             for name, row in report.get("lab_profiles", {}).items() if isinstance(row, dict)
+                             and "images" in row},
+            "policy": report.get("policy")}

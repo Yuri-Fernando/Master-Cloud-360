@@ -1,0 +1,837 @@
+{
+ "schema_version": 1,
+ "_doc": "Single registry of Cloud 360 platform modules. Every capability must be reachable from the core: catalog link, API route on the dashboard, MCP-ready tool, metrics/evidence, tests. tools/integration_audit.py enforces it.",
+ "layers": [
+  "provider_registry",
+  "capability_catalog",
+  "sandbox_manager",
+  "provider_adapters",
+  "resource_discovery",
+  "resource_inventory",
+  "dependency_graph",
+  "infrastructure_as_code",
+  "workload_management",
+  "data_integration",
+  "model_management",
+  "observability",
+  "finops",
+  "security_policy",
+  "aiops",
+  "api_gateway",
+  "dashboard",
+  "mcp_gateway_future",
+  "jarvis_integration"
+ ],
+ "capability_extensions": [
+  {
+   "id": "C360-001",
+   "capability": "Load testing e capacity planning",
+   "domain": "SRE"
+  },
+  {
+   "id": "C360-002",
+   "capability": "Deteccao de anomalias (AIOps)",
+   "domain": "AIOps"
+  },
+  {
+   "id": "C360-003",
+   "capability": "Previsao de capacidade e saturacao",
+   "domain": "AIOps"
+  },
+  {
+   "id": "C360-004",
+   "capability": "Root cause analysis por grafo de dependencias",
+   "domain": "AIOps"
+  },
+  {
+   "id": "C360-005",
+   "capability": "Self-healing governado (recommend-only, dry-run, aprovado)",
+   "domain": "AIOps"
+  },
+  {
+   "id": "C360-006",
+   "capability": "Chaos engineering controlado",
+   "domain": "SRE"
+  },
+  {
+   "id": "C360-007",
+   "capability": "SLI, SLO, error budget e burn-rate",
+   "domain": "SRE"
+  },
+  {
+   "id": "C360-008",
+   "capability": "Gerenciamento de armazenamento e dependencias",
+   "domain": "Plataforma"
+  },
+  {
+   "id": "C360-009",
+   "capability": "Multi-tenancy (quotas, isolamento, medicao)",
+   "domain": "SaaS"
+  },
+  {
+   "id": "C360-010",
+   "capability": "Perfis de laboratorio independentes (Compose)",
+   "domain": "Plataforma"
+  },
+  {
+   "id": "C360-011",
+   "capability": "Auditoria global de integracao",
+   "domain": "Plataforma"
+  },
+  {
+   "id": "C360-012",
+   "capability": "Prontidao MCP (contratos, permissoes, gates)",
+   "domain": "Plataforma"
+  },
+  {
+   "id": "C360-013",
+   "capability": "Ingestao permanente de contexto (SHA-256, origem, status)",
+   "domain": "Plataforma"
+  }
+ ],
+ "modules": [
+  {
+   "id": "catalog",
+   "name": "Catalogo de servicos e capacidades",
+   "layer": "capability_catalog",
+   "code": [
+    "cloud360/catalog.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-007",
+    "CLOUD-019"
+   ],
+   "api": [
+    "/api/v1/catalog/services",
+    "/api/v1/catalog/capabilities"
+   ],
+   "mcp_tools": [
+    "cloud360_catalog",
+    "cloud360_overview"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr04"
+   ],
+   "tests": [
+    "cloud360/tests/test_catalog_inventory.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "inventory",
+   "name": "Inventario de recursos por SDK",
+   "layer": "resource_inventory",
+   "code": [
+    "cloud360/inventory.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-007"
+   ],
+   "api": [
+    "/api/v1/inventory"
+   ],
+   "mcp_tools": [
+    "cloud360_inventory"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr04"
+   ],
+   "tests": [
+    "cloud360/tests/test_catalog_inventory.py"
+   ],
+   "depends_on": [
+    "sandbox"
+   ]
+  },
+  {
+   "id": "sandbox",
+   "name": "Sandbox Floci (AWS, Azure, GCP) com teardown verificado",
+   "layer": "sandbox_manager",
+   "code": [
+    "cloud360/sandbox.py",
+    "cloud360/compose/storage.yml"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-001",
+    "CLOUD-014"
+   ],
+   "api": [
+    "/api/v1/overview"
+   ],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr02",
+    "pr03"
+   ],
+   "tests": [
+    "cloud360/tests/test_storage.py",
+    "cloud360/tests/test_gcp_pubsub.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "provider_storage",
+   "name": "Adaptadores de object storage (S3, Blob, GCS)",
+   "layer": "provider_adapters",
+   "code": [
+    "cloud360/storage.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-001"
+   ],
+   "api": [
+    "/api/v1/catalog/services"
+   ],
+   "mcp_tools": [
+    "cloud360_catalog"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr02"
+   ],
+   "tests": [
+    "cloud360/tests/test_storage.py"
+   ],
+   "depends_on": [
+    "sandbox"
+   ]
+  },
+  {
+   "id": "provider_pubsub",
+   "name": "Adaptador GCP Pub/Sub",
+   "layer": "provider_adapters",
+   "code": [
+    "cloud360/gcp_pubsub.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-014"
+   ],
+   "api": [
+    "/api/v1/catalog/services"
+   ],
+   "mcp_tools": [
+    "cloud360_catalog"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr03"
+   ],
+   "tests": [
+    "cloud360/tests/test_gcp_pubsub.py"
+   ],
+   "depends_on": [
+    "sandbox"
+   ]
+  },
+  {
+   "id": "customer_activity",
+   "name": "RetentIQ -> customer_activity.v1 -> Argus (Bronze/Silver/Gold)",
+   "layer": "data_integration",
+   "code": [
+    "cloud360/customer_activity.py",
+    "cloud360/activity_medallion.py",
+    "cloud360/activity_gold.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-014",
+    "CLOUD-027"
+   ],
+   "api": [
+    "/api/v1/data/activity/gold"
+   ],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr06",
+    "pr07",
+    "pr08"
+   ],
+   "tests": [
+    "cloud360/tests/test_customer_activity.py",
+    "cloud360/tests/test_activity_medallion.py",
+    "cloud360/tests/test_activity_gold.py"
+   ],
+   "depends_on": [
+    "provider_pubsub"
+   ]
+  },
+  {
+   "id": "customer360",
+   "name": "Demo Customer360 (consulta por tenant e cliente)",
+   "layer": "data_integration",
+   "code": [
+    "cloud360/customer360.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-019",
+    "CLOUD-027"
+   ],
+   "api": [
+    "/api/v1/data/activity/gold"
+   ],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr12"
+   ],
+   "tests": [
+    "cloud360/tests/test_customer360.py"
+   ],
+   "depends_on": [
+    "customer_activity"
+   ]
+  },
+  {
+   "id": "incremental_sql",
+   "name": "CDC incremental em DuckDB",
+   "layer": "data_integration",
+   "code": [
+    "cloud360/incremental_sql.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-017",
+    "CLOUD-025"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr13"
+   ],
+   "tests": [],
+   "depends_on": [
+    "customer_activity"
+   ]
+  },
+  {
+   "id": "postgres_dbre",
+   "name": "PostgreSQL local: migracao, rollback, restore",
+   "layer": "data_integration",
+   "code": [
+    "cloud360/postgres_proof.py",
+    "cloud360/postgres_proof.sh"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-015",
+    "CLOUD-056"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr14"
+   ],
+   "tests": [],
+   "depends_on": []
+  },
+  {
+   "id": "model_manifest",
+   "name": "RiskCredit -> Credit Score: manifesto, hashes, paridade",
+   "layer": "model_management",
+   "code": [
+    "cloud360/model_manifest.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-042",
+    "CLOUD-043"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr09"
+   ],
+   "tests": [
+    "cloud360/tests/test_model_manifest.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "governance_gate",
+   "name": "Gate Themis (PII/LGPD) com auditoria",
+   "layer": "security_policy",
+   "code": [
+    "cloud360/governance_gate.py",
+    "cloud360/themis_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-036",
+    "CLOUD-037"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr10"
+   ],
+   "tests": [
+    "cloud360/tests/test_governance_gate.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "mcp_readonly",
+   "name": "MCP local somente leitura (stdio) — interface interna",
+   "layer": "mcp_gateway_future",
+   "code": [
+    "cloud360/mcp_readonly.py",
+    "cloud360/mcp_readonly_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-012"
+   ],
+   "api": [],
+   "mcp_tools": [
+    "cloud360_overview",
+    "cloud360_catalog",
+    "cloud360_inventory",
+    "cloud360_evidence",
+    "cloud360_platform",
+    "cloud360_aiops"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr11"
+   ],
+   "tests": [
+    "cloud360/tests/test_mcp_readonly.py"
+   ],
+   "depends_on": [
+    "dashboard"
+   ]
+  },
+  {
+   "id": "dashboard",
+   "name": "Multicloud Command Center (API v1 + UI)",
+   "layer": "dashboard",
+   "code": [
+    "cloud360/dashboard.py",
+    "cloud360/web/index.html",
+    "cloud360/web/app.js"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-019"
+   ],
+   "api": [
+    "/api/v1/overview",
+    "/api/v1/platform/modules",
+    "/metrics"
+   ],
+   "mcp_tools": [
+    "cloud360_overview",
+    "cloud360_platform"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total"
+   ],
+   "evidence": [
+    "pr05",
+    "pr08"
+   ],
+   "tests": [
+    "cloud360/tests/test_dashboard.py"
+   ],
+   "depends_on": [
+    "catalog",
+    "inventory"
+   ]
+  },
+  {
+   "id": "telemetry",
+   "name": "Telemetria compartilhada (Prometheus stdlib + logs JSON)",
+   "layer": "observability",
+   "code": [
+    "cloud360/telemetry.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-018"
+   ],
+   "api": [
+    "/metrics"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "workload",
+   "name": "Workload de inferencia de credito (scoring_result.v1) com chaos",
+   "layer": "workload_management",
+   "code": [
+    "cloud360/workload.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-043",
+    "C360-006",
+    "C360-009"
+   ],
+   "api": [
+    "/api/v1/observability"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total",
+    "cloud360_http_request_duration_seconds",
+    "cloud360_inference_total",
+    "cloud360_inflight_requests",
+    "cloud360_chaos_active",
+    "cloud360_rejected_total"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "depends_on": [
+    "telemetry"
+   ]
+  },
+  {
+   "id": "loadgen",
+   "name": "Gerador de carga e capacity planning (Lei de Little)",
+   "layer": "workload_management",
+   "code": [
+    "cloud360/loadgen.py",
+    "cloud360/labs/loadtest/predict.js"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-001"
+   ],
+   "api": [
+    "/api/v1/observability"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_workload_loadgen.py"
+   ],
+   "depends_on": [
+    "workload"
+   ]
+  },
+  {
+   "id": "observability_stack",
+   "name": "Prometheus, Alertmanager, Loki, Grafana, Jaeger (perfil observability)",
+   "layer": "observability",
+   "code": [
+    "cloud360/labs/compose.yml",
+    "cloud360/labs/observability/prometheus/rules/cloud360.yml",
+    "cloud360/alert_receiver.py",
+    "cloud360/observability_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-018",
+    "C360-007",
+    "CLOUD-038"
+   ],
+   "api": [
+    "/api/v1/observability"
+   ],
+   "mcp_tools": [
+    "cloud360_aiops"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total",
+    "cloud360_http_request_duration_seconds"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py"
+   ],
+   "depends_on": [
+    "workload",
+    "lab_runtime"
+   ]
+  },
+  {
+   "id": "aiops",
+   "name": "CloudOps Intelligence — deteccao, previsao, RCA, self-healing governado",
+   "layer": "aiops",
+   "code": [
+    "cloud360/aiops/detectors.py",
+    "cloud360/aiops/forecast.py",
+    "cloud360/aiops/rca.py",
+    "cloud360/aiops/remediation.py",
+    "cloud360/aiops/engine.py",
+    "cloud360/aiops/evaluation.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-002",
+    "C360-003",
+    "C360-004",
+    "C360-005"
+   ],
+   "api": [
+    "/api/v1/aiops/evaluation"
+   ],
+   "mcp_tools": [
+    "cloud360_aiops"
+   ],
+   "metrics": [
+    "cloud360_http_requests_total",
+    "cloud360_chaos_active"
+   ],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_aiops.py"
+   ],
+   "depends_on": [
+    "observability_stack",
+    "workload"
+   ]
+  },
+  {
+   "id": "lab_runtime",
+   "name": "Perfis Compose independentes (observability, data, floci-*, loadtest)",
+   "layer": "sandbox_manager",
+   "code": [
+    "tools/lab.py",
+    "cloud360/labs/compose.yml"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-010"
+   ],
+   "api": [
+    "/api/v1/platform/storage"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "storage_manager",
+   "name": "Gerenciador de armazenamento e dependencias",
+   "layer": "finops",
+   "code": [
+    "tools/storage_manager.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-008"
+   ],
+   "api": [
+    "/api/v1/platform/storage"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py"
+   ],
+   "depends_on": [
+    "lab_runtime"
+   ]
+  },
+  {
+   "id": "platform_registry",
+   "name": "Registro de modulos e auditoria global de integracao",
+   "layer": "jarvis_integration",
+   "code": [
+    "cloud360/platform.py",
+    "cloud360/platform_modules.json",
+    "tools/integration_audit.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-011"
+   ],
+   "api": [
+    "/api/v1/platform/modules"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr15"
+   ],
+   "tests": [
+    "cloud360/tests/test_platform.py"
+   ],
+   "depends_on": [
+    "dashboard"
+   ]
+  },
+  {
+   "id": "context_ingest",
+   "name": "Ingestao de contexto da raiz e inbox como dado nao confiavel",
+   "layer": "jarvis_integration",
+   "code": [
+    "tools/context_ingest.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-013"
+   ],
+   "api": [],
+   "mcp_tools": [],
+   "metrics": [],
+   "evidence": [
+    "session"
+   ],
+   "tests": [
+    "tools/tests/test_context_ingest.py"
+   ],
+   "depends_on": []
+  },
+  {
+   "id": "jarvis_workspace",
+   "name": "Referencias publicas registradas para o JARVIS (pins, licencas)",
+   "layer": "jarvis_integration",
+   "code": [
+    "tools/jarvis_workspace.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-008"
+   ],
+   "api": [],
+   "mcp_tools": [],
+   "metrics": [],
+   "evidence": [
+    "jarvis"
+   ],
+   "tests": [
+    "tools/tests/test_jarvis_workspace.py"
+   ],
+   "depends_on": [
+    "storage_manager"
+   ]
+  },
+  {
+   "id": "ecosystem_repos",
+   "name": "Comunicacao com os repositorios do ecossistema (pins x HEAD)",
+   "layer": "jarvis_integration",
+   "code": [
+    "tools/repos.py"
+   ],
+   "status": "DOCUMENTED",
+   "capabilities": [
+    "C360-008"
+   ],
+   "api": [],
+   "mcp_tools": [],
+   "metrics": [],
+   "evidence": [],
+   "tests": [],
+   "depends_on": []
+  },
+  {
+   "id": "mcp_real_profiles",
+   "name": "Perfis MCP historicos (free/real), sessao MFA e smoke stdio",
+   "layer": "mcp_gateway_future",
+   "code": [
+    "tools/mcp_profile.py",
+    "tools/mcp_session.py",
+    "tools/mcp_smoke.py"
+   ],
+   "status": "REAL_CONNECTION_PENDING",
+   "capabilities": [
+    "C360-012"
+   ],
+   "api": [],
+   "mcp_tools": [],
+   "metrics": [],
+   "evidence": [
+    "pr11"
+   ],
+   "tests": [],
+   "depends_on": [
+    "mcp_readonly"
+   ]
+  },
+  {
+   "id": "aws_real_records",
+   "name": "Registros historicos da AWS real (inventario de states, snapshot, offload)",
+   "layer": "resource_inventory",
+   "code": [
+    "tools/real_inventory.py",
+    "tools/real_snapshot.py",
+    "tools/offload.py"
+   ],
+   "status": "AWS_REAL_HISTORICAL",
+   "capabilities": [
+    "CLOUD-007",
+    "CLOUD-056"
+   ],
+   "api": [],
+   "mcp_tools": [],
+   "metrics": [],
+   "evidence": [],
+   "tests": [],
+   "depends_on": []
+  }
+ ]
+}

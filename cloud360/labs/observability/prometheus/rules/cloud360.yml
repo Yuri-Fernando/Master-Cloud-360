@@ -1,0 +1,58 @@
+# SLIs, SLO burn-rate and symptom alerts for the credit workload (lab SLO: 99.9% availability).
+# Windows are compressed for a lab: the Google SRE workbook pairs (1h/5m, 6h/30m) map to (2m/30s).
+groups:
+  - name: cloud360-sli
+    rules:
+      - record: cloud360:requests:rate30s
+        expr: sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict"}[30s]))
+      - record: cloud360:errors:ratio30s
+        expr: |
+          (sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict",code=~"5.."}[30s]))
+            or 0 * sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict"}[30s])))
+          / clamp_min(sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict"}[30s])), 1e-9)
+      - record: cloud360:errors:ratio2m
+        expr: |
+          (sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict",code=~"5.."}[2m]))
+            or 0 * sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict"}[2m])))
+          / clamp_min(sum by (service) (rate(cloud360_http_requests_total{route="/v1/predict"}[2m])), 1e-9)
+      - record: cloud360:latency:p95_30s
+        expr: |
+          histogram_quantile(0.95, sum by (service, le)
+            (rate(cloud360_http_request_duration_seconds_bucket{route="/v1/predict"}[30s])))
+
+  - name: cloud360-alerts
+    rules:
+      - alert: Cloud360WorkloadDown
+        expr: up{job="credit-workload"} == 0
+        for: 30s
+        labels: {severity: page, service: credit-workload}
+        annotations:
+          summary: Credit workload scrape target is down
+          runbook: docs/runbooks/cloud360/SRE_RUNBOOKS.md#aplicação-indisponível
+
+      - alert: Cloud360ErrorBudgetFastBurn
+        # 99.9% SLO -> budget 0.001. Burn rate 14.4 on both windows (page).
+        expr: |
+          cloud360:errors:ratio2m{service="credit-workload"} > (14.4 * 0.001)
+          and cloud360:errors:ratio30s{service="credit-workload"} > (14.4 * 0.001)
+        for: 15s
+        labels: {severity: page, service: credit-workload, slo: availability-99.9}
+        annotations:
+          summary: Error budget burning at more than 14.4x
+          runbook: docs/runbooks/cloud360/SRE_RUNBOOKS.md#aumento-de-erros
+
+      - alert: Cloud360LatencyP95High
+        expr: cloud360:latency:p95_30s{service="credit-workload"} > 0.5
+        for: 30s
+        labels: {severity: ticket, service: credit-workload}
+        annotations:
+          summary: p95 latency above 500 ms
+          runbook: docs/runbooks/cloud360/SRE_RUNBOOKS.md#aumento-de-latência
+
+      - alert: Cloud360Saturation
+        expr: sum(cloud360_inflight_requests) >= 14 or rate(cloud360_rejected_total{reason="saturated"}[1m]) > 0
+        for: 30s
+        labels: {severity: ticket, service: credit-workload}
+        annotations:
+          summary: Workload is shedding load or near its concurrency limit
+          runbook: docs/runbooks/cloud360/SRE_RUNBOOKS.md#saturação-de-cpu

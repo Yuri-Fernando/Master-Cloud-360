@@ -6,9 +6,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+from time import monotonic
 from urllib.parse import parse_qs, urlsplit
 
-from cloud360 import activity_gold, catalog
+from cloud360 import activity_gold, catalog, platform
+from cloud360.telemetry import Counter, Histogram, Registry
 
 ROOT = catalog.ROOT
 INDEX = ROOT / "docs/evidence/cloud360/index.json"
@@ -16,6 +18,21 @@ WEB = Path(__file__).with_name("web")
 HOST = "127.0.0.1"
 PROVIDERS = catalog.PROVIDERS
 STAGES = ("before", "visible", "after")
+PLATFORM_ROUTES = {
+    "/api/v1/platform/modules": platform.modules_view,
+    "/api/v1/platform/topology": platform.topology_view,
+    "/api/v1/platform/storage": platform.storage_view,
+    "/api/v1/observability": platform.observability_view,
+    "/api/v1/aiops/evaluation": platform.aiops_view,
+}
+API_ROUTES = ("/api/v1/overview", "/api/v1/catalog/services", "/api/v1/catalog/capabilities", "/api/v1/inventory",
+              "/api/v1/data/activity/gold", *PLATFORM_ROUTES)
+METRIC_ROUTES = (*API_ROUTES, "/metrics", "asset", "other")
+METRICS = Registry()
+REQUESTS = Counter(METRICS, "cloud360_http_requests_total", "Dashboard requests by route and status class",
+                   {"route": METRIC_ROUTES, "code": ("2xx", "4xx", "5xx")})
+LATENCY = Histogram(METRICS, "cloud360_http_request_duration_seconds", "Dashboard request latency",
+                    {"route": METRIC_ROUTES})
 ASSETS = {
     "/": ("index.html", "text/html"),
     "/app.css": ("app.css", "text/css"),
@@ -152,6 +169,9 @@ def services_view(index, query):
 
 
 def api_view(path, query):
+    if path in PLATFORM_ROUTES:
+        query_values(query, set())
+        return PLATFORM_ROUTES[path]()
     index = catalog.read_json(INDEX)
     if path == "/api/v1/catalog/services":
         return services_view(index, query)
@@ -179,6 +199,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.log_message("%s %s", self.command, code)
 
     def send_content(self, status, content, content_type):
+        route = getattr(self, "metric_route", "other")
+        REQUESTS.inc(route=route, code=f"{int(status) // 100}xx" if 200 <= int(status) < 600 else "5xx")
+        if hasattr(self, "started"):
+            LATENCY.observe(monotonic() - self.started, route=route)
         self.send_response(status)
         self.send_header("Content-Type", f"{content_type}; charset=utf-8")
         self.send_header("Content-Length", str(len(content)))
@@ -198,9 +222,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_content(status, json.dumps(payload, ensure_ascii=False).encode(), "application/json")
 
     def host_allowed(self):
-        return self.headers.get_all("Host") == [f"{HOST}:{self.server.server_port}"]
+        values = self.headers.get_all("Host") or []
+        extra = getattr(self.server, "allowed_hosts", set())
+        return values == [f"{HOST}:{self.server.server_port}"] or (len(values) == 1 and values[0] in extra)
 
     def do_GET(self):
+        self.started = monotonic()
+        path = self.path.split("?", 1)[0]
+        self.metric_route = path if path in METRIC_ROUTES else "asset" if path in ASSETS else "other"
         if not self.host_allowed():
             self.send_json(HTTPStatus.FORBIDDEN, {"error": "host_not_allowed"})
             return
@@ -216,9 +245,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             name, content_type = ASSETS[target.path]
             self.send_content(HTTPStatus.OK, (WEB / name).read_bytes(), content_type)
             return
-        if target.path not in ("/api/v1/overview", "/api/v1/catalog/services",
-                               "/api/v1/catalog/capabilities", "/api/v1/inventory",
-                               "/api/v1/data/activity/gold"):
+        if target.path == "/metrics":
+            self.send_content(HTTPStatus.OK, METRICS.render(), "text/plain; version=0.0.4")
+            return
+        if target.path not in API_ROUTES:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             return
         try:
@@ -242,10 +272,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--allow-host", action="append", default=[],
+                        help="extra Host header for the lab scraper, e.g. host.docker.internal:8765")
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error("invalid port")
+    if any(not re.fullmatch(r"host\.docker\.internal:[0-9]{1,5}", host) for host in args.allow_host):
+        parser.error("only the Docker Desktop host alias may be added")
     with ThreadingHTTPServer((HOST, args.port), DashboardHandler) as server:
+        server.allowed_hosts = set(args.allow_host)
         print(f"http://{HOST}:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
