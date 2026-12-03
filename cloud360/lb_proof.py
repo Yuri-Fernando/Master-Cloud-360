@@ -80,19 +80,24 @@ class Proof:
         return status == "PASS"
 
     # replicas ----------------------------------------------------------------------------
-    def start(self, name):
+    def start(self, name, attempts=3):
+        """Start one replica; a process that exits early (for example, port still held) is retried."""
         port = REPLICAS[name]
-        self.processes[name] = subprocess.Popen(
-            [sys.executable, "-B", "-m", "cloud360.workload", "--port", str(port), "--max-inflight", "16",
-             "--allow-host", VHOST, "--allow-host", f"host.docker.internal:{port}"],
-            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        deadline = monotonic() + 20
-        while monotonic() < deadline:
-            try:
-                if request(port, "GET", "/healthz", timeout=1)[0] == 200:
-                    return
-            except OSError:
+        for _ in range(attempts):
+            process = self.processes[name] = subprocess.Popen(
+                [sys.executable, "-B", "-m", "cloud360.workload", "--port", str(port), "--max-inflight", "16",
+                 "--allow-host", VHOST, "--allow-host", f"host.docker.internal:{port}"],
+                cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            deadline = monotonic() + 30
+            while monotonic() < deadline and process.poll() is None:
+                try:
+                    if request(port, "GET", "/healthz", timeout=1)[0] == 200:
+                        return
+                except OSError:
+                    pass
                 sleep(0.2)
+            self.stop(name)
+            sleep(1)
         raise RuntimeError(f"replica {name} did not become healthy")
 
     def stop(self, name):
@@ -176,8 +181,15 @@ class Proof:
         finally:
             for name in list(self.processes):
                 self.stop(name)
-            remaining = lab.down(["loadbalancer"]) if lb_up else []
-            left = [row["name"] for row in remaining if row["service"] in ("haproxy", "k6")]
+            left = []
+            for attempt in range(3):  # Docker Desktop can fail a listing while a k6 container is removed
+                try:
+                    remaining = lab.down(["loadbalancer"]) if lb_up else []
+                    left = [row["name"] for row in remaining if row["service"] in ("haproxy", "k6")]
+                    break
+                except RuntimeError as error:
+                    left = [f"teardown error: {str(error)[-200:]}"]
+                    sleep(3)
             ports = [port for port in (*REPLICAS.values(), LB_PORT, STATS_PORT, RUNTIME_PORT) if not lab.port_free(port)]
             self.check("teardown_verified", not left and not ports, containers=left, ports=ports)
         return self.finish(started)
