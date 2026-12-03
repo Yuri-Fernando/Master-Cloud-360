@@ -181,3 +181,23 @@
 - Vincula cada etapa aos runbooks e ao índice de evidências. A validação desta
   revisão cobre a documentação. A próxima prova é a observabilidade local
   em execução. O desembolso em nuvem real foi de R$ 0.
+
+## PR-15 · 2026-12-03 · Plataforma integrada, observabilidade, carga e AIOps
+
+- `e99b8b3` adicionou telemetria stdlib com labels limitados, o workload de
+  inferência sintético, o gerador de carga, o motor AIOps (detecção, forecast,
+  RCA, remediação governada), o laboratório Compose por perfis, a prova E2E de
+  observabilidade, o registro de 26 módulos em 19 camadas, as rotas de
+  plataforma no dashboard, duas ferramentas MCP-ready, o gerenciador de
+  armazenamento e a auditoria global de integração.
+- A primeira prova E2E falhou: a regra de SLI ficava vazia sem séries 5xx, e
+  o diretório de auditoria não existia. Corrigido com `or 0 * sum(...)` e criação do diretório.
+- `2ab9af7` mediu a capacidade com keep-alive HTTP/1.1, backlog 128 e
+  `perf_counter`, e trocou a verificação de Little pela forma N = X·(R+Z) por
+  etapa. Foram oito rodadas de capacidade, quatro delas FAIL; as causas estão no índice.
+- Observabilidade + AIOps PASS 18/18 em `2ab9af7`. Capacidade PASS 6/6, com o
+  joelho em 20 VUs para o bulkhead 16. O k6 passou nos thresholds.
+- Runbooks SRE (4 com alerta, 10 como procedimento), relatório de prontidão
+  MCP por fase F0–F18 e auditoria `INTEGRATED_WITH_GAPS` com 0 ligações quebradas.
+- 91 testes passaram. Desembolso em nuvem real: R$ 0. Gate MCP não atingido.
+- Próxima etapa: UI do dashboard para os novos dados e traces OTLP no workload.

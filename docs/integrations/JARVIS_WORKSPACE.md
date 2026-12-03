@@ -6,6 +6,16 @@ e do HEAD, licença identificada no commit, caminho local e finalidade.
 A busca pelos diretórios conhecidos e por `JARVIS_ROOT` ficou sem uma
 instalação privada identificável. Estado `PENDING_PRIVATE_JARVIS_INTEGRATION`.
 
+**Atualização 03/12/2026.** A instalação real do JARVIS foi localizada pelo
+`repository_pool` do control plane, com 212 repositórios e cards gerados por
+`jarvis.py refresh`. O pool já contém `floci` em outro commit
+(`f4c8237`) além da cópia de contingência (`0dd02ae`). O Cloud 360 passa a
+consultar o pool por referência, e `tools/storage_manager.py plan-clone`
+responde `REUSE` quando a origem já existe. Nenhum clone foi movido ou apagado.
+A consolidação das duplicatas (`floci`, três `agent-skills-*`, duas cópias de
+skills da Trail of Bits) depende de autorização do dono. Estado:
+`JARVIS_POOL_LINKED_BY_REFERENCE`.
+
 ```powershell
 py -3.10 tools/jarvis_workspace.py doctor
 py -3.10 tools/jarvis_workspace.py sync

@@ -107,6 +107,20 @@ já tinha sido revisado por hash. A revisão desta etapa abrangeu o novo
 `CLOUD360_HISTORICO_EXECUCAO.md` e seus links em `README.md` e `AGENTS.md`.
 O registro referencia os commits, as provas e os conflitos anteriores.
 
+## 2026-12-03 · Megaprompt Master Cloud 360 e adendo de integração
+
+Dois itens novos na raiz foram lidos integralmente e reconhecidos por hash:
+`MEGAPROMPT — MASTER CLOUD 360 FULL.txt` (2.363 linhas, decisão `reviewed`)
+e `adendo obrigatorio.md` (decisão `reviewed`). Ambos ficam fora do índice Git
+como material recebido. Requisitos novos: 19 camadas da plataforma, fases
+F0–F18 até o gate MCP_CONNECTION_READY, laboratórios de carga, SRE, AIOps e
+self-healing, gestão de armazenamento com orçamento de 30 GB no JARVIS e
+integração obrigatória de toda capacidade ao catálogo, inventário,
+observabilidade, dashboard e interfaces JARVIS/MCP. Conflitos: nenhum com as
+restrições anteriores; o orçamento real continua R$ 0 e a ativação de MCP
+continua reservada à sessão conjunta. Resultado: PR-15 e
+[prontidão MCP](../audit/MCP_READINESS.md).
+
 ## Uso contínuo
 
 ```powershell

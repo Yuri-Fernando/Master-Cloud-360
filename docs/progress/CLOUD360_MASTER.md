@@ -1,8 +1,8 @@
 # Master Cloud 360 · Arquivo mestre
 
-**Versão de trabalho** AWS-Project v0.4.0 + PR-14 em desenvolvimento
+**Versão de trabalho** AWS-Project v0.4.0 + PR-15 em desenvolvimento
 **Baseline** `main@f26489b14b6892c026d9749f21764f5a6fc2afb5`
-**Branch local** `feat/cloud360-pr14-postgresql`
+**Branch local** `feat/cloud360-pr15-platform-core`
 **Orçamento autorizado em nuvem real** R$ 0
 
 [Plano mestre na raiz](../../CLOUD360_PLANO_MESTRE.md) · [Retomada pelo Codex](../../CODEX_CONTINUIDADE_CLOUD360.md) · [Histórico de execução](../../CLOUD360_HISTORICO_EXECUCAO.md)
@@ -31,6 +31,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-02 | PR-14 · backup, restore e migração PostgreSQL local | [Checklist](../runbooks/cloud360/PRE_CLOUD.md#postgresql-local) e [evidências](../evidence/cloud360/index.json) | Validar a stack de observabilidade local |
 | 2026-12-02 | Planejamento pré-cloud · revisão 1.0 | [Plano mestre](../../CLOUD360_PLANO_MESTRE.md), [roteiro Codex](../../CODEX_CONTINUIDADE_CLOUD360.md) e [índice](../evidence/cloud360/index.json) | Executar a prova de observabilidade local |
 | 2026-12-02 | Histórico de execução · revisão 1.0 | [Entregas, commits, testes e limites de F0 a PR-14](../../CLOUD360_HISTORICO_EXECUCAO.md) e [índice](../evidence/cloud360/index.json) | Executar a prova de observabilidade local |
+| 2026-12-03 | PR-15 · registro de plataforma, observabilidade, carga, AIOps, armazenamento e auditoria global (`e99b8b3`, `2ab9af7`) | [Runbook PR-15](../runbooks/cloud360/OBSERVABILITY_AIOPS.md), [runbooks SRE](../runbooks/cloud360/SRE_RUNBOOKS.md), [auditoria](../audit/INTEGRATION_AUDIT.md), [prontidão MCP](../audit/MCP_READINESS.md) e [índice](../evidence/cloud360/index.json) | UI do dashboard para plataforma/observabilidade/AIOps e traces OTLP no workload |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

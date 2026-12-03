@@ -1,12 +1,12 @@
 # Continuidade do Codex · Cloud 360
 
-**Revisão** 1.0 · 02/12/2026
+**Revisão** 1.1 · 03/12/2026
 
 **Workspace** raiz do AWS-Project
 
-**Ponto de retomada** PR-14 concluído, referência inicial `2311375`
+**Ponto de retomada** PR-15 registrado, referência `2ab9af7` mais o commit de documentação seguinte
 
-**Tarefa disponível** provar a observabilidade local prevista no plano mestre.
+**Tarefa disponível** traces OTLP no workload, instrumentação da Customer360 e telas do dashboard para plataforma, observabilidade e AIOps. Gate MCP_CONNECTION_READY não atingido.
 
 Este roteiro conserva o estado, a sequência e os critérios de continuidade
 entre sessões. Abra o [plano mestre](CLOUD360_PLANO_MESTRE.md) para o backlog
@@ -42,6 +42,13 @@ py -3.10 -B -S tools/context_ingest.py diff
 
 ## Primeira tarefa da retomada
 
+> **Revisão 1.1:** a prova de observabilidade foi feita no PR-15. Comece por
+> `py -3.10 -B -m tools.integration_audit --markdown docs/audit/INTEGRATION_AUDIT.md`
+> e por [MCP_READINESS.md](docs/audit/MCP_READINESS.md). Escolha a primeira lacuna
+> da "próxima sequência sugerida" e registre-a em `cloud360/platform_modules.json`
+> antes de declará-la concluída. A auditoria precisa continuar com 0 ligações
+> quebradas. Os passos abaixo ficam como histórico da revisão 1.0.
+
 1. Abra a seção **Observabilidade local** do plano mestre e confira o Compose de observabilidade do submódulo Enterprise no pin observado.
 2. Verifique se o runtime local está disponível. Preserve o diagnóstico da última sessão sobre a indisponibilidade do daemon Linux.
 3. Reaproveite a demo Customer360 e os componentes de observabilidade existentes. Defina um caso sintético de sucesso e um incidente controlado, com os sinais que devem aparecer na coleta e nos painéis.
@@ -60,6 +67,9 @@ runbook. A prova de bootstrap PostgreSQL usa pacotes públicos Ubuntu no WSL.
 | Provar MCP local | `py -3.10 -S -m cloud360.mcp_readonly_proof` | [MCP local](docs/runbooks/cloud360/MCP_LOCAL.md) |
 | Repetir a referência CDC SQL | `py -3.10 -B -m cloud360.incremental_sql` | [Referência DuckDB](docs/runbooks/cloud360/PRE_CLOUD.md#referência-incremental) |
 | Provar PostgreSQL local no WSL | `py -3.10 -B -S -m cloud360.postgres_proof --bootstrap` | [PostgreSQL](docs/runbooks/cloud360/PRE_CLOUD.md#postgresql-local) |
+| Provar observabilidade + AIOps | `py -3.10 -B -m cloud360.observability_proof --approve-lab-remediation` | [PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md) |
+| Medir capacidade com k6 | `py -3.10 -B -m cloud360.capacity_proof --scale 0.5 --max-inflight 16` | [PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md) |
+| Auditar a integração global | `py -3.10 -B -m tools.integration_audit --markdown docs/audit/INTEGRATION_AUDIT.md` | [Auditoria](docs/audit/INTEGRATION_AUDIT.md) |
 | Executar suítes existentes | `py -3.10 -B -S -m unittest discover -s cloud360/tests` e `py -3.10 -B -S -m unittest discover -s tools/tests` | [Índice das provas](docs/evidence/cloud360/index.json) |
 
 O Spark/Delta do PR-14 foi provado com script de laboratório independente.

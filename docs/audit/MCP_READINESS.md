@@ -1,0 +1,56 @@
+# Prontidão para o gate MCP_CONNECTION_READY
+
+**Data** 2026-12-03 · **Branch** `feat/cloud360-pr15-platform-core` · **Gate** NÃO ATINGIDO
+
+O megaprompt manda parar em MCP_CONNECTION_READY depois das fases F0–F17.
+Este documento compara cada fase com o que existe e foi provado. As categorias
+seguem a regra de honestidade de estado: `IMPLEMENTADO + TESTADO` só com teste
+ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
+`PENDENTE` quando nada executável existe.
+
+## Fases
+
+| Fase | Estado | O que existe | O que falta |
+| --- | --- | --- | --- |
+| F0 · Contexto e auditoria | IMPLEMENTADO + TESTADO | Ingestão da raiz por SHA-256, baseline AWS, megaprompt e adendo revisados (`ROOT_CONTEXT_CHANGELOG`) | — |
+| F1 · Repositórios e dependências | PARCIAL | Pool real do JARVIS localizado (212 repos), `storage_manager` com plano de clone shallow/partial/sparse, overflow `Q:/Cloud360/references` | Registrar as referências do megaprompt no manifesto JARVIS com licença e consumidor; nenhum clone novo foi feito |
+| F2 · Floci e sandboxes | PARCIAL | AWS 2.4.0, Azure 0.17.0, GCP 0.13.0 com teardown verificado; perfis no lab | Floci OCI |
+| F3 · Catálogo e matriz de mercado | PARCIAL | Catálogo v1 (prévia histórica), extensões C360-001..013 | Catálogo v2 (fonte ausente), matriz de mercado e vagas |
+| F4 · SDKs, APIs e adaptadores | PARCIAL | S3, Blob, GCS, Pub/Sub por SDK oficial | Demais serviços por operação (filas, tabelas, funções) |
+| F5 · Inventário e topologia | IMPLEMENTADO + TESTADO | Inventário dos 3 provedores com snapshots e diff; topologia de módulos em `/api/v1/platform/topology` | Topologia de recursos cloud (hoje é de módulos) |
+| F6 · Serverless e aplicações | PENDENTE | — | Lab A: Lambda / Functions / Cloud Run no Floci |
+| F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local (migração, restore) | Spark/Delta real, broker Redpanda integrado, Flyway/IaC PostgreSQL |
+| F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, Terraform estático, imagens fixadas | k3s/kind, Helm, ArgoCD, CI do lab |
+| F9 · BI | PENDENTE | — | Superset/Metabase sobre o Gold |
+| F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis | MLflow, serving monitorado, Evidently, LLMOps |
+| F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant | Lab multi-tenant com quotas e isolamento, arquitetura AWS de produção documentada |
+| F12 · Carga e capacidade | IMPLEMENTADO + TESTADO | `loadgen` (7 perfis), k6, `capacity_proof` com joelho, capacidade por réplica e Little por etapa | Soak longo, comparação com várias réplicas |
+| F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger, Grafana como código, prova E2E 18/18 | Traces da aplicação (Jaeger sobe, o workload ainda não exporta spans) |
+| F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado | Diagnóstico por LLM local, ADWIN, mais ações tipadas |
+| F15 · Chaos, segurança e FinOps | PARCIAL | Injeção de falha limitada, scan de segredos, Themis, relatório de armazenamento | Chaos Mesh, estimativa de custo, testes de recuperação |
+| F16 · Dashboard master | PARCIAL | API com rotas de plataforma, observabilidade e AIOps; métricas do próprio dashboard | Telas desses dados na UI `cloud360/web` |
+| F17 · Preparação MCP | PARCIAL | Servidor MCP local stdio somente leitura com 6 ferramentas e testes; perfis reais registrados como `REAL_CONNECTION_PENDING` | Contratos dos perfis por provedor com identidade de leitura restrita, documentação de autorização |
+| F18 · Gate | NÃO ATINGIDO | — | Depende de F17 e da sessão conjunta com o dono |
+
+## Integração global (adendo obrigatório)
+
+`tools/integration_audit.py` cruza o registro de módulos com código, testes,
+rotas, ferramentas MCP, evidências, catálogo e métricas. Resultado atual:
+`INTEGRATED_WITH_GAPS`. São 26 módulos, sem ligações quebradas, sem código órfão
+e com 26 lacunas listadas em [INTEGRATION_AUDIT.md](INTEGRATION_AUDIT.md).
+Constantes duplicadas a consolidar: `PROVIDERS` (sandbox, catalog, dashboard),
+`LOCAL_SOCKETS` (sandbox, lab) e `MAX_BODY` (workload, alert_receiver).
+
+## O que continua proibido até a sessão conjunta
+
+Instalar ou ativar MCPs, conectar contas cloud reais, usar a AWS configurada,
+consumir créditos, criar trials, executar Terraform/SDK/CLI contra endpoints reais.
+
+## Próxima sequência sugerida
+
+1. UI do dashboard para plataforma, observabilidade e AIOps (F16).
+2. Traces OTLP no workload (F13).
+3. Flyway/IaC PostgreSQL e broker → Argus → Spark/Delta (F7).
+4. Lab A serverless no Floci (F6) e Floci OCI (F2).
+5. MLOps Lab E e multi-tenant (F10, F11).
+6. Contratos dos perfis MCP reais e checklist de autorização (F17), parando no gate.

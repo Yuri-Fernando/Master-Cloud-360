@@ -1929,5 +1929,261 @@
     "git_references_checked": 38,
     "real_cloud_spend_brl": 0,
     "next": "Validar a observabilidade local em execucao"
+  },
+  "pr15": {
+    "status": "PASS",
+    "scope": "local lab on loopback; synthetic workload and synthetic AIOps scenarios",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "source_commit": "2ab9af7083ffbf4aaefa9a8f0b374b8df2edcc8d",
+    "utc": "2026-12-03T10:50:00+00:00",
+    "local": "2026-12-03T07:50:00-03:00",
+    "real_cloud_spend_brl": 0,
+    "observability_runs": [
+      {
+        "run_id": "cloud360-pr15-obs-24aa1a0ec9c5",
+        "status": "FAIL",
+        "mode": "approved",
+        "started_utc": "2026-12-03T09:56:55+00:00",
+        "finished_utc": "2026-12-03T09:59:53+00:00",
+        "source_commit": "f5afd733de6cd04fbdcc38f8feaffa26661da70f",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-24aa1a0ec9c5.json",
+        "sha256": "fb27da1c2da239ea2316ddba758682f7950f81d9a6187d92e6e2989a7f6fd36a",
+        "passed": 7,
+        "total": 9,
+        "failed_checks": [
+          "baseline_healthy",
+          "unexpected_error"
+        ],
+        "timing": null
+      },
+      {
+        "run_id": "cloud360-pr15-obs-36f0e23c6059",
+        "status": "PASS",
+        "mode": "approved",
+        "started_utc": "2026-12-03T10:01:45+00:00",
+        "finished_utc": "2026-12-03T10:05:12+00:00",
+        "source_commit": "f5afd733de6cd04fbdcc38f8feaffa26661da70f",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-36f0e23c6059.json",
+        "sha256": "4ebf177db7d1678ebebde39be95c193ccdc96853c0f85d55f6323b644f14e782",
+        "passed": 18,
+        "total": 18,
+        "failed_checks": [],
+        "timing": {
+          "injected_epoch": 1796292179.8,
+          "mttd_s": 32.2,
+          "mttr_s": 110.7
+        }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-6b4d428c68e6",
+        "status": "PASS",
+        "mode": "approved",
+        "started_utc": "2026-12-03T10:11:14+00:00",
+        "finished_utc": "2026-12-03T10:14:52+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-6b4d428c68e6.json",
+        "sha256": "431c9139ed4925668787a019abc25fed4a64b7829f0dcc5a21e8bafbe5422d35",
+        "passed": 18,
+        "total": 18,
+        "failed_checks": [],
+        "timing": {
+          "injected_epoch": 1796292751.3,
+          "mttd_s": 34.2,
+          "mttr_s": 114.0
+        }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-3bbe69ec88db",
+        "status": "PASS",
+        "mode": "approved",
+        "started_utc": "2026-12-03T10:43:16+00:00",
+        "finished_utc": "2026-12-03T10:46:44+00:00",
+        "source_commit": "2ab9af7083ffbf4aaefa9a8f0b374b8df2edcc8d",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-3bbe69ec88db.json",
+        "sha256": "ad85f900b6734b4225bc6220445b298595bcbbaa0a270eba4369edb1bd82426a",
+        "passed": 18,
+        "total": 18,
+        "failed_checks": [],
+        "timing": {
+          "mttd_s": 30.2,
+          "mttr_s": 105.5
+        }
+      }
+    ],
+    "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference.",
+    "aiops_evaluation": {
+      "artifact": "_private/cloud360/evidence/pr15/aiops-evaluation-e99b8b36b407.json",
+      "sha256": "5191f56801a0f551cdec58cedb00f4aaacb1c9855dd4137ecfb7aaa340d0ed5b",
+      "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+      "started_utc": "2026-12-03T10:11:19+00:00",
+      "scenarios": 40,
+      "best_detector": "isolation_forest",
+      "improves_on_traditional": true,
+      "rca": {
+        "evaluated": 40,
+        "graph_temporal": {
+          "top1": 0.975,
+          "top3": 1.0
+        },
+        "onset_detector": "mad",
+        "temporal_only_baseline": {
+          "top1": 0.9,
+          "top3": 1.0
+        }
+      },
+      "forecast_best_short_horizon": "naive",
+      "saturation_warning_in_time_rate": {
+        "holt": 1.0,
+        "linear_trend": 0.0
+      }
+    },
+    "checks": {
+      "promtool_check_rules": "PASS",
+      "trivy_secret_scan_cloud360_tools": "PASS",
+      "trivy_config_labs": "SKIP",
+      "unit_and_integration_tests": "PASS",
+      "observability_e2e": "PASS",
+      "integration_audit_no_broken_wiring": "PASS",
+      "capacity_proof": "PASS",
+      "sre_runbooks_anchor_targets": "PASS"
+    },
+    "next": "Flyway/IaC PostgreSQL, broker->Argus->Spark/Delta integrated run, MLOps lab E, multi-tenant lab, Floci multicloud serverless lab A",
+    "capacity_runs": [
+      {
+        "run_id": "cloud360-pr15-cap-95c0e7b11979",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T10:21:38+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": null,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-95c0e7b11979.json",
+        "sha256": "5547bb00be35fe995f7e4b9f3fc6de629ce8527d70ff2cb8082462087976f20e",
+        "failed_checks": [
+          "k6_slo_thresholds_met"
+        ],
+        "max_sustainable_rps": 897.38,
+        "at_vus": 20,
+        "p95_ms_at_capacity": 16.0,
+        "k6_http_req_failed": "3.49% 96 out of 2750",
+        "note": "k6 20 VUs above bulkhead 16: 3.49% 503s crossed the 1% threshold"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-e6f1977e3971",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T10:23:22+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": 32,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-e6f1977e3971.json",
+        "sha256": "2a3c8d93997b7caf1e1010b8fa759a8f9cab53b145f07a7e58ac466803174774",
+        "failed_checks": [
+          "breakpoint_curve_measured",
+          "saturation_knee_identified",
+          "k6_slo_thresholds_met"
+        ],
+        "max_sustainable_rps": null,
+        "at_vus": null,
+        "p95_ms_at_capacity": null,
+        "k6_http_req_failed": "68.42% 13 out of 19",
+        "note": "degenerate: HTTP/1.0 closed each connection, ephemeral ports in TIME_WAIT and listen backlog 5"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-3219274c6736",
+        "status": "PASS",
+        "started_utc": "2026-12-03T10:25:18+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": 16,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-3219274c6736.json",
+        "sha256": "c57e23e241bf95e53280fcf2076e0e8feb49903886972484300be51f12596d8d",
+        "failed_checks": [],
+        "max_sustainable_rps": 1756.38,
+        "at_vus": 20,
+        "p95_ms_at_capacity": 16.0,
+        "k6_http_req_failed": "0.19% 268 out of 137022",
+        "note": "PASS after keep-alive and backlog 128; client and server shared one process"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-63da211b9050",
+        "status": "PASS",
+        "started_utc": "2026-12-03T10:27:06+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": 32,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-63da211b9050.json",
+        "sha256": "5e2a251904e86f90a5fde589c21232cd0e51169ded032e1c2395b488a1917714",
+        "failed_checks": [],
+        "max_sustainable_rps": 1612.75,
+        "at_vus": 20,
+        "p95_ms_at_capacity": 16.0,
+        "k6_http_req_failed": "0.00% 0 out of 131229",
+        "note": "PASS comparison with bulkhead 32: k6 0.00% failures"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-c78361286d69",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T10:29:25+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": 16,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-c78361286d69.json",
+        "sha256": "0c0e4c12a61461ea8eab425c3bb1902d0774daaaec477177eaae2aeb0c134832",
+        "failed_checks": [
+          "littles_law_consistent"
+        ],
+        "max_sustainable_rps": 1770.62,
+        "at_vus": 10,
+        "p95_ms_at_capacity": 9.29,
+        "k6_http_req_failed": "0.28% 387 out of 134074",
+        "note": "FAIL: generator-side in-flight area excluded client GIL wait, Little gap above 5%"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-73d768b2a621",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T10:32:47+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": 16,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-73d768b2a621.json",
+        "sha256": "1e7f332f0d3aafd9dbee144efb61699db14fa7bd823631e6930c00e796fb9e14",
+        "failed_checks": [
+          "littles_law_consistent"
+        ],
+        "max_sustainable_rps": 3517.88,
+        "at_vus": 10,
+        "p95_ms_at_capacity": 5.15,
+        "k6_http_req_failed": "0.30% 405 out of 132825",
+        "note": "FAIL: same Little measurement issue after moving the workload to its own process"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-7bd7f3c07c29",
+        "status": "PASS",
+        "started_utc": "2026-12-03T10:36:24+00:00",
+        "source_commit": "e99b8b36b40730bb9287e53d30f19ccd6736d33b",
+        "max_inflight": 16,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-7bd7f3c07c29.json",
+        "sha256": "706d2a19829226d873e90b78bf52ee1f57be7bbbfbd69a6d4079b11ff3574370",
+        "failed_checks": [],
+        "max_sustainable_rps": 3551.88,
+        "at_vus": 10,
+        "p95_ms_at_capacity": 5.19,
+        "k6_http_req_failed": "0.30% 405 out of 133187",
+        "note": "PASS with per-step response-time law N = X*(R+Z) on an uncommitted worktree"
+      },
+      {
+        "run_id": "cloud360-pr15-cap-36d6a717e8fa",
+        "status": "PASS",
+        "started_utc": "2026-12-03T10:46:46+00:00",
+        "source_commit": "2ab9af7083ffbf4aaefa9a8f0b374b8df2edcc8d",
+        "max_inflight": 16,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-36d6a717e8fa.json",
+        "sha256": "17db388e242095e8ede967d67266192037e9e71509a1172d7c91a956352b0ba9",
+        "failed_checks": [],
+        "max_sustainable_rps": 2546.62,
+        "at_vus": 10,
+        "p95_ms_at_capacity": 7.11,
+        "k6_http_req_failed": "0.04% 28 out of 60377",
+        "note": "reference: PASS on committed SHA 2ab9af7"
+      }
+    ],
+    "capacity_note": "Capacity varies between runs on this machine (2.5k-3.6k req/s at 10 VUs, bulkhead 16); values describe a synthetic single-process workload and are not a production claim. Steps flagged generator_bound are excluded from the knee."
   }
 }

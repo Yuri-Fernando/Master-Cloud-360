@@ -14,6 +14,8 @@
 | Validar decisões de governança Themis | [Runbook PR-10](runbooks/cloud360/THEMIS_GOVERNANCE.md) |
 | Consultar o Cloud 360 por MCP local | [Runbook PR-11](runbooks/cloud360/MCP_LOCAL.md) |
 | Executar a demo Customer360 em um comando | [Runbook PR-12](runbooks/cloud360/CUSTOMER360.md) |
+| Subir observabilidade, rodar carga e o AIOps local | [Runbook PR-15](runbooks/cloud360/OBSERVABILITY_AIOPS.md) e [runbooks SRE](runbooks/cloud360/SRE_RUNBOOKS.md) |
+| Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |
 | Registrar documentos recebidos | [Inbox local](../handoff/README.md), [histórico de contexto](context/ROOT_CONTEXT_CHANGELOG.md) e [conflitos](context/CONFLICTS_AND_DECISIONS.md) |

@@ -1,0 +1,89 @@
+# Auditoria global de integração · Cloud 360
+
+Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
+
+**Veredito** `INTEGRATED_WITH_GAPS` · módulos 26 · ligações quebradas 0 · lacunas 26 · código sem registro 0
+
+| Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `catalog` | capability_catalog | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `inventory` | resource_inventory | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `sandbox` | sandbox_manager | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `provider_storage` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `provider_pubsub` | provider_adapters | EMULATOR_API | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `customer_activity` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | GAP |
+| `customer360` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | GAP |
+| `incremental_sql` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
+| `postgres_dbre` | data_integration | LOCALLY_TESTED | PASS | GAP | GAP | PASS | PASS | PASS | GAP |
+| `model_manifest` | model_management | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
+| `governance_gate` | security_policy | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
+| `mcp_readonly` | mcp_gateway_future | LOCALLY_TESTED | PASS | PASS | GAP | PASS | PASS | PASS | N/A |
+| `dashboard` | dashboard | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `telemetry` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `workload` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `loadgen` | workload_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `observability_stack` | observability | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `aiops` | aiops | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `lab_runtime` | sandbox_manager | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `storage_manager` | finops | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `platform_registry` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `context_ingest` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | GAP | GAP | PASS | PASS | N/A |
+| `jarvis_workspace` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | GAP | GAP | PASS | PASS | N/A |
+| `ecosystem_repos` | jarvis_integration | DOCUMENTED | PASS | GAP | GAP | GAP | GAP | PASS | N/A |
+| `mcp_real_profiles` | mcp_gateway_future | REAL_CONNECTION_PENDING | PASS | GAP | GAP | GAP | PASS | PASS | N/A |
+| `aws_real_records` | resource_inventory | AWS_REAL_HISTORICAL | PASS | GAP | GAP | GAP | GAP | PASS | N/A |
+
+## Código fora do registro (órfão ou utilitário de CLI)
+
+- nenhum
+
+## Rotas da API sem teste que as cite
+
+- nenhum
+
+## Ferramentas MCP-ready sem teste que as cite
+
+- nenhum
+
+## Ferramentas MCP-ready sem módulo dono
+
+- nenhum
+
+## Constantes duplicadas entre módulos
+
+- `PROVIDERS` em `cloud360/sandbox.py`, `cloud360/catalog.py`, `cloud360/dashboard.py`
+- `LOCAL_SOCKETS` em `cloud360/sandbox.py`, `tools/lab.py`
+- `MAX_BODY` em `cloud360/workload.py`, `cloud360/alert_receiver.py`
+
+## Pins conflitantes em requirements
+
+- nenhum
+
+## Lacunas por módulo
+
+- `customer_activity`: observability
+- `customer360`: observability
+- `incremental_sql`: tests
+- `incremental_sql`: api
+- `incremental_sql`: observability
+- `postgres_dbre`: tests
+- `postgres_dbre`: api
+- `postgres_dbre`: observability
+- `model_manifest`: api
+- `governance_gate`: api
+- `mcp_readonly`: api
+- `context_ingest`: api
+- `context_ingest`: mcp_ready
+- `jarvis_workspace`: api
+- `jarvis_workspace`: mcp_ready
+- `ecosystem_repos`: tests
+- `ecosystem_repos`: api
+- `ecosystem_repos`: mcp_ready
+- `ecosystem_repos`: evidence
+- `mcp_real_profiles`: tests
+- `mcp_real_profiles`: api
+- `mcp_real_profiles`: mcp_ready
+- `aws_real_records`: tests
+- `aws_real_records`: api
+- `aws_real_records`: mcp_ready
+- `aws_real_records`: evidence

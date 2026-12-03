@@ -1,12 +1,12 @@
 # Plano mestre Cloud 360
 
-**Revisão do planejamento** 1.0 · 02/12/2026
+**Revisão do planejamento** 1.1 · 03/12/2026
 
 **Ponto de partida** AWS-Project v0.4.0 + PR-14 · `2311375`
 
 **Desembolso autorizado em nuvem real** R$ 0
 
-**Próxima implementação** Prova de observabilidade local em execução.
+**Próxima implementação** Fechar o restante da etapa 1 (traces OTLP e instrumentação da Customer360) e a UI do dashboard para os dados do PR-15. Depois, etapa 2. O estado de cada fase F0–F18 do megaprompt está em [prontidão MCP](docs/audit/MCP_READINESS.md).
 
 O Cloud 360 reúne provas reproduzíveis de infraestrutura, dados, integração
 de produtos e governança de agentes. A entrega final deste roteiro é um
@@ -42,6 +42,7 @@ uma prova real autorizada. AWS, Azure e GCP compõem o escopo inicial.
 | PR-11 · MCP local | Quatro ferramentas de leitura por stdio e consulta a inventários históricos de AWS, Azure e GCP. | Perfis finais por provedor e provas em contas reais seguem pendentes. |
 | PR-12 · Customer360 | Comando local, endpoint por tenant e cliente, SQLite e página testada em desktop e celular. | A demo atual reprocessa o Bronze já indexado. |
 | PR-13 · CDC e pré-cloud | Carga e CDC no DuckDB. Formatação Terraform e configuração Compose de observabilidade passaram em verificações estáticas. | O runtime da stack de observabilidade ficou pendente. |
+| PR-15 · plataforma, observabilidade, carga e AIOps | Stack Prometheus/Alertmanager/Loki/Jaeger/Grafana por perfil Compose, alerta de burn-rate disparado e resolvido por remediação governada (18/18 em `2ab9af7`), curva de capacidade e k6, avaliação AIOps, registro de 26 módulos e auditoria global sem ligações quebradas. | O workload instrumentado é sintético. A Customer360 e o pipeline de dados ainda não exportam métricas, e o Jaeger sobe sem spans da aplicação. |
 | PR-14 · PostgreSQL e Spark/Delta | PostgreSQL 16.15 aplicou, reverteu e reaplicou o índice. O restore de 40.000 linhas preservou o SHA-256 dos dados. Spark 3.5.3 e Delta 3.2.1 produziram os hashes Gold da referência nas fases verificadas. | Flyway, IaC PostgreSQL, execução integrada do Argus com broker e observabilidade continuam pendentes. A prova Spark foi executada com um script de laboratório no WSL. |
 
 O [histórico por etapa](docs/progress/CLOUD360_MASTER.md) preserva as datas,
@@ -51,7 +52,9 @@ e no [índice de evidências](docs/evidence/cloud360/index.json).
 
 ## 3. Ordem de implementação até o MCP das nuvens
 
-### 1. Observabilidade local — próximo trabalho
+### 1. Observabilidade local — parcialmente concluída no PR-15
+
+> **Feito em 03/12/2026:** coleta, painel como código, alerta SLO disparado e recuperado, correlação por `correlation_id` no Loki e teardown, sobre um workload sintético ([runbook PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md)). **Falta:** spans OTLP da aplicação e instrumentar a demo Customer360 e o pipeline, o que fecha as lacunas `customer_activity` e `customer360` da [auditoria](docs/audit/INTEGRATION_AUDIT.md).
 
 - Reaproveitar a stack do submódulo Enterprise já fixado. Conferir Compose e imagens locais, testar o daemon Docker e registrar a disponibilidade do runtime. A última prova encontrou o daemon Linux indisponível.
 - Instrumentar a demo Customer360 e os pontos disponíveis do pipeline. Expor métricas com rotas, resultados e latências delimitados. Correlacionar API, processamento e logs por ID de execução. Manter payloads e PII fora dos rótulos e registros.
@@ -150,7 +153,7 @@ Os estados são o recorte das evidências do AWS-Project até o PR-14.
 | MASTER-009 · drift, registro e release | Aprovação manual pendente | Etapa 4. Provar promoção, bloqueio e rollback com fixtures. |
 | MASTER-010 · MCP/RAG governado | MCP local validado | Etapas 5 e 6. OmniMind, avaliação e perfis. |
 | MASTER-011 · gate Themis | Política e auditoria com consumidor sintético | Etapa 5. Provar consumidor autoral e isolamento por tenant. |
-| MASTER-012 · observabilidade | Validação estática do Compose | Etapa 1. Executar coleta, painel, alerta e tracing. |
+| MASTER-012 · observabilidade | Coleta, painel, alerta e recuperação provados no PR-15 | Etapa 1. Tracing da aplicação e instrumentação da Customer360. |
 | MASTER-013 · OIDC, orçamento, tags e cleanup | Controles e baseline históricos | Etapa 6. Revisar configuração e preflight local. Conta real exige autorização. |
 | MASTER-014 · AWS-LITE | Trilha dedicada | Condicionada a autorização específica. |
 | MASTER-015 · ArgoCD/EKS | Trilha avançada | Condicionada ao ambiente e orçamento da trilha. |
@@ -162,4 +165,5 @@ Os estados são o recorte das evidências do AWS-Project até o PR-14.
 
 | Data | Revisão | Registro |
 | --- | --- | --- |
+| 2026-12-03 | 1.1 | Registra o PR-15, o megaprompt Master Cloud 360 e o adendo de integração. O mapa das fases F0–F18 fica em [MCP_READINESS.md](docs/audit/MCP_READINESS.md). |
 | 2026-12-02 | 1.0 | Consolida a revisão do backlog após o PR-14, detalha ordem, aceites, dependências e autorização por provedor. O histórico de execução fica em [CLOUD360_MASTER.md](docs/progress/CLOUD360_MASTER.md) e os detalhes de mudanças no [changelog](docs/progress/CLOUD360_CHANGELOG.md). |

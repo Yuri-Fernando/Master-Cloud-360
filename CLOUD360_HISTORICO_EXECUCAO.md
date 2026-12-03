@@ -264,9 +264,41 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 
 **Commit** `4a93cc5`.
 
+## Plataforma integrada · 03/12/2026
+
+### PR-15 · Observabilidade, carga, AIOps e registro de plataforma
+
+- Li o megaprompt Master Cloud 360 e o adendo de integração. Ambos foram
+  reconhecidos por hash e ficaram fora do Git.
+- Criei um registro de 26 módulos em 19 camadas, servido pelo dashboard e pelo
+  MCP local, e uma auditoria que falha quando algum módulo perde código, teste,
+  rota, ferramenta ou evidência.
+- Subi o laboratório Compose por perfis, com arquivos fora do Drive, portas
+  só em loopback e ambiente sem credenciais cloud.
+- O alerta de burn-rate disparou com MTTD de 30,2 s. O AIOps diagnosticou a
+  injeção de falha e removeu-a com aprovação do operador. O alerta resolveu
+  com MTTR de 105,5 s, e o teardown passou. Resultado: **18/18 PASS** em
+  `2ab9af7`. A primeira tentativa falhou, e a causa está no changelog.
+- A capacidade foi medida com o gerador stdlib e com o k6. Quatro das oito
+  rodadas falharam (thresholds k6, TIME_WAIT, medição de Little) antes da
+  versão final. A referência é a 6/6 em `2ab9af7`.
+- A avaliação AIOps em 40 cenários sintéticos registrou os resultados como
+  saíram: o naive venceu o forecast de horizonte curto, e Holt foi o único
+  que avisou a saturação a tempo.
+- [Runbook PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md) ·
+  [Runbooks SRE](docs/runbooks/cloud360/SRE_RUNBOOKS.md) ·
+  [Auditoria](docs/audit/INTEGRATION_AUDIT.md) ·
+  [Prontidão MCP](docs/audit/MCP_READINESS.md)
+
+**Commits** `e99b8b3`, `2ab9af7`. 91 testes passaram. Desembolso real: R$ 0.
+
 ## Continuação registrada
 
-A próxima implementação é a prova de observabilidade local em execução.
+> **03/12/2026:** a prova de observabilidade foi feita no PR-15. A próxima
+> implementação é tracing da aplicação, instrumentação da Customer360 e as
+> telas do dashboard. O gate MCP_CONNECTION_READY não foi atingido.
+
+A próxima implementação era a prova de observabilidade local em execução.
 Flyway e IaC PostgreSQL, o CDC integrado, MLOps, OmniMind/RAG e os perfis de
 AWS, Azure e GCP seguem na ordem do [plano mestre](CLOUD360_PLANO_MESTRE.md).
 O catálogo v2 e a integração com o Jarvis privado têm dependências

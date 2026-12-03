@@ -1,9 +1,9 @@
 # Status Cloud 360
 
-| Entrega | Estado em 02/12/2026 |
+| Entrega | Estado em 03/12/2026 |
 | --- | --- |
 | PR-00 · contexto e auditoria | Implementado localmente. Reconciliação com 11 correspondências e seis itens ausentes. |
-| PR-01 · Jarvis | 11/11 referências clonadas e verificadas em workspace ignorado. Integração com instalação privada em `PENDING_PRIVATE_JARVIS_INTEGRATION`. |
+| PR-01 · Jarvis | 11/11 referências clonadas e verificadas em workspace ignorado. Pool real do JARVIS localizado e ligado por referência (`JARVIS_POOL_LINKED_BY_REFERENCE`), sem clones novos. |
 | PR-02 · baseline AWS + Floci Azure | S3 PASS · data plane local. Blob PASS · data plane local. E2E AWS amplo PASS · 13/13. |
 | PR-03 · Floci GCP | GCS PASS. Pub/Sub PASS. Teardown verificado. |
 | PR-04 · catálogo e inventário | Prévia v1 PASS, v2 bloqueado por fonte ausente. Inventário PASS nos três provedores e cinco tipos, com idempotência e teardown verificados. |
@@ -17,13 +17,15 @@
 | PR-12 · demo Customer360 | PASS para replay do Bronze, reconciliação SQL do Gold e endpoint por cliente com uma página de demonstração. |
 | PR-13 · CDC e pré-cloud | CDC e Gold PASS no DuckDB. Terraform e configuração Compose de observabilidade PASS em verificação estática. |
 | PR-14 · PostgreSQL local | PASS em migração, rollback, benchmark e restore de 40.000 linhas com SHA-256 idêntico. |
-| Próximas fatias | Validar a observabilidade local, seguida de Flyway/IaC PostgreSQL, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
+| PR-15 · plataforma, observabilidade, carga e AIOps | Observabilidade + AIOps E2E PASS 18/18 em `2ab9af7` (MTTD 30,2 s, MTTR 105,5 s). Capacidade PASS 6/6 com k6. Avaliação AIOps em 40 cenários. Auditoria global `INTEGRATED_WITH_GAPS`: 26 módulos, 0 ligações quebradas, 26 lacunas. |
+| Gate MCP_CONNECTION_READY | Não atingido. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
+| Próximas fatias | UI do dashboard para plataforma, observabilidade e AIOps, traces OTLP no workload, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
 
-Passaram 58 testes automatizados. O replay confirmou 1
+Passaram 91 testes automatizados (82 em `cloud360/tests` e 9 em `tools/tests`). O replay confirmou 1
 compra e 1990 unidades mínimas. HTTP validou a página,
 a consulta por cliente, o escopo por tenant e a rejeição de escrita.
 O desembolso em nuvem real foi R$ 0.
 
 Os hashes e a proveniência ficam no [índice de evidências](../evidence/cloud360/index.json).
 O [histórico de execução](../../CLOUD360_HISTORICO_EXECUCAO.md) reúne as etapas
-concluídas, provas e pendências registradas de F0 a PR-14.
+concluídas, provas e pendências registradas de F0 a PR-15.
