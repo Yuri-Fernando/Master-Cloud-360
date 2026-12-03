@@ -41,7 +41,8 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-03 | F17 · contratos MCP por provedor e checklist de autorização (`9bca93b`) | [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md) | Sessão conjunta do gate MCP_CONNECTION_READY |
 | 2026-12-03 | PR-21 · Lab E MLOps: registro assinado, gate, rollback e drift (`e25aac9`) | [Runbook Lab E](../runbooks/cloud360/MLOPS_LAB_E.md) e [índice](../evidence/cloud360/index.json) chave `pr21` | OmniMind/RAG com governança, multi-tenant |
 | 2026-12-03 | PR-22 · balanceamento com HAProxy e telas de LB e MLOps (`d801d46`, `0692644`) | [Runbook balanceamento](../runbooks/cloud360/LOAD_BALANCER.md) e [índice](../evidence/cloud360/index.json) chave `pr22` | Multi-tenant F11, OmniMind/RAG |
-| 2026-12-03 | PR-23 · multi-tenant com quotas por plano no balanceador (`fdcc498`) | [Runbook multi-tenant](../runbooks/cloud360/MULTI_TENANT.md) e [índice](../evidence/cloud360/index.json) chave `pr23` | OmniMind/RAG, Chaos/FinOps |
+| 2026-12-03 | PR-23 · multi-tenant com quotas por plano no balanceador (`fdcc498`) | [Runbook multi-tenant](../runbooks/cloud360/MULTI_TENANT.md) e [índice](../evidence/cloud360/index.json) chave `pr23` | OmniMind/RAG |
+| 2026-12-03 | PR-24 · RAG governado sem LLM, índice por tenant e ferramentas MCP somente leitura (`1cff6ee`) | [Runbook RAG](../runbooks/cloud360/RAG_GOVERNED.md) e [índice](../evidence/cloud360/index.json) chave `pr24` | F15 Chaos/FinOps, F9 BI |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

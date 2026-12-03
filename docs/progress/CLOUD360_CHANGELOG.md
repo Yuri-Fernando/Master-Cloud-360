@@ -325,3 +325,18 @@
   contido na própria quota. Com outro tenant inundando o sistema, o p95 da
   vítima foi de 2,5 ms para 22,7 ms sem quota e de volta a 4,6 ms com quota.
   LB 15/15 e dashboard 6/6 na mesma árvore. Suíte: 135 testes OK.
+
+## PR-24 · 2026-12-03 · RAG governado, sem LLM
+
+- `1cff6ee` adicionou `rag_governed` e a prova `rag_proof`. O assistente usa um
+  índice por tenant sobre os runbooks e as fixtures sintéticas, e cada frase da
+  resposta é extraída de uma fonte, com citação. Usa os guardrails e o
+  retriever do OmniMind e o detector de PII do Themis, nos commits fixados.
+  Pedidos de ação e PII vão para a revisão humana, as ferramentas MCP somente
+  leitura são autorizadas por papel e tenant, e a auditoria é encadeada. Inclui
+  a API `/api/v1/rag`, a seção `rag` do `cloud360_platform`, o módulo
+  `governed_rag` e a seção RAG do dashboard.
+- Rodada limpa `cloud360-pr24-rag-acef15144bab`: 19/19. BM25 e híbrido (RRF)
+  acertaram 9/9. O retriever denso do OmniMind acertou 7/9, se absteve nas
+  outras 2 e não deu nenhuma resposta errada. Não houve vazamento entre tenants.
+  Dashboard 6/6 (`cloud360-pr16-ui-366b4be258cb`). Suíte: 145 testes OK.

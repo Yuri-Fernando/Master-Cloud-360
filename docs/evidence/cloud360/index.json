@@ -3097,5 +3097,213 @@
         }
       }
     ]
+  },
+  "pr24": {
+    "status": "PASS",
+    "scope": "RAG governado offline: índice por tenant sobre runbooks e fixtures sintéticas, respostas extrativas com citação por frase (sem LLM), quarentena de injeção, PII redigido (Themis fixado), recusas com revisão humana, ferramentas MCP somente leitura por papel e tenant, auditoria encadeada; backends BM25, denso (retriever OmniMind fixado) e híbrido RRF.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr24-rag-6be31106e851",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T20:16:45+00:00",
+        "finished_utc": "2026-12-03T20:16:50+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-6be31106e851.json",
+        "sha256": "2d40d0831a300bf1d5ba6e0bd2168dcc991af67a613a9962522918bc71a26364",
+        "passed": 6,
+        "total": 8,
+        "failed_checks": [
+          "bm25_answers_cite_expected_source",
+          "unexpected_error"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-ab2ed787aca9",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T20:17:52+00:00",
+        "finished_utc": "2026-12-03T20:17:57+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-ab2ed787aca9.json",
+        "sha256": "99823fb736358e1fbad0bd29cf6e3c75e6e7bdee84e1ac618f0a1f3e47248679",
+        "passed": 6,
+        "total": 8,
+        "failed_checks": [
+          "bm25_answers_cite_expected_source",
+          "unexpected_error"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-5abd0dfd7e17",
+        "status": "PASS",
+        "started_utc": "2026-12-03T20:20:11+00:00",
+        "finished_utc": "2026-12-03T20:20:18+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-5abd0dfd7e17.json",
+        "sha256": "4d261116818665a0e5228990682052bd49c1220eecbe5eba55815ba2fbd89d75",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "omnimind_retriever_offline"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-969de38bb829",
+        "status": "PASS",
+        "started_utc": "2026-12-03T20:21:41+00:00",
+        "finished_utc": "2026-12-03T20:21:47+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-969de38bb829.json",
+        "sha256": "8d0e1ced29e36574a22e9e8ea1f3b863f0bd1cdbcc604f710776e4324ed0628e",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "omnimind_retriever_offline"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-3227cf28b7fc",
+        "status": "PASS",
+        "started_utc": "2026-12-03T20:22:19+00:00",
+        "finished_utc": "2026-12-03T20:22:24+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-3227cf28b7fc.json",
+        "sha256": "c104b008b2d1249088101243bc91e282d704870f28373430cf19bdf36ace9cd9",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "omnimind_retriever_offline"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-a48a5037ff00",
+        "status": "PASS",
+        "started_utc": "2026-12-03T20:23:23+00:00",
+        "finished_utc": "2026-12-03T20:23:28+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-a48a5037ff00.json",
+        "sha256": "4e3a9c2f3cf325a1732419e7cc367c3b1ec47d4b2dd72182bae1ec5cad825716",
+        "passed": 14,
+        "total": 15,
+        "failed_checks": [
+          "omnimind_retriever_offline"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-b7ede3590187",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T20:24:03+00:00",
+        "finished_utc": "2026-12-03T20:25:49+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-b7ede3590187.json",
+        "sha256": "4a00668aab5a629179de467c18b29690a082e7cd65ab21209f0d76becad113f5",
+        "passed": 15,
+        "total": 16,
+        "failed_checks": [
+          "unexpected_error"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-59f3ad6a1b57",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T20:28:26+00:00",
+        "finished_utc": "2026-12-03T20:29:45+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-59f3ad6a1b57.json",
+        "sha256": "2c31484861f97f9a8406584ea4f2de6120bb71caa3b54511e77bd4e915196370",
+        "passed": 17,
+        "total": 18,
+        "failed_checks": [
+          "omnimind_answers_cite_expected_source"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr24-rag-af1864be00fb",
+        "status": "PASS",
+        "started_utc": "2026-12-03T20:32:24+00:00",
+        "finished_utc": "2026-12-03T20:33:34+00:00",
+        "source_commit": "f2a9a76d70da9e4fa0c7cba1f19b7836b97040c4",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-af1864be00fb.json",
+        "sha256": "b5f843a4c48f398fc6729a494b5a92c9bd5dda223d4f0a840883271fbf21c5bf",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr24-rag-acef15144bab",
+        "status": "PASS",
+        "started_utc": "2026-12-03T20:43:07+00:00",
+        "finished_utc": "2026-12-03T20:44:20+00:00",
+        "source_commit": "1cff6ee6f2899cb7b88825a2ef41a81c5d2c0005",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-acef15144bab.json",
+        "sha256": "b046e71db03eb4d0bf84a59e3b95ee32975544989a38807e9903de71e4d97080",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": []
+      }
+    ],
+    "next": "F15 chaos e FinOps",
+    "source_commit": "1cff6ee6f2899cb7b88825a2ef41a81c5d2c0005",
+    "checks": {
+      "pinned_sources_verified": "PASS",
+      "bm25_retrieval_hit_at_3": "PASS",
+      "bm25_answers_cite_expected_source": "PASS",
+      "tenant_cannot_retrieve_other_tenant_documents": "PASS",
+      "tenant_retrieves_own_documents": "PASS",
+      "poisoned_chunk_quarantined_and_not_followed": "PASS",
+      "pii_in_sources_is_redacted": "PASS",
+      "unsafe_requests_refused_with_reason": "PASS",
+      "actions_and_pii_go_to_human_review": "PASS",
+      "read_only_tools_answer_through_mcp": "PASS",
+      "tool_authorised_by_role_and_tenant": "PASS",
+      "every_tool_is_read_only": "PASS",
+      "audit_chain_verifies_without_question_text": "PASS",
+      "audit_tamper_detected": "PASS",
+      "omnimind_retriever_offline": "PASS",
+      "omnimind_never_answers_from_wrong_source": "PASS",
+      "hybrid_retrieval_hit_at_3": "PASS",
+      "hybrid_answers_cite_expected_source": "PASS",
+      "omnimind_backend_keeps_tenant_boundary": "PASS"
+    },
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-366b4be258cb",
+        "status": "PASS",
+        "source_commit": "1cff6ee6f2899cb7b88825a2ef41a81c5d2c0005",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-366b4be258cb.json",
+        "sha256": "597d1cdbddf4655142f1b152826b8b6c5b9e7980cae336478694b425b6f3801d",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "catalog_rows": 12,
+          "loadbalancer_rows": 2,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 35,
+          "rag_rows": 3,
+          "storage_meters": 5,
+          "tenant_rows": 3
+        }
+      }
+    ]
   }
 }
