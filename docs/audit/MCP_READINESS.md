@@ -22,7 +22,7 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local, Flyway com prova de upgrade/checksum/falha atômica/restore (PR-17), stream Redpanda → Argus → Spark/Delta → Customer360 com reconciliação (PR-18) | Orquestração (Airflow), CDC do PostgreSQL para o stream |
 | F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17) | k3s/kind, Helm, ArgoCD, CI do lab |
 | F9 · BI | PENDENTE | — | Superset/Metabase sobre o Gold |
-| F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis | MLflow, serving monitorado, Evidently, LLMOps |
+| F10 · MLOps e LLMOps | PARCIAL | Manifesto RiskCredit → Credit Score com paridade, governança Themis; Lab E com registro assinado, gate, shadow, canary, rollback e drift PSI (PR-21, 26/26) | MLflow, serving HTTP monitorado pelo registro, LLMOps |
 | F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant | Lab multi-tenant com quotas e isolamento, arquitetura AWS de produção documentada |
 | F12 · Carga e capacidade | IMPLEMENTADO + TESTADO | `loadgen` (7 perfis), k6, `capacity_proof` com joelho, capacidade por réplica e Little por etapa | Soak longo, comparação com várias réplicas |
 | F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger com traces da aplicação e log → trace, Grafana como código, prova E2E 24/24 com alertas de erro, latência e saturação | Nenhuma no lab local |

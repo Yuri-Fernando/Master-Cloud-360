@@ -52,3 +52,5 @@
 | 2026-12-03 | Indexar as rodadas OCI em `pr02.storage_runs` e `pr04.inventory_runs` | O catálogo, o dashboard e o MCP já leem essas listas; o OCI aparece sem caminho paralelo. |
 | 2026-12-03 | Exercitar latência e saturação com caos de 800 ms e rajada de 12 VUs sem pausa | Com 800 ms por requisição, 12 VUs enchem o bulkhead (16 em andamento) e passam o p95 de 0,5 s sem depender de carga alta no gerador Python. |
 | 2026-12-03 | Exigir identidade somente leitura com barreira no provedor e credencial de curta duração para qualquer MCP real | A flag `--read-only` do cliente esconde ferramentas mas não protege a conta; a política do provedor é a barreira que vale. |
+| 2026-12-03 | Registro MLOps restrito à família sintética `lab-scorecard` | O modelo real precisa de aprovação independente; o registro recusa outros nomes para não criar um atalho de promoção. |
+| 2026-12-03 | Drift dispara só recomendação; rollback exercitado como drill | Reverter para o modelo anterior não corrige drift de dados, e remediação automática fica restrita a recursos descartáveis. |

@@ -289,3 +289,14 @@
 - `9bca93b` adicionou os contratos de conexão MCP por provedor e o checklist da
   sessão conjunta ([MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md)).
   Nada foi instalado, ativado ou conectado.
+
+## PR-21 · 2026-12-03 · Lab E MLOps
+
+- `e25aac9` adicionou o registro local da família sintética `lab-scorecard`:
+  manifestos assinados com Ed25519, sete motivos de recusa, gate por AUC,
+  Brier e latência, shadow, canary determinístico, drill de rollback, drift
+  por PSI (só recomendação) e auditoria encadeada por hash.
+- Interface: `/api/v1/mlops/registry` e `cloud360_platform` com `section=mlops`.
+  Registro de plataforma com 32 módulos, sem ligações quebradas.
+- Rodada limpa `cloud360-pr21-mlops-8a05b0e5076a`: 26/26. Suíte: 128 testes OK.
+  O RiskCredit real segue fora do escopo, com `PendingManualApproval`.

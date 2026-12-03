@@ -2792,10 +2792,23 @@
         "passed": 26,
         "total": 26,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr21-mlops-8a05b0e5076a",
+        "status": "PASS",
+        "started_utc": "2026-12-03T18:28:48+00:00",
+        "finished_utc": "2026-12-03T18:28:50+00:00",
+        "source_commit": "e25aac9725f8240f329efe6e7f4d6690348f0339",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr21/cloud360-pr21-mlops-8a05b0e5076a.json",
+        "sha256": "9d597bf705435b3144b9646ae99ed43fd6b2e451acdec2d58cd191ea3e39d29b",
+        "passed": 26,
+        "total": 26,
+        "failed_checks": []
       }
     ],
-    "next": "rodada em árvore limpa",
-    "source_commit": "7ca1edb41b8419470abd80dd616bac58a234eddd",
+    "next": "OmniMind/RAG com governança, multi-tenant",
+    "source_commit": "e25aac9725f8240f329efe6e7f4d6690348f0339",
     "checks": {
       "signed_champion_registered": "PASS",
       "champion_passes_absolute_gate": "PASS",

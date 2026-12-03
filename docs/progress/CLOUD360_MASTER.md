@@ -39,6 +39,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-03 | PR-20 · Floci OCI como quarto provedor (`f3f2302`) | [Runbook OCI](../runbooks/cloud360/OCI_FLOCI.md) e [índice](../evidence/cloud360/index.json) chaves `pr20`, `pr02.storage_runs`, `pr04.inventory_runs` | BI sobre o Gold, MLOps |
 | 2026-12-03 | F13 · alertas de latência e saturação na prova E2E (`9a0bc9f`), 24/24 limpa | [Runbook observabilidade](../runbooks/cloud360/OBSERVABILITY_AIOPS.md) e [índice](../evidence/cloud360/index.json) chave `f13_latency_saturation_2026_12_03` | Contratos MCP F17 |
 | 2026-12-03 | F17 · contratos MCP por provedor e checklist de autorização (`9bca93b`) | [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md) | Sessão conjunta do gate MCP_CONNECTION_READY |
+| 2026-12-03 | PR-21 · Lab E MLOps: registro assinado, gate, rollback e drift (`e25aac9`) | [Runbook Lab E](../runbooks/cloud360/MLOPS_LAB_E.md) e [índice](../evidence/cloud360/index.json) chave `pr21` | OmniMind/RAG com governança, multi-tenant |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados
