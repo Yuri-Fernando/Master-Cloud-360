@@ -132,6 +132,35 @@ def aiops_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": ref.get("source_commit")}
 
 
+def mlops_view(index=None):
+    """Latest Lab E registry proof: champion, gate, refusals, rollback drill and drift (no coefficients)."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr21", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr21")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    facts = run["facts"]
+    gate = facts.get("gate_v1_1_0", {})
+    audit = facts.get("audit_log", [])
+    champion = next((row["version"] for row in reversed(audit) if row["event"] in ("promoted", "rolled_back")), None)
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "champion": champion, "real_model": facts.get("real_model"),
+            "gate": {key: gate.get(key) for key in ("version", "passed", "reasons")} | {
+                "candidate_auc": (gate.get("candidate") or {}).get("auc"),
+                "champion_auc": (gate.get("champion") or {}).get("auc")},
+            "refusals": sorted(row["detail"].get("reason") for row in audit if row["event"] == "rejected"),
+            "events": {name: sum(row["event"] == name for row in audit) for name in sorted({r["event"] for r in audit})},
+            "drift": {name: {"status": report["status"], "max_psi": report["max_psi"]}
+                      for name, report in facts.get("drift", {}).items()},
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def storage_view():
     try:
         report = read_json(STORAGE_REPORT)

@@ -2758,5 +2758,71 @@
     "index": "pr15.observability_runs",
     "real_cloud_spend_brl": 0,
     "next": "Gate MCP_CONNECTION_READY: sessão conjunta"
+  },
+  "pr21": {
+    "status": "PASS",
+    "scope": "Lab E MLOps: registro local assinado (Ed25519) da família sintética lab-scorecard, gate de promoção, shadow, canary, rollback e drift PSI. RiskCredit real fora do escopo (PendingManualApproval).",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr21-mlops-843d7b990cc7",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T18:22:04+00:00",
+        "finished_utc": "2026-12-03T18:22:05+00:00",
+        "source_commit": "7ca1edb41b8419470abd80dd616bac58a234eddd",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr21/cloud360-pr21-mlops-843d7b990cc7.json",
+        "sha256": "41b6bc3501eeeb0a68728d9ddeed6649da436f72c182d319f9f027eee9400163",
+        "passed": 25,
+        "total": 26,
+        "failed_checks": [
+          "drifted_window_raises_alert"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr21-mlops-b07686db13ba",
+        "status": "PASS",
+        "started_utc": "2026-12-03T18:26:27+00:00",
+        "finished_utc": "2026-12-03T18:26:29+00:00",
+        "source_commit": "7ca1edb41b8419470abd80dd616bac58a234eddd",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr21/cloud360-pr21-mlops-b07686db13ba.json",
+        "sha256": "2f927421609293563f1124128215adcd70d380c066627417d2c3b088e93fa42b",
+        "passed": 26,
+        "total": 26,
+        "failed_checks": []
+      }
+    ],
+    "next": "rodada em árvore limpa",
+    "source_commit": "7ca1edb41b8419470abd80dd616bac58a234eddd",
+    "checks": {
+      "signed_champion_registered": "PASS",
+      "champion_passes_absolute_gate": "PASS",
+      "registry_serving_matches_scoring_core": "PASS",
+      "tampered_artifact_rejected": "PASS",
+      "altered_manifest_rejected": "PASS",
+      "untrusted_signer_rejected": "PASS",
+      "incompatible_features_rejected": "PASS",
+      "out_of_scope_model_rejected": "PASS",
+      "parity_regression_rejected": "PASS",
+      "older_version_rejected": "PASS",
+      "retrained_candidate_registered": "PASS",
+      "shadow_does_not_change_served_answers": "PASS",
+      "canary_split_is_sticky_and_near_target": "PASS",
+      "candidate_beats_champion_in_gate": "PASS",
+      "candidate_promoted": "PASS",
+      "regressed_candidate_blocked_by_gate": "PASS",
+      "blocked_candidate_cannot_be_promoted": "PASS",
+      "champion_unchanged_after_refusal": "PASS",
+      "rollback_restores_previous_champion": "PASS",
+      "roll_forward_restores_candidate": "PASS",
+      "stable_window_has_no_drift": "PASS",
+      "drifted_window_raises_alert": "PASS",
+      "drift_alert_is_recommend_only": "PASS",
+      "audit_chain_verifies": "PASS",
+      "audit_records_every_decision": "PASS",
+      "audit_tamper_detected": "PASS"
+    }
   }
 }

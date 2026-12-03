@@ -493,6 +493,38 @@
    "depends_on": []
   },
   {
+   "id": "mlops_registry",
+   "name": "Lab E MLOps: registro assinado, gate de promoção, shadow, canary, rollback e drift",
+   "layer": "model_management",
+   "code": [
+    "cloud360/mlops_registry.py",
+    "cloud360/mlops_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-042",
+    "CLOUD-043"
+   ],
+   "api": [
+    "/api/v1/mlops/registry"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr21"
+   ],
+   "tests": [
+    "cloud360/tests/test_mlops.py"
+   ],
+   "depends_on": [
+    "serverless_lab",
+    "model_manifest"
+   ]
+  },
+  {
    "id": "governance_gate",
    "name": "Gate Themis (PII/LGPD) com auditoria",
    "layer": "security_policy",
