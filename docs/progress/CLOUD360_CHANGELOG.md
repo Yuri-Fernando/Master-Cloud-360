@@ -488,3 +488,8 @@
 - Rodada da matriz `cloud360-pr28-market-ed178999f33c`: 30/62 capacidades
   com prova.
 - Suíte: 209 testes. Auditoria: 44 módulos, 0 quebrados, 27 lacunas.
+- O gate `requirements_cover_imports` do CI pegou o `boto3`/`botocore` do PR-31
+  sem versão fixada. `52183da` fixou o par compatível 1.40.61. O Python local
+  tem o botocore 1.43.108, fora da faixa que o boto3 declara. O
+  `pip install --dry-run` resolveu o par sem conflito, e a rodada
+  `cloud360-pr30-ci-3b3a39819726` passou: 209 testes numa cópia limpa.

@@ -3954,10 +3954,41 @@
         "failed_checks": [
           "market_matrix"
         ]
+      },
+      {
+        "run_id": "cloud360-pr30-ci-f2fb08d96b41",
+        "status": "FAIL",
+        "started_utc": "2026-12-04T00:38:26+00:00",
+        "finished_utc": "2026-12-04T00:39:08+00:00",
+        "source_commit": "c196823eb61a80fedeab5d5fb1eeb96b16985294",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr30/cloud360-pr30-ci-f2fb08d96b41.json",
+        "sha256": "9892b816823ff618443b80bddd4a551382d10070e466ac6a9de3351ff9dc5db1",
+        "passed": 4,
+        "total": 6,
+        "failed_checks": [
+          "market_matrix",
+          "requirements_cover_imports"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr30-ci-3b3a39819726",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:40:23+00:00",
+        "finished_utc": "2026-12-04T00:41:05+00:00",
+        "source_commit": "52183dac341a51a0f5df9e282b39ad5072ccd2e6",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr30/cloud360-pr30-ci-3b3a39819726.json",
+        "sha256": "85cf0a95bd83198ba28ea029ba064f4664d4fd499f2a446681dd4aecc823620a",
+        "passed": 5,
+        "total": 6,
+        "failed_checks": [
+          "market_matrix"
+        ]
       }
     ],
-    "next": "SQS/DynamoDB no Floci; gate MCP_CONNECTION_READY",
-    "source_commit": "846537415b5c79fb5b108cc6198f598a469950c3",
+    "next": "Primeira execução no GitHub depende de push pelo @devops.",
+    "source_commit": "52183dac341a51a0f5df9e282b39ad5072ccd2e6",
     "checks": {
       "unit_suite": "PASS",
       "references_offline": "PASS",
