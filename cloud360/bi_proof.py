@@ -197,7 +197,7 @@ class Proof:
         record = {"run_id": self.run_id, "status": status, "started_utc": started, "finished_utc": utc(),
                   "source_commit": commit, "worktree_dirty": dirty, "real_cloud_spend_brl": 0,
                   "scope": "loopback; disposable PostgreSQL (tmpfs) schema bi loaded from verified evidence (Gold "
-                           "Parquet, proof runs, hypothetical FinOps, quotas, chaos); Grafana 11.3.1 dashboard queried "
+                           "Parquet, proof runs, hypothetical FinOps, quotas, chaos); Grafana 12.4.16 dashboard queried "
                            "through its API as a SELECT-only role",
                   "checks": self.checks, "facts": self.facts}
         EVIDENCE.mkdir(parents=True, exist_ok=True)

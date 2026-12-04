@@ -413,7 +413,7 @@ class Proof:
         status = "PASS" if self.checks and all(row["status"] == "PASS" for row in self.checks) else "FAIL"
         record = {"run_id": self.run_id, "status": status, "started_utc": started, "finished_utc": utc(),
                   "source_commit": commit, "worktree_dirty": dirty, "real_cloud_spend_brl": 0,
-                  "scope": "Redpanda v24.2.7 on loopback, Argus inbox and Bronze, Spark 3.5 + Delta 3.2 in "
+                  "scope": "Redpanda v25.3.18 on loopback, Argus inbox and Bronze, Spark 3.5 + Delta 3.2 in "
                            "argus-spark-delta:3.5 without network, Customer360 on loopback; synthetic events",
                   "checks": self.checks, "facts": self.facts}
         EVIDENCE.mkdir(parents=True, exist_ok=True)

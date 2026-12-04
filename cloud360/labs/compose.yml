@@ -15,7 +15,7 @@ services:
   prometheus:
     <<: *labels
     profiles: ["observability"]
-    image: prom/prometheus:v2.55.1
+    image: prom/prometheus:v3.5.5
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.retention.time=2d
@@ -31,7 +31,7 @@ services:
   alertmanager:
     <<: *labels
     profiles: ["observability"]
-    image: prom/alertmanager:v0.27.0
+    image: prom/alertmanager:v0.35.1
     command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
     volumes:
       - ${CLOUD360_LAB_DIR:?}/observability/alertmanager:/etc/alertmanager:ro
@@ -42,7 +42,7 @@ services:
   loki:
     <<: *labels
     profiles: ["observability"]
-    image: grafana/loki:3.2.1
+    image: grafana/loki:3.7.11
     command: -config.file=/etc/loki/loki-config.yml
     volumes:
       - ${CLOUD360_LAB_DIR:?}/observability/loki:/etc/loki:ro
@@ -53,7 +53,7 @@ services:
   promtail:
     <<: *labels
     profiles: ["observability"]
-    image: grafana/promtail:3.2.1
+    image: grafana/promtail:3.6.11
     command: -config.file=/etc/promtail/promtail-config.yml
     volumes:
       - ${CLOUD360_LAB_DIR:?}/observability/promtail:/etc/promtail:ro
@@ -64,7 +64,7 @@ services:
   jaeger:
     <<: *labels
     profiles: ["observability"]
-    image: jaegertracing/all-in-one:1.62.0
+    image: jaegertracing/all-in-one:1.76.0
     environment:
       COLLECTOR_OTLP_ENABLED: "true"
       MEMORY_MAX_TRACES: "50000"
@@ -74,7 +74,7 @@ services:
   grafana:
     <<: *labels
     profiles: ["observability"]
-    image: grafana/grafana:11.3.1
+    image: grafana/grafana:12.4.16
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${CLOUD360_GRAFANA_PASSWORD:?}
       # read-only BI role on pg-dbre (PR-27); the datasource reads it, it is never written to a file
@@ -94,7 +94,7 @@ services:
   redpanda:
     <<: *labels
     profiles: ["data"]
-    image: redpandadata/redpanda:v24.2.7
+    image: redpandadata/redpanda:v25.3.18
     command: ["redpanda", "start", "--overprovisioned", "--smp", "1", "--memory", "512M", "--reserve-memory", "0M",
               "--node-id", "0", "--check=false", "--kafka-addr", "PLAINTEXT://0.0.0.0:9092",
               "--advertise-kafka-addr", "PLAINTEXT://127.0.0.1:19092"]
@@ -104,7 +104,7 @@ services:
   postgres:
     <<: *labels
     profiles: ["data"]
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine3.24
     environment:
       POSTGRES_PASSWORD: ${CLOUD360_PG_PASSWORD:?}
       POSTGRES_DB: cloud360
@@ -116,7 +116,7 @@ services:
   pg-dbre:
     <<: *labels
     profiles: ["dbre"]
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine3.24
     environment:
       POSTGRES_PASSWORD: ${CLOUD360_PG_PASSWORD:?}
       POSTGRES_DB: cloud360
@@ -148,6 +148,21 @@ services:
     image: floci/floci:2.4.0
     ports: ["127.0.0.1:14566:4566"]
     mem_limit: 1g
+
+  # Owner-authorised exception (2026-12-04): the only lab service that gets the Docker socket, so
+  # Floci can run Lambda functions as sibling containers (ephemeral, on this project's network).
+  # Started only by `cloud360.serverless_proof --floci-socket`; floci-aws above stays socketless.
+  floci-aws-lambda:
+    <<: *labels
+    profiles: ["floci-aws-lambda"]
+    image: floci/floci:2.4.0
+    ports: ["127.0.0.1:14566:4566"]
+    mem_limit: 1g
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+    environment:
+      FLOCI_HOSTNAME: floci-aws-lambda
+      FLOCI_SERVICES_DOCKER_NETWORK: cloud360-lab_default
+      FLOCI_SERVICES_LAMBDA_EPHEMERAL: "true"
 
   floci-azure:
     <<: *labels
@@ -202,7 +217,7 @@ services:
   chaos-probe:
     <<: *labels
     profiles: ["chaos"]
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine3.24
     entrypoint: ["sh", "/chaos/probe.sh"]
     environment:
       PGHOST: pg-dbre
@@ -225,7 +240,7 @@ services:
   chaos-memory:
     <<: *labels
     profiles: ["chaos"]
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine3.24
     # `tail` keeps everything after the last newline, and /dev/zero has none: it allocates ALLOC_MB
     entrypoint: ["sh", "-c", "head -c $${ALLOC_MB}m /dev/zero | tail > /dev/null"]
     environment:
@@ -245,7 +260,7 @@ services:
   k6:
     <<: *labels
     profiles: ["loadtest"]
-    image: grafana/k6:1.2.3
+    image: grafana/k6:1.8.3
     command: ["run", "/scripts/predict.js"]
     environment:
       TARGET: http://host.docker.internal:8780
@@ -261,7 +276,7 @@ services:
   k3s:
     <<: *labels
     profiles: ["k8s"]
-    image: rancher/k3s:v1.33.1-k3s1@sha256:a2920ca992f197e35812173322734207b89f73084dbe3e2404c11d582a9ecf40
+    image: rancher/k3s:v1.34.13-k3s1@sha256:fb940fd33b04fe6894e5c09ca1d976e25a5eb378e2ee49144401d660dd1d306f
     command: ["server", "--disable=traefik,servicelb,local-storage,coredns", "--write-kubeconfig-mode=600",
               "--node-name=cloud360-k3s"]
     privileged: true

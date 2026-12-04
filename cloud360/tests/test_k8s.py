@@ -56,7 +56,7 @@ class K8sManifestTests(unittest.TestCase):
         text = (ROOT / "cloud360/labs/compose.yml").read_text(encoding="utf-8")
         block = text.split("  k3s:", 1)[1].split("\nvolumes:", 1)[0]
         self.assertIn('"127.0.0.1:16443:6443", "127.0.0.1:18780:30780"', block)
-        self.assertIn("rancher/k3s:v1.33.1-k3s1@sha256:", block)
+        self.assertIn("rancher/k3s:v1.34.13-k3s1@sha256:", block)
         self.assertIn("--disable=traefik,servicelb,local-storage,coredns", block)
         self.assertIn('profiles: ["k8s"]', block)
 

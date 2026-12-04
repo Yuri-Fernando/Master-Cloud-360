@@ -104,5 +104,21 @@ class HardeningTests(unittest.TestCase):
         self.assertIn("CLOUD-009", module["capabilities"])
 
 
+
+class DockerSocketExceptionTests(unittest.TestCase):
+    def test_only_the_owner_authorised_floci_profile_gets_the_docker_socket(self):
+        import yaml
+        compose = yaml.safe_load((Path(serverless_proof.ROOT) / "cloud360/labs/compose.yml").read_text(encoding="utf-8"))
+        with_socket = sorted(name for name, service in compose["services"].items()
+                             if any("docker.sock" in str(volume) for volume in service.get("volumes", [])))
+        self.assertEqual(with_socket, ["floci-aws-lambda"])
+        service = compose["services"]["floci-aws-lambda"]
+        self.assertEqual(service["profiles"], ["floci-aws-lambda"])
+        self.assertTrue(all(port.startswith("127.0.0.1:") for port in service["ports"]))
+        self.assertEqual(service["environment"]["FLOCI_SERVICES_LAMBDA_EPHEMERAL"], "true")
+        self.assertEqual(serverless_proof.Proof().profile, "floci-aws")
+        self.assertEqual(serverless_proof.Proof(floci_socket=True).profile, "floci-aws-lambda")
+
+
 if __name__ == "__main__":
     unittest.main()

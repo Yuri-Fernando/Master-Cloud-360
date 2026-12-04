@@ -424,7 +424,7 @@ def k8s_view(index=None):
     facts = run["facts"]
     autoscaling = facts.get("autoscaling") or {}
     return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
-            "cluster": {"distribution": "k3s v1.33.1 (single node, disposable)", "ready_s": facts.get("cluster_ready_s"),
+            "cluster": {"distribution": "k3s v1.34.13 (single node, disposable)", "ready_s": facts.get("cluster_ready_s"),
                         "deploy_s": facts.get("deploy_s")},
             "rolling_update": facts.get("rolling_update"), "bad_rollout": facts.get("bad_rollout"),
             "self_healing": facts.get("self_healing"), "drift": facts.get("drift"),

@@ -1,4 +1,9 @@
-"""Index approved public references in a private local Cloud 360 workspace."""
+"""Index approved public references; the clones live only in the Jarvis repository pool.
+
+The private workspace keeps the index (registry/REPOS.json). Clones go to the pool named by
+``repository_pool`` in ~/.claude/config/jarvis.json (default F:/Jarvis/repos), so the same
+upstream is never cloned twice on this machine (owner decision, 2026-12-04).
+"""
 
 import argparse
 from contextlib import nullcontext
@@ -13,6 +18,7 @@ import tempfile
 from context_ingest import ROOT, atomic_json, is_link, registry_lock, safe_tree_path
 
 FALLBACK = ROOT / "_private/cloud360/jarvis-workspace"
+JARVIS_CONFIG = Path.home() / ".claude/config/jarvis.json"
 REFERENCES = {
     "floci": ("floci-io", "Emulador AWS e comparação com o pin 2.4.0"),
     "floci-az": ("floci-io", "Emulador Azure para o laboratório Blob"),
@@ -26,6 +32,17 @@ REFERENCES = {
     "dvn-workshop-maio": ("kenerry-serain", "Referência DevOps do workshop"),
     "eks-express-iac": ("kenerry-serain", "Referência IaC e EKS"),
 }
+
+
+def repository_pool():
+    """The Jarvis pool directory; clones are created and inspected only there."""
+    try:
+        pool = Path(json.loads(JARVIS_CONFIG.read_text(encoding="utf-8"))["repository_pool"])
+    except (OSError, ValueError, KeyError):
+        pool = Path("F:/Jarvis/repos")
+    if pool.exists() and is_link(pool):
+        raise ValueError("Jarvis pool must be a direct directory")
+    return pool
 
 
 def git(*args, cwd=None, anonymous=False):
@@ -165,10 +182,12 @@ def main():
         location, state = workspace(args.jarvis_root)
         manifest = location / "registry/REPOS.json"
         lock = manifest.with_suffix(".lock")
-        if not all(safe_tree_path(path, location.parent) for path in (manifest, lock, location / "repos")):
+        if not all(safe_tree_path(path, location.parent) for path in (manifest, lock)):
             raise ValueError("linked workspace paths")
+        pool = repository_pool()
         if args.command == "doctor":
-            print(json.dumps({"workspace": str(location), "status": state, "git": value("--version", cwd=ROOT)}, indent=2))
+            print(json.dumps({"workspace": str(location), "status": state, "repository_pool": str(pool),
+                              "git": value("--version", cwd=ROOT)}, indent=2))
             return
         apply = getattr(args, "apply", False)
         with registry_lock(lock) if apply else nullcontext():
@@ -194,19 +213,19 @@ def main():
             problems = 0
             states = {}
             for name in names:
-                local = location / "repos" / name
+                local = pool / name
                 previous = data["references"].get(name, {})
                 record = {"url": remote(name), "local_path": str(local), "purpose": REFERENCES[name][1],
                           "privacy": "PUBLIC_UPSTREAM_PRIVATE_LOCAL_INDEX", "trust_level": "UNTRUSTED",
                           "usage_mode": "reference_only", "run_permission": "none",
                           "last_reviewed": date.today().isoformat()}
                 try:
-                    if not safe_tree_path(local, location):
+                    if not safe_tree_path(local, pool):
                         raise ValueError("linked clone destination")
                     if not local.exists() and args.command == "sync" and apply:
                         clone(name, local)
                     if local.exists():
-                        if not (local / ".git").is_dir() or not safe_tree_path(local / ".git", location):
+                        if not (local / ".git").is_dir() or not safe_tree_path(local / ".git", pool):
                             raise ValueError("destination is not a standalone clone")
                         revision = args.commit if args.command == "pin" else previous.get("commit")
                         record.update(inspect_ref(name, local, revision))

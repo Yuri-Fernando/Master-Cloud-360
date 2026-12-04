@@ -359,7 +359,7 @@ class Proof:
         status = "PASS" if self.checks and all(r["status"] in ("PASS", "SKIP") for r in self.checks) else "FAIL"
         record = {"run_id": self.run_id, "status": status, "started_utc": started, "finished_utc": utc(),
                   "source_commit": commit, "worktree_dirty": dirty, "real_cloud_spend_brl": 0,
-                  "scope": "loopback; disposable single-node k3s v1.33.1 in Docker (privileged, loopback ports, "
+                  "scope": "loopback; disposable single-node k3s v1.34.13 in Docker (privileged, loopback ports, "
                            "anonymous volume); workload image imported by digest from the local cache; desired state "
                            "rendered from cloud360/labs/k8s and applied; kubectl only inside the k3s container",
                   "code_sha256": self.code_sha, "checks": self.checks, "facts": self.facts}

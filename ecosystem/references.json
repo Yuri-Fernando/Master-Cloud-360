@@ -705,7 +705,7 @@
    "license_risk": "COPYLEFT_REDE",
    "author": false,
    "lab_usage": [
-    "imagem grafana/grafana:11.3.1"
+    "imagem grafana/grafana:12.4.16"
    ],
    "consumers": [
     "bi_lab",
@@ -728,7 +728,7 @@
    "license_risk": "COPYLEFT_REDE",
    "author": false,
    "lab_usage": [
-    "imagem grafana/k6:1.2.3"
+    "imagem grafana/k6:1.8.3"
    ],
    "consumers": [
     "finops_lab",
@@ -771,7 +771,7 @@
    "license_risk": "COPYLEFT_REDE",
    "author": false,
    "lab_usage": [
-    "imagem grafana/loki:3.2.1"
+    "imagem grafana/loki:3.7.11"
    ],
    "consumers": [
     "observability_stack"
@@ -1207,7 +1207,7 @@
    "license_risk": "PERMISSIVA",
    "author": false,
    "lab_usage": [
-    "imagem prom/alertmanager:v0.27.0"
+    "imagem prom/alertmanager:v0.35.1"
    ],
    "consumers": [
     "observability_stack"
@@ -1229,7 +1229,7 @@
    "license_risk": "PERMISSIVA",
    "author": false,
    "lab_usage": [
-    "imagem prom/prometheus:v2.55.1"
+    "imagem prom/prometheus:v3.5.5"
    ],
    "consumers": [
     "aiops",

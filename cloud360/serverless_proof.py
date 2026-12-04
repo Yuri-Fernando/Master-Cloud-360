@@ -1,12 +1,15 @@
 """Serverless Lab A: one scoring core behind Lambda, Cloud Run and Azure Functions shapes.
 
-  py -3.10 -B -m cloud360.serverless_proof
+  py -3.10 -B -m cloud360.serverless_proof                 # Floci without the Docker socket
+  py -3.10 -B -m cloud360.serverless_proof --floci-socket  # owner-authorised: Floci runs the function
 
 Control plane: the Lambda API of Floci AWS 2.4.0 on loopback (create, publish versions,
 alias, shift and roll back the alias, reserved concurrency, delete). Floci executes
-functions by starting containers through the Docker socket; this lab does not give any
-container the socket, so invocation through Floci is recorded as SKIP
-(BLOCKED_BY_AUTHORIZATION) instead of being enabled silently.
+functions by starting containers through the Docker socket. By default no container gets
+the socket and invocation through Floci is recorded as SKIP (BLOCKED_BY_AUTHORIZATION).
+With --floci-socket (owner authorisation, 2026-12-04) the `floci-aws-lambda` profile is the
+only service with the socket; it runs each invocation in an ephemeral sibling container, the
+reply must match the scoring core, and no Floci-created container may survive the teardown.
 
 Execution: the same package runs in the official ``public.ecr.aws/lambda/python:3.11``
 image through its Runtime Interface Emulator, and in ``python:3.10-slim`` under the Cloud
@@ -70,7 +73,7 @@ def aws_clients():
     import boto3
     from botocore.config import Config
 
-    config = Config(retries={"max_attempts": 1}, connect_timeout=5, read_timeout=60)
+    config = Config(retries={"max_attempts": 1}, connect_timeout=5, read_timeout=150)  # cold start of a sibling container
     common = dict(endpoint_url=ENDPOINT, region_name="us-east-1", aws_access_key_id="test",
                   aws_secret_access_key="test", config=config)
     return boto3.client("lambda", **common), boto3.client("iam", **common)
@@ -100,7 +103,9 @@ class FakeAzureRequest:
 
 
 class Proof:
-    def __init__(self):
+    def __init__(self, floci_socket=False):
+        self.floci_socket = floci_socket
+        self.profile = "floci-aws-lambda" if floci_socket else "floci-aws"
         self.run = uuid4().hex[:12]
         self.run_id = f"cloud360-pr19-serverless-{self.run}"
         self.function = f"cloud360-scoring-{self.run}"
@@ -139,7 +144,7 @@ class Proof:
             self.check("core_output_matches_contract",
                        validate("scoring_result.v1", json.loads(self.reference)) == [],
                        results=len(SAMPLE["records"]))
-            lab.up(["floci-aws"])
+            lab.up([self.profile])
             floci = True
             self.control_plane()
             self.lambda_runtime(code)
@@ -153,8 +158,11 @@ class Proof:
             left = [name for name in self.containers
                     if self.docker("ps", "-a", "--filter", f"name=^{name}$", "--format", "{{.Names}}").stdout.strip()]
             if floci:
-                remaining = lab.down(["floci-aws"], volumes=True)
-                left += [row["name"] for row in remaining if row["service"] == "floci-aws"]
+                remaining = lab.down([self.profile], volumes=True)
+                left += [row["name"] for row in remaining if row["service"] == self.profile]
+            if self.floci_socket:  # containers Floci itself created for the function
+                left += self.docker("ps", "-a", "--filter", f"name=floci-aws-{self.function}",
+                                    "--format", "{{.Names}}").stdout.split()
             self.check("teardown_verified", not left, remaining=left)
         return self.finish(started)
 
@@ -194,15 +202,27 @@ class Proof:
             self.check("floci_reserved_concurrency", reserved == 2, reserved=reserved)
         except Exception as error:
             self.check("floci_reserved_concurrency", "SKIP", reason=f"emulator: {type(error).__name__}")
+        invoked = perf_counter()
         reply = client.invoke(FunctionName=self.function, Qualifier="live",
                               Payload=json.dumps(api_event("POST", json.dumps(SAMPLE))))
+        seconds = round(perf_counter() - invoked, 1)
         body = reply["Payload"].read().decode("utf-8", "replace")
         blocked = reply.get("FunctionError") and "Docker" in body
         self.facts["floci_invoke"] = {"status": reply["StatusCode"], "function_error": reply.get("FunctionError"),
-                                      "body": body[:200]}
-        self.check("floci_invoke", "SKIP" if blocked else (reply.get("FunctionError") is None),
-                   reason="BLOCKED_BY_AUTHORIZATION: Floci needs the Docker socket to run functions" if blocked
-                   else None)
+                                      "body": body[:200], "seconds": seconds, "docker_socket": self.floci_socket}
+        if blocked or not self.floci_socket:
+            self.check("floci_invoke", "SKIP" if blocked else (reply.get("FunctionError") is None),
+                       reason="BLOCKED_BY_AUTHORIZATION: Floci needs the Docker socket to run functions" if blocked
+                       else None)
+        else:
+            try:
+                payload = json.loads(body)
+                scored = payload.get("statusCode") == 200 and payload.get("body", "").encode("utf-8") == self.reference
+            except (ValueError, AttributeError):
+                scored = False
+            self.check("floci_invoke_runs_the_function_and_matches_the_core",
+                       reply["StatusCode"] == 200 and reply.get("FunctionError") is None and scored,
+                       seconds=seconds, alias="live", release="1")
         client.delete_function(FunctionName=self.function)
         names = [row["FunctionName"] for row in client.list_functions().get("Functions", [])]
         iam.delete_role(RoleName=self.function)
@@ -319,8 +339,11 @@ class Proof:
         status = "PASS" if self.checks and all(row["status"] in ("PASS", "SKIP") for row in self.checks) else "FAIL"
         record = {"run_id": self.run_id, "status": status, "started_utc": started, "finished_utc": utc(),
                   "source_commit": commit, "worktree_dirty": dirty, "real_cloud_spend_brl": 0,
-                  "scope": "Floci AWS 2.4.0 Lambda control plane; official Lambda python3.11 image via RIE and "
-                           "python:3.10-slim under the Cloud Run contract, both hardened on loopback",
+                  "scope": ("Floci AWS 2.4.0 Lambda control plane" +
+                            (" and invocation (owner-authorised Docker socket, ephemeral containers)"
+                             if self.floci_socket else "") +
+                            "; official Lambda python3.11 image via RIE and python:3.10-slim under the Cloud Run "
+                            "contract, both hardened on loopback"),
                   "checks": self.checks, "facts": self.facts}
         EVIDENCE.mkdir(parents=True, exist_ok=True)
         data = json.dumps(record, indent=2, sort_keys=True, default=str).encode()
@@ -335,4 +358,6 @@ class Proof:
 
 
 if __name__ == "__main__":
-    raise SystemExit(0 if Proof().execute()["status"] == "PASS" else 1)
+    import sys
+
+    raise SystemExit(0 if Proof(floci_socket="--floci-socket" in sys.argv[1:]).execute()["status"] == "PASS" else 1)
