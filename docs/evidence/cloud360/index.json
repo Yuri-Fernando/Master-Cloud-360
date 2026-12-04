@@ -3707,10 +3707,23 @@
         "passed": 6,
         "total": 6,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr28-market-8e3f3ed25c37",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:04:35+00:00",
+        "finished_utc": "2026-12-04T00:04:37+00:00",
+        "source_commit": "acdc997e5b54984fd5887b0961696e4ef5fab0fc",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-8e3f3ed25c37.json",
+        "sha256": "4a378b744ffa7fc607d1dba6652408440f46d5821571e205f20601bb04bd05de",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": []
       }
     ],
-    "next": "gate MCP_CONNECTION_READY",
-    "source_commit": "846537415b5c79fb5b108cc6198f598a469950c3",
+    "next": "rodada em árvore limpa",
+    "source_commit": "acdc997e5b54984fd5887b0961696e4ef5fab0fc",
     "checks": {
       "sample_matches_pinned_addendum": "PASS",
       "capability_seed_pinned": "PASS",
@@ -3974,10 +3987,23 @@
         "passed": 18,
         "total": 18,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr31-awsdata-c0c0b264a441",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:04:08+00:00",
+        "finished_utc": "2026-12-04T00:04:34+00:00",
+        "source_commit": "acdc997e5b54984fd5887b0961696e4ef5fab0fc",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr31/cloud360-pr31-awsdata-c0c0b264a441.json",
+        "sha256": "8b4a3f53cff87d9c3a90e5cb6fe4c26bba7dddfb2784561ecd282a8716364f5b",
+        "passed": 18,
+        "total": 18,
+        "failed_checks": []
       }
     ],
-    "next": "Commitar e rodar em árvore limpa.",
-    "source_commit": "708c2cc160320ff4f919fb39011edc52eed46b81",
+    "next": "F4 local concluída para SQS e DynamoDB.",
+    "source_commit": "acdc997e5b54984fd5887b0961696e4ef5fab0fc",
     "checks": {
       "preflight_port_free": "PASS",
       "floci_ready": "PASS",

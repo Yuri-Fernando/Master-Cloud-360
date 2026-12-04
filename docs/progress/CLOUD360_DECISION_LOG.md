@@ -76,3 +76,4 @@
 | 2026-12-03 | Manifesto sem `replicas` quando há HPA | Declarar réplicas faz o apply brigar com o autoscaler e aparecer como drift. Foi a causa da rodada `b5c63c196d32`. |
 | 2026-12-03 | Workload sobe em 0.0.0.0 só com `--bind` explícito | O padrão segue em loopback, e a checagem do Host continua valendo dentro do pod (403 para Host estranho). |
 | 2026-12-03 | CI com um único ponto de entrada (`tools/ci.py`), local numa cópia `git archive` e no runner com `--in-place` | A cópia limpa reproduz o checkout do GitHub sem dados privados. Prova localmente o que o workflow vai rodar, sem depender de push. |
+| 2026-12-03 | Clientes boto3 do lab com arquivos de configuração nulos e hook `before-send` restrito ao loopback | Mesmo com um perfil AWS real configurado na máquina, nenhuma requisição sai para a AWS: a guarda recusa antes do envio. Operação não implementada no emulador vira SKIP, nunca troca de destino. |

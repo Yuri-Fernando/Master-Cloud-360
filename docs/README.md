@@ -28,6 +28,7 @@
 | BI no Grafana sobre o Gold e as provas, leitor somente SELECT | [Runbook BI](runbooks/cloud360/BI.md) |
 | CI do Cloud 360 (cópia limpa do commit e GitHub Actions) | [Runbook](runbooks/cloud360/CI.md) |
 | Lab C em k3s: rollout, rollback, self-healing, drift e HPA | [Runbook](runbooks/cloud360/K8S_LAB.md) |
+| SQS e DynamoDB no Floci AWS pelo boto3 | [Runbook](runbooks/cloud360/AWS_DATA_PLANE.md) |
 | Referências do megaprompt com licença, consumidor e decisão de clone | [Referências](integrations/CLOUD360_REFERENCES.md) |
 | Matriz de mercado e vagas (semente × amostra de 10 vagas × módulos provados) | [Runbook](runbooks/cloud360/MARKET_MATRIX.md) e [matriz](market/CLOUD360_MARKET_MATRIX.md) |
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md); contratos e checklist da sessão conjunta em [MCP_CONNECTION_CONTRACTS](audit/MCP_CONNECTION_CONTRACTS.md) |

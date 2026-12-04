@@ -461,3 +461,14 @@
   - 199 testes numa cópia `git archive`, sem dados privados.
 - Rodada da matriz `cloud360-pr28-market-33e0e97fd037`: 28/62 capacidades
   com prova.
+
+## PR-31 · 2026-12-03 · SQS e DynamoDB no Floci AWS
+
+- `acdc997` adicionou `cloud360/aws_data_proof.py` e
+  `cloud360/tests/test_aws_data.py` (4 testes sem Docker).
+  - Inclui a API `/api/v1/aws/data`, a seção `aws_data` e o módulo
+    `provider_aws_data` (CLOUD-013, CLOUD-016, CLOUD-029).
+- Rodada limpa `cloud360-pr31-awsdata-c0c0b264a441`: 18/18.
+- Rodada da matriz `cloud360-pr28-market-8e3f3ed25c37`: 30/62 capacidades
+  com prova.
+- Suíte: 203 testes. Auditoria: 42 módulos, 0 quebrados, 26 lacunas.
