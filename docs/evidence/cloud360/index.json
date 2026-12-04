@@ -3720,10 +3720,23 @@
         "passed": 6,
         "total": 6,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr28-market-ed178999f33c",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:31:49+00:00",
+        "finished_utc": "2026-12-04T00:31:50+00:00",
+        "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-ed178999f33c.json",
+        "sha256": "a2b9554294885f908a5ac58e3a5adb87fb4340da695c7a956285761afd3b2212",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": []
       }
     ],
     "next": "rodada em árvore limpa",
-    "source_commit": "acdc997e5b54984fd5887b0961696e4ef5fab0fc",
+    "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
     "checks": {
       "sample_matches_pinned_addendum": "PASS",
       "capability_seed_pinned": "PASS",
@@ -4043,10 +4056,23 @@
         "passed": 5,
         "total": 5,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr34-drift-aa2caccd1293",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:30:39+00:00",
+        "finished_utc": "2026-12-04T00:31:47+00:00",
+        "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr34/cloud360-pr34-drift-aa2caccd1293.json",
+        "sha256": "79a8ac38a7012c4aa4e21db95934853db31a237e98d8528ca2e767d2a5070c38",
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
       }
     ],
-    "next": "Commitar e rodar em árvore limpa.",
-    "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+    "next": "F14: ADWIN entregue; diagnóstico por LLM local segue pendente.",
+    "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
     "checks": {
       "adwin_uses_no_future_value": "PASS",
       "adwin_detects_upward_drift": "PASS",
@@ -4088,10 +4114,23 @@
         "passed": 21,
         "total": 21,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr32-imagescan-d16929473862",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:30:35+00:00",
+        "finished_utc": "2026-12-04T00:36:22+00:00",
+        "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr32/cloud360-pr32-imagescan-d16929473862.json",
+        "sha256": "69c9a59241ccbb1934d665816150aa7670017c2330228d09c1f427d31ae051c8",
+        "passed": 21,
+        "total": 21,
+        "failed_checks": []
       }
     ],
-    "next": "Commitar e rodar em árvore limpa.",
-    "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+    "next": "Revisar versões fixadas recomendadas, cada troca com a prova do lab correspondente.",
+    "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
     "checks": {
       "preflight_scanner_and_db": "PASS",
       "scan_floci_floci_az_0_17_0": "PASS",
@@ -4115,5 +4154,49 @@
       "pins_unchanged_during_run": "PASS",
       "staging_tarballs_removed": "PASS"
     }
+  },
+  "pr33": {
+    "status": "PASS",
+    "scope": "Dashboard (F16): topologia visual dos módulos em SVG (níveis de dependência, cor por estado da prova) e seção de vulnerabilidades das imagens, provadas em Chromium headless desktop e celular, sem erros de console nem overflow.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "next": "gate MCP_CONNECTION_READY",
+    "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-50cd336cdc6d",
+        "status": "PASS",
+        "source_commit": "3fca938a665a1df613ea85dedb08412311175811",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-50cd336cdc6d.json",
+        "sha256": "1a3a30ac7c088539842f79aabee0dd46df2d3ae9badb788c5034a054a8f181fd",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "sections": {
+          "aiops_rows": 8,
+          "bi_rows": 8,
+          "catalog_rows": 12,
+          "chaos_rows": 4,
+          "finops_rows": 3,
+          "image_rows": 17,
+          "k8s_rows": 3,
+          "loadbalancer_rows": 2,
+          "market_rows": 10,
+          "mlops_rows": 7,
+          "observability_checks": 24,
+          "platform_rows": 44,
+          "rag_rows": 3,
+          "storage_meters": 5,
+          "tenant_rows": 3,
+          "topology_nodes": 44
+        }
+      }
+    ]
   }
 }

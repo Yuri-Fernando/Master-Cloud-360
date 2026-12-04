@@ -101,7 +101,8 @@ operador. O alerta resolveu com MTTR de 114,0 s, e a verificação de teardown p
 
 RCA top-1: grafo + tempo 0,975 contra 0,90 só temporal. Forecast em horizonte
 curto: o naive teve o melhor MASE (0,556). Aviso de saturação a tempo: Holt
-100 %, tendência linear 0 %. ADWIN não foi avaliado (dependência `river` ausente).
+100 %, tendência linear 0 %. O ADWIN entrou depois, no PR-34, em stdlib e
+sem `river`: veja [ADWIN e drift](AIOPS_DRIFT.md).
 
 **Capacidade** · uma réplica Python, bulkhead 16, keep-alive HTTP/1.1.
 Platô de ~3.400–3.600 req/s. A última etapa saudável foi a de 10 VUs (3.552 req/s, p95 5,19 ms).

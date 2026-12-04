@@ -472,3 +472,19 @@
 - Rodada da matriz `cloud360-pr28-market-8e3f3ed25c37`: 30/62 capacidades
   com prova.
 - Suíte: 203 testes. Auditoria: 42 módulos, 0 quebrados, 26 lacunas.
+
+## PR-32, PR-33 e PR-34 · 2026-12-03 · imagens, topologia e ADWIN
+
+- `3fca938` adicionou:
+  - `cloud360/image_scan.py`, com a API `/api/v1/security/images`, a seção
+    MCP `images` e o módulo `image_scan` (CLOUD-012, CLOUD-037);
+  - o ADWIN em `cloud360/aiops/detectors.py` e `cloud360/aiops/drift_proof.py`,
+    com a API `/api/v1/aiops/drift`, a seção `drift` de `cloud360_aiops` e o
+    módulo `aiops_drift`;
+  - as seções Topologia e Imagens no dashboard.
+- Rodada limpa do scan `cloud360-pr32-imagescan-d16929473862`: 17 imagens, 46 críticas (44 com correção).
+- Rodada limpa do drift `cloud360-pr34-drift-aa2caccd1293`: 5/5.
+- Rodada de UI `cloud360-pr16-ui-50cd336cdc6d`: 6/6, indexada em `pr33`.
+- Rodada da matriz `cloud360-pr28-market-ed178999f33c`: 30/62 capacidades
+  com prova.
+- Suíte: 209 testes. Auditoria: 44 módulos, 0 quebrados, 27 lacunas.

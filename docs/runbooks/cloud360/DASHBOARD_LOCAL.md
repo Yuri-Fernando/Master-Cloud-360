@@ -68,3 +68,24 @@ como texto para preservar a precisão.
 `NO_EVIDENCE`, `EVIDENCE_MISSING`, `EVIDENCE_INVALID` e
 `DEPENDENCY_UNAVAILABLE` mantêm os campos de métricas vazios. As consultas
 do catálogo e do inventário também funcionam com a inicialização sem PyArrow.
+
+## Topologia e imagens (PR-33)
+
+A seção **Topologia** desenha em SVG o grafo de `/api/v1/platform/topology`.
+Cada coluna é um nível de dependência: a primeira tem os módulos que não
+dependem de nenhum outro, e cada coluna seguinte depende das anteriores. A cor
+segue o estado da prova, com uma legenda que traz a contagem por estado. Passe
+o cursor sobre um módulo para ver a camada, o estado e as dependências. O
+desenho usa só classes CSS, então a Content Security Policy do painel continua
+sem `unsafe-inline`.
+
+A seção **Imagens** mostra o scan do PR-32 (veja
+[scan de imagens](IMAGE_SCAN.md)). Ela traz uma linha por imagem com o sistema,
+as críticas com correção, as altas e a recomendação. Também mostra a data do
+banco de vulnerabilidades e as imagens com cobertura reduzida.
+
+A rodada de navegador `cloud360-pr16-ui-50cd336cdc6d`, em `3fca938` com a
+árvore limpa, passou em desktop e celular. Ela encontrou os 44 módulos
+desenhados e 17 imagens listadas, sem erro de console ou de requisição e sem
+rolagem horizontal da página. O grafo rola dentro do próprio painel.
+

@@ -32,13 +32,17 @@
 | PR-29 · k3s | 19/19 em `d7c11bf` (árvore limpa): rolling update, rollout quebrado contido e desfeito, self-healing com 0 requisições falhas, drift reconciliado, HPA 3 → 6. Matriz atualizada: 27/62 com prova. UI com BI, Mercado e Kubernetes (`eb3128f24e36`). |
 | PR-30 · CI | PASS em `8465374` (árvore limpa): 199 testes numa cópia limpa do commit, referências, auditoria e compose OK; matriz SKIP sem a semente. Workflow pronto, ainda sem execução no GitHub (depende de push). Matriz: 28/62 com prova. |
 | PR-31 · SQS e DynamoDB | 18/18 em `acdc997` (árvore limpa): DLQ, lote, long polling, FIFO com dedup; GSI, condicional, lock otimista e transação tudo-ou-nada, pelo boto3 com perfil nulo e guarda de loopback. Matriz: 30/62 com prova. |
+| PR-32 · scan de imagens | 21/21 em `3fca938` (árvore limpa): 17 imagens fixadas analisadas offline pelo Trivy, sem rede e sem socket; 46 críticas (44 com correção), 10 candidatas a versão nova, Grafana e Jaeger em Alpine fora de suporte. Pins preservados. |
+| PR-33 · topologia visual | UI `50cd336cdc6d` em `3fca938` (árvore limpa): grafo SVG dos 44 módulos por nível de dependência e estado, seção de imagens, desktop e celular sem erro. |
+| PR-34 · ADWIN | 5/5 em `3fca938` (árvore limpa): ADWIN em stdlib; drift sintético com 100 % de detecção, 0 falso alarme e atraso médio de 35 pontos (Page-Hinkley: 17 pontos, com 2,1 falsos alarmes por 1.000); MTTD nos incidentes de 107 s (Page-Hinkley: 148 s). |
+| Sequência local | Concluída. O gate MCP_CONNECTION_READY aguarda a sessão conjunta. |
 | PR-26 · FinOps | 14/14 em `a921f67` (árvore limpa): consumo medido e precificado com ratecard hipotético; right-sizing de US$ 108 para US$ 18/mês; Lambda mais barato só abaixo de 33,6 req/s; custo cobrado zero. |
 | PR-25 · chaos e restore | 24/24 em `2f413d8` (árvore limpa): banco pausado sem perda de escrita confirmada, OOM contido, restore com RTO de cerca de 10 s e RPO de 12,3 s (um backup) contra 2,2 s (backup a cada 2 s). |
 | PR-24 · RAG governado | 19/19 em `1cff6ee` e de novo em `2f413d8` (árvore limpa): BM25 e híbrido 9/9, denso OmniMind 7/9 sem resposta errada, fronteira de tenant, quarentena, PII e auditoria. Sem LLM. |
 | F13 · latência e saturação | E2E 24/24 em `9bca93b` (árvore limpa): alertas de erro, latência e saturação disparam, são entregues e resolvem. |
 | F17 · contratos MCP | Contratos por provedor e checklist de autorização em [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md). |
 | Gate MCP_CONNECTION_READY | Pré-requisitos locais prontos; aguarda a sessão conjunta. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
-| Próximas fatias | UI do dashboard para plataforma, observabilidade e AIOps, traces OTLP no workload, CDC integrado, MLOps, OmniMind/RAG e preparação dos perfis de nuvem. A ordem, os aceites e as dependências estão no [plano mestre](../../CLOUD360_PLANO_MESTRE.md) e no [checklist pré-cloud](../runbooks/cloud360/PRE_CLOUD.md). |
+| Próximas fatias | Sequência local concluída. O que resta é a sessão conjunta do gate e as decisões do dono, listadas em [prontidão MCP](../audit/MCP_READINESS.md#próxima-sequência-sugerida). |
 
 Passaram 91 testes automatizados (82 em `cloud360/tests` e 9 em `tools/tests`). O replay confirmou 1
 compra e 1990 unidades mínimas. HTTP validou a página,

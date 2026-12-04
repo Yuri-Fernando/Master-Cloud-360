@@ -51,6 +51,7 @@ novas fontes e [evidências](../evidence/cloud360/index.json) para testes.
 | 2026-12-03 | PR-29 · Lab C em k3s (`d7c11bf`) e seções BI, Mercado e Kubernetes no dashboard (`3df6e28`) | [Runbook](../runbooks/cloud360/K8S_LAB.md) e [índice](../evidence/cloud360/index.json) chave `pr29` | CI do lab e Helm; SQS/DynamoDB no Floci; scan de imagens; topologia visual; ADWIN; gate |
 | 2026-12-03 | PR-30 · CI com suíte e gates offline numa cópia limpa (`8465374`) | [Runbook](../runbooks/cloud360/CI.md) e [índice](../evidence/cloud360/index.json) chave `pr30` | SQS/DynamoDB no Floci; scan de imagens; topologia visual; ADWIN; gate |
 | 2026-12-03 | PR-31 · SQS e DynamoDB no Floci AWS via boto3 (`acdc997`) | [Runbook](../runbooks/cloud360/AWS_DATA_PLANE.md) e [índice](../evidence/cloud360/index.json) chave `pr31` | Scan de imagens; topologia visual; ADWIN; gate |
+| 2026-12-03 | PR-32 · scan offline das imagens, PR-33 · topologia visual e PR-34 · ADWIN (`3fca938`) | [Imagens](../runbooks/cloud360/IMAGE_SCAN.md), [ADWIN](../runbooks/cloud360/AIOPS_DRIFT.md), [dashboard](../runbooks/cloud360/DASHBOARD_LOCAL.md) e [índice](../evidence/cloud360/index.json) chaves `pr32`, `pr33` e `pr34` | Sessão conjunta do gate MCP_CONNECTION_READY |
 
 O commit de contexto e auditoria é `73ce170`. O commit seguinte registra
 a integração Jarvis e o índice de evidências F0. Os resultados classificados

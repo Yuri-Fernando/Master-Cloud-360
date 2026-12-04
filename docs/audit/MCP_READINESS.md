@@ -1,6 +1,6 @@
 # Prontidão para o gate MCP_CONNECTION_READY
 
-**Data** 2026-12-03 · **Branch** `feat/cloud360-pr15-platform-core` · **Gate** NÃO ATINGIDO
+**Data** 2026-12-03 · **Branch** `feat/cloud360-pr15-platform-core` · **Gate** NÃO ATINGIDO · sequência local concluída, aguardando a sessão conjunta
 
 O megaprompt manda parar em MCP_CONNECTION_READY depois das fases F0–F17.
 Este documento compara cada fase com o que existe e foi provado. As categorias
@@ -26,9 +26,9 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | F11 · Clientes e produção | PARCIAL | Tenants fixos no workload com métricas por tenant; quotas por plano no balanceador, vizinho barulhento e medição por tenant (PR-23, 13/13) | Identidade autenticada por tenant, arquitetura AWS de produção documentada |
 | F12 · Carga e capacidade | IMPLEMENTADO + TESTADO | HAProxy com 3 réplicas, failover e drenagem (PR-22, 15/15); `loadgen` (7 perfis), k6, `capacity_proof` com joelho, capacidade por réplica e Little por etapa | Soak longo; réplicas em máquinas separadas |
 | F13 · SRE e observabilidade | IMPLEMENTADO + TESTADO | SLI/SLO, burn-rate, Prometheus, Alertmanager, Loki, Jaeger com traces da aplicação e log → trace, Grafana como código, prova E2E 24/24 com alertas de erro, latência e saturação | Nenhuma no lab local |
-| F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado; assistente RAG consulta as ferramentas MCP somente leitura por papel e tenant, e pedidos de ação vão para revisão humana (PR-24) | Diagnóstico por LLM local, ADWIN, mais ações tipadas |
-| F15 · Chaos, segurança e FinOps | PARCIAL | Injeção de falha limitada, scan de segredos, Themis, relatório de armazenamento; executor de chaos com raio de impacto, perda de dependência, OOM contido e drill de restore com RPO e RTO (PR-25, 24/24); FinOps com consumo medido, ratecard hipotético, right-sizing, rateio por tenant e ponto de equilíbrio, custo cobrado 0 (PR-26, 14/14) | Restore point-in-time, Chaos Mesh (exige Kubernetes), políticas como código (OPA/Kyverno), scan de imagens |
-| F16 · Dashboard master | PARCIAL | Telas de catálogo, inventário, Gold, plataforma, observabilidade, AIOps, balanceamento, multi-tenant, MLOps, RAG, chaos, FinOps, BI, mercado, Kubernetes e armazenamento, provadas em navegador desktop e celular (UI `eb3128f24e36`) | Topologia visual, inventário de recursos por provedor em tempo real |
+| F14 · AIOps e self-healing | PARCIAL | 8 detectores, 4 forecasts, RCA, remediação governada com auditoria, avaliação em 40 cenários, laço fechado provado; assistente RAG consulta as ferramentas MCP somente leitura por papel e tenant, e pedidos de ação vão para revisão humana (PR-24); ADWIN em stdlib contra Page-Hinkley em drift sintético, com 100 % de detecção e 0 falso alarme (PR-34, 5/5) | Diagnóstico por LLM local, mais ações tipadas |
+| F15 · Chaos, segurança e FinOps | PARCIAL | Injeção de falha limitada, scan de segredos, Themis, relatório de armazenamento; executor de chaos com raio de impacto, perda de dependência, OOM contido e drill de restore com RPO e RTO (PR-25, 24/24); FinOps com consumo medido, ratecard hipotético, right-sizing, rateio por tenant e ponto de equilíbrio, custo cobrado 0 (PR-26, 14/14); scan offline de vulnerabilidades das 17 imagens fixadas, com 46 críticas registradas e recomendações de versão (PR-32) | Restore point-in-time, Chaos Mesh, políticas como código (OPA/Kyverno), troca das versões fixadas recomendadas (com prova de cada lab) |
+| F16 · Dashboard master | PARCIAL | Telas de catálogo, inventário, Gold, plataforma, observabilidade, AIOps, balanceamento, multi-tenant, MLOps, RAG, chaos, FinOps, BI, mercado, Kubernetes, topologia visual em SVG, imagens e armazenamento, provadas em navegador desktop e celular (UI `50cd336cdc6d`, PR-33) | Inventário de recursos por provedor em tempo real (depende das contas reais, na sessão conjunta) |
 | F17 · Preparação MCP | IMPLEMENTADO (documental) | Servidor MCP local stdio somente leitura com 6 ferramentas e testes; [contratos por provedor e checklist de autorização](MCP_CONNECTION_CONTRACTS.md) | Nenhuma no repositório: o restante é a sessão conjunta |
 | F18 · Gate | AGUARDANDO SESSÃO CONJUNTA | Pré-requisitos locais prontos | Checklist de autorização com o dono, um provedor por vez |
 
@@ -36,8 +36,8 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 
 `tools/integration_audit.py` cruza o registro de módulos com código, testes,
 rotas, ferramentas MCP, evidências, catálogo e métricas. Resultado atual:
-`INTEGRATED_WITH_GAPS`. São 40 módulos, sem ligações quebradas, sem código órfão
-e com 26 lacunas listadas em [INTEGRATION_AUDIT.md](INTEGRATION_AUDIT.md).
+`INTEGRATED_WITH_GAPS`. São 44 módulos, sem ligações quebradas, sem código órfão
+e com 27 lacunas listadas em [INTEGRATION_AUDIT.md](INTEGRATION_AUDIT.md).
 Constantes duplicadas a consolidar: `PROVIDERS` (sandbox, catalog, dashboard),
 `LOCAL_SOCKETS` (sandbox, lab) e `MAX_BODY` (workload, alert_receiver).
 
@@ -48,9 +48,21 @@ consumir créditos, criar trials, executar Terraform/SDK/CLI contra endpoints re
 
 ## Próxima sequência sugerida
 
-1. UI do dashboard para plataforma, observabilidade e AIOps (F16).
-2. Traces OTLP no workload (F13).
-3. Flyway/IaC PostgreSQL e broker → Argus → Spark/Delta (F7).
-4. Lab A serverless no Floci (F6) e Floci OCI (F2).
-5. MLOps Lab E e multi-tenant (F10, F11).
-6. Contratos dos perfis MCP reais e checklist de autorização (F17), parando no gate.
+A sequência local, de custo zero, foi concluída até o PR-34. Tudo o que resta
+é decisão do dono ou depende de conta real:
+
+1. Sessão conjunta do gate: checklist de
+   [MCP_CONNECTION_CONTRACTS](MCP_CONNECTION_CONTRACTS.md), um provedor por
+   vez, a começar pelo perfil somente leitura.
+2. Decisões do dono que destravam itens locais:
+   - autorizar o socket do Docker para o Floci invocar Lambda (F6);
+   - escolher a licença dos repositórios próprios sem licença;
+   - consolidar as duplicatas do pool (F1);
+   - decidir sobre a VPS Oracle Always Free como alvo de deploy.
+3. Sem decisão pendente, mas fora do escopo local de agora:
+   - Helm e GitOps de pull (F8);
+   - Airflow (F7);
+   - restore point-in-time (F15);
+   - diagnóstico por LLM local (F14);
+   - pesquisa ampla de vagas (F3);
+   - primeira execução do CI no GitHub, que depende de push pelo @devops.
