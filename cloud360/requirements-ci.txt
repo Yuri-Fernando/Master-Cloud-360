@@ -1,5 +1,9 @@
 # Cloud 360 CI (PR-30): the packages cloud360/ and tools/ import directly and the unit suite loads,
 # pinned to the versions of the canonical local Python 3.10. tools/ci.py fails if one is missing here.
+# boto3/botocore (PR-31): a consistent pair. The local Python has botocore 1.43.108, outside the range boto3
+# 1.40.61 declares (<1.41), so the runner installs the matching botocore instead of copying the local one.
+boto3==1.40.61
+botocore==1.40.61
 cryptography==50.0.0
 duckdb==1.4.2
 jsonschema==4.23.0
