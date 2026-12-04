@@ -105,3 +105,21 @@ details ul { padding-left: 1rem; }
   .cells-labelled td::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--muted); }
 }
 #platform-counts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .7rem 0; padding: 0; list-style: none; font-size: .85rem; }
+.legend li::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: .35rem; vertical-align: -.1rem; border-radius: .2rem; border: 1px solid #7c94a1; background: #eaf0f3; }
+.topology-scroll { overflow: auto; max-height: 34rem; }
+#topology-graph { display: block; font: 12px system-ui, sans-serif; }
+.topology-edges path { fill: none; stroke: #9fb3bd; stroke-width: 1; }
+.topology-nodes rect { fill: #eaf0f3; stroke: #7c94a1; }
+.topology-nodes text { fill: #162a37; }
+.node.status-locally_tested rect { fill: #dff3e8; stroke: #2f8a63; }
+.legend .status-locally_tested::before { background: #dff3e8; border-color: #2f8a63; }
+.node.status-emulator_api rect { fill: #e1ecfa; stroke: #3b6fb0; }
+.legend .status-emulator_api::before { background: #e1ecfa; border-color: #3b6fb0; }
+.node.status-local_runtime rect { fill: #e9e4f7; stroke: #6a55a8; }
+.legend .status-local_runtime::before { background: #e9e4f7; border-color: #6a55a8; }
+.node.status-documented rect, .node.status-real_connection_pending rect { fill: #fff1d7; stroke: #a76300; }
+.legend .status-documented::before, .legend .status-real_connection_pending::before { background: #fff1d7; border-color: #a76300; }
+.node.status-aws_real_historical rect { fill: #f3e6e6; stroke: #8f4a4a; }
+.legend .status-aws_real_historical::before { background: #f3e6e6; border-color: #8f4a4a; }

@@ -5,7 +5,7 @@ uses past values to score the current point (no look-ahead), so results are vali
 online use. Start simple; keep a complex detector only when evaluation shows a gain.
 """
 
-from math import sqrt
+from math import log, sqrt
 from statistics import median
 
 
@@ -85,8 +85,7 @@ def mad(values, window=60, k=6.0, warmup=20):
 def page_hinkley(values, delta=0.005, threshold=0.5, warmup=15):
     """Online change detection (Page-Hinkley) for upward mean shifts.
 
-    ADWIN needs the optional ``river`` package; Page-Hinkley is the stdlib online
-    change detector used here and is reported under its own name.
+    The second online change detector is ``adwin`` below (stdlib, no ``river``).
     """
     flags, mean, cumulative, minimum, count = [], 0.0, 0.0, 0.0, 0
     for value in values:
@@ -99,6 +98,68 @@ def page_hinkley(values, delta=0.005, threshold=0.5, warmup=15):
         if alarm:
             mean, cumulative, minimum, count = value, 0.0, 0.0, 1
     return flags
+
+
+class Adwin:
+    """ADWIN (Bifet and Gavalda, 2007): adaptive window with a statistical cut test.
+
+    Keeps the recent values in a window of at most ``max_window`` points. After each new
+    value it tries every split into an older part W0 and a newer part W1 (at least
+    ``min_side`` points each) and drops W0 when the means differ by more than
+
+        eps = sqrt(2 / m * var * ln(2 / d)) + 2 / (3 m) * ln(2 / d),  m = 1 / (1/n0 + 1/n1), d = delta / n
+
+    (the variance form of the bound). Values are divided by ``scale`` first, because the
+    second term assumes values of order one. ``update`` returns the signed change in mean
+    (newer minus older, in original units) when a cut happens, else 0.0. Cumulative sums
+    make each update O(window); this is the exact test over a bounded window, not the
+    exponential-histogram approximation, which only matters for unbounded streams.
+    """
+
+    def __init__(self, delta=0.002, scale=1.0, max_window=256, min_side=5):
+        if not 0 < delta < 1 or scale <= 0:
+            raise ValueError("delta must be in (0, 1) and scale positive")
+        self.delta, self.scale, self.max_window, self.min_side = delta, scale, max_window, min_side
+        self.window = []
+
+    def update(self, value):
+        self.window.append(value / self.scale)
+        if len(self.window) > self.max_window:
+            self.window.pop(0)
+        window, n = self.window, len(self.window)
+        if n < 2 * self.min_side:
+            return 0.0
+        total = sum(window)
+        squares = sum(item * item for item in window)
+        mean = total / n
+        variance = max(squares / n - mean * mean, 0.0)
+        log_term = log(2 * n / self.delta)
+        best, left = None, 0.0
+        for cut in range(1, n):
+            left += window[cut - 1]
+            n0, n1 = cut, n - cut
+            if n0 < self.min_side or n1 < self.min_side:
+                continue
+            gap = (total - left) / n1 - left / n0
+            m = 1 / (1 / n0 + 1 / n1)
+            eps = sqrt(2 / m * variance * log_term) + 2 / (3 * m) * log_term
+            if abs(gap) > eps and (best is None or abs(gap) > abs(best[1])):
+                best = (cut, gap)
+        if best is None:
+            return 0.0
+        del self.window[:best[0]]
+        return best[1] * self.scale
+
+
+def adwin(values, delta=0.002, warmup=20, max_window=256):
+    """Flag points where ADWIN cuts its window because the recent mean went up.
+
+    The scale comes from the warm-up points only (the median of their absolute values), so
+    no future value is used; points inside the warm-up are never flagged.
+    """
+    scale = median(abs(item) for item in values[:warmup]) or 1.0 if values else 1.0
+    detector = Adwin(delta=delta, scale=scale, max_window=max_window)
+    return [detector.update(value) > 0 and index >= warmup for index, value in enumerate(values)]
 
 
 def isolation_forest(values, window=8, contamination=0.03, seed=7, train_fraction=0.3):
@@ -130,6 +191,7 @@ DETECTORS = {
     "zscore": "statistical",
     "mad": "statistical",
     "page_hinkley": "online_change",
+    "adwin": "online_change",
     "isolation_forest": "ml",
 }
 
@@ -143,6 +205,7 @@ def run_all(values, static_limit):
         "zscore": zscore(values),
         "mad": mad(values),
         "page_hinkley": page_hinkley(values, threshold=max(0.5, 3 * (median(values) or 1.0))),
+        "adwin": adwin(values),
     }
     forest = isolation_forest(values)
     if forest is not None:

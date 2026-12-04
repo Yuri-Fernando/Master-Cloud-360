@@ -16,6 +16,7 @@
         <a href="#inventario">Inventário</a>
         <a href="#gold">Gold RetentIQ</a>
         <a href="#plataforma">Plataforma</a>
+        <a href="#topologia">Topologia</a>
         <a href="#observabilidade">Observabilidade</a>
         <a href="#aiops">AIOps</a>
 <a href="#balanceamento">Balanceamento</a>
@@ -26,7 +27,8 @@
 <a href="#finops">FinOps</a>
 <a href="#bi">BI</a>
 <a href="#mercado">Mercado</a>
-<a href="#kubernetes">Kubernetes</a>
+        <a href="#kubernetes">Kubernetes</a>
+        <a href="#imagens">Imagens</a>
         <a href="#armazenamento">Armazenamento</a>
       </nav>
       <span class="readonly">Somente leitura local</span>
@@ -144,6 +146,20 @@
           </tr></thead>
           <tbody role="rowgroup" id="platform-rows"></tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="topologia" aria-labelledby="topology-title">
+      <div class="section-title">
+        <h2 id="topology-title">Topologia · dependências entre módulos</h2>
+        <p>Cada coluna é um nível de dependência: à esquerda o que não depende de nada, à direita o que depende de mais camadas. A cor indica o estado da prova.</p>
+      </div>
+      <p id="topology-status" role="status">Carregando a topologia…</p>
+      <ul class="legend" id="topology-legend" aria-label="Legenda de estados"></ul>
+      <div class="panel topology-scroll" tabindex="0" role="region" aria-label="Grafo de dependências dos módulos">
+        <svg id="topology-graph" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="topology-graph-title">
+          <title id="topology-graph-title">Grafo de dependências dos módulos da plataforma</title>
+        </svg>
       </div>
     </section>
 
@@ -360,6 +376,24 @@
           </table>
         </div>
         <dl class="facts" id="kubernetes-facts"></dl>
+      </div>
+    </section>
+
+    <section id="imagens" aria-labelledby="images-title">
+      <div class="section-title">
+        <h2 id="images-title">Imagens · vulnerabilidades das imagens fixadas</h2>
+        <p>Scan offline com Trivy, sem rede e sem o socket do Docker. Os achados são registrados; trocar uma versão fixada é decisão com prova própria.</p>
+      </div>
+      <p id="images-status" role="status">Verificando o scan de imagens…</p>
+      <div id="images-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Achados por imagem">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Achados de vulnerabilidade por imagem</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Imagem</th><th scope="col">Sistema</th><th scope="col">Críticas (com correção)</th><th scope="col">Altas</th><th scope="col">Recomendação</th></tr></thead>
+            <tbody role="rowgroup" id="images-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="images-facts"></dl>
       </div>
     </section>
 

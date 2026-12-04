@@ -4024,5 +4024,96 @@
       "dynamodb_delete_table_verified": "PASS",
       "teardown_verified": "PASS"
     }
+  },
+  "pr34": {
+    "status": "PASS",
+    "scope": "AIOps (F14): ADWIN em stdlib contra Page-Hinkley em séries sintéticas de drift (degrau, degrau sazonal, rampa, só variância, estacionárias) com sementes fixas, e na avaliação de 40 cenários de incidente; limiares fixados antes da rodada.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr34-drift-9f2c007a0745",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:21:41+00:00",
+        "finished_utc": "2026-12-04T00:22:49+00:00",
+        "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr34/cloud360-pr34-drift-9f2c007a0745.json",
+        "sha256": "8f768a7dfc0bc295c937588e231e948e486cd180acecd9f02c90d7b1ccdf3d80",
+        "passed": 5,
+        "total": 5,
+        "failed_checks": []
+      }
+    ],
+    "next": "Commitar e rodar em árvore limpa.",
+    "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+    "checks": {
+      "adwin_uses_no_future_value": "PASS",
+      "adwin_detects_upward_drift": "PASS",
+      "adwin_false_alarms_on_stationary_series": "PASS",
+      "adwin_ignores_variance_only_change": "PASS",
+      "incident_evaluation_includes_adwin": "PASS"
+    }
+  },
+  "pr32": {
+    "status": "PASS",
+    "scope": "Segurança (F15): scan de vulnerabilidades offline das imagens fixadas do lab com Trivy 0.75.0 (sem rede, sem socket do Docker, banco em cache), achados registrados e recomendações de versão; pins preservados.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr32-imagescan-0b4a1c3e8515",
+        "status": "FAIL",
+        "started_utc": "2026-12-04T00:08:37+00:00",
+        "finished_utc": "2026-12-04T00:17:36+00:00",
+        "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr32/cloud360-pr32-imagescan-0b4a1c3e8515.json",
+        "sha256": "9f90fa4b843a18c23fefb686b18d44be9c0c2c5a8197b44cb6aab5c7309bcb90",
+        "passed": 20,
+        "total": 21,
+        "failed_checks": [
+          "scan_flyway_flyway_10_10_0"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr32-imagescan-7638e848c806",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:21:38+00:00",
+        "finished_utc": "2026-12-04T00:27:04+00:00",
+        "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr32/cloud360-pr32-imagescan-7638e848c806.json",
+        "sha256": "7e9b2bb410a7e2bca5bb7fb9ee72ff5eb1244b4adfcf42f383c15110baea5bc6",
+        "passed": 21,
+        "total": 21,
+        "failed_checks": []
+      }
+    ],
+    "next": "Commitar e rodar em árvore limpa.",
+    "source_commit": "a5f362c93160f67a1005fff98b169c2c0573e4ca",
+    "checks": {
+      "preflight_scanner_and_db": "PASS",
+      "scan_floci_floci_az_0_17_0": "PASS",
+      "scan_floci_floci_gcp_0_13_0": "PASS",
+      "scan_floci_floci_oci_0_8_0": "PASS",
+      "scan_floci_floci_2_4_0": "PASS",
+      "scan_flyway_flyway_10_10_0": "PASS",
+      "scan_grafana_grafana_11_3_1": "PASS",
+      "scan_grafana_k6_1_2_3": "PASS",
+      "scan_grafana_loki_3_2_1": "PASS",
+      "scan_grafana_promtail_3_2_1": "PASS",
+      "scan_haproxy_3_0_32_alpine": "PASS",
+      "scan_jaegertracing_all_in_one_1_62_0": "PASS",
+      "scan_postgres_16_alpine": "PASS",
+      "scan_prom_alertmanager_v0_27_0": "PASS",
+      "scan_prom_prometheus_v2_55_1": "PASS",
+      "scan_rancher_k3s_v1_33_1_k3s1": "PASS",
+      "scan_redpandadata_redpanda_v24_2_7": "PASS",
+      "scan_python_3_10_slim": "PASS",
+      "digest_pin_k3s": "PASS",
+      "pins_unchanged_during_run": "PASS",
+      "staging_tarballs_removed": "PASS"
+    }
   }
 }

@@ -317,13 +317,15 @@
     "AWS-Project"
    ],
    "modules": [
-    "aiops"
+    "aiops",
+    "aiops_drift"
    ],
    "tests": [
     "cloud360/tests/test_aiops.py"
    ],
    "evidence": [
-    "pr15"
+    "pr15",
+    "pr34"
    ],
    "level": "D3",
    "score": 52.5,
@@ -1370,13 +1372,16 @@
     "Enterprise"
    ],
    "modules": [
+    "image_scan",
     "k8s_lab"
    ],
    "tests": [
+    "cloud360/tests/test_image_scan.py",
     "cloud360/tests/test_k8s.py"
    ],
    "evidence": [
-    "pr29"
+    "pr29",
+    "pr32"
    ],
    "level": "D3",
    "score": 76.7,
@@ -2659,13 +2664,16 @@
     "ThemisAI"
    ],
    "modules": [
-    "governance_gate"
+    "governance_gate",
+    "image_scan"
    ],
    "tests": [
-    "cloud360/tests/test_governance_gate.py"
+    "cloud360/tests/test_governance_gate.py",
+    "cloud360/tests/test_image_scan.py"
    ],
    "evidence": [
-    "pr10"
+    "pr10",
+    "pr32"
    ],
    "level": "D3",
    "score": 44.5,

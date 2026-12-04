@@ -242,7 +242,7 @@ gold();
 const statusLabels = {
   LOCALLY_TESTED: "Testado localmente", EMULATOR_API: "API emulada", DOCUMENTED: "Documentado",
   REAL_CONNECTION_PENDING: "Conexão real pendente", AWS_REAL_HISTORICAL: "AWS real (histórico)",
-  PLANNED: "Planejado", NOT_SUPPORTED: "Não suportado"
+  LOCAL_RUNTIME: "Runtime local", PLANNED: "Planejado", NOT_SUPPORTED: "Não suportado"
 };
 const decimal = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 3});
 
@@ -628,6 +628,107 @@ async function k8sSection() {
   }
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svg(tag, attributes = {}, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function dependencyRanks(nodes, edges) {
+  const deps = new Map(nodes.map(node => [node.id, []]));
+  for (const edge of edges) if (deps.has(edge.from) && deps.has(edge.to)) deps.get(edge.from).push(edge.to);
+  const rank = new Map();
+  const visit = (id, trail) => {
+    if (rank.has(id)) return rank.get(id);
+    if (trail.has(id)) return 0;  // a cycle would be a registry error; draw it without looping
+    trail.add(id);
+    const value = deps.get(id).length ? 1 + Math.max(...deps.get(id).map(dep => visit(dep, trail))) : 0;
+    trail.delete(id);
+    rank.set(id, value);
+    return value;
+  };
+  nodes.forEach(node => visit(node.id, new Set()));
+  return rank;
+}
+
+async function topologySection() {
+  const status = $("topology-status");
+  try {
+    const data = await api("platform/topology");
+    const rank = dependencyRanks(data.nodes, data.edges);
+    const columns = [];
+    for (const node of [...data.nodes].sort((a, b) => a.layer.localeCompare(b.layer) || a.id.localeCompare(b.id))) {
+      (columns[rank.get(node.id)] ??= []).push(node);
+    }
+    const width = 196, height = 26, gapX = 64, gapY = 8, pad = 12;
+    const place = new Map();
+    columns.forEach((column, x) => column.forEach((node, y) =>
+      place.set(node.id, {x: pad + x * (width + gapX), y: pad + y * (height + gapY)})));
+    const tallest = Math.max(...columns.map(column => column.length));
+    const graph = $("topology-graph");
+    const totalWidth = pad * 2 + columns.length * width + (columns.length - 1) * gapX;
+    const totalHeight = pad * 2 + tallest * height + (tallest - 1) * gapY;
+    graph.setAttribute("viewBox", `0 0 ${totalWidth} ${totalHeight}`);
+    graph.setAttribute("width", totalWidth);
+    graph.setAttribute("height", totalHeight);
+    const edges = svg("g", {class: "topology-edges"});
+    for (const edge of data.edges) {
+      const from = place.get(edge.from), to = place.get(edge.to);
+      if (!from || !to) continue;
+      const x1 = from.x, y1 = from.y + height / 2, x2 = to.x + width, y2 = to.y + height / 2, mid = (x1 + x2) / 2;
+      edges.append(svg("path", {d: `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`}));
+    }
+    const boxes = svg("g", {class: "topology-nodes"});
+    for (const node of data.nodes) {
+      const at = place.get(node.id);
+      const group = svg("g", {class: "node status-" + node.status.toLowerCase(), transform: `translate(${at.x},${at.y})`});
+      const deps = data.edges.filter(edge => edge.from === node.id).map(edge => edge.to);
+      group.append(svg("title", {}, `${node.id} · ${node.layer} · ${statusLabels[node.status] ?? node.status}` +
+        (deps.length ? ` · depende de ${deps.join(", ")}` : "")));
+      group.append(svg("rect", {width, height, rx: 5}));
+      group.append(svg("text", {x: 8, y: height / 2 + 4}, node.id.length > 27 ? node.id.slice(0, 26) + "…" : node.id));
+      boxes.append(group);
+    }
+    graph.append(edges, boxes);
+    const counts = {};
+    data.nodes.forEach(node => { counts[node.status] = (counts[node.status] ?? 0) + 1; });
+    $("topology-legend").replaceChildren(...Object.entries(counts).map(([state, count]) => {
+      const item = element("li", `${statusLabels[state] ?? state} (${count})`);
+      item.className = "status-" + state.toLowerCase();
+      return item;
+    }));
+    status.textContent = `${data.nodes.length} módulos, ${data.edges.length} dependências, ${columns.length} níveis`;
+  } catch {
+    status.textContent = "Não foi possível consultar a topologia.";
+  }
+}
+
+async function imagesSection() {
+  const status = $("images-status");
+  try {
+    const data = await api("security/images");
+    if (!showEvidenceState(status, data)) return;
+    const s = data.summary;
+    status.textContent = `Prova ${data.status} · ${s.images_scanned}/${s.images_expected} imagens · banco de vulnerabilidades de ` +
+      dateFormat.format(new Date(data.vulnerability_db.updated_at));
+    const labels = ["Imagem", "Sistema", "Críticas (com correção)", "Altas", "Recomendação"];
+    $("images-rows").replaceChildren(...Object.entries(data.images).map(([image, row]) => labelledRow(labels,
+      [image, row.os + (row.eosl ? " (fora de suporte)" : ""), `${row.counts.CRITICAL} (${row.critical_fixable_total})`,
+       String(row.counts.HIGH), row.recommendation])));
+    fillFacts("images-facts", [
+      ["Totais", `${s.totals.CRITICAL} críticas · ${s.totals.HIGH} altas · ${s.totals.MEDIUM} médias`],
+      ["Candidatas a nova versão", s.upgrade_candidates.join(", ") || "nenhuma"],
+      ["Cobertura reduzida", (s.reduced_coverage ?? []).join(", ") || "nenhuma"]
+    ]);
+    $("images-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar o scan de imagens.";
+  }
+}
+
 async function storageSection() {
   const status = $("storage-status");
   try {
@@ -671,4 +772,6 @@ finopsSection();
 biSection();
 marketSection();
 k8sSection();
+topologySection();
+imagesSection();
 storageSection();

@@ -36,6 +36,8 @@ SECTIONS = {
     "bi_rows": "#bi-rows tr",
     "market_rows": "#mercado-rows tr",
     "k8s_rows": "#kubernetes-rows tr",
+    "topology_nodes": "#topology-graph .node",
+    "image_rows": "#images-rows tr",
     "storage_meters": "#storage-disks .meter",
 }
 

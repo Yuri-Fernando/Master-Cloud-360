@@ -1,3 +1,4 @@
+import random
 import unittest
 
 from cloud360.aiops import detectors, engine, evaluation, forecast, rca
@@ -19,6 +20,24 @@ class DetectorTests(unittest.TestCase):
             self.assertFalse(any(flags[:60]), name)
         self.assertTrue(any(detectors.page_hinkley(values, threshold=2.0)[60:]))
         self.assertEqual(detectors.static_threshold([1, 5], 2), [False, True])
+
+    def test_adwin_flags_a_persistent_upward_shift_and_stays_quiet_on_noise(self):
+        rng = random.Random(3)
+        flat = [1 + rng.gauss(0, 0.05) for _ in range(400)]
+        shifted = flat[:200] + [value + 0.5 for value in flat[200:]]
+        self.assertFalse(any(detectors.adwin(flat)))
+        flags = detectors.adwin(shifted)
+        self.assertFalse(any(flags[:200]))
+        self.assertTrue(any(flags[200:260]))
+        self.assertEqual(detectors.adwin(shifted[:230]), flags[:230])
+        self.assertFalse(any(detectors.adwin([value - 0.5 if i >= 200 else value for i, value in enumerate(flat)])))
+        with self.assertRaises(ValueError):
+            detectors.Adwin(delta=0)
+
+    def test_drift_series_are_reproducible(self):
+        from cloud360.aiops import drift_proof
+        self.assertEqual(drift_proof.series("ramp", 4), drift_proof.series("ramp", 4))
+        self.assertNotEqual(drift_proof.series("ramp", 4), drift_proof.series("ramp", 5))
 
     def test_prefix_results_do_not_change_when_future_is_appended(self):
         values = flat_with_spike()

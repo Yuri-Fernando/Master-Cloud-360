@@ -352,6 +352,44 @@ def aws_data_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def image_scan_view(index=None):
+    """Latest PR-32 proof: offline vulnerability scan of the pinned lab images."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr32", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr32")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    images = run["facts"].get("images", {})
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"], "scanner": run.get("scanner"),
+            "vulnerability_db": run["facts"].get("vulnerability_db"), "summary": run["facts"].get("summary"),
+            "images": {name: {k: row.get(k) for k in ("counts", "fixable", "critical_fixable_total", "os", "eosl",
+                                                       "recommendation")} for name, row in sorted(images.items())},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def drift_view(index=None):
+    """Latest PR-34 proof: ADWIN against Page-Hinkley on synthetic drift and in the incident evaluation."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr34", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr34")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "thresholds": run.get("thresholds"), "comparison": run["facts"].get("comparison"),
+            "drift": run["facts"].get("drift"), "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def ci_view(index=None):
     """Latest PR-30 CI run: the gates of tools/ci.py on a clean copy of the commit."""
     index = index if index is not None else read_json(INDEX)

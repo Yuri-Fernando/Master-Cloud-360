@@ -585,6 +585,36 @@
    "depends_on": []
   },
   {
+   "id": "image_scan",
+   "name": "Scan de vulnerabilidades offline das imagens fixadas do lab (Trivy sem rede, sem socket)",
+   "layer": "security_policy",
+   "code": [
+    "cloud360/image_scan.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-012",
+    "CLOUD-037"
+   ],
+   "api": [
+    "/api/v1/security/images"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr32"
+   ],
+   "tests": [
+    "cloud360/tests/test_image_scan.py"
+   ],
+   "depends_on": [
+    "lab_runtime"
+   ]
+  },
+  {
    "id": "mcp_readonly",
    "name": "MCP local somente leitura (stdio) — interface interna",
    "layer": "mcp_gateway_future",
@@ -1193,6 +1223,35 @@
    "depends_on": [
     "observability_stack",
     "workload"
+   ]
+  },
+  {
+   "id": "aiops_drift",
+   "name": "Deteccao de drift online: ADWIN (stdlib) contra Page-Hinkley em series sinteticas e na avaliacao de incidentes",
+   "layer": "aiops",
+   "code": [
+    "cloud360/aiops/detectors.py",
+    "cloud360/aiops/drift_proof.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "C360-002"
+   ],
+   "api": [
+    "/api/v1/aiops/drift"
+   ],
+   "mcp_tools": [
+    "cloud360_aiops"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr34"
+   ],
+   "tests": [
+    "cloud360/tests/test_aiops.py"
+   ],
+   "depends_on": [
+    "aiops"
    ]
   },
   {

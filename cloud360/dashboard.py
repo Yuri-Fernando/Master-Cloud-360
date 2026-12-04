@@ -34,6 +34,8 @@ PLATFORM_ROUTES = {
     "/api/v1/k8s": platform.k8s_view,
     "/api/v1/ci": platform.ci_view,
     "/api/v1/aws/data": platform.aws_data_view,
+    "/api/v1/security/images": platform.image_scan_view,
+    "/api/v1/aiops/drift": platform.drift_view,
 }
 API_ROUTES = ("/api/v1/overview", "/api/v1/catalog/services", "/api/v1/catalog/capabilities", "/api/v1/inventory",
               "/api/v1/data/activity/gold", *PLATFORM_ROUTES)
