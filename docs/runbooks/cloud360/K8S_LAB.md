@@ -11,7 +11,7 @@ Custo em nuvem real: R$ 0. Nada sai do loopback.
 
 | Peça | Onde | Detalhe |
 | --- | --- | --- |
-| Cluster | `cloud360/labs/compose.yml`, perfil `k8s` | `rancher/k3s:v1.33.1-k3s1`, fixado por digest e já no cache. Veja abaixo |
+| Cluster | `cloud360/labs/compose.yml`, perfil `k8s` | `rancher/k3s:v1.34.13-k3s1`, fixado por digest (atualizado em 04/12/2026 a partir da `v1.33.1-k3s1`). Veja abaixo |
 | Namespace | `cloud360/labs/k8s/namespace.yaml` | Pod Security `restricted` em modo enforce, ResourceQuota e LimitRange |
 | Workload | `cloud360/labs/k8s/workload.yaml` | Deployment, Service NodePort 30780, PDB e HPA. Veja abaixo |
 | Código | ConfigMap `workload-code`, gerado por `cloud360/k8s_proof.py` | Os cinco arquivos que o workload importa, com o SHA-256 carimbado no template do pod |

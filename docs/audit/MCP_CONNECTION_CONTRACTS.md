@@ -55,6 +55,21 @@ Toda conexão real passa por estes requisitos. Se algum falhar, a conexão não 
 - A verificar na sessão: a role e a policy ainda existem com o mesmo conteúdo
   (leitura de IAM pelo usuário, não por mim). Também a data de fim do Free Plan
   (2027-05-05) e se a sessão consome créditos.
+- Teste de conexão (pronto desde 04/12/2026, roda só na sessão conjunta):
+
+  ```powershell
+  python tools/mcp_session.py   # o dono digita o MFA; perfil argus-lab-mcp de 1 h
+  py -3.10 -B tools/aws_connection_check.py --profile argus-lab-mcp --i-authorize-real-aws
+  ```
+
+  Sem a flag, nada sai da máquina. O script confere a identidade
+  (`sts:GetCallerIdentity`) e para se não for a role somente leitura. Depois
+  pede um `ec2:CreateVpc` com `DryRun=True` e espera a negação, lê a role e a
+  `free-plan-guard` no IAM e faz o inventário de "nada rodando" (EC2, EBS,
+  EIP, NAT, EKS, Lambda, RDS e DynamoDB) em todas as regiões habilitadas.
+  Usa só APIs de controle gratuitas. Não chama Cost Explorer, CloudWatch nem
+  S3, não cria nada e não deixa nada rodando. A evidência fica em
+  `_private/cloud360/evidence/gate_aws`, com a conta mascarada.
 
 ### Azure
 

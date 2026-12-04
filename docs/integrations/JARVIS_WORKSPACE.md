@@ -16,6 +16,15 @@ A consolidação das duplicatas (`floci`, três `agent-skills-*`, duas cópias d
 skills da Trail of Bits) depende de autorização do dono. Estado:
 `JARVIS_POOL_LINKED_BY_REFERENCE`.
 
+**Atualização 04/12/2026.** O dono autorizou a consolidação. Os clones de
+referência agora vivem só no pool do Jarvis (`repository_pool` de
+`~/.claude/config/jarvis.json`, padrão `F:/Jarvis/repos`). O workspace privado
+guarda só o índice (`registry/REPOS.json`). `tools/jarvis_workspace.py sync
+--apply` clona e inspeciona apenas no pool e recusa um pool que seja link.
+As 11 referências foram consolidadas, a checagem de duplicatas voltou vazia e
+`jarvis.py refresh` reindexou o pool. O `floci` do pool foi avançado por
+fast-forward até o pin `0dd02aed44fa`. Estado: `JARVIS_POOL_ONLY`.
+
 ```powershell
 py -3.10 tools/jarvis_workspace.py doctor
 py -3.10 tools/jarvis_workspace.py sync

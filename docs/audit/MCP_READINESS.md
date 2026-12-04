@@ -13,12 +13,12 @@ ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 | Fase | Estado | O que existe | O que falta |
 | --- | --- | --- | --- |
 | F0 · Contexto e auditoria | IMPLEMENTADO + TESTADO | Ingestão da raiz por SHA-256, baseline AWS, megaprompt e adendo revisados (`ROOT_CONTEXT_CHANGELOG`) | — |
-| F1 · Repositórios e dependências | PARCIAL | Pool real do JARVIS localizado (212 repos), `storage_manager` com plano de clone shallow/partial/sparse, overflow `Q:/Cloud360/references` | Consolidar as duplicatas do pool (decisão do dono); escolher a licença dos repositórios próprios sem licença (decisão do dono). As 86 referências do megaprompt estão registradas com licença, consumidor e decisão de clone, e nenhum clone foi feito |
+| F1 · Repositórios e dependências | PARCIAL | Pool real do JARVIS localizado (212 repos), `storage_manager` com plano de clone shallow/partial/sparse, overflow `Q:/Cloud360/references` | Duplicatas consolidadas em 04/12/2026: clones só no pool do Jarvis. Falta escolher a licença dos repositórios próprios sem licença (decisão do dono). As 86 referências do megaprompt estão registradas com licença, consumidor e decisão de clone, e nenhum clone foi feito |
 | F2 · Floci e sandboxes | IMPLEMENTADO + TESTADO | AWS 2.4.0, Azure 0.17.0, GCP 0.13.0 e OCI 0.8.0 com teardown verificado; perfis no lab | Serviços OCI baseados em container (exigem o socket do Docker) |
 | F3 · Catálogo e matriz de mercado | PARCIAL | Catálogo v1 (prévia histórica), extensões C360-001..013, matriz de mercado com amostra de 10 vagas, níveis D0/D1/D3 e próximas implementações (PR-28, 6/6) | Catálogo v2 (fonte ausente), pesquisa ampla de vagas nas 18 famílias do plano |
-| F4 · SDKs, APIs e adaptadores | PARCIAL | S3, Blob, GCS, Pub/Sub por SDK oficial; SQS com DLQ, FIFO e long polling e DynamoDB com GSI, condicional, lock otimista e transação no Floci AWS (PR-31, 18/18) | SNS, EventBridge, Kinesis; funções invocadas pelo Floci (socket do Docker, decisão do dono) |
+| F4 · SDKs, APIs e adaptadores | PARCIAL | S3, Blob, GCS, Pub/Sub por SDK oficial; SQS com DLQ, FIFO e long polling e DynamoDB com GSI, condicional, lock otimista e transação no Floci AWS (PR-31, 18/18) | SNS, EventBridge, Kinesis |
 | F5 · Inventário e topologia | IMPLEMENTADO + TESTADO | Inventário dos 3 provedores com snapshots e diff; topologia de módulos em `/api/v1/platform/topology` | Topologia de recursos cloud (hoje é de módulos) |
-| F6 · Serverless e aplicações | PARCIAL | Plano de controle Lambda no Floci, execução no runtime oficial Lambda (RIE), contrato Cloud Run e forma Azure Functions com saída idêntica (PR-19) | Invocar pelo Floci (exige autorizar o socket do Docker), host Azure Functions, API Gateway |
+| F6 · Serverless e aplicações | PARCIAL | Plano de controle Lambda no Floci, execução no runtime oficial Lambda (RIE), contrato Cloud Run e forma Azure Functions com saída idêntica (PR-19) | Host Azure Functions, API Gateway. A invocação pelo Floci foi liberada em 04/12/2026 com o perfil `floci-aws-lambda` |
 | F7 · Data Engineering e bancos | PARCIAL | RetentIQ → Pub/Sub → Argus Bronze/Silver/Gold, CDC DuckDB, PostgreSQL local, Flyway com prova de upgrade/checksum/falha atômica/restore (PR-17), stream Redpanda → Argus → Spark/Delta → Customer360 com reconciliação (PR-18) | Orquestração (Airflow), CDC do PostgreSQL para o stream |
 | F8 · DevOps e Kubernetes | PARCIAL | Compose com perfis, imagens fixadas, módulo Terraform PostgreSQL fail-closed com plan/apply/destroy no Floci e Trivy (PR-17); Lab C em k3s com Pod Security restricted, rolling update e rollout quebrado desfeito sem requisição falha, self-healing, drift declarativo e HPA (PR-29, 19/19); CI com suíte e gates offline numa cópia limpa do commit, mesmo ponto de entrada no GitHub Actions (PR-30) | Helm, controlador GitOps de pull (Argo CD/Flux), primeira execução do workflow no GitHub (depende de push) |
 | F9 · BI | PARCIAL | Schema `bi` carregado só de evidência verificada, dashboard Grafana com 8 painéis e recomendações em SQL, leitor somente SELECT, totais reconciliados com o Parquet (PR-27, 12/12) | Gold maior (persistir o do stream), camada semântica (dbt), analytics embarcado com RBAC |
@@ -54,11 +54,15 @@ A sequência local, de custo zero, foi concluída até o PR-34. Tudo o que resta
 1. Sessão conjunta do gate: checklist de
    [MCP_CONNECTION_CONTRACTS](MCP_CONNECTION_CONTRACTS.md), um provedor por
    vez, a começar pelo perfil somente leitura.
-2. Decisões do dono que destravam itens locais:
-   - autorizar o socket do Docker para o Floci invocar Lambda (F6);
+   O primeiro passo é o teste de conexão somente leitura com a AWS
+   (`tools/aws_connection_check.py`), feito junto com o dono.
+2. Decisões do dono:
    - escolher a licença dos repositórios próprios sem licença;
-   - consolidar as duplicatas do pool (F1);
-   - decidir sobre a VPS Oracle Always Free como alvo de deploy.
+   - a VPS Oracle Always Free para o dashboard fica para o fim (decisão de
+     04/12/2026);
+   - o push e a troca de nome do repositório ficam com o dono, no fim.
+   Já resolvidas em 04/12/2026: socket do Docker para o Floci (F6),
+   consolidação do pool (F1) e atualização das imagens do lab.
 3. Sem decisão pendente, mas fora do escopo local de agora:
    - Helm e GitOps de pull (F8);
    - Airflow (F7);

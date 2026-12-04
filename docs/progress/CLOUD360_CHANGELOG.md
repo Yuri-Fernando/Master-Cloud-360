@@ -493,3 +493,30 @@
   tem o botocore 1.43.108, fora da faixa que o boto3 declara. O
   `pip install --dry-run` resolveu o par sem conflito, e a rodada
   `cloud360-pr30-ci-3b3a39819726` passou: 209 testes numa cópia limpa.
+
+## Decisões do dono e atualização das imagens · 2026-12-04
+
+- `889e41e`: versões novas das 10 imagens candidatas do scan (Prometheus
+  v3.5.5, Alertmanager v0.35.1, Loki 3.7.11, Promtail 3.6.11, Jaeger 1.76.0,
+  Grafana 12.4.16, Redpanda v25.3.18, Postgres 16.16-alpine3.24, k6 1.8.3 e
+  k3s v1.34.13 por digest). Também o perfil `floci-aws-lambda`, o único com o
+  socket do Docker, e os clones de referência só no pool do Jarvis.
+- Serverless com `--floci-socket`: `cloud360-pr19-serverless-861351b22d05`,
+  20 PASS e 1 SKIP em árvore limpa. O Floci executou a função em 24,2 s, com
+  resposta idêntica ao núcleo.
+- Provas que rodaram de novo com as imagens novas, todas PASS: observabilidade
+  24/24, capacidade 6/6, BI 12/12, stream 18/18, Flyway 12/12, chaos 24/24,
+  MLOps 26/26, k3s 19/19, balanceador 15/15, tenant 13/13 e FinOps 14/14.
+- Quatro rodadas falharam e foram repetidas, e as falhas ficaram registradas
+  no índice. A observabilidade falhou porque o Grafana 12 derrubou a conexão
+  durante a migração inicial; a prova agora espera o `/api/health`. Balanceador,
+  tenant e FinOps estouraram o prazo do Docker ou do workload com a máquina
+  sob carga, e passaram ao rodar sozinhos.
+- Scan `cloud360-pr32-imagescan-8fb6f5976bac`: 21/21; críticas 46 → 7, altas
+  1.040 → 434, nenhuma imagem com o sistema base fora de suporte. O Jaeger
+  1.76.0 concentra 4 críticas, e o Jaeger 2 fica como passo próprio.
+- `tools/aws_connection_check.py` e seus 4 testes: teste de conexão AWS
+  somente leitura para a sessão conjunta. Sem a flag
+  `--i-authorize-real-aws`, nada sai da máquina.
+- Decisões: VPS Oracle só no fim; push e troca de nome do repositório com o
+  dono, no fim.

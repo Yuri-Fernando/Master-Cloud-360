@@ -20,9 +20,10 @@ cada imagem que o lab roda: as 16 do `cloud360/labs/compose.yml` e a
 5. Confere que o digest fixado do k3s bate com a imagem analisada e que o
    Compose não mudou durante a rodada.
 
-Os achados são registrados, não escondidos. Nenhuma versão fixada é trocada:
-trocar uma imagem de terceiros é uma decisão com prova própria (a prova que usa
-a imagem precisa rodar de novo). A rodada só falha se uma imagem não puder ser
+Os achados são registrados, não escondidos. A prova não troca nenhuma versão
+fixada: trocar uma imagem de terceiros é uma decisão com prova própria (a prova
+que usa a imagem precisa rodar de novo). Em 04/12/2026 o dono autorizou a troca
+das 10 candidatas; veja "Depois da atualização". A rodada só falha se uma imagem não puder ser
 analisada, se o banco de vulnerabilidades faltar ou se os pins mudarem.
 
 Quando o índice Java do Trivy não está no cache, o scan offline não consegue
@@ -72,6 +73,43 @@ depois dessa data não aparecem.
   e o `python:3.10-slim`.
 - 10 imagens são candidatas a uma versão nova. Grafana 11.3.1 e Jaeger 1.62.0
   vêm primeiro, porque o Alpine 3.20 delas já saiu de suporte.
+
+## Depois da atualização (04/12/2026)
+
+O dono autorizou trocar as 10 imagens candidatas. As versões novas entraram no
+commit `889e41e`. A rodada `cloud360-pr32-imagescan-8fb6f5976bac` analisou as 17
+imagens: 21/21 PASS, com o mesmo banco de vulnerabilidades de 10/11/2026. A
+árvore estava alterada por arquivos fora do lab (o teste de conexão AWS ainda
+sem commit).
+
+| Imagem | Sistema | Críticas (com correção) | Altas |
+| --- | --- | --- | --- |
+| floci/floci:2.4.0 | Red Hat 9.8 | 0 | 0 |
+| floci/floci-az:0.17.0 | Red Hat 9.7 | 0 | 8 |
+| floci/floci-gcp:0.13.0 | Red Hat 9.7 | 0 | 8 |
+| floci/floci-oci:0.8.0 | Red Hat 9.7 | 0 | 8 |
+| flyway/flyway:10.10.0 | Ubuntu 22.04 (só pacotes do sistema) | 0 | 8 |
+| grafana/grafana:12.4.16 | Alpine 3.24.4 | 0 | 2 |
+| grafana/k6:1.8.3 | Alpine 3.23.4 | 0 | 20 |
+| grafana/loki:3.7.11 | Debian 13.8 | 0 | 0 |
+| grafana/promtail:3.6.11 | Ubuntu 24.04 | 0 | 53 |
+| haproxy:3.0.32-alpine | Alpine 3.24.4 | 0 | 0 |
+| jaegertracing/all-in-one:1.76.0 | Alpine 3.22.2 | 4 (4) | 75 |
+| postgres:16.16-alpine3.24 | Alpine 3.24.4 | 1 (1) | 25 |
+| prom/alertmanager:v0.35.1 | binários estáticos | 0 | 1 |
+| prom/prometheus:v3.5.5 | binários estáticos | 0 | 32 |
+| python:3.10-slim | Debian 13.7 | 0 | 53 |
+| rancher/k3s:v1.34.13-k3s1 | binários estáticos | 1 (1) | 16 |
+| redpandadata/redpanda:v25.3.18 | Debian 13.7 | 1 (1) | 125 |
+
+- Críticas: de 46 para 7, todas com correção disponível. Altas: de 1.040
+  para 434. Nenhuma imagem continua com o sistema base fora de suporte.
+- Cada prova que usa as imagens novas rodou de novo: observabilidade, BI,
+  stream, Flyway, chaos, MLOps, k3s, capacidade, balanceador, tenant e FinOps.
+  Os resultados estão em `image_refresh_2026_12_04` no índice de evidências.
+- O Jaeger 1.76.0 concentra 4 das 7 críticas. A linha 1.x do Jaeger chegou
+  ao fim, e o caminho é o Jaeger 2 (baseado no OpenTelemetry Collector), que
+  muda a configuração. Essa troca fica como passo próprio, com a sua prova.
 
 ## O que fazer com isso
 

@@ -62,9 +62,27 @@ start na AWS.
 
 | Item | Estado | Motivo |
 | --- | --- | --- |
-| Invocar a função pelo Floci | `BLOCKED_BY_AUTHORIZATION` | O Floci executa funções criando containers pelo socket do Docker. Montar `/var/run/docker.sock` no emulador daria a ele controle do Docker do host. A decisão fica com o dono do projeto |
+| Invocar a função pelo Floci | Liberado em 04/12/2026, só com `--floci-socket` | O dono autorizou o socket do Docker para este caso. Sem a flag, o comportamento antigo continua: SKIP `BLOCKED_BY_AUTHORIZATION` |
 | Host do Azure Functions | Não executado | O host não roda neste lab. Pela matriz de capacidades, a execução no Floci Azure também passa por Docker. Só a forma do adaptador é testada |
 
-Se o socket for autorizado, a mudança é montar o socket no serviço
-`floci-aws` do Compose e trocar o SKIP de `floci_invoke` por uma verificação
-de paridade com as outras saídas.
+## Invocação pelo Floci com o socket (autorizado em 04/12/2026)
+
+```powershell
+py -3.10 -B -m cloud360.serverless_proof --floci-socket
+```
+
+- Só o serviço `floci-aws-lambda` (perfil próprio no Compose) recebe
+  `/var/run/docker.sock`. O `floci-aws` comum continua sem ele, e
+  `cloud360/tests/test_serverless.py` falha se outro serviço ganhar o socket.
+- Portas só em `127.0.0.1`, `mem_limit` de 1 GB e
+  `FLOCI_SERVICES_LAMBDA_EPHEMERAL=true`: cada invocação roda num contêiner
+  irmão (`floci-aws-<função>-...`) que some ao final.
+- A checagem `floci_invoke_runs_the_function_and_matches_the_core` exige
+  status 200, nenhum `FunctionError` e o corpo idêntico ao do núcleo.
+- O teardown também procura contêineres criados pelo Floci para a função.
+  Nenhum pode sobrar.
+- A primeira invocação leva de 24 a 31 s nesta máquina, porque sobe o
+  contêiner. O cliente usa `read_timeout` de 150 s.
+
+Resultado em `889e41e`: 20 PASS e 1 SKIP (o host Azure Functions). A
+invocação levou 24,2 s, e o teardown não deixou nenhum contêiner.

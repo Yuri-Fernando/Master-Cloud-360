@@ -276,6 +276,8 @@ class Proof:
         return None
 
     def grafana(self):
+        # Grafana 12 runs its database migrations on first start and resets connections meanwhile.
+        wait_until(lambda: get_json(13000, "/api/health")[0] == 200, 180)
         status, health = get_json(13000, "/api/health")
         self.check("grafana_healthy", status == 200 and health.get("database") == "ok", version=health.get("version"))
         password = lab.lab_secrets()["CLOUD360_GRAFANA_PASSWORD"]

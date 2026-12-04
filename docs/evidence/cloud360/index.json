@@ -4229,5 +4229,369 @@
         }
       }
     ]
+  },
+  "image_refresh_2026_12_04": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Atualização autorizada das imagens do lab (Prometheus v3.5.5, Alertmanager v0.35.1, Loki 3.7.11, Promtail 3.6.11, Jaeger 1.76.0, Grafana 12.4.16, Redpanda v25.3.18, Postgres 16.16-alpine3.24, k6 1.8.3, k3s v1.34.13 por digest), Floci Lambda com o socket do Docker no perfil floci-aws-lambda e nova rodada de cada prova que usa essas imagens.",
+    "runs": [
+      {
+        "proof": "pr19",
+        "run_id": "cloud360-pr19-serverless-b4f594be5ddd",
+        "status": "PASS",
+        "started_utc": "2026-12-04T18:07:29+00:00",
+        "finished_utc": "2026-12-04T18:09:36+00:00",
+        "source_commit": "aa6018708f5a7338a464e9b7e50d2688d0136ff3",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr19/cloud360-pr19-serverless-b4f594be5ddd.json",
+        "sha256": "f123c970c32948ab0bc7e726ea5aa2be722a20b91f06881a0af96150bc6ba8e2",
+        "passed": 20,
+        "total": 21,
+        "not_passed": {
+          "azure_functions_host_execution": "SKIP"
+        }
+      },
+      {
+        "proof": "pr19",
+        "run_id": "cloud360-pr19-serverless-861351b22d05",
+        "status": "PASS",
+        "started_utc": "2026-12-04T18:46:22+00:00",
+        "finished_utc": "2026-12-04T18:48:12+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr19/cloud360-pr19-serverless-861351b22d05.json",
+        "sha256": "6d50105eefa26a8cd4b18032d04f10270b3c59b5dc86e75de27b2b387e13fb14",
+        "passed": 20,
+        "total": 21,
+        "not_passed": {
+          "azure_functions_host_execution": "SKIP"
+        }
+      },
+      {
+        "proof": "pr15",
+        "run_id": "cloud360-pr15-obs-daa43b33dd41",
+        "status": "FAIL",
+        "started_utc": "2026-12-04T18:48:49+00:00",
+        "finished_utc": "2026-12-04T18:55:29+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-daa43b33dd41.json",
+        "sha256": "a8ef89e8c4bd1d1f4b647e42f3a7115938d497c98166e962e9b4ab3670036dbc",
+        "passed": 21,
+        "total": 22,
+        "not_passed": {
+          "unexpected_error": "FAIL"
+        }
+      },
+      {
+        "proof": "pr27",
+        "run_id": "cloud360-pr27-bi-ecc26f474acf",
+        "status": "PASS",
+        "started_utc": "2026-12-04T18:55:51+00:00",
+        "finished_utc": "2026-12-04T19:03:15+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr27/cloud360-pr27-bi-ecc26f474acf.json",
+        "sha256": "a6b3c1a0a4cf69290c1d72137b36d1f63c0c7c4379ce3c8cd65435cf8c653e2c",
+        "passed": 12,
+        "total": 12,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr18",
+        "run_id": "cloud360-pr18-stream-63ec43f9219c",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:03:20+00:00",
+        "finished_utc": "2026-12-04T19:14:12+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr18/cloud360-pr18-stream-63ec43f9219c.json",
+        "sha256": "157278d5f160bb628c295be35431de4c4fa688e1bed74940d642ba956e130db6",
+        "passed": 18,
+        "total": 18,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr17",
+        "run_id": "cloud360-pr17-dbre-fbc94cbf18f9",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:14:18+00:00",
+        "finished_utc": "2026-12-04T19:16:30+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr17/cloud360-pr17-dbre-fbc94cbf18f9.json",
+        "sha256": "e9cd85f830d98fe33c11a09590688dbf87813023bff38791334f671db9f1f247",
+        "passed": 12,
+        "total": 12,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr25",
+        "run_id": "cloud360-pr25-chaos-f82b69325ca9",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:16:33+00:00",
+        "finished_utc": "2026-12-04T19:19:48+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr25/cloud360-pr25-chaos-f82b69325ca9.json",
+        "sha256": "b3c6789bb0f387e3755c3c5bcda698813264cadb65c487648f67e2ca1400b4e0",
+        "passed": 24,
+        "total": 24,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr21",
+        "run_id": "cloud360-pr21-mlops-d13fec77a678",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:19:54+00:00",
+        "finished_utc": "2026-12-04T19:19:57+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr21/cloud360-pr21-mlops-d13fec77a678.json",
+        "sha256": "67f7d04cb37bfe969e5baad564cb37368d40b8d27947d5e1da04f30192cd0db6",
+        "passed": 26,
+        "total": 26,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr29",
+        "run_id": "cloud360-pr29-k8s-4ddf05ad2ddb",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:20:02+00:00",
+        "finished_utc": "2026-12-04T19:25:41+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr29/cloud360-pr29-k8s-4ddf05ad2ddb.json",
+        "sha256": "83d088a8746dcbbe5d2fb24b78c42f6e26f7ae4915035f9bf52d95c2bb92b2be",
+        "passed": 19,
+        "total": 19,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr15",
+        "run_id": "cloud360-pr15-cap-ddb089728316",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:25:45+00:00",
+        "finished_utc": "2026-12-04T19:28:07+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": null,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-cap-ddb089728316.json",
+        "sha256": "505c7775c8512129171bc6f80d5cbff7ce1424ec5bd268ed6ca7f84ffe2b2317",
+        "passed": 6,
+        "total": 6,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr22",
+        "run_id": "cloud360-pr22-lb-a45aa3de37b6",
+        "status": "FAIL",
+        "started_utc": "2026-12-04T19:29:45+00:00",
+        "finished_utc": "2026-12-04T19:32:01+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-a45aa3de37b6.json",
+        "sha256": "1fcce6c33d171ce7f17f0bad7dd8e55af07c1e4567327f03f4ad9a3d1335352e",
+        "passed": 1,
+        "total": 2,
+        "not_passed": {
+          "unexpected_error": "FAIL"
+        }
+      },
+      {
+        "proof": "pr23",
+        "run_id": "cloud360-pr23-tenants-f96452361c0f",
+        "status": "FAIL",
+        "started_utc": "2026-12-04T19:33:13+00:00",
+        "finished_utc": "2026-12-04T19:36:48+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr23/cloud360-pr23-tenants-f96452361c0f.json",
+        "sha256": "482c7f69dd1dac2c1743236f07ad1eb6853f9b94cd6e7cafeb03defc79f7da95",
+        "passed": 2,
+        "total": 3,
+        "not_passed": {
+          "unexpected_error": "FAIL"
+        }
+      },
+      {
+        "proof": "pr26",
+        "run_id": "cloud360-pr26-finops-7834dec6b3c4",
+        "status": "FAIL",
+        "started_utc": "2026-12-04T19:37:38+00:00",
+        "finished_utc": "2026-12-04T19:40:05+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr26/cloud360-pr26-finops-7834dec6b3c4.json",
+        "sha256": "84e76e016d92e3cd5b6dfa10c3c763c1a01c74f51a471fd3816f501961593aff",
+        "passed": 2,
+        "total": 3,
+        "not_passed": {
+          "unexpected_error": "FAIL"
+        }
+      },
+      {
+        "proof": "pr32",
+        "run_id": "cloud360-pr32-imagescan-8fb6f5976bac",
+        "status": "PASS",
+        "started_utc": "2026-12-04T19:40:32+00:00",
+        "finished_utc": "2026-12-04T20:11:45+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr32/cloud360-pr32-imagescan-8fb6f5976bac.json",
+        "sha256": "932f62c747f0d75bf9914759db06f2c3148e56c59b5016b38b61e3fa576436bd",
+        "passed": 21,
+        "total": 21,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr15",
+        "run_id": "cloud360-pr15-obs-834a57a55b49",
+        "status": "PASS",
+        "started_utc": "2026-12-04T20:13:08+00:00",
+        "finished_utc": "2026-12-04T20:21:00+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-834a57a55b49.json",
+        "sha256": "ad06619d6e3ed9a9eeed9ac0c1a80a1df078b6aefd548bccef5b7e46a91e73ce",
+        "passed": 24,
+        "total": 24,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr22",
+        "run_id": "cloud360-pr22-lb-d0dd2ecbd9f2",
+        "status": "PASS",
+        "started_utc": "2026-12-04T20:21:11+00:00",
+        "finished_utc": "2026-12-04T20:24:15+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-d0dd2ecbd9f2.json",
+        "sha256": "4064214e5cae88292a91cb6d45e5fddfefbf931a704992691daa0993948eb2a8",
+        "passed": 15,
+        "total": 15,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr23",
+        "run_id": "cloud360-pr23-tenants-f210e23771e3",
+        "status": "PASS",
+        "started_utc": "2026-12-04T20:24:19+00:00",
+        "finished_utc": "2026-12-04T20:28:07+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr23/cloud360-pr23-tenants-f210e23771e3.json",
+        "sha256": "9640771f9bbf7b1dd1652faea54628c1a11f400d045312ff92ba358d6c2bd62f",
+        "passed": 13,
+        "total": 13,
+        "not_passed": {}
+      },
+      {
+        "proof": "pr26",
+        "run_id": "cloud360-pr26-finops-be64147cb6fb",
+        "status": "PASS",
+        "started_utc": "2026-12-04T20:28:11+00:00",
+        "finished_utc": "2026-12-04T20:30:07+00:00",
+        "source_commit": "889e41e8f024823f682a2a8e9cc824ab0b0d5968",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr26/cloud360-pr26-finops-be64147cb6fb.json",
+        "sha256": "a040ed26288dc7daf0ff9239de2952a60be001fa30dcd48906c0c701d0436b44",
+        "passed": 14,
+        "total": 14,
+        "not_passed": {}
+      }
+    ],
+    "next": "sessão conjunta do gate MCP: teste de conexão AWS somente leitura (tools/aws_connection_check.py); depois Jaeger 2 como passo próprio",
+    "latest_by_proof": {
+      "pr15-cap": {
+        "run_id": "cloud360-pr15-cap-ddb089728316",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6
+      },
+      "pr15-obs": {
+        "run_id": "cloud360-pr15-obs-834a57a55b49",
+        "status": "PASS",
+        "passed": 24,
+        "total": 24
+      },
+      "pr17-dbre": {
+        "run_id": "cloud360-pr17-dbre-fbc94cbf18f9",
+        "status": "PASS",
+        "passed": 12,
+        "total": 12
+      },
+      "pr18-stream": {
+        "run_id": "cloud360-pr18-stream-63ec43f9219c",
+        "status": "PASS",
+        "passed": 18,
+        "total": 18
+      },
+      "pr19-serverless": {
+        "run_id": "cloud360-pr19-serverless-861351b22d05",
+        "status": "PASS",
+        "passed": 20,
+        "total": 21
+      },
+      "pr21-mlops": {
+        "run_id": "cloud360-pr21-mlops-d13fec77a678",
+        "status": "PASS",
+        "passed": 26,
+        "total": 26
+      },
+      "pr22-lb": {
+        "run_id": "cloud360-pr22-lb-d0dd2ecbd9f2",
+        "status": "PASS",
+        "passed": 15,
+        "total": 15
+      },
+      "pr23-tenants": {
+        "run_id": "cloud360-pr23-tenants-f210e23771e3",
+        "status": "PASS",
+        "passed": 13,
+        "total": 13
+      },
+      "pr25-chaos": {
+        "run_id": "cloud360-pr25-chaos-f82b69325ca9",
+        "status": "PASS",
+        "passed": 24,
+        "total": 24
+      },
+      "pr26-finops": {
+        "run_id": "cloud360-pr26-finops-be64147cb6fb",
+        "status": "PASS",
+        "passed": 14,
+        "total": 14
+      },
+      "pr27-bi": {
+        "run_id": "cloud360-pr27-bi-ecc26f474acf",
+        "status": "PASS",
+        "passed": 12,
+        "total": 12
+      },
+      "pr29-k8s": {
+        "run_id": "cloud360-pr29-k8s-4ddf05ad2ddb",
+        "status": "PASS",
+        "passed": 19,
+        "total": 19
+      },
+      "pr32-imagescan": {
+        "run_id": "cloud360-pr32-imagescan-8fb6f5976bac",
+        "status": "PASS",
+        "passed": 21,
+        "total": 21
+      }
+    },
+    "failed_then_rerun": {
+      "cloud360-pr15-obs-daa43b33dd41": "Grafana 12 derrubou a conexão durante a migração inicial; prova passou a esperar /api/health",
+      "cloud360-pr22-lb-a45aa3de37b6": "docker context inspect excedeu 20 s com a máquina sob carga",
+      "cloud360-pr23-tenants-f96452361c0f": "réplica do workload não subiu no prazo com a máquina sob carga",
+      "cloud360-pr26-finops-7834dec6b3c4": "réplica do workload não subiu no prazo com a máquina sob carga"
+    },
+    "scan_delta": {
+      "critical": "46 -> 7",
+      "high": "1040 -> 434",
+      "eosl_images": "2 -> 0"
+    }
   }
 }
