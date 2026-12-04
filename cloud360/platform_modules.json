@@ -268,6 +268,38 @@
    ]
   },
   {
+   "id": "provider_aws_data",
+   "name": "SQS (DLQ, FIFO, long polling) e DynamoDB (GSI, condicional, lock otimista, transacao) no Floci AWS via boto3",
+   "layer": "provider_adapters",
+   "code": [
+    "cloud360/aws_data_proof.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-013",
+    "CLOUD-016",
+    "CLOUD-029"
+   ],
+   "api": [
+    "/api/v1/aws/data"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "pr31"
+   ],
+   "tests": [
+    "cloud360/tests/test_aws_data.py"
+   ],
+   "depends_on": [
+    "sandbox",
+    "lab_runtime"
+   ]
+  },
+  {
    "id": "customer_activity",
    "name": "RetentIQ -> customer_activity.v1 -> Argus (Bronze/Silver/Gold)",
    "layer": "data_integration",

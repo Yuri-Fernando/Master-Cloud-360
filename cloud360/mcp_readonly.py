@@ -67,7 +67,7 @@ def platform_state(section="modules"):
     view = read_view({"modules": "platform/modules", "topology": "platform/topology",
                       "storage": "platform/storage", "mlops": "mlops/registry",
                       "loadbalancer": "loadbalancer", "tenants": "tenants", "rag": "rag", "chaos": "chaos", "finops": "finops", "bi": "bi",
-                      "market": "market", "k8s": "k8s", "ci": "ci"}[section])
+                      "market": "market", "k8s": "k8s", "ci": "ci", "aws_data": "aws/data"}[section])
     if section == "modules":
         return {"status_counts": view["status_counts"], "environment": view["environment"],
                 "modules": [{key: row[key] for key in ("id", "layer", "status", "api", "mcp_tools")}
@@ -88,10 +88,10 @@ TOOLS = {
     "cloud360_evidence": (evidence, "Show indexed status and checks for a Cloud 360 stage.",
                           {"stage": {"type": "string", "enum": [f"pr{n:02}" for n in range(2, 41)]}}, ["stage"]),
     "cloud360_platform": (platform_state, "Show platform modules, the module topology, the storage report "
-                          "or the MLOps, load-balancer, multi-tenant, governed RAG, chaos, FinOps, BI, k3s and CI proofs, and the market matrix.",
+                          "or the MLOps, load-balancer, multi-tenant, governed RAG, chaos, FinOps, BI, k3s, CI and AWS data-plane proofs, and the market matrix.",
                           {"section": {"type": "string", "enum": ["modules", "topology", "storage", "mlops",
                                                                   "loadbalancer", "tenants", "rag", "chaos",
-                                                                  "finops", "bi", "market", "k8s", "ci"]}}, []),
+                                                                  "finops", "bi", "market", "k8s", "ci", "aws_data"]}}, []),
     "cloud360_aiops": (aiops, "Show the AIOps evaluation or the last observed incident proof (read-only).",
                        {"section": {"type": "string", "enum": ["evaluation", "incident"]}}, []),
 }

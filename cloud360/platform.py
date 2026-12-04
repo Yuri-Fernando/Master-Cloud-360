@@ -332,6 +332,26 @@ def finops_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def aws_data_view(index=None):
+    """Latest PR-31 proof: SQS and DynamoDB operations on Floci AWS through boto3."""
+    index = index if index is not None else read_json(INDEX)
+    ref = _latest(index, "pr31", "runs")
+    if ref is None:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        run = _artifact(ref, "pr31")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    operations = {row["name"]: {"status": row["status"], "ms": row.get("ms")} for row in run["checks"]}
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"], "image": run.get("image"),
+            "operations": operations,
+            "sqs": sorted(name for name in operations if name.startswith("sqs_")),
+            "dynamodb": sorted(name for name in operations if name.startswith("dynamodb_")),
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
 def ci_view(index=None):
     """Latest PR-30 CI run: the gates of tools/ci.py on a clean copy of the commit."""
     index = index if index is not None else read_json(INDEX)

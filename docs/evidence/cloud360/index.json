@@ -3940,5 +3940,63 @@
       "compose_config": "PASS",
       "requirements_cover_imports": "PASS"
     }
+  },
+  "pr31": {
+    "status": "PASS",
+    "scope": "AWS data plane no Floci (F4): SQS com DLQ, lote, long polling, FIFO e dedup; DynamoDB com GSI, escrita em lote, condicional, lock otimista e transação; boto3 com perfil nulo, credenciais de teste e guarda de loopback.",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "runs": [
+      {
+        "run_id": "cloud360-pr31-awsdata-b57ed20d1e69",
+        "status": "FAIL",
+        "started_utc": "2026-12-03T23:57:05+00:00",
+        "finished_utc": "2026-12-03T23:57:37+00:00",
+        "source_commit": "708c2cc160320ff4f919fb39011edc52eed46b81",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr31/cloud360-pr31-awsdata-b57ed20d1e69.json",
+        "sha256": "93e1416ac9613d266f43787aa201c0206b3ea4432ba8bd143a09fdf960fd6223",
+        "passed": 17,
+        "total": 18,
+        "failed_checks": [
+          "dynamodb_create_table_with_gsi"
+        ]
+      },
+      {
+        "run_id": "cloud360-pr31-awsdata-8041653467b4",
+        "status": "PASS",
+        "started_utc": "2026-12-04T00:00:16+00:00",
+        "finished_utc": "2026-12-04T00:00:43+00:00",
+        "source_commit": "708c2cc160320ff4f919fb39011edc52eed46b81",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr31/cloud360-pr31-awsdata-8041653467b4.json",
+        "sha256": "4a14db7acaef2247b020e5d075533abea99af513dc5a13d49ac54f6825685db2",
+        "passed": 18,
+        "total": 18,
+        "failed_checks": []
+      }
+    ],
+    "next": "Commitar e rodar em árvore limpa.",
+    "source_commit": "708c2cc160320ff4f919fb39011edc52eed46b81",
+    "checks": {
+      "preflight_port_free": "PASS",
+      "floci_ready": "PASS",
+      "sqs_create_queue_with_dlq_redrive": "PASS",
+      "sqs_send_message_batch_with_attributes": "PASS",
+      "sqs_long_poll_receive_and_delete_all": "PASS",
+      "sqs_deleted_messages_not_redelivered": "PASS",
+      "sqs_poison_message_moves_to_dlq_after_max_receives": "PASS",
+      "sqs_fifo_orders_within_group_and_deduplicates": "PASS",
+      "sqs_delete_queues_verified": "PASS",
+      "dynamodb_create_table_with_gsi": "PASS",
+      "dynamodb_batch_write_30_items": "PASS",
+      "dynamodb_get_item_and_query_by_partition": "PASS",
+      "dynamodb_query_global_secondary_index": "PASS",
+      "dynamodb_conditional_put_refuses_duplicate": "PASS",
+      "dynamodb_optimistic_locking_rejects_stale_writer": "PASS",
+      "dynamodb_transaction_is_all_or_nothing": "PASS",
+      "dynamodb_delete_table_verified": "PASS",
+      "teardown_verified": "PASS"
+    }
   }
 }
