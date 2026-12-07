@@ -520,3 +520,4 @@
   `--i-authorize-real-aws`, nada sai da máquina.
 - Decisões: VPS Oracle só no fim; push e troca de nome do repositório com o
   dono, no fim.
+- CI `cloud360-pr30-ci-766313a5d375` em `3a91f7f`: PASS numa cópia limpa (gate de push SKIP, push fica com o dono).

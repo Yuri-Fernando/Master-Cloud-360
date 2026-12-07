@@ -3985,10 +3985,25 @@
         "failed_checks": [
           "market_matrix"
         ]
+      },
+      {
+        "run_id": "cloud360-pr30-ci-766313a5d375",
+        "status": "PASS",
+        "started_utc": "2026-12-04T20:46:22+00:00",
+        "finished_utc": "2026-12-04T20:47:50+00:00",
+        "source_commit": "3a91f7fe94b244f6c6812d4205cf0c41ed24d54d",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr30/cloud360-pr30-ci-766313a5d375.json",
+        "sha256": "1814e6e7287b5a74b311395cd8f0e42a7f55296c4272685527b54e8f11ed3974",
+        "passed": 5,
+        "total": 6,
+        "failed_checks": [
+          "market_matrix"
+        ]
       }
     ],
-    "next": "Primeira execução no GitHub depende de push pelo @devops.",
-    "source_commit": "52183dac341a51a0f5df9e282b39ad5072ccd2e6",
+    "next": "sessão conjunta do gate MCP",
+    "source_commit": "3a91f7fe94b244f6c6812d4205cf0c41ed24d54d",
     "checks": {
       "unit_suite": "PASS",
       "references_offline": "PASS",
