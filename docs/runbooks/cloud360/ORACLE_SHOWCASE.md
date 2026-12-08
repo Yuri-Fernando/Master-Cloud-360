@@ -116,5 +116,6 @@ py -3.10 -B -m tools.oracle_showcase backup   # puxa config e backups para a pas
 | `cloud360-oracle-verify-0bfb5c8e7a7e` | PASS 26/26: 105 linhas no Loki |
 | `cloud360-oracle-backup-387414e804f9` | PASS 4/4: 41 entradas, nenhuma chave, hash conferido |
 | `cloud360-oracle-deploy-b71c9127fe3e` e `…-verify-54ba3e91b07c` | PASS 5/5 e 26/26 depois do ajuste da última prova da Oracle |
+| `cloud360-oracle-deploy-980e5a61f646`, `…-verify-4cb4cea2e588` e `…-backup-2ccc8db2d3dd` | PASS 5/5, 26/26 e 4/4: versão no ar `8c371be` |
 
 ![Seção Nuvens na vitrine pública da Oracle](../../evidence/cloud360/oracle/oracle-showcase-nuvens-desktop.png)
