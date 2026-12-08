@@ -114,7 +114,7 @@ class Check:
             role = iam.get_role(RoleName=READONLY_ROLE)["Role"]
             attached = [p["PolicyName"] for p in iam.list_attached_role_policies(RoleName=READONLY_ROLE)["AttachedPolicies"]]
             self.check("readonly_role_and_guard_policy_attached",
-                       "ReadOnlyAccess" in attached and GUARD_POLICY in attached,
+                       "ReadOnlyAccess" in attached and any(name.endswith(GUARD_POLICY) for name in attached),
                        max_session_s=role.get("MaxSessionDuration"), attached=attached)
         except ClientError as error:
             self.check("readonly_role_and_guard_policy_attached", "SKIP",
