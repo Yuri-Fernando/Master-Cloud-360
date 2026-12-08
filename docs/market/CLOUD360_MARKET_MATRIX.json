@@ -3054,10 +3054,12 @@
     "governed_rag"
    ],
    "tests": [
-    "cloud360/tests/test_rag.py"
+    "cloud360/tests/test_rag.py",
+    "cloud360/tests/test_rag_windows.py"
    ],
    "evidence": [
-    "pr24"
+    "pr24",
+    "rag_study_2026_12_08"
    ],
    "level": "D3",
    "score": 49.0,

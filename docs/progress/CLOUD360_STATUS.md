@@ -38,7 +38,7 @@
 | Sequência local | Concluída. O gate MCP_CONNECTION_READY aguarda a sessão conjunta. |
 | PR-26 · FinOps | 14/14 em `a921f67` (árvore limpa): consumo medido e precificado com ratecard hipotético; right-sizing de US$ 108 para US$ 18/mês; Lambda mais barato só abaixo de 33,6 req/s; custo cobrado zero. |
 | PR-25 · chaos e restore | 24/24 em `2f413d8` (árvore limpa): banco pausado sem perda de escrita confirmada, OOM contido, restore com RTO de cerca de 10 s e RPO de 12,3 s (um backup) contra 2,2 s (backup a cada 2 s). |
-| PR-24 · RAG governado | 19/19 em `1cff6ee` e de novo em `2f413d8` (árvore limpa): BM25 e híbrido 9/9, denso OmniMind 7/9 sem resposta errada, fronteira de tenant, quarentena, PII e auditoria. Sem LLM. |
+| PR-24 · RAG governado | 19/19 em `1cff6ee` e de novo em `2f413d8` (árvore limpa): BM25 e híbrido 9/9, denso OmniMind 7/9 sem resposta errada, fronteira de tenant, quarentena, PII e auditoria. Sem LLM. Regressão de 08/12 corrigida: indexação em janelas, 19/19 em \80e1df36b2c9\ (denso 8/9 respondidas, 0 erradas, abstém em 1; híbrido 9/9). Estudo em [RAG_RETRIEVAL_STUDY](../audit/RAG_RETRIEVAL_STUDY.md). |
 | F13 · latência e saturação | E2E 24/24 em `9bca93b` (árvore limpa): alertas de erro, latência e saturação disparam, são entregues e resolvem. |
 | F17 · contratos MCP | Contratos por provedor e checklist de autorização em [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md). |
 | Atualização das imagens (04/12/2026) | 10 imagens trocadas por decisão do dono; 13 provas rodaram de novo, todas PASS (chave `image_refresh_2026_12_04`). Scan: críticas 46 → 7, altas 1.040 → 434, nenhuma imagem com o sistema base fora de suporte. Clones de referência só no pool do Jarvis. |

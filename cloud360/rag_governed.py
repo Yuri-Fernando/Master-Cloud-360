@@ -110,6 +110,38 @@ def load_chunks(paths=None):
     return [chunk for path in (paths or (*CORPUS, *FIXTURES)) for chunk in chunk_file(path)]
 
 
+WINDOW_TOKENS = 112   # the multilingual MiniLM reads 128 tokens; leave room for its special tokens
+OVERLAP_WORDS = 20
+
+
+def doc_title(source):
+    """The document's ``# `` title (contextual prefix for vector indexing), or the file stem."""
+    path = ROOT / source
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return path.stem
+
+
+def windows(chunk, tokenizer, title, limit=WINDOW_TOKENS, overlap=OVERLAP_WORDS):
+    """Cut a chunk into windows the embedding model can read whole (``limit`` tokens of ``tokenizer``), each
+    prefixed with document title and section, consecutive windows sharing ``overlap`` words. Most section chunks
+    pass 128 tokens; embedded whole, everything after the cut is invisible to a vector index."""
+    prefix = f"{title} · {chunk.section}\n"
+    words = chunk.text.split()
+    out, start = [], 0
+    while start < len(words):
+        end = start + 1
+        while end <= len(words) and len(tokenizer(prefix + " ".join(words[start:end]))["input_ids"]) <= limit:
+            end += 1
+        end = max(start + 1, end - 1)
+        out.append(prefix + " ".join(words[start:end]))
+        if end >= len(words):
+            break
+        start = max(start + 1, end - overlap)
+    return out
+
+
 def visible(chunks, tenant):
     return [chunk for chunk in chunks if chunk.tenant in ("shared", tenant)]
 

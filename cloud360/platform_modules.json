@@ -1138,7 +1138,8 @@
    "layer": "model_management",
    "code": [
     "cloud360/rag_governed.py",
-    "cloud360/rag_proof.py"
+    "cloud360/rag_proof.py",
+    "cloud360/rag_retrieval_study.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -1153,10 +1154,12 @@
    ],
    "metrics": [],
    "evidence": [
-    "pr24"
+    "pr24",
+    "rag_study_2026_12_08"
    ],
    "tests": [
-    "cloud360/tests/test_rag.py"
+    "cloud360/tests/test_rag.py",
+    "cloud360/tests/test_rag_windows.py"
    ],
    "depends_on": [
     "mcp_readonly"

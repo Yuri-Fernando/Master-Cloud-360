@@ -80,14 +80,23 @@ STAGING = next((p for p in (Path("D:/Claude Temp/staging"),) if p.is_dir()), Non
 
 
 class OmniMindRetriever:
-    """The pinned OmniMind ``create_retriever`` (Chroma, k=3) over one tenant's visible chunks."""
+    """The pinned OmniMind ``create_retriever`` (Chroma, k=3) over one tenant's visible chunks.
+
+    Each chunk is indexed as windows the embedding model reads whole (title + section prefix, overlap) and a
+    hit returns its parent chunk, which the answer cites. Embedded whole, 71 % of the chunks passed the model's
+    128 tokens and their tails were invisible; that made lambda_runtime retrieve FINOPS.md. The choice and the
+    rejected variants are in docs/audit/RAG_RETRIEVAL_STUDY.md. Still vector-only: no lexical signal.
+    """
 
     name = "omnimind-chroma"
 
-    def __init__(self, module, chunks, workdir):
+    def __init__(self, module, chunks, workdir, tokenizer):
         from langchain_core.documents import Document
-        self.by_id = {chunk.id: chunk for chunk in chunks}
-        documents = [Document(page_content=f"{c.section}\n{c.text}", metadata={"id": c.id}) for c in chunks]
+        self.by_id, self.workdir = {chunk.id: chunk for chunk in chunks}, workdir
+        titles = {source: rag.doc_title(source) for source in {c.source for c in chunks}}
+        documents = [Document(page_content=text, metadata={"id": c.id, "window": n})
+                     for c in chunks for n, text in enumerate(rag.windows(c, tokenizer, titles[c.source]))]
+        self.size = len(documents)
         from chromadb.api.client import SharedSystemClient
         # create_retriever persists to the relative path "vector_db"; Chroma caches its client by that string,
         # so without a reset every tenant would write into the first tenant's store
@@ -100,7 +109,18 @@ class OmniMindRetriever:
             os.chdir(cwd)
 
     def search(self, query, k=3):
-        return [self.by_id[doc.metadata["id"]] for doc in self.retriever.invoke(query)][:k]
+        cwd = os.getcwd()
+        os.chdir(self.workdir)  # the pinned retriever persists to the relative path "vector_db"
+        try:
+            found = self.retriever.invoke(query)
+        finally:
+            os.chdir(cwd)
+        parents = []
+        for doc in found:
+            chunk = self.by_id[doc.metadata["id"]]
+            if chunk not in parents:
+                parents.append(chunk)
+        return parents[:k]
 
 
 class Proof:
@@ -272,7 +292,7 @@ class Proof:
         sys.modules.setdefault("rag", type(sys)("rag"))  # retriever.py imports rag.embeddings
         embeddings = type(sys)("rag.embeddings")
         from langchain_community.embeddings import HuggingFaceEmbeddings
-        model = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+        model = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL, encode_kwargs={"normalize_embeddings": True})
         embeddings.get_embeddings = lambda: model
         with patch.dict(sys.modules, {"rag.embeddings": embeddings}):
             module = load(work / "omnimind/rag/retriever.py", "omni_retriever")
@@ -280,9 +300,14 @@ class Proof:
         for tenant in rag.TENANTS:
             folder = work / f"chroma-{tenant}"
             folder.mkdir()
-            retrievers[tenant] = OmniMindRetriever(module, rag.visible(chunks, tenant), folder)
+            retrievers[tenant] = OmniMindRetriever(module, rag.visible(chunks, tenant), folder, model.client.tokenizer)
         self.facts["omnimind_backend"] = {"embedding_model": EMBEDDING_MODEL, "pinned_model": "all-MiniLM-L6-v2",
                                           "vector_store": "Chroma (OmniMind create_retriever, k=3)",
+                                          "indexing": f"windows of <= {rag.WINDOW_TOKENS} model tokens, "
+                                                      f"{rag.OVERLAP_WORDS}-word overlap, document title + section "
+                                                      "prefix, parent chunk cited; L2-normalised embeddings "
+                                                      "(docs/audit/RAG_RETRIEVAL_STUDY.md)",
+                                          "indexed_documents": {t: r.size for t, r in retrievers.items()},
                                           "hybrid": "reciprocal rank fusion of BM25 and the OmniMind retriever, k0=60"}
         self.check("omnimind_retriever_offline", True, model=EMBEDDING_MODEL)
         audit = rag.Audit(work / "audit-omnimind.jsonl")
@@ -295,7 +320,8 @@ class Proof:
         stores = {t: sorted({c.tenant for c in r.by_id.values()}) for t, r in retrievers.items()}
         self.check("omnimind_backend_keeps_tenant_boundary",
                    not any("tenant-b" in c["source"] for c in leak["citations"])
-                   and all(len(r.retriever.vectorstore.get()["ids"]) == len(r.by_id) for r in retrievers.values()),
+                   and all(len(stored["ids"]) == r.size and {m["id"] for m in stored["metadatas"]} <= set(r.by_id)
+                           for r in retrievers.values() for stored in [r.retriever.vectorstore.get()]),
                    citations=[c["source"] for c in leak["citations"]], store_tenants=stores)
         from chromadb.api.client import SharedSystemClient
         SharedSystemClient.clear_system_cache()  # release the sqlite files before the work folder is removed

@@ -3565,6 +3565,20 @@
           "omnimind_never_answers_from_wrong_source"
         ],
         "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
+      },
+      {
+        "run_id": "cloud360-pr24-rag-80e1df36b2c9",
+        "status": "PASS",
+        "started_utc": "2026-12-08T18:15:26+00:00",
+        "finished_utc": "2026-12-08T18:17:14+00:00",
+        "source_commit": "4f5257353bdb2e8a72db747023060ab8f392acd6",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-80e1df36b2c9.json",
+        "sha256": "13c0dbfadd4e17aa3f26cf7d098d6fc4f6631eb1ec9c2ab8fbf8c312701d869c",
+        "passed": 19,
+        "total": 19,
+        "failed_checks": [],
+        "note": "Correção da regressão de 08/12/2026: indexação em janelas (windows_norm). Mesmas 19 checagens, nenhuma afrouxada."
       }
     ],
     "next": "F15 chaos e FinOps",
@@ -3621,12 +3635,17 @@
     ],
     "regression_2026_12_08": {
       "run_id": "cloud360-pr24-rag-6abb39cc6be6",
-      "status": "FAIL",
+      "status": "RESOLVED",
       "failed_check": "omnimind_never_answers_from_wrong_source",
       "cause": "O corpus cresceu: o commit 0240ed3 (FINOPS.md) entrou 18 min depois do último PASS e trouxe a frase 'Um Lambda real teria cold start, e o runtime Python...'. O backend de comparação só vetorial (OmniMind fixado) deixa SERVERLESS_LAB_A.md fora do top-3 e responde a pergunta lambda_runtime com FINOPS.md.",
       "governed_path": "O caminho governado (híbrido BM25 + OmniMind) seguiu com hit@3 1,0 e acurácia 1,0 no mesmo run.",
       "rejected_fix": "Exigir suporte proporcional ao tamanho da pergunta (run cloud360-pr24-rag-ce30b4af9247): não corrigiu o caso e quebrou oci_socket e azure_identity; revertido.",
-      "decision": "A checagem não foi afrouxada. O backend só vetorial fica como comparação com regressão conhecida; o agente usa o híbrido."
+      "decision": "A checagem não foi afrouxada. O backend só vetorial fica como comparação com regressão conhecida; o agente usa o híbrido.",
+      "root_cause": "O modelo de embedding (paraphrase-multilingual-MiniLM-L12-v2) lê 128 tokens; 112 dos 158 chunks passam disso (mediana 201, máximo 866). O retriever OmniMind fixado embutia cada seção inteira, então só o começo de cada seção era visível ao índice vetorial. A frase sobre runtime em SERVERLESS_LAB_A.md ficava depois do corte; a de FINOPS.md, antes.",
+      "fix": "Cada chunk é indexado como janelas de no máximo 112 tokens do próprio tokenizador do modelo, sobreposição de 20 palavras, prefixo título do documento · seção, embeddings normalizados L2; o acerto devolve o chunk pai, que é o citado. Retriever, k=3, Chroma e checagens inalterados.",
+      "selection": "Escolhido entre 5 variantes por regra agregada pré-registrada (docs/audit/RAG_RETRIEVAL_STUDY.md, run cloud360-rag-study-5e520e436c62): precisão no portão de 9 perguntas, 15 perguntas independentes e 104 itens conhecidos; nenhuma métrica pode piorar no vetorial ou no híbrido.",
+      "resolved_by_run": "cloud360-pr24-rag-80e1df36b2c9",
+      "result": "omnimind_never_answers_from_wrong_source PASS: 8 respondidas, 0 erradas, abstém em latency_alerts (hit@3 0,889). Híbrido 1,0/1,0. Só vetorial ainda erra 2 de 15 independentes (k8s_bind, oomkilled) e 23 % dos itens conhecidos: limitação mantida, o agente usa o híbrido."
     }
   },
   "pr25": {
@@ -4018,6 +4037,16 @@
         "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-026921887d63.json",
         "sha256": "1557b4b61044ffbdf409863f2d56dcda1a1b66847c4c4f57876e55ab5ae7efe7",
         "source_commit": "36af71de2a84cd43a65677dd18ae9ba4f2f7aae3",
+        "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-pr28-market-5b6439c6c664",
+        "status": "PASS",
+        "started_utc": "2026-12-08T18:23:49+00:00",
+        "finished_utc": "2026-12-08T18:23:51+00:00",
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-5b6439c6c664.json",
+        "sha256": "322979456b8fbfb35ed3856f6ecc03a1f838e9bc892a20d8d76fdd7ea58bc505",
+        "source_commit": "4f5257353bdb2e8a72db747023060ab8f392acd6",
         "worktree_dirty": true
       }
     ],
@@ -5863,5 +5892,139 @@
       "section": "#aiops-study",
       "data": "sintético e evidências verificadas; nenhum recurso real ativo"
     }
+  },
+  "rag_study_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Estudo de recuperação do backend só vetorial (OmniMind fixado) que regrediu em 08/12/2026: 5 variantes de indexação medidas no portão de precisão (9), em 15 perguntas independentes escritas antes de ver os resultados e em 104 itens conhecidos (uma pergunta por seção); vetorial e híbrido RRF. Offline, sem LLM.",
+    "command": "py -3.10 -B -m cloud360.rag_retrieval_study",
+    "report": "docs/audit/RAG_RETRIEVAL_STUDY.md",
+    "runs": [
+      {
+        "run_id": "cloud360-rag-study-482bd898e7f3",
+        "status": "PASS",
+        "started_utc": "2026-12-08T18:06:18+00:00",
+        "finished_utc": "2026-12-08T18:09:39+00:00",
+        "source_commit": "4f5257353bdb2e8a72db747023060ab8f392acd6",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/rag_study/cloud360-rag-study-482bd898e7f3.json",
+        "sha256": "fce95c965f153cd310ee231e4b1ddd05dcafe3cd1787da2e270a05973dcd4f12",
+        "note": "Substituído: gerado com cópias locais das funções antes de irem para rag_governed; mesma decisão (windows_norm)."
+      },
+      {
+        "run_id": "cloud360-rag-study-5e520e436c62",
+        "status": "PASS",
+        "started_utc": "2026-12-08T18:17:41+00:00",
+        "finished_utc": "2026-12-08T18:20:27+00:00",
+        "source_commit": "4f5257353bdb2e8a72db747023060ab8f392acd6",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/rag_study/cloud360-rag-study-5e520e436c62.json",
+        "sha256": "d6410115ea37443ee3b6622a33792747366335eaa76fc5905967952e0a40732c",
+        "note": "Final; reexecutado após mover doc_title/windows para rag_governed (mesma decisão)."
+      }
+    ],
+    "corpus": {
+      "chunks": 158,
+      "over_model_window": 112,
+      "median_tokens": 201,
+      "max_tokens": 866,
+      "model_max_tokens": 128
+    },
+    "decision": {
+      "candidate": "windows_norm",
+      "qualified": [
+        "windows_norm"
+      ],
+      "rejections": {
+        "normalized": [
+          "falha no portão de precisão",
+          "vector/grounded: hit@3 0.7778 < 0.8889",
+          "hybrid/known_items: hit@3 0.9904 < 1.0"
+        ],
+        "contextual": [
+          "vector/known_items: hit@3 0.4519 < 0.4808"
+        ],
+        "windows": [
+          "hybrid/known_items: hit@3 0.9904 < 1.0"
+        ],
+        "windows_norm": []
+      },
+      "baseline_passes_gate": false
+    },
+    "headline": {
+      "baseline": {
+        "vector": {
+          "grounded": 0.8889,
+          "independent": 0.8,
+          "known_items": 0.4808
+        },
+        "hybrid": {
+          "grounded": 1.0,
+          "independent": 0.9333,
+          "known_items": 1.0
+        }
+      },
+      "normalized": {
+        "vector": {
+          "grounded": 0.7778,
+          "independent": 0.9333,
+          "known_items": 0.5481
+        },
+        "hybrid": {
+          "grounded": 1.0,
+          "independent": 1.0,
+          "known_items": 0.9904
+        }
+      },
+      "contextual": {
+        "vector": {
+          "grounded": 1.0,
+          "independent": 0.9333,
+          "known_items": 0.4519
+        },
+        "hybrid": {
+          "grounded": 1.0,
+          "independent": 0.9333,
+          "known_items": 1.0
+        }
+      },
+      "windows": {
+        "vector": {
+          "grounded": 0.8889,
+          "independent": 0.8667,
+          "known_items": 0.7885
+        },
+        "hybrid": {
+          "grounded": 1.0,
+          "independent": 0.9333,
+          "known_items": 0.9904
+        }
+      },
+      "windows_norm": {
+        "vector": {
+          "grounded": 0.8889,
+          "independent": 0.8667,
+          "known_items": 0.7692
+        },
+        "hybrid": {
+          "grounded": 1.0,
+          "independent": 0.9333,
+          "known_items": 1.0
+        }
+      }
+    },
+    "bm25": {
+      "grounded": 1.0,
+      "independent": 1.0,
+      "known_items": 1.0
+    },
+    "applied_in": "cloud360/rag_proof.py (OmniMindRetriever) com rag_governed.windows/doc_title",
+    "limits": [
+      "Perguntas independentes e itens conhecidos foram escritos pelo mesmo autor do corpus; não é benchmark externo.",
+      "Uma janela do tokenizador é medida, não estimada; o modelo ainda trunca acima de 128 tokens se o limite mudar.",
+      "Variante contextual melhorou o portão e foi rejeitada pela regra (itens conhecidos 0,452 < 0,481)."
+    ],
+    "next": "Reavaliar se o corpus crescer; manter o híbrido como caminho do agente."
   }
 }
