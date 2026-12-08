@@ -87,7 +87,51 @@ def require_local_docker():
     return context
 
 
+# Proofs share one Compose project, its networks and loopback ports: two at once collided (sweep 82dbab0209bd).
+# Any command that changes the project takes an exclusive lock for the life of the process; the OS releases it when
+# the process ends, even on a crash. A runner that holds it (tools.reproof_all) passes it to its child proofs.
+LOCK = STATE / "lab.lock"
+LOCK_ENV = "CLOUD360_LAB_LOCK_HELD"
+MUTATING = {"up", "run", "create", "start", "restart", "rm", "down", "stop", "kill", "pause", "unpause"}
+_lock_handle = None
+
+
+class LabBusy(RuntimeError):
+    pass
+
+
+def _try_lock(handle):
+    if os.name == "nt":
+        import msvcrt
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def acquire_lab(owner):
+    """Exclusive lock on the lab project for this process and its children; raises LabBusy naming the holder."""
+    global _lock_handle
+    if _lock_handle is not None or os.environ.get(LOCK_ENV) == "1":
+        return
+    STATE.mkdir(parents=True, exist_ok=True)
+    handle = open(LOCK, "a+b")
+    try:
+        _try_lock(handle)
+    except OSError:
+        handle.close()
+        holder = LOCK.with_suffix(".owner")
+        who = holder.read_text(encoding="utf-8") if holder.exists() else "unknown"
+        raise LabBusy(f"the lab is in use by another proof ({who}); proofs run one at a time") from None
+    _lock_handle = handle
+    LOCK.with_suffix(".owner").write_text(json.dumps({"pid": os.getpid(), "owner": owner}), encoding="utf-8")
+    os.environ[LOCK_ENV] = "1"  # inherited by child processes started from here
+
+
 def compose(*args, profiles=(), timeout=600):
+    if args and args[0] in MUTATING:
+        acquire_lab(Path(sys.argv[0]).stem or "lab")
     flags = [item for profile in profiles for item in ("--profile", profile)]
     return docker("compose", "-f", str(COMPOSE), "-p", PROJECT, *flags, *args, timeout=timeout)
 

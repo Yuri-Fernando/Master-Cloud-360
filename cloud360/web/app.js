@@ -581,6 +581,14 @@ async function ragSection() {
       ["Recusas exercitadas", Object.values(data.refusals ?? {}).map((r) => refusalNames[r] ?? r).join(", ")],
       ["Trilha de auditoria", `${integerFormat.format(data.audit?.entries ?? 0)} entradas encadeadas por hash`]
     ];
+    const study = data.retrieval_study;
+    if (study?.state === "HISTORICAL_EVIDENCE") {
+      const chosen = study.decision.candidate;
+      const hits = (row) => ["grounded", "independent", "known_items"].map((s) => percent(row[s])).join(" / ");
+      facts.push(["Estudo de recuperação (só vetorial)", `${study.run_id} · ${study.corpus.over_model_window} de ${study.corpus.chunks} trechos passavam dos ${study.corpus.model_max_tokens} tokens do modelo`],
+        ["Indexação adotada", chosen ? `${chosen}: acerto no top 3 ${hits(study.variants[chosen].vector)} (portão / independentes / itens conhecidos); antes ${hits(study.variants.baseline.vector)}` : "nenhuma variante passou na regra"],
+        ["Variantes rejeitadas pela regra pré-registrada", Object.entries(study.decision.rejections).filter(([, why]) => why.length).map(([name]) => name).join(", ") || "nenhuma"]);
+    }
     const failed = Object.entries(data.checks ?? {}).filter(([, result]) => result === "FAIL").map(([name]) => name);
     if (failed.length) facts.unshift(["Checagens que falharam", failed.join(", ")]);
     $("rag-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
@@ -921,11 +929,26 @@ async function imagesSection() {
     $("images-rows").replaceChildren(...Object.entries(data.images).map(([image, row]) => labelledRow(labels,
       [image, row.os + (row.eosl ? " (fora de suporte)" : ""), `${row.counts.CRITICAL} (${row.critical_fixable_total})`,
        String(row.counts.HIGH), row.recommendation])));
-    fillFacts("images-facts", [
+    const facts = [
       ["Totais", `${s.totals.CRITICAL} críticas · ${s.totals.HIGH} altas · ${s.totals.MEDIUM} médias`],
       ["Candidatas a nova versão", s.upgrade_candidates.join(", ") || "nenhuma"],
       ["Cobertura reduzida", (s.reduced_coverage ?? []).join(", ") || "nenhuma"]
-    ]);
+    ];
+    const chain = data.supply_chain;
+    if (chain?.state === "HISTORICAL_EVIDENCE") {
+      const p = chain.runtime_passing, n = chain.services;
+      const families = {permissive: "permissiva", weak_copyleft: "copyleft fraca", strong_copyleft: "copyleft forte",
+        network_copyleft: "copyleft de rede", unknown: "desconhecida"};
+      facts.push(["Cadeia de suprimentos", `${chain.run_id} · ${chain.status} · SBOM CycloneDX de ${chain.images_with_sbom} imagens`],
+        ["Componentes por licença", Object.entries(families).map(([k, label]) => `${label} ${integerFormat.format(chain.license_components[k] ?? 0)}`).join(" · ")],
+        ["Endurecimento no compose do laboratório", ["read_only", "cap_drop_all", "no_new_privileges", "non_root_user", "mem_limit", "cpu_limit", "pids_limit", "ports_loopback_only"].map((k) => `${k} ${p[k] ?? 0}/${n}`).join(" · ")],
+        ["Achados de runtime", chain.findings.join("; ") || "nenhum"]);
+    }
+    const restore = data.backup_restore;
+    if (restore?.state === "HISTORICAL_EVIDENCE") {
+      facts.push(["Restore do backup da vitrine (fora da VPS)", `${restore.run_id} · ${restore.status} ${restore.passed}/${restore.total} · imagem reconstruída só do backup, sem tocar a VPS`]);
+    }
+    fillFacts("images-facts", facts);
     $("images-content").hidden = false;
   } catch {
     status.textContent = "Não foi possível consultar o scan de imagens.";

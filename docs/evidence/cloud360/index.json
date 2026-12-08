@@ -4054,6 +4054,16 @@
         "sha256": "322979456b8fbfb35ed3856f6ecc03a1f838e9bc892a20d8d76fdd7ea58bc505",
         "source_commit": "4f5257353bdb2e8a72db747023060ab8f392acd6",
         "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-pr28-market-6b18d372f1d5",
+        "status": "PASS",
+        "started_utc": "2026-12-08T19:19:21+00:00",
+        "finished_utc": "2026-12-08T19:19:22+00:00",
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-6b18d372f1d5.json",
+        "sha256": "0d96d7c40a29ef4fce1a272295e44c77861900d62c435d3e0acf4e1cbc9a5bfe",
+        "source_commit": "c4d946bd2a7ee8f3c0609388b7df1ef44f371641",
+        "worktree_dirty": true
       }
     ],
     "next": "rodada em árvore limpa",
@@ -6032,5 +6042,116 @@
       "Variante contextual melhorou o portão e foi rejeitada pela regra (itens conhecidos 0,452 < 0,481)."
     ],
     "next": "Reavaliar se o corpus crescer; manter o híbrido como caminho do agente."
+  },
+  "oracle_restore_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "touches_vps": false,
+    "scope": "Restore do backup externo da vitrine Oracle em isolamento, na máquina do dono: SHA-256 do arquivo, extração segura, MANIFEST do bundle, nomes (não valores) do .env, compose válido, imagem reconstruída do backup, contêiner endurecido em loopback servindo o snapshot e recusando escrita, regras do Prometheus no promtool, dashboard do Grafana, limpeza do que a prova criou.",
+    "command": "py -3.10 -B -m tools.oracle_restore",
+    "runs": [
+      {
+        "run_id": "cloud360-oracle-restore-b430065e4a0a",
+        "status": "PASS",
+        "started_utc": "2026-12-08T18:47:06+00:00",
+        "finished_utc": "2026-12-08T18:48:25+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_restore/cloud360-oracle-restore-b430065e4a0a.json",
+        "sha256": "c3e22c0f7ab32d52ba560830df404f064bf3ca778b34131ff8a9987c161c2a47",
+        "passed": 15,
+        "total": 15,
+        "note": "15/15, mas a extração (com cópia do .env da VPS) ficava em staging; o módulo passou a apagá-la e a checar isso. Pasta removida à mão em seguida."
+      },
+      {
+        "run_id": "cloud360-oracle-restore-8ebad7205086",
+        "status": "PASS",
+        "started_utc": "2026-12-08T18:49:53+00:00",
+        "finished_utc": "2026-12-08T18:50:29+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_restore/cloud360-oracle-restore-8ebad7205086.json",
+        "sha256": "a1fadb109902a2f92897b1a806caa5732e82b9f7af25001dbdcb91bdc8d59a48",
+        "passed": 16,
+        "total": 16,
+        "note": "Final."
+      }
+    ],
+    "facts": {
+      "archives_available": 4,
+      "bundle_git_sha": "99d199b11111b898239c1c97f2b232c815f4b173",
+      "env_names": [
+        "CLOUD360_PUBLIC_HOST",
+        "CLOUD360_VERSION"
+      ]
+    },
+    "answers": "A vitrine pode ser reconstruída fora da VPS só com o backup externo (REAUDITORIA §8.2).",
+    "limits": [
+      "A imagem foi reconstruída para amd64 na máquina do dono a partir do mesmo digest multi-arch; a VPS é arm64.",
+      "O snapshot é o do backup: dados vivos da VPS não fazem parte da vitrine.",
+      "Restaurar na VPS real (rollback.sh) não foi exercitado aqui: mudaria a infraestrutura real."
+    ],
+    "next": "Repetir após cada backup novo; a proposta do Coolify cobre o backup do próprio Coolify."
+  },
+  "supply_chain_2026_12_08": {
+    "status": "PASS_WITH_FINDINGS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "SBOM CycloneDX das imagens fixadas do laboratório (Trivy 0.75.0 offline, sem rede e sem socket), licenças por família das imagens e das dependências Python fixadas, endurecimento em runtime por serviço do compose do laboratório. Nada alterado.",
+    "command": "py -3.10 -B -m cloud360.supply_chain --markdown docs/audit/SUPPLY_CHAIN.md",
+    "report": "docs/audit/SUPPLY_CHAIN.md",
+    "runs": [
+      {
+        "run_id": "cloud360-supply-chain-63c317f34e23",
+        "status": "FAIL",
+        "started_utc": "2026-12-08T18:55:06+00:00",
+        "finished_utc": "2026-12-08T19:04:50+00:00",
+        "artifact": "_private/cloud360/evidence/supply_chain/cloud360-supply-chain-63c317f34e23.json",
+        "sha256": "f0a7999a8e8eb74141d036ab4c8b64d069f02458ba39fe93edcde01e7843a858",
+        "source_commit": "c4d946bd2a7ee8f3c0609388b7df1ef44f371641",
+        "worktree_dirty": true,
+        "note": "FAIL 21/22: o Trivy offline não tem o índice Java em cache e recusou a imagem do Flyway; corrigido com o mesmo recuo do image_scan (só pacotes do SO, cobertura registrada)."
+      },
+      {
+        "run_id": "cloud360-supply-chain-f4a9bbde5c43",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-08T19:06:31+00:00",
+        "finished_utc": "2026-12-08T19:16:15+00:00",
+        "artifact": "_private/cloud360/evidence/supply_chain/cloud360-supply-chain-f4a9bbde5c43.json",
+        "sha256": "33889cf0afcb5637747b2d10c95d7734e79edc8d16f2c5d1c5687b275c389adc",
+        "source_commit": "c4d946bd2a7ee8f3c0609388b7df1ef44f371641",
+        "worktree_dirty": true
+      }
+    ],
+    "failed_then_fixed": [
+      {
+        "run_id": "cloud360-supply-chain-63c317f34e23",
+        "reason": "Java DB do Trivy ausente no cache offline para flyway/flyway:10.10.0; refeito com --pkg-types os e a cobertura reduzida aparece no relatório."
+      }
+    ],
+    "findings": [
+      "floci-aws-lambda: no_docker_socket (profiles ['floci-aws-lambda'])",
+      "k3s: not_privileged (profiles ['k8s'])"
+    ],
+    "runtime_passing": {
+      "cap_drop_all": 3,
+      "cpu_limit": 1,
+      "mem_limit": 20,
+      "no_docker_socket": 19,
+      "no_host_network": 20,
+      "no_new_privileges": 3,
+      "non_root_user": 10,
+      "not_privileged": 19,
+      "pids_limit": 2,
+      "ports_loopback_only": 20,
+      "read_only": 3
+    },
+    "services": 20,
+    "images_with_sbom": 17,
+    "limits": [
+      "Licenças vêm dos metadados dos pacotes (dpkg/apk/rpm e manifestos de linguagem); arquivos sem metadado e binários estáticos aparecem como 'unknown'. Não é parecer jurídico.",
+      "Expressões 'A OR B' são classificadas pela família mais restritiva citada.",
+      "O índice Java do Trivy não está em cache: JARs podem ficar sem componente no SBOM.",
+      "As imagens são usadas só localmente no laboratório; obrigações de distribuição de GPL/LGPL nascem ao redistribuir a imagem, o que o projeto não faz.",
+      "A revisão de runtime lê o compose do laboratório; contêineres de terceiros já existentes na VPS não são alterados nem inspecionados aqui."
+    ],
+    "next": "Decidir com o dono quais serviços do laboratório recebem read_only/cap_drop/limites (cada um com sua prova)."
   }
 }

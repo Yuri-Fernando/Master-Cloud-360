@@ -688,6 +688,7 @@
     "lab_runtime"
    ],
    "tests": [
+    "cloud360/tests/test_lab_lock.py",
     "cloud360/tests/test_platform.py"
    ],
    "evidence": [
@@ -1400,11 +1401,13 @@
    ],
    "tests": [
     "cloud360/tests/test_image_scan.py",
-    "cloud360/tests/test_k8s.py"
+    "cloud360/tests/test_k8s.py",
+    "cloud360/tests/test_supply_chain.py"
    ],
    "evidence": [
     "pr29",
-    "pr32"
+    "pr32",
+    "supply_chain_2026_12_08"
    ],
    "level": "D3",
    "score": 76.7,
@@ -2708,11 +2711,13 @@
    ],
    "tests": [
     "cloud360/tests/test_governance_gate.py",
-    "cloud360/tests/test_image_scan.py"
+    "cloud360/tests/test_image_scan.py",
+    "cloud360/tests/test_supply_chain.py"
    ],
    "evidence": [
     "pr10",
-    "pr32"
+    "pr32",
+    "supply_chain_2026_12_08"
    ],
    "level": "D3",
    "score": 44.5,

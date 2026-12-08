@@ -138,14 +138,30 @@ def scan_tracked(files):
     return scanned, secrets, emails
 
 
+SECRET_SCAN_LIMITS = (
+    "Detecção por formato conhecido (regex): chaves AWS AKIA/ASIA, chave privada PEM, tokens GitHub, chave Google "
+    "AIza, sk-, Supabase sbp_, OAuth GOCSPX-, Stripe whsec_, Slack xox* e JWT. Senha "
+    "arbitrária, connection string sem prefixo e segredo de alta entropia sem formato não são detectados.",
+    "Arquivos atuais: só extensões de texto conhecidas, até 2 MB e em UTF-8; binários, imagens, PDFs e arquivos em "
+    "outra codificação ficam fora. Linhas que definem a própria regex são puladas.",
+    "Histórico: commits alcançáveis por qualquer ref (`git log --all -G`). Stash, reflog, objetos órfãos e forks "
+    "remotos ficam fora. Excluídos: cloud360/showcase.py e tools/capability_audit.py, que definem os "
+    "próprios padrões (desde 08/12/2026 o histórico também cobre Slack, JWT e cloud360/tests/).",
+    "Submódulos: só o ponteiro é varrido, não o conteúdo do repositório apontado.",
+    "Não rastreados e ignorados (_private/, .env, inbox) não são varridos de propósito; a cobertura do .gitignore é "
+    "conferida à parte.",
+    "Zero achados não prova ausência de segredo; prova só que nenhum destes formatos aparece no escopo acima.",
+)
+
+
 def scan_history():
     """Commits (all refs) whose diff adds or removes a line matching a secret pattern; the pattern file is skipped."""
     pattern = (r"(AKIA|ASIA)[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[0-9A-Za-z]{30,}|"
                r"AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{20,}|sbp_[0-9a-f]{20,}|GOCSPX-[0-9A-Za-z_-]{10,}|"
-               r"whsec_[0-9A-Za-z]{10,}")
+               r"whsec_[0-9A-Za-z]{10,}|xox[abprs]-[0-9A-Za-z-]{10,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.")
     commits = [c for c in git("log", "--all", "--format=%h", "-G", pattern, "--", ".",
-                              ":(exclude)cloud360/showcase.py", ":(exclude)tools/capability_audit.py",
-                              ":(exclude)cloud360/tests/*").split() if c]
+                              ":(exclude)cloud360/showcase.py",
+                              ":(exclude)tools/capability_audit.py").split() if c]
     total = len(git("rev-list", "--all").split())
     return {"commits_scanned": total, "commits_with_secret_pattern": commits}
 
@@ -231,7 +247,7 @@ def audit():
     history = scan_history()
     mismatches = [(m["id"], key) for m in modules for key, row in m["evidence"].items()
                   if row.get("artifacts", {}).get("MISMATCH")]
-    security = {"tracked_files": len(files), "text_files_scanned": scanned, "secrets_in_tracked_files": secrets,
+    security = {"scan_limits": list(SECRET_SCAN_LIMITS), "tracked_files": len(files), "text_files_scanned": scanned, "secrets_in_tracked_files": secrets,
                 "emails_in_tracked_files": emails, "history": history, "gitignore": ignore_coverage(files),
                 "containers": containers(files), "vps": vps_verification(index)}
     reproof_rows = sorted(results.values(), key=lambda r: r["proof"])
@@ -352,6 +368,8 @@ def markdown(result, run_id, commit, dirty=False):
         out += [f"- `{f['file']}:{f['line']}` {f.get('kind', 'e-mail @' + f.get('domain', ''))}"
                 for f in sec["secrets_in_tracked_files"] + sec["emails_in_tracked_files"]]
         out.append("")
+    out += ["Abrangência e limites da varredura de segredos:", ""] + [f"- {x}" for x in SECRET_SCAN_LIMITS] + [""]
+    out += ["Revisão de SBOM, licenças e endurecimento por serviço: [SUPPLY_CHAIN](SUPPLY_CHAIN.md).", ""]
     out += ["### Contêineres e imagens", "", "| Arquivo | Imagens / FROM | Fixadas | Portas em loopback | Endurecimento |",
             "|---|---|---|---|---|"]
     for name, row in sorted(sec["containers"].items()):

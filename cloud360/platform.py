@@ -127,6 +127,60 @@ def _artifact(ref, prefix):
     return read_json(ROOT / relative, ref["sha256"])
 
 
+def _latest_keyed(index, prefix, stage):
+    """Newest verified run among the index entries named ``<prefix>*`` (dated studies and reviews).
+    Returns (state, run, ref); run is None unless the artifact is present and matches its SHA-256."""
+    rows = [row for key in sorted(index) if key.startswith(prefix) and isinstance(index[key], dict)
+            for row in index[key].get("runs", [])]
+    if not rows:
+        return "NO_EVIDENCE", None, None
+    ref = max(rows, key=lambda row: row.get("finished_utc") or "")
+    try:
+        return "HISTORICAL_EVIDENCE", _artifact(ref, stage), ref
+    except FileNotFoundError:
+        return "EVIDENCE_MISSING", None, ref
+    except ValueError:
+        return "EVIDENCE_INVALID", None, ref
+
+
+def rag_study_summary(index):
+    state, run, ref = _latest_keyed(index, "rag_study_", "rag_study")
+    if run is None:
+        return {"state": state, "run_id": ref and ref["run_id"]}
+    result = run["result"]
+    sets = ("grounded", "independent", "known_items")
+    return {"state": state, "run_id": run["run_id"], "status": run["status"], "corpus": result["corpus"],
+            "decision": result["decision"], "bm25": {s: result["bm25"][s]["hit_at_3"] for s in sets},
+            "variants": {name: {path: {s: row[path][s]["hit_at_3"] for s in sets} for path in ("vector", "hybrid")}
+                         for name, row in result["variants"].items()},
+            "evidence_sha256": ref["sha256"]}
+
+
+def supply_chain_summary(index):
+    state, run, ref = _latest_keyed(index, "supply_chain_", "supply_chain")
+    if run is None:
+        return {"state": state, "run_id": ref and ref["run_id"]}
+    facts, licenses = run["facts"], {}
+    for row in facts["images"].values():
+        for family, count in row["license_classes"].items():
+            licenses[family] = licenses.get(family, 0) + count
+    return {"state": state, "run_id": run["run_id"], "status": run["status"], "services": facts["runtime"]["services"],
+            "runtime_passing": facts["runtime"]["passing"], "images_with_sbom": len(facts["images"]),
+            "license_components": licenses, "findings": run["findings"],
+            "reduced_coverage": sorted(k for k, v in facts["images"].items()
+                                       if not v.get("coverage", "os_and").startswith("os_and")),
+            "evidence_sha256": ref["sha256"]}
+
+
+def restore_summary(index):
+    state, run, ref = _latest_keyed(index, "oracle_restore_", "oracle_restore")
+    if run is None:
+        return {"state": state, "run_id": ref and ref["run_id"]}
+    return {"state": state, "run_id": run["run_id"], "status": run["status"], "passed": run["passed"],
+            "total": run["total"], "finished_utc": run["finished_utc"], "touches_vps": run.get("touches_vps"),
+            "checks": {row["name"]: row["status"] for row in run["checks"]}, "evidence_sha256": ref["sha256"]}
+
+
 def observability_view(index=None):
     index = index if index is not None else read_json(INDEX)
     ref = _latest(index, "pr15", "observability_runs")
@@ -339,6 +393,7 @@ def rag_view(index=None):
             "pii_redactions": (facts.get("pii_redaction") or {}).get("redactions"),
             "refusals": facts.get("refusals"), "audit": facts.get("audit"),
             "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "retrieval_study": rag_study_summary(index),
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
@@ -435,6 +490,7 @@ def image_scan_view(index=None):
             "vulnerability_db": run["facts"].get("vulnerability_db"), "summary": run["facts"].get("summary"),
             "images": {name: {k: row.get(k) for k in ("counts", "fixable", "critical_fixable_total", "os", "eosl",
                                                        "recommendation")} for name, row in sorted(images.items())},
+            "supply_chain": supply_chain_summary(index), "backup_restore": restore_summary(index),
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
