@@ -63,6 +63,8 @@ def runtime(command):
 
 def server_states():
     lines = runtime("show stat").lstrip("# ").splitlines()
+    if not lines:  # the runtime API can answer empty right after HAProxy starts; wait_state retries
+        return {}
     header = lines[0].split(",")
     rows = [dict(zip(header, line.split(","))) for line in lines[1:] if line]
     return {row["svname"]: row["status"] for row in rows if row["pxname"] == "workload" and row["svname"] in REPLICAS}
@@ -225,7 +227,21 @@ class Proof:
                    failed_rate=balanced["failed_rate"], rps=balanced["rps"], p95_ms=balanced["p95_ms"])
 
     def failover(self):
-        result = {}
+        result, samples, sampling = {}, [], {"on": True}
+
+        def sample():  # real per-replica state from the HAProxy runtime API, every 0.5 s, for AIOps
+            while sampling["on"]:
+                try:
+                    states = server_states()
+                except OSError:
+                    states = {}
+                if states:
+                    samples.append((monotonic(), {name: 0.0 if states.get(name, "").startswith("UP") else 1.0
+                                                  for name in REPLICAS}))
+                sleep(0.5)
+
+        sampler = Thread(target=sample, daemon=True)
+        sampler.start()
         load = Thread(target=lambda: result.update(self.k6("http://haproxy:8090", "haproxy:8090", 12, 45)))
         load.start()
         sleep(18)  # k6 container start-up plus a steady phase
@@ -237,6 +253,9 @@ class Proof:
         rejoin = self.wait_state("r2", "UP")
         self.check("restarted_replica_rejoins", rejoin is not None, seconds=rejoin)
         load.join(240)
+        sampling["on"] = False
+        sampler.join(5)
+        self.aiops_on_failover(samples)
         during = self.served()["r2"]
         codes, shares = self.burst(90)
         self.facts["failover"] = {"k6": result, "down_detection_s": down, "rejoin_s": rejoin,
@@ -245,6 +264,37 @@ class Proof:
                    failed_rate=result.get("failed_rate"), requests=result.get("requests"))
         self.check("traffic_returns_to_rejoined_replica", codes == {200: 90} and shares["r2"] >= 25,
                    burst_after_rejoin=shares, r2_during_load=during)
+
+    def aiops_on_failover(self, samples):
+        """Run the AIOps detectors and RCA on the real replica states HAProxy reported during the failover."""
+        from cloud360.aiops import detectors, rca
+        from cloud360.aiops.remediation import Remediator
+
+        series = {name: [row[name] for _, row in samples] for name in REPLICAS}
+        times = [t for t, _ in samples]
+        flagged, onsets = {}, {}
+        for name, values in series.items():
+            flags = detectors.static_threshold(values, 0.5)
+            flagged[name] = sum(flags)
+            first = next((i for i, flag in enumerate(flags) if flag), None)
+            if first is not None:
+                onsets[name] = times[first]
+        graph = {"haproxy": list(REPLICAS), **{name: [] for name in REPLICAS}}
+        diagnosis = rca.rank(graph, onsets)
+        top = diagnosis["hypotheses"][0]["service"] if diagnosis["hypotheses"] else None
+        incident = {"id": "lb-failover", "confidence": diagnosis["hypotheses"][0]["confidence"] if top else 0.0}
+        decision = Remediator("recommend_only").apply({"action": "restart_replica", "target": top or "none",
+                                                       "params": {}}, incident)
+        self.facts["aiops_failover"] = {"samples": len(samples), "flagged_points": flagged, "top_hypothesis": top,
+                                        "hypotheses": [{k: h[k] for k in ("service", "score", "confidence")}
+                                                       for h in diagnosis["hypotheses"]],
+                                        "remediation": {k: decision.get(k) for k in ("action", "target", "outcome",
+                                                                                      "reason")}}
+        self.check("aiops_flags_only_the_dead_replica", flagged.get("r2", 0) > 0 and
+                   flagged.get("r1", 0) == 0 and flagged.get("r3", 0) == 0, flagged=flagged, samples=len(samples))
+        self.check("aiops_rca_points_to_dead_replica", top == "r2", top=top)
+        self.check("aiops_does_not_act_without_approval", decision.get("outcome") != "executed",
+                   outcome=decision.get("outcome"))
 
     def drain(self):
         reply = runtime("set server workload/r3 state drain")

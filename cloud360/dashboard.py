@@ -75,6 +75,13 @@ def catalog_view(index):
             payload, state = imported, "READY"
 
     available = "CANONICAL" if payload else "UNAVAILABLE"
+    if payload is None:  # v1 source with today's proofs, registered in the index with its hash
+        try:
+            ref = index["catalog_current"]
+            payload = catalog.read_json(catalog.REGISTRY / "catalog-v1-current.json", ref["sha256"])
+            available = "CURRENT_V1"
+        except (OSError, ValueError, TypeError, KeyError):
+            payload = None
     if payload is None:
         try:
             digest = index["pr04"]["catalog"]["preview_sha256"]
@@ -163,10 +170,11 @@ def positive_number(values, key, default, maximum):
 
 
 def services_view(index, query, catalog_state=None):
-    values = query_values(query, {"q", "provider", "verified", "page", "limit"})
+    values = query_values(query, {"q", "provider", "verified", "proven", "page", "limit"})
     provider = select_provider(values)
     search, verified = values.get("q", "").strip().casefold(), values.get("verified", "0")
-    if len(search) > 120 or verified not in ("0", "1"):
+    proven = values.get("proven", "0")
+    if len(search) > 120 or verified not in ("0", "1") or proven not in ("0", "1"):
         raise ValueError("invalid search or verified filter")
     page = positive_number(values, "page", 1, 1000)
     limit = positive_number(values, "limit", 12, 100)
@@ -174,6 +182,7 @@ def services_view(index, query, catalog_state=None):
     rows = [row for row in (payload["services"] if payload else ())
             if (provider is None or row["provider"] == provider)
             and (verified == "0" or row["runtime_status"] == "DATA_PLANE_VERIFIED_LOCAL")
+            and (proven == "0" or row.get("proof_level", "NOT_VERIFIED") != "NOT_VERIFIED")
             and any(search in row[field].casefold() for field in ("service_name", "id", "category"))]
     start = (page - 1) * limit
     return {"catalog": meta, "total": len(rows), "page": page, "limit": limit,
@@ -205,7 +214,12 @@ def api_view(path, query):
     providers = inventory_view(index)["runs"]
     return {"catalog": meta, "providers": providers,
             "verified_services": (sum(row["runtime_status"] == "DATA_PLANE_VERIFIED_LOCAL"
-                                      for row in payload["services"]) if payload else None)}
+                                      for row in payload["services"]) if payload else None),
+            "proven_services": (sum(row.get("proof_level", "NOT_VERIFIED") != "NOT_VERIFIED"
+                                    for row in payload["services"]) if payload else None),
+            "proof_levels": ({level: sum(row.get("proof_level", "NOT_VERIFIED") == level for row in payload["services"])
+                              for level in catalog.PROOF_LEVELS} if payload else None),
+            "proof_level_labels": catalog.PROOF_LEVELS}
 
 
 class DashboardHandler(BaseHTTPRequestHandler):

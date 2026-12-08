@@ -44,9 +44,12 @@
       <dl class="stats" aria-label="Resumo">
         <div><dt>Serviços no catálogo</dt><dd id="service-count">—</dd></div>
         <div><dt>Capacidades</dt><dd id="capability-count">—</dd></div>
-        <div><dt>Serviços com prova local</dt><dd id="verified-count">—</dd></div>
+        <div><dt>Plano de dados provado</dt><dd id="verified-count">—</dd></div>
+        <div><dt>Com prova (qualquer nível)</dt><dd id="proven-count">—</dd></div>
         <div><dt>Tipos de recurso observados</dt><dd id="type-count">—</dd></div>
       </dl>
+      <details class="clouds-legend-box"><summary>Níveis de prova do catálogo</summary>
+        <dl id="proof-levels" class="stats"></dl></details>
     </section>
 
     <section id="nuvens" aria-labelledby="clouds-title">
@@ -82,7 +85,8 @@
             <option value="gcp">GCP</option><option value="oci">OCI</option>
           </select>
         </label>
-        <label class="checkbox"><input id="verified" type="checkbox"> Com prova local</label>
+        <label class="checkbox"><input id="verified" type="checkbox"> Plano de dados provado</label>
+        <label class="checkbox"><input id="proven" type="checkbox"> Com prova (qualquer nível)</label>
         <button type="submit">Buscar</button>
       </form>
       <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabela de serviços">
@@ -166,7 +170,7 @@
         <table role="table" class="cells-labelled">
           <caption class="sr-only">Módulos da plataforma</caption>
           <thead role="rowgroup"><tr role="row">
-            <th scope="col">Módulo</th><th scope="col">Camada</th><th scope="col">Estado</th>
+            <th scope="col">Módulo</th><th scope="col">Camada</th><th scope="col">Estado</th><th scope="col">Ambientes</th>
             <th scope="col">Evidência</th><th scope="col">Depende de</th>
           </tr></thead>
           <tbody role="rowgroup" id="platform-rows"></tbody>
@@ -208,8 +212,8 @@
 
     <section id="aiops" aria-labelledby="aiops-title">
       <div class="section-title">
-        <h2 id="aiops-title">AIOps · avaliação em cenários sintéticos</h2>
-        <p>Detectores, diagnóstico de causa raiz e previsão comparados com rótulos conhecidos.</p>
+        <h2 id="aiops-title">AIOps · cenários sintéticos e VPS real</h2>
+        <p>Detectores, diagnóstico de causa raiz e previsão comparados com rótulos conhecidos, e depois aplicados, só leitura, às métricas reais da VPS Oracle.</p>
       </div>
       <p id="aiops-status" role="status">Verificando a avaliação AIOps…</p>
       <div id="aiops-content" hidden>
@@ -224,6 +228,11 @@
           </table>
         </div>
         <dl class="facts" id="aiops-facts"></dl>
+      </div>
+      <div id="aiops-vps" class="panel" hidden>
+        <h3>AIOps sobre a VPS Oracle real (somente leitura)</h3>
+        <p id="aiops-vps-status"></p>
+        <dl class="facts" id="aiops-vps-facts"></dl>
       </div>
     </section>
 

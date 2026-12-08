@@ -20,6 +20,26 @@ STATUSES = ("PLANNED", "DOCUMENTED", "NOT_IMPLEMENTED", "MOCKED", "STUBBED", "EM
 ENVIRONMENTS = ("LOCAL", "FLOCI_AWS", "FLOCI_AZURE", "FLOCI_GCP", "FLOCI_OCI", "CLOUD_REAL_DISCONNECTED",
                 "CLOUD_REAL_CONNECTED", "HISTORICAL_EVIDENCE")
 LIMIT = 4 * 1024 * 1024
+DATA_NATURES = ("real", "synthetic", "not_applicable")
+ENVIRONMENT_LABELS = {"LOCAL": "local", "FLOCI_AWS": "Floci AWS", "FLOCI_AZURE": "Floci Azure", "FLOCI_GCP": "Floci GCP",
+                      "FLOCI_OCI": "Floci OCI", "CLOUD_REAL_CONNECTED": "nuvem real ativa",
+                      "CLOUD_REAL_DISCONNECTED": "nuvem real desligada", "HISTORICAL_EVIDENCE": "evidência histórica"}
+
+
+def module_class(module):
+    """The same six classes as the Nuvens section; a switched-off or emulated module is never ACTIVE_REAL."""
+    envs = set(module.get("environments", ["LOCAL"]))
+    if "CLOUD_REAL_CONNECTED" in envs:
+        return "ACTIVE_REAL"
+    if "CLOUD_REAL_DISCONNECTED" in envs and module["status"] in ("E2E_VALIDATED", "LOCAL_RUNTIME"):
+        return "OFF_AFTER_VALIDATION"
+    if "HISTORICAL_EVIDENCE" in envs or module["status"] == "AWS_REAL_HISTORICAL":
+        return "HISTORICAL_EVIDENCE"
+    if module["status"] == "EMULATOR_API":
+        return "EMULATED"
+    if module.get("data") == "synthetic":
+        return "SIMULATED"
+    return "ON_DEMAND"
 
 
 def read_json(path, expected_sha=None):
@@ -48,6 +68,10 @@ def load_registry(path=MODULES):
         for capability in module["capabilities"]:
             if not (re.fullmatch(r"CLOUD-[0-9]{3}", capability) or capability in capability_ids):
                 raise ValueError(f"{key}: unknown capability {capability}")
+        if any(env not in ENVIRONMENTS for env in module.get("environments", ["LOCAL"])):
+            raise ValueError(f"{key}: unknown environment")
+        if module.get("data", "not_applicable") not in DATA_NATURES:
+            raise ValueError(f"{key}: unknown data nature")
         for field in ("code", "api", "mcp_tools", "metrics", "evidence", "tests", "depends_on"):
             if not isinstance(module.get(field), list):
                 raise ValueError(f"{key}: {field} must be a list")
@@ -60,22 +84,30 @@ def load_registry(path=MODULES):
 
 def modules_view():
     registry = load_registry()
-    by_layer, by_status = {}, {}
+    by_layer, by_status, by_class, by_env = {}, {}, {}, {}
+    rows = []
     for module in registry["modules"]:
         by_layer.setdefault(module["layer"], []).append(module["id"])
         by_status[module["status"]] = by_status.get(module["status"], 0) + 1
-    return {"modules": [{key: module[key] for key in ("id", "name", "layer", "status", "capabilities", "api",
-                                                       "mcp_tools", "evidence", "depends_on")}
-                        for module in registry["modules"]],
-            "layers": {layer: by_layer.get(layer, []) for layer in registry["layers"]},
-            "status_counts": by_status, "capability_extensions": registry["capability_extensions"],
-            "environment": "LOCAL", "environments": list(ENVIRONMENTS)}
+        envs = module.get("environments", ["LOCAL"])
+        cls = module_class(module)
+        by_class[cls] = by_class.get(cls, 0) + 1
+        for env in envs:
+            by_env[env] = by_env.get(env, 0) + 1
+        rows.append({**{key: module[key] for key in ("id", "name", "layer", "status", "capabilities", "api",
+                                                     "mcp_tools", "evidence", "depends_on")},
+                     "environments": envs, "data": module.get("data", "not_applicable"), "classification": cls})
+    return {"modules": rows, "layers": {layer: by_layer.get(layer, []) for layer in registry["layers"]},
+            "status_counts": by_status, "class_counts": by_class, "environment_counts": by_env,
+            "environment_labels": ENVIRONMENT_LABELS, "capability_extensions": registry["capability_extensions"],
+            "environment": "MIXED" if set(by_env) - {"LOCAL"} else "LOCAL", "environments": list(ENVIRONMENTS)}
 
 
 def topology_view():
     """Dependency graph of platform modules (nodes and edges) for the Cloud Topology screen."""
     registry = load_registry()
-    nodes = [{"id": module["id"], "layer": module["layer"], "status": module["status"]}
+    nodes = [{"id": module["id"], "layer": module["layer"], "status": module["status"],
+              "classification": module_class(module)}
              for module in registry["modules"]]
     edges = [{"from": module["id"], "to": dependency} for module in registry["modules"]
              for dependency in module["depends_on"]]
@@ -130,7 +162,41 @@ def aiops_view(index=None):
                           for name, row in report["detection"].items()},
             "rca": report["rca"], "forecast": {key: report["forecast"][key] for key in (
                 "mean_mase", "best", "beats_naive", "saturation_warning_in_time_rate")},
-            "evidence_sha256": ref["sha256"], "source_commit": ref.get("source_commit")}
+            "evidence_sha256": ref["sha256"], "source_commit": ref.get("source_commit"),
+            "real_vps": aiops_vps_view(index)}
+
+
+def aiops_vps_view(index):
+    """Latest AIOps runs over the real Oracle VPS (watch, outage drill, replay), from hashed evidence."""
+    keys = sorted(key for key in index if key.startswith("aiops_vps_") and isinstance(index[key], dict))
+    if not keys:
+        return {"state": "NO_EVIDENCE"}
+    entry, out = index[keys[-1]], {"state": "REAL_READ_ONLY", "evidence_key": keys[-1]}
+    for kind in ("watch", "drill", "replay"):
+        rows = [row for row in entry.get("runs", []) if row.get("kind") == kind]
+        if not rows:
+            continue
+        ref = max(rows, key=lambda row: row.get("finished_utc", ""))
+        try:
+            run = read_json(ROOT / ref["artifact"], ref["sha256"])
+        except (OSError, ValueError, KeyError):
+            out[kind] = {"state": "EVIDENCE_MISSING", "run_id": ref.get("run_id")}
+            continue
+        row = {"run_id": run["run_id"], "status": run["status"], "finished_utc": run.get("finished_utc"),
+               "checks": {c["name"]: c["status"] for c in run.get("checks", [])}}
+        if kind == "watch":
+            row.update(latest=run.get("latest"), anomalous=[k for k, f in run.get("findings", {}).items()
+                                                            if f.get("state") == "anomalous"],
+                       forecasts={k: v.get("risk") for k, v in run.get("forecasts", {}).items()
+                                  if isinstance(v, dict) and "risk" in v},
+                       decisions=run.get("decisions", []), scope=run.get("scope"))
+        elif kind == "drill":
+            row.update(measured=run.get("measured"), timeline=[{k: e[k] for k in ("event", "t_s")}
+                                                               for e in run.get("timeline", [])])
+        else:
+            row.update(top_hypothesis=run.get("top_hypothesis"), symptoms=run.get("symptoms"), of=run.get("of"))
+        out[kind] = row
+    return out
 
 
 def mlops_view(index=None):

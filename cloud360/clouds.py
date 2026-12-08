@@ -19,7 +19,7 @@ EXAMPLE = ROOT / "cloud360/cloud_accounts.example.json"
 PRIVATE = ROOT / "_private/cloud360/cloud_accounts.json"
 LIVE = ROOT / "_private/cloud360/live"
 EVIDENCE = ROOT / "_private/cloud360/evidence"
-PROVIDERS = {"aws": "AWS", "gcp": "Google Cloud", "azure": "Azure", "oci": "Oracle Cloud"}
+PROVIDER_LABELS = {"aws": "AWS", "gcp": "Google Cloud", "azure": "Azure", "oci": "Oracle Cloud"}
 MODES = ("real", "emulator")
 TARGETS = ("floci", "local", "aws", "gcp", "azure", "oci")
 ACCOUNT_FIELDS = ("id", "provider", "label", "mode", "target", "region", "profile", "project",
@@ -85,7 +85,7 @@ def load_accounts(path=None):
         if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9-]{2,40}", key) or key in seen:
             raise ValueError(f"invalid or duplicate account id: {key!r}")
         seen.add(key)
-        if row.get("provider") not in PROVIDERS or row.get("mode") not in MODES or row.get("target") not in TARGETS:
+        if row.get("provider") not in PROVIDER_LABELS or row.get("mode") not in MODES or row.get("target") not in TARGETS:
             raise ValueError(f"{key}: provider, mode or target is invalid")
         accounts.append(mask({field: row[field] for field in ACCOUNT_FIELDS if isinstance(row.get(field), str)}))
     return {"source": path.relative_to(ROOT).as_posix(), "accounts": accounts}
@@ -115,7 +115,7 @@ def validate_live(data, provider, target):
 def _live_stack(path, today, now):
     provider, _, target = path.stem.partition("-")
     base = {"file": path.name, "provider": provider, "target": target}
-    if provider not in PROVIDERS or target not in TARGETS:
+    if provider not in PROVIDER_LABELS or target not in TARGETS:
         return {**base, "state": "INVALID", "problems": ["unexpected file name"]}
     try:
         data = _read(path)
@@ -144,7 +144,7 @@ def _evidence_target(run):
 def latest_proofs(evidence=EVIDENCE):
     """Newest deploy proof per provider and target (status, passed/total, run id)."""
     latest = {}
-    for provider in PROVIDERS:
+    for provider in PROVIDER_LABELS:
         folder = Path(evidence) / f"deploy_{provider}"
         if not folder.is_dir():
             continue
@@ -198,7 +198,7 @@ def view(account=None, *, accounts_path=None, live=LIVE, evidence=EVIDENCE, toda
         stack = by_slot.get(slot)
         proof = proofs.get(f"{slot[0]}-{slot[1]}")
         cls = classify(row, stack, proof)
-        providers.setdefault(row["provider"], {"name": PROVIDERS[row["provider"]], "accounts": []})["accounts"].append(
+        providers.setdefault(row["provider"], {"name": PROVIDER_LABELS[row["provider"]], "accounts": []})["accounts"].append(
             {**row, "live": stack, "state": stack["state"] if stack else "OFF", "latest_proof": proof,
              "classification": cls, "classification_label": CLASSES[cls][0],
              "evidence_class": "HISTORICAL_EVIDENCE" if proof and row["mode"] == "real" else None})

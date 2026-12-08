@@ -125,6 +125,130 @@ def operation_proofs(index):
     return proofs
 
 
+# Proof levels, strongest first. Only DATA_PLANE_VERIFIED_LOCAL sets runtime_status (the original contract).
+PROOF_LEVELS = {
+    "REAL_ACTIVE": "Real ativo agora",
+    "REAL_VALIDATED": "Real validado e desligado",
+    "DATA_PLANE_VERIFIED_LOCAL": "Plano de dados provado no emulador",
+    "EMULATOR_CONTROL_PLANE": "Plano de controle provado no emulador",
+    "LOCAL_CONTRACT": "Mesmo artefato provado em contêiner local",
+    "PATTERN_OSS_LOCAL": "Padrão provado com equivalente open source local",
+    "NOT_VERIFIED": "Sem prova",
+}
+OSS = "PATTERN_OSS_LOCAL"
+# Reviewed mapping: (catalog id or "*.group" for the 4 providers, level, index key, run selector, what it proves).
+REVIEWED = (
+    ("oci.virtual-machine", "REAL_ACTIVE", "oracle_showcase_2026_12_08", "cloud360-oracle-verify-",
+     "VM A1 ARM64 Always Free servindo a vitrine; verificação pública"),
+    ("aws.serverless-function", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-aws-aws-up-",
+     "Lambda arm64 com alias, chamada pela HTTP API e comparada com o core"),
+    ("aws.managed-api", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-aws-aws-up-",
+     "HTTP API com throttling na frente da Lambda"),
+    ("aws.logging", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-aws-aws-up-",
+     "log group da Lambda com retenção de 1 dia"),
+    ("aws.identity-and-access", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-aws-aws-up-",
+     "role mínima da Lambda criada e removida"),
+    ("gcp.container-runtime", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-gcp-gcp-up-",
+     "Cloud Run privado; chamada sem token devolve 403"),
+    ("gcp.container-registry", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-gcp-gcp-up-",
+     "imagem enviada ao Artifact Registry e repositório removido"),
+    ("azure.serverless-function", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-azure-azure-up-",
+     "Function App Consumption; chamada sem chave devolve 401"),
+    ("azure.object-storage", "REAL_VALIDATED", "clouds_live_2026_12_08", "cloud360-deploy-azure-azure-up-",
+     "conta de storage TLS 1.2 sem acesso público, base da Function"),
+    ("aws.serverless-function", "DATA_PLANE_VERIFIED_LOCAL", "clouds_live_2026_12_08", "cloud360-deploy-aws-floci-up-",
+     "Lambda invocada no Floci pela HTTP API, resposta igual ao core"),
+    ("aws.managed-api", "DATA_PLANE_VERIFIED_LOCAL", "clouds_live_2026_12_08", "cloud360-deploy-aws-floci-up-",
+     "HTTP API no Floci roteando para a Lambda"),
+    ("aws.queue", "DATA_PLANE_VERIFIED_LOCAL", "pr31", "cloud360-pr31-awsdata-",
+     "SQS: lote, long polling, DLQ, FIFO e deduplicação"),
+    ("aws.document-nosql", "DATA_PLANE_VERIFIED_LOCAL", "pr31", "cloud360-pr31-awsdata-",
+     "DynamoDB: GSI, lote, condicional, lock otimista e transação"),
+    ("aws.relational-postgresql", "EMULATOR_CONTROL_PLANE", "pr17", "cloud360-pr17-iac-",
+     "módulo Terraform PostgreSQL/RDS aplicado e destruído no Floci"),
+    ("gcp.container-runtime", "LOCAL_CONTRACT", "clouds_live_2026_12_08", "cloud360-deploy-gcp-local-full-",
+     "mesma imagem do Cloud Run, endurecida, em loopback"),
+    ("azure.serverless-function", "LOCAL_CONTRACT", "clouds_live_2026_12_08", "cloud360-deploy-azure-local-full-",
+     "o mesmo function_app.py num host substituto documentado"),
+    ("*.load-balancer", OSS, "pr22", "", "HAProxy: distribuição, failover, retorno e drenagem"),
+    ("*.managed-kubernetes", OSS, "pr29", "", "k3s: rollout com probes, rollback, self-healing e drift"),
+    ("*.streaming", OSS, "pr18", "", "Redpanda (protocolo Kafka) até Bronze e Delta"),
+    ("*.etl-data-pipeline", OSS, "pr18", "", "Spark 3.5 com Delta 3.2"),
+    ("*.relational-postgresql", OSS, "pr17", "", "PostgreSQL 16 com Flyway: migração, rollback e restore"),
+    ("*.metrics", OSS, "pr15", "", "Prometheus com regras e Alertmanager"),
+    ("*.logging", OSS, "pr15", "", "Loki com Promtail"),
+    ("*.distributed-tracing", OSS, "pr16", "", "Jaeger com traceparent W3C e OTLP"),
+    ("*.dashboards", OSS, "pr16", "", "Grafana provisionado"),
+    ("*.business-intelligence", OSS, "pr27", "", "Grafana BI sobre PostgreSQL somente SELECT"),
+    ("*.model-serving", OSS, "pr22", "", "workload de score com três réplicas atrás do balanceador"),
+    ("*.infrastructure-as-code", OSS, "pr17", "", "Terraform com fmt, validate, plan, apply e destroy"),
+    ("*.build-service", OSS, "pr30", "", "CI numa cópia limpa do commit, local e GitHub Actions"),
+)
+SWEEP_PREFIX = "floci_sweep_"
+SWEEP_LEVELS = {"DATA_PLANE": "DATA_PLANE_VERIFIED_LOCAL", "CONTROL_PLANE": "EMULATOR_CONTROL_PLANE"}
+
+
+def _runs(entry):
+    rows = []
+    for key, value in entry.items():
+        if isinstance(value, list) and key.endswith("runs"):
+            rows += [row for row in value if isinstance(row, dict)]
+        elif isinstance(value, dict) and key.endswith("_run"):
+            rows.append(value)
+    return rows
+
+
+def _verified_run(entry, prefix):
+    """Newest PASS run whose id starts with prefix and whose artifact, when present here, matches its SHA-256."""
+    for row in sorted(_runs(entry), key=lambda r: str(r.get("finished_utc") or r.get("started_utc") or ""),
+                      reverse=True):
+        if row.get("status") != "PASS" or not str(row.get("run_id", "")).startswith(prefix):
+            continue
+        artifact, digest = row.get("artifact"), row.get("sha256")
+        if artifact and digest:
+            relative = Path(artifact)
+            if relative.is_absolute() or ".." in relative.parts or relative.parts[:3] != ("_private", "cloud360",
+                                                                                           "evidence"):
+                continue
+            try:
+                read_json(ROOT / relative, digest)
+            except (FileNotFoundError, ValueError):
+                continue
+        return row
+    return None
+
+
+def extended_proofs(index, services):
+    """Every reviewed proof per catalog id, checked against the evidence index (and artifact hashes)."""
+    found = {}
+    for target, level, key, prefix, note in REVIEWED:
+        entry = index.get(key)
+        if not isinstance(entry, dict) or entry.get("status") != "PASS":
+            continue
+        run = _verified_run(entry, prefix) if prefix else None
+        if prefix and run is None:
+            continue
+        ids = [f"{p}.{target[2:]}" for p in PROVIDERS] if target.startswith("*.") else [target]
+        for service_id in ids:
+            if service_id in services:
+                found.setdefault(service_id, []).append({"level": level, "evidence_key": key,
+                                                         "run_id": run["run_id"] if run else None, "proves": note})
+    sweeps = sorted(k for k in index if k.startswith(SWEEP_PREFIX) and isinstance(index[k], dict))
+    if sweeps:
+        entry = index[sweeps[-1]]
+        run = _verified_run(entry, "cloud360-floci-sweep-") if entry.get("status") == "PASS" else None
+        if run:
+            raw = read_json(ROOT / run["artifact"], run["sha256"])
+            for service_id, row in raw.get("services", {}).items():
+                level = SWEEP_LEVELS.get(row.get("level"))
+                if level and service_id in services:
+                    found.setdefault(service_id, []).append({"level": level, "evidence_key": sweeps[-1],
+                                                             "run_id": run["run_id"],
+                                                             "proves": f"{row['service']}: ciclo no Floci AWS"})
+    order = list(PROOF_LEVELS)
+    return {key: sorted(rows, key=lambda r: order.index(r["level"])) for key, rows in found.items()}
+
+
 def describe_proof(raw, row, operations):
     return {"run_id": raw["run_id"], "source_commit": raw["source_commit"],
             "image": raw["image"], "image_digests": raw["image_digests"],
@@ -140,10 +264,20 @@ def build(version):
         if service_id not in services or capability_id not in capabilities:
             raise ValueError(f"catalog does not contain reviewed relationship {service_id}")
         relations.append({"service_id": service_id, "capability_id": capability_id})
+    index = read_json(ROOT / "docs/evidence/cloud360/index.json")
+    extended = extended_proofs(index, services)
     for key, row in services.items():
-        row["runtime_status"] = "DATA_PLANE_VERIFIED_LOCAL" if key in proofs else "NOT_VERIFIED"
+        rows = extended.get(key, [])
+        if key in proofs:
+            rows = [{"level": "DATA_PLANE_VERIFIED_LOCAL", "evidence_key": "pr02/pr03/pr20",
+                     "run_id": proofs[key]["run_id"], "proves": "operações de dados verificadas no emulador"}, *rows]
+        local_data = key in proofs or any(r["level"] == "DATA_PLANE_VERIFIED_LOCAL" for r in rows)
+        row["runtime_status"] = "DATA_PLANE_VERIFIED_LOCAL" if local_data else "NOT_VERIFIED"
         if key in proofs:
             row["evidence"] = proofs[key]
+        order = list(PROOF_LEVELS)
+        row["proof_level"] = min((r["level"] for r in rows), key=order.index) if rows else "NOT_VERIFIED"
+        row["proofs"] = rows
     return {"schema_version": 1, "source_version": version, "canonical": version == "v2",
             "source_sha256": SOURCES[version][1], "capabilities_sha256": SOURCES["capabilities"][1],
             "services": sorted(services.values(), key=lambda row: row["id"]),
@@ -153,7 +287,7 @@ def build(version):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("preview", "import", "list"))
+    parser.add_argument("command", choices=("preview", "import", "list", "current"))
     parser.add_argument("--preview", action="store_true", help="list the historical preview")
     parser.add_argument("--provider", choices=PROVIDERS, help="filter list by provider")
     parser.add_argument("--verified", action="store_true", help="list services with validated local evidence")
@@ -162,7 +296,9 @@ def main():
         parser.error("filters apply only to list")
     try:
         historical = args.command == "preview" or args.preview
-        path = REGISTRY / ("preview-v1.json" if historical else "catalog-v2.json")
+        current = args.command == "current"
+        path = REGISTRY / ("catalog-v1-current.json" if current else "preview-v1.json" if historical
+                           else "catalog-v2.json")
         if not safe_tree_path(path, ROOT):
             raise ValueError("linked catalog output")
         if args.command == "list":
@@ -171,11 +307,13 @@ def main():
                       if (args.provider is None or row["provider"] == args.provider)
                       and (not args.verified or row["runtime_status"] == "DATA_PLANE_VERIFIED_LOCAL")]
         else:
-            payload = build("v1" if historical else "v2")
+            payload = build("v1" if historical or current else "v2")
             atomic_json(path, payload)
             output = {"canonical": payload["canonical"], "services": len(payload["services"]),
                       "capabilities": len(payload["capabilities"]), "relations": len(payload["relations"]),
                       "runtime_status": dict(Counter(row["runtime_status"] for row in payload["services"])),
+                      "proof_level": dict(Counter(row["proof_level"] for row in payload["services"])),
+                      "sha256": sha256(path.read_bytes()).hexdigest(),
                       "artifact": path.relative_to(ROOT).as_posix()}
         print(json.dumps(output, indent=2))
     except FileNotFoundError as error:

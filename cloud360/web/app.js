@@ -31,7 +31,8 @@ async function api(path, params = new URLSearchParams()) {
 }
 
 function showProvenance(catalog) {
-  const source = {CANONICAL: "Catálogo canônico v2", HISTORICAL_PREVIEW: "Prévia histórica v1",
+  const source = {CANONICAL: "Catálogo canônico v2", CURRENT_V1: "Catálogo v1 com as provas de hoje",
+    HISTORICAL_PREVIEW: "Prévia histórica v1",
     UNAVAILABLE: "Catálogo indisponível"}[catalog.state];
   const notice = $("provenance");
   notice.replaceChildren(element("strong", source));
@@ -51,12 +52,25 @@ async function overview() {
     $("service-count").textContent = data.catalog.services ?? "—";
     $("capability-count").textContent = data.catalog.capabilities ?? "—";
     $("verified-count").textContent = data.verified_services ?? "—";
+    proofLabels = data.proof_level_labels ?? {};
+    if ($("proven-count")) $("proven-count").textContent = data.proven_services ?? "—";
+    if ($("proof-levels") && data.proof_levels) {
+      $("proof-levels").replaceChildren(...Object.entries(data.proof_levels).map(([level, n]) => {
+        const box = element("div");
+        box.append(element("dt", proofLabels[level] ?? level), element("dd", n));
+        return box;
+      }));
+    }
     const types = data.providers.flatMap((run) => run.observations.filter((o) => o.status === "OBSERVED"));
     $("type-count").textContent = types.length || "—";
   } catch {
     $("provenance").textContent = "Não foi possível consultar a origem do catálogo.";
   }
 }
+
+let proofLabels = {};
+const proofTones = {REAL_ACTIVE: "pass", REAL_VALIDATED: "pass", DATA_PLANE_VERIFIED_LOCAL: "pass",
+  EMULATOR_CONTROL_PLANE: "warn", LOCAL_CONTRACT: "warn", PATTERN_OSS_LOCAL: "off", NOT_VERIFIED: ""};
 
 function serviceRow(service) {
   const row = element("tr");
@@ -72,8 +86,20 @@ function serviceRow(service) {
     details.append(element("p", evidence.image), element("code", evidence.run_id),
       element("small", "SHA-256 " + evidence.artifact_sha256), ops);
     status.append(details);
-  } else {
-    status.append(element("span", "Sem prova local", "pill"));
+  } else if (!(service.proofs ?? []).length) {
+    status.append(element("span", "Sem prova", "pill"));
+  }
+  if ((service.proofs ?? []).length) {
+    const details = element("details");
+    details.append(element("summary", proofLabels[service.proof_level] ?? service.proof_level,
+      "pill " + (proofTones[service.proof_level] ?? "")));
+    const list = element("ul");
+    for (const proof of service.proofs) {
+      list.append(element("li", `${proofLabels[proof.level] ?? proof.level}: ${proof.proves}` +
+        (proof.run_id ? ` (${proof.run_id})` : ` (${proof.evidence_key})`)));
+    }
+    details.append(list);
+    status.append(details);
   }
   row.append(name, element("td", providers[service.provider]), element("td", service.category), status);
   row.setAttribute("role", "row");
@@ -87,7 +113,7 @@ let catalogRequest = 0;
 async function services() {
   const sequence = ++catalogRequest;
   const params = new URLSearchParams({q: $("query").value.trim(), page,
-    verified: $("verified").checked ? "1" : "0"});
+    verified: $("verified").checked ? "1" : "0", proven: $("proven")?.checked ? "1" : "0"});
   if ($("catalog-provider").value) params.set("provider", $("catalog-provider").value);
   $("catalog-results").textContent = "Carregando serviços…";
   $("prev").disabled = $("next").disabled = true;
@@ -164,7 +190,7 @@ $("filters").addEventListener("submit", (event) => {
   page = 1;
   services();
 });
-for (const filter of ["catalog-provider", "verified"]) $(filter).addEventListener("change", () => {
+for (const filter of ["catalog-provider", "verified", "proven"]) $(filter).addEventListener("change", () => {
   page = 1;
   services();
 });
@@ -242,8 +268,15 @@ gold();
 const statusLabels = {
   LOCALLY_TESTED: "Testado localmente", EMULATOR_API: "API emulada", DOCUMENTED: "Documentado",
   REAL_CONNECTION_PENDING: "Conexão real pendente", AWS_REAL_HISTORICAL: "AWS real (histórico)",
-  LOCAL_RUNTIME: "Runtime local", PLANNED: "Planejado", NOT_SUPPORTED: "Não suportado"
+  LOCAL_RUNTIME: "Runtime local", PLANNED: "Planejado", NOT_SUPPORTED: "Não suportado",
+  E2E_VALIDATED: "Validado ponta a ponta", CONTRACT_TESTED: "Contrato testado", MOCKED: "Simulado (mock)",
+  STUBBED: "Stub", BLOCKED: "Bloqueado", NOT_IMPLEMENTED: "Não implementado"
 };
+const moduleClassLabels = {ACTIVE_REAL: "Real ativo", OFF_AFTER_VALIDATION: "Real desligado após validação",
+  HISTORICAL_EVIDENCE: "Evidência histórica", EMULATED: "Emulado", SIMULATED: "Simulado (dados sintéticos)",
+  ON_DEMAND: "Sob demanda (local)"};
+const moduleClassTones = {ACTIVE_REAL: "pass", OFF_AFTER_VALIDATION: "off", HISTORICAL_EVIDENCE: "off",
+  EMULATED: "warn", SIMULATED: "warn", ON_DEMAND: "off"};
 const decimal = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 3});
 
 function labelledRow(labels, values, classes = []) {
@@ -265,15 +298,18 @@ function pill(text, kind) {
 }
 
 let platformModules = [];
+let platformEnvLabels = {};
 function renderModules() {
   const layer = $("platform-layer").value;
-  const labels = ["Módulo", "Camada", "Estado", "Evidência", "Depende de"];
+  const labels = ["Módulo", "Camada", "Estado", "Ambientes", "Evidência", "Depende de"];
   const rows = platformModules.filter((m) => !layer || m.layer === layer).map((m) => {
     const name = element("div");
     name.append(element("strong", m.id), element("small", m.name));
-    const state = pill(statusLabels[m.status] ?? m.status, m.status === "LOCALLY_TESTED" ? "pass" :
-      m.status === "REAL_CONNECTION_PENDING" ? "warn" : "");
-    return labelledRow(labels, [name, m.layer, state, (m.evidence || []).join(", ") || "—",
+    const state = element("div");
+    state.append(pill(statusLabels[m.status] ?? m.status, m.status === "REAL_CONNECTION_PENDING" ? "warn" : ""), " ",
+      pill(moduleClassLabels[m.classification] ?? m.classification, moduleClassTones[m.classification] ?? ""));
+    const envs = (m.environments || ["LOCAL"]).map((e) => platformEnvLabels[e] ?? e).join(", ");
+    return labelledRow(labels, [name, m.layer, state, envs, (m.evidence || []).join(", ") || "—",
       (m.depends_on || []).join(", ") || "—"]);
   });
   $("platform-rows").replaceChildren(...rows);
@@ -283,8 +319,15 @@ async function platformSection() {
   try {
     const data = await api("platform/modules");
     platformModules = data.modules;
-    $("platform-status").textContent = `${data.modules.length} módulos em ${Object.keys(data.layers).length} camadas · ambiente ${data.environment}`;
-    $("platform-counts").replaceChildren(...Object.entries(data.status_counts).map(([status, count]) => {
+    platformEnvLabels = data.environment_labels ?? {};
+    const envText = Object.entries(data.environment_counts ?? {}).map(([env, n]) => `${platformEnvLabels[env] ?? env} ${n}`).join(" · ");
+    $("platform-status").textContent = `${data.modules.length} módulos em ${Object.keys(data.layers).length} camadas · ambientes: ${envText || data.environment}`;
+    const classBoxes = Object.entries(data.class_counts ?? {}).map(([cls, count]) => {
+      const box = element("div", undefined, "class-count");
+      box.append(element("dt", moduleClassLabels[cls] ?? cls), element("dd", count));
+      return box;
+    });
+    $("platform-counts").replaceChildren(...classBoxes, ...Object.entries(data.status_counts).map(([status, count]) => {
       const box = element("div");
       box.append(element("dt", statusLabels[status] ?? status), element("dd", count));
       return box;
@@ -325,6 +368,33 @@ async function observabilitySection() {
   }
 }
 
+function aiopsVps(vps) {
+  if (!vps || vps.state !== "REAL_READ_ONLY") return;
+  const pct = (value) => value == null ? "—" : `${decimal.format(value * 100)}%`;
+  const facts = [];
+  const { watch, drill, replay } = vps;
+  if (watch?.latest) {
+    const l = watch.latest;
+    facts.push(["Observação", `${watch.status} · ${watch.finished_utc ?? ""}`],
+      ["CPU · memória · disco", `${pct(l.cpu_busy)} · ${pct(l.memory_used)} · ${pct(l.disk_used)}`],
+      ["Latência p95 da vitrine", l.p95_latency_s == null ? "—" : `${decimal.format(l.p95_latency_s * 1000)} ms`],
+      ["Sinais anômalos", watch.anomalous?.length ? watch.anomalous.join(", ") : "Nenhum"],
+      ["Ações automáticas", "Nenhuma: só recomenda, alvos na VPS bloqueados pela política"]);
+  }
+  const m = drill?.measured;
+  if (m) {
+    facts.push(["Simulado de queda da vitrine", drill.status],
+      ["Detecção (Prometheus · AIOps)", `${decimal.format(m.mttd_prometheus_s)} s · ${decimal.format(m.mttd_aiops_s)} s`],
+      ["Alerta da regra disparou em", m.alert_firing_s == null ? "—" : `${decimal.format(m.alert_firing_s)} s`],
+      ["Tempo fora do ar no simulado", `${decimal.format(m.downtime_s)} s`]);
+  }
+  if (replay?.top_hypothesis) facts.push(["Causa raiz apontada no replay", `${replay.top_hypothesis} · ${replay.status}`]);
+  if (!facts.length) return;
+  $("aiops-vps-status").textContent = "Métricas reais do Prometheus da VPS, lidas por túnel SSH privado. Nenhuma ação é executada sem aprovação.";
+  $("aiops-vps-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", String(value))]));
+  $("aiops-vps").hidden = false;
+}
+
 async function aiopsSection() {
   const status = $("aiops-status");
   try {
@@ -350,6 +420,7 @@ async function aiopsSection() {
     ];
     $("aiops-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
     $("aiops-content").hidden = false;
+    aiopsVps(data.real_vps);
   } catch {
     status.textContent = "Não foi possível consultar a avaliação AIOps.";
   }
@@ -471,6 +542,8 @@ async function ragSection() {
       ["Recusas exercitadas", Object.values(data.refusals ?? {}).map((r) => refusalNames[r] ?? r).join(", ")],
       ["Trilha de auditoria", `${integerFormat.format(data.audit?.entries ?? 0)} entradas encadeadas por hash`]
     ];
+    const failed = Object.entries(data.checks ?? {}).filter(([, result]) => result === "FAIL").map(([name]) => name);
+    if (failed.length) facts.unshift(["Checagens que falharam", failed.join(", ")]);
     $("rag-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", value)]));
     $("rag-content").hidden = false;
   } catch {

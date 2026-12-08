@@ -21,8 +21,22 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(layers <= set(registry["layers"]))
         self.assertGreaterEqual(len(registry["modules"]), 20)
         view = platform.modules_view()
-        self.assertEqual(view["environment"], "LOCAL")
+        self.assertEqual(view["environment"], "MIXED")
         self.assertEqual(sum(view["status_counts"].values()), len(registry["modules"]))
+        self.assertEqual(sum(view["class_counts"].values()), len(registry["modules"]))
+
+    def test_module_classes_never_call_emulated_or_switched_off_active(self):
+        rows = {row["id"]: row for row in platform.modules_view()["modules"]}
+        active = sorted(key for key, row in rows.items() if row["classification"] == "ACTIVE_REAL")
+        self.assertEqual(active, sorted(key for key, row in rows.items()
+                                        if "CLOUD_REAL_CONNECTED" in row["environments"]))
+        for key, row in rows.items():
+            if row["status"] == "EMULATOR_API":
+                self.assertEqual(row["classification"], "EMULATED", key)
+        self.assertEqual(rows["live_clouds"]["classification"], "OFF_AFTER_VALIDATION")
+        self.assertEqual(rows["aws_real_records"]["classification"], "HISTORICAL_EVIDENCE")
+        self.assertEqual(platform.module_class({"status": "LOCALLY_TESTED", "environments": ["LOCAL"],
+                                                "data": "synthetic"}), "SIMULATED")
 
     def test_registry_rejects_unknown_status_layer_and_dependency(self):
         base = platform.read_json(platform.MODULES)

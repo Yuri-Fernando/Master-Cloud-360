@@ -115,9 +115,14 @@
     "pr04"
    ],
    "tests": [
-    "cloud360/tests/test_catalog_inventory.py"
+    "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_reaudit.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "inventory",
@@ -146,7 +151,15 @@
    ],
    "depends_on": [
     "sandbox"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS",
+    "FLOCI_AZURE",
+    "FLOCI_GCP",
+    "FLOCI_OCI"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "sandbox",
@@ -179,7 +192,15 @@
     "cloud360/tests/test_gcp_pubsub.py",
     "cloud360/tests/test_catalog_inventory.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS",
+    "FLOCI_AZURE",
+    "FLOCI_GCP",
+    "FLOCI_OCI"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "provider_storage",
@@ -208,7 +229,15 @@
    ],
    "depends_on": [
     "sandbox"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS",
+    "FLOCI_AZURE",
+    "FLOCI_GCP",
+    "FLOCI_OCI"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "provider_pubsub",
@@ -236,7 +265,12 @@
    ],
    "depends_on": [
     "sandbox"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_GCP"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "provider_queue_oci",
@@ -265,14 +299,20 @@
    "depends_on": [
     "sandbox",
     "provider_storage"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_OCI"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "provider_aws_data",
    "name": "SQS (DLQ, FIFO, long polling) e DynamoDB (GSI, condicional, lock otimista, transacao) no Floci AWS via boto3",
    "layer": "provider_adapters",
    "code": [
-    "cloud360/aws_data_proof.py"
+    "cloud360/aws_data_proof.py",
+    "cloud360/floci_sweep_proof.py"
    ],
    "status": "EMULATOR_API",
    "capabilities": [
@@ -289,15 +329,22 @@
    ],
    "metrics": [],
    "evidence": [
-    "pr31"
+    "pr31",
+    "floci_sweep_2026_12_08"
    ],
    "tests": [
-    "cloud360/tests/test_aws_data.py"
+    "cloud360/tests/test_aws_data.py",
+    "cloud360/tests/test_reaudit.py"
    ],
    "depends_on": [
     "sandbox",
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "customer_activity",
@@ -335,7 +382,11 @@
    ],
    "depends_on": [
     "provider_pubsub"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "customer360",
@@ -371,7 +422,11 @@
    ],
    "depends_on": [
     "customer_activity"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "activity_stream",
@@ -406,7 +461,11 @@
     "customer_activity",
     "customer360",
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "incremental_sql",
@@ -433,7 +492,11 @@
    ],
    "depends_on": [
     "customer_activity"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "postgres_dbre",
@@ -466,7 +529,11 @@
    ],
    "depends_on": [
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "iac_postgres",
@@ -499,7 +566,12 @@
    "depends_on": [
     "postgres_dbre",
     "sandbox"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "model_manifest",
@@ -524,7 +596,11 @@
    "tests": [
     "cloud360/tests/test_model_manifest.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "mlops_registry",
@@ -556,7 +632,11 @@
    "depends_on": [
     "serverless_lab",
     "model_manifest"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "governance_gate",
@@ -582,7 +662,11 @@
    "tests": [
     "cloud360/tests/test_governance_gate.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "image_scan",
@@ -612,7 +696,11 @@
    ],
    "depends_on": [
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "mcp_readonly",
@@ -644,7 +732,11 @@
    ],
    "depends_on": [
     "dashboard"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "dashboard",
@@ -686,7 +778,12 @@
    "depends_on": [
     "catalog",
     "inventory"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "CLOUD_REAL_CONNECTED"
+   ],
+   "data": "real"
   },
   {
    "id": "telemetry",
@@ -714,7 +811,12 @@
    "tests": [
     "cloud360/tests/test_workload_loadgen.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL",
+    "CLOUD_REAL_CONNECTED"
+   ],
+   "data": "real"
   },
   {
    "id": "tracing",
@@ -745,7 +847,11 @@
    ],
    "depends_on": [
     "telemetry"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "workload",
@@ -784,7 +890,11 @@
    ],
    "depends_on": [
     "telemetry"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "serverless_lab",
@@ -815,7 +925,14 @@
     "workload",
     "sandbox",
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS",
+    "CLOUD_REAL_DISCONNECTED",
+    "HISTORICAL_EVIDENCE"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "load_balancer_lab",
@@ -846,13 +963,18 @@
     "pr22"
    ],
    "tests": [
-    "cloud360/tests/test_loadbalancer.py"
+    "cloud360/tests/test_loadbalancer.py",
+    "cloud360/tests/test_reaudit.py"
    ],
    "depends_on": [
     "workload",
     "lab_runtime",
     "dashboard"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "k8s_lab",
@@ -888,7 +1010,11 @@
    "depends_on": [
     "workload",
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "ci_pipeline",
@@ -921,7 +1047,11 @@
     "platform_registry",
     "market_matrix",
     "ecosystem_repos"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "multi_tenant_lab",
@@ -954,7 +1084,11 @@
    "depends_on": [
     "load_balancer_lab",
     "workload"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "governed_rag",
@@ -984,7 +1118,11 @@
    ],
    "depends_on": [
     "mcp_readonly"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "chaos_lab",
@@ -1015,7 +1153,11 @@
    ],
    "depends_on": [
     "postgres_dbre"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "finops_lab",
@@ -1046,7 +1188,11 @@
    "depends_on": [
     "load_balancer_lab",
     "multi_tenant_lab"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "bi_lab",
@@ -1079,7 +1225,11 @@
     "chaos_lab",
     "multi_tenant_lab",
     "postgres_dbre"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "market_matrix",
@@ -1112,7 +1262,11 @@
    "depends_on": [
     "catalog",
     "platform_registry"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "real"
   },
   {
    "id": "loadgen",
@@ -1144,7 +1298,11 @@
    ],
    "depends_on": [
     "workload"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "observability_stack",
@@ -1183,11 +1341,15 @@
     "lab_runtime",
     "tracing",
     "workload"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "aiops",
-   "name": "CloudOps Intelligence — deteccao, previsao, RCA, self-healing governado",
+   "name": "CloudOps Intelligence: detecção, previsão, RCA e self-healing governado; avaliado em cenários sintéticos e aplicado, só leitura, à VPS Oracle real",
    "layer": "aiops",
    "code": [
     "cloud360/aiops/detectors.py",
@@ -1195,7 +1357,8 @@
     "cloud360/aiops/rca.py",
     "cloud360/aiops/remediation.py",
     "cloud360/aiops/engine.py",
-    "cloud360/aiops/evaluation.py"
+    "cloud360/aiops/evaluation.py",
+    "cloud360/aiops/vps_watch.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -1215,15 +1378,22 @@
     "cloud360_chaos_active"
    ],
    "evidence": [
-    "pr15"
+    "pr15",
+    "aiops_vps_2026_12_08"
    ],
    "tests": [
-    "cloud360/tests/test_aiops.py"
+    "cloud360/tests/test_aiops.py",
+    "cloud360/tests/test_reaudit.py"
    ],
    "depends_on": [
     "observability_stack",
     "workload"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "HISTORICAL_EVIDENCE"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "aiops_drift",
@@ -1252,7 +1422,11 @@
    ],
    "depends_on": [
     "aiops"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   },
   {
    "id": "lab_runtime",
@@ -1279,7 +1453,11 @@
    "tests": [
     "cloud360/tests/test_platform.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "storage_manager",
@@ -1307,7 +1485,11 @@
    ],
    "depends_on": [
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "platform_registry",
@@ -1316,7 +1498,9 @@
    "code": [
     "cloud360/platform.py",
     "cloud360/platform_modules.json",
-    "tools/integration_audit.py"
+    "tools/integration_audit.py",
+    "tools/reproof_all.py",
+    "tools/capability_audit.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -1337,7 +1521,11 @@
    ],
    "depends_on": [
     "dashboard"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "context_ingest",
@@ -1359,7 +1547,11 @@
    "tests": [
     "tools/tests/test_context_ingest.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "jarvis_workspace",
@@ -1383,7 +1575,11 @@
    ],
    "depends_on": [
     "storage_manager"
-   ]
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "ecosystem_repos",
@@ -1404,7 +1600,11 @@
    "tests": [
     "cloud360/tests/test_references.py"
    ],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "mcp_real_profiles",
@@ -1413,7 +1613,8 @@
    "code": [
     "tools/mcp_profile.py",
     "tools/mcp_session.py",
-    "tools/mcp_smoke.py"
+    "tools/mcp_smoke.py",
+    "tools/aws_connection_check.py"
    ],
    "status": "REAL_CONNECTION_PENDING",
    "capabilities": [
@@ -1425,10 +1626,17 @@
    "evidence": [
     "pr11"
    ],
-   "tests": [],
+   "tests": [
+    "cloud360/tests/test_aws_connection_check.py"
+   ],
    "depends_on": [
     "mcp_readonly"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "CLOUD_REAL_DISCONNECTED"
+   ],
+   "data": "not_applicable"
   },
   {
    "id": "aws_real_records",
@@ -1449,7 +1657,11 @@
    "metrics": [],
    "evidence": [],
    "tests": [],
-   "depends_on": []
+   "depends_on": [],
+   "environments": [
+    "HISTORICAL_EVIDENCE"
+   ],
+   "data": "real"
   },
   {
    "id": "live_clouds",
@@ -1464,7 +1676,8 @@
     "cloud360/deploy_common.py",
     "cloud360/serverless/Dockerfile.cloudrun",
     "cloud360/serverless/azure_function/function_app.py",
-    "cloud360/serverless/azure_local_host.py"
+    "cloud360/serverless/azure_local_host.py",
+    "cloud360/clouds_capture.py"
    ],
    "status": "E2E_VALIDATED",
    "capabilities": [
@@ -1490,7 +1703,14 @@
     "serverless_lab",
     "dashboard",
     "lab_runtime"
-   ]
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AWS",
+    "CLOUD_REAL_DISCONNECTED",
+    "HISTORICAL_EVIDENCE"
+   ],
+   "data": "real"
   },
   {
    "id": "oracle_showcase",
@@ -1515,7 +1735,9 @@
    "api": [
     "/api/v1/clouds"
    ],
-   "mcp_tools": [],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
    "metrics": [
     "cloud360_http_requests_total",
     "cloud360_http_request_duration_seconds"
@@ -1530,7 +1752,11 @@
     "dashboard",
     "live_clouds",
     "telemetry"
-   ]
+   ],
+   "environments": [
+    "CLOUD_REAL_CONNECTED"
+   ],
+   "data": "real"
   }
  ]
 }
