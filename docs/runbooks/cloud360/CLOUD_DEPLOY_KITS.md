@@ -70,3 +70,32 @@ status que as provas gravam e a evidência mais recente de cada alvo em `_privat
 
 Testes: `test_clouds.py` (11), `test_gcp_deploy.py` (8), `test_azure_deploy.py` (9) e `test_aws_deploy.py` (8).
 A suíte completa tem 250 testes, todos verdes.
+
+## Sessão real de 08/12/2026
+
+As três nuvens reais ficaram no ar ao mesmo tempo, junto com os três emuladores. O painel mostrou
+**3 reais + 3 emuladores** e depois as 6 pilhas foram destruídas com verificação.
+
+| Nuvem | Up | Down | Mediana com aquecimento (Brasil → EUA) |
+|---|---|---|---|
+| AWS | `cloud360-deploy-aws-aws-up-f6768d56dfa6` PASS 12/12 | `…-aws-down-fa9b30124ea6` PASS: estado vazio, recursos removidos, nada cobrável na região | 750 ms |
+| Google Cloud | `cloud360-deploy-gcp-gcp-up-d29c26b98ada` PASS 15/15: chamada sem token → 403 | `…-gcp-down-b320f75a131e` PASS: serviço e repositório removidos | 447 ms |
+| Azure | `cloud360-deploy-azure-azure-up-1a807bda11c3` PASS 13/13: tenant fixado, chamada sem chave → 401 | `…-azure-down-2d9bfa20cf02` PASS: o grupo não existe mais | 734 ms |
+
+A captura somente leitura `cloud360-clouds-live-fcd6e1505d4f` traz as telas e o inventário de cada nuvem com IDs
+mascarados. As telas públicas estão em [`docs/evidence/cloud360/clouds/`](../../evidence/cloud360/clouds/).
+
+![Seção Nuvens com as três nuvens reais no ar](../../evidence/cloud360/clouds/clouds-live-nuvens-desktop.png)
+
+Achados que só apareceram na conta real:
+
+- **AWS:** o papel `argus-platform-lab-deployer` cria a role da Lambda, mas não tem `iam:ListRolePolicies`, que o
+  Terraform usa logo depois de criar e antes de apagar. A primeira tentativa deixou 3 itens de custo zero, que foram
+  removidos com verificação. A sessão seguiu com o perfil `argus-lab`, o mesmo de 12/11, sem mudar a IAM. Quando o
+  `destroy` falha, o kit agora guarda o state.
+- **Segurança:** o padrão `argus-platform-*` também cobre o próprio deployer, que poderia reescrever a sua policy.
+  A correção (leituras restritas e `Deny` de autoalteração) está em
+  [`docs/audit/proposals/`](../../audit/proposals/2026-12-08-deployer-iam-reads-and-self-protection.patch). Ela não
+  foi aplicada, por decisão do dono.
+- **Azure:** uma assinatura nova não tem `Microsoft.Storage` nem `Microsoft.Web` registrados. O registro é gratuito,
+  e o kit agora confere esses provedores antes de criar.

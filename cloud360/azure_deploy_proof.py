@@ -46,6 +46,7 @@ PACKAGE = {"function_app.py": FUNCTION, "host.json": FUNCTION, "requirements.txt
 FLAG = "--i-authorize-real-azure"
 REGION = "eastus"
 GROUP = "cloud360-lab-rg"
+PROVIDERS = ("Microsoft.Storage", "Microsoft.Web")  # a new subscription has them NotRegistered
 CONTAINER = "cloud360-azure-local-scoring"
 LOCAL_PORT = 19110
 GUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
@@ -252,6 +253,12 @@ class Proof:
         return url, key
 
     def start_real(self, path):
+        states = {ns: self.a("provider", "show", "--namespace", ns, "--query", "registrationState", "-o", "tsv",
+                             "--subscription", self.subscription, timeout=120).stdout.strip() for ns in PROVIDERS}
+        missing = [ns for ns, state in states.items() if state != "Registered"]
+        if not self.rec.check("resource_providers_registered", not missing, states=states,
+                              fix="az provider register --namespace <ns> --wait (free; a new subscription starts without them)"):
+            return None, None
         expires = self.rec.expires_at
         group = self.a("group", "create", "--name", GROUP, "--location", REGION, "--tags", "project=cloud360",
                        f"expires-at={expires}", "--subscription", self.subscription, "-o", "none")

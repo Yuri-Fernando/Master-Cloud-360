@@ -1466,7 +1466,7 @@
     "cloud360/serverless/azure_function/function_app.py",
     "cloud360/serverless/azure_local_host.py"
    ],
-   "status": "LOCALLY_TESTED",
+   "status": "E2E_VALIDATED",
    "capabilities": [
     "CLOUD-001"
    ],
@@ -1477,7 +1477,9 @@
     "cloud360_platform"
    ],
    "metrics": [],
-   "evidence": [],
+   "evidence": [
+    "clouds_live_2026_12_08"
+   ],
    "tests": [
     "cloud360/tests/test_clouds.py",
     "cloud360/tests/test_aws_deploy.py",
@@ -1485,6 +1487,8 @@
     "cloud360/tests/test_azure_deploy.py"
    ],
    "depends_on": [
+    "serverless_lab",
+    "dashboard",
     "lab_runtime"
    ]
   }

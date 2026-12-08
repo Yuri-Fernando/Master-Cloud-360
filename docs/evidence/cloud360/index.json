@@ -4608,5 +4608,223 @@
       "high": "1040 -> 434",
       "eosl_images": "2 -> 0"
     }
+  },
+  "clouds_live_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": "0 esperado: free tier/Free Plan/crédito de avaliação; pilhas no ar ~25 min e destruídas",
+    "scope": "Mesma API de score publicada em AWS (Lambda + HTTP API), Google Cloud (Cloud Run privado) e Azure (Functions Consumption) e nos respectivos emuladores locais; seção Nuvens do dashboard mostrou 3 reais + 3 emuladores; captura somente leitura; destruição verificada nas 6 pilhas.",
+    "runs": [
+      {
+        "provider": "aws",
+        "run_id": "cloud360-deploy-aws-floci-up-ca5cd646f775",
+        "status": "PASS",
+        "passed": 12,
+        "total": 12,
+        "started_utc": "2026-12-08T03:54:09+00:00",
+        "finished_utc": "2026-12-08T03:58:49+00:00",
+        "sha256": "de32003278f46ac23747cebba05da3426322155203e901f7eeeac9e37817d774",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-floci-up-ca5cd646f775.json"
+      },
+      {
+        "provider": "aws",
+        "run_id": "cloud360-deploy-aws-aws-up-220ace0a442d",
+        "status": "FAIL",
+        "passed": 9,
+        "total": 12,
+        "started_utc": "2026-12-08T04:12:40+00:00",
+        "finished_utc": "2026-12-08T04:16:24+00:00",
+        "sha256": "18697bd4a91b08ac3eb75b201cffbf5d1021ce2c3dcdbd8874437af2ff38bf43",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-aws-up-220ace0a442d.json"
+      },
+      {
+        "provider": "aws",
+        "run_id": "cloud360-deploy-aws-aws-up-f6768d56dfa6",
+        "status": "PASS",
+        "passed": 12,
+        "total": 12,
+        "started_utc": "2026-12-08T04:30:21+00:00",
+        "finished_utc": "2026-12-08T04:34:54+00:00",
+        "sha256": "697772830324960042fdee9ed88d09fe5c672692948ef137ac028075c079de76",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-aws-up-f6768d56dfa6.json"
+      },
+      {
+        "provider": "aws",
+        "run_id": "cloud360-deploy-aws-aws-down-fa9b30124ea6",
+        "status": "PASS",
+        "passed": 3,
+        "total": 3,
+        "started_utc": "2026-12-08T04:42:06+00:00",
+        "finished_utc": "2026-12-08T04:42:52+00:00",
+        "sha256": "b2bdf1510653a203d04ba572e3e284fc012a9cc43fb873e63ab14c406fc7c69c",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-aws-down-fa9b30124ea6.json"
+      },
+      {
+        "provider": "aws",
+        "run_id": "cloud360-deploy-aws-floci-down-dcecb19e94c4",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "started_utc": "2026-12-08T04:45:10+00:00",
+        "finished_utc": "2026-12-08T04:46:00+00:00",
+        "sha256": "7fb58737bd672efbfb59e60a8797f9c77f7f248f986d3b54ab99b32fb675ba15",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-floci-down-dcecb19e94c4.json"
+      },
+      {
+        "provider": "gcp",
+        "run_id": "cloud360-deploy-gcp-local-full-29aa61988666",
+        "status": "PASS",
+        "passed": 9,
+        "total": 9,
+        "started_utc": "2026-12-08T03:44:33+00:00",
+        "finished_utc": "2026-12-08T03:45:14+00:00",
+        "sha256": "7ddbb8e2914390ce86040b774766bc3ed5cc64c9f9c70ebccaa0de296bd964b1",
+        "artifact": "_private/cloud360/evidence/deploy_gcp/cloud360-deploy-gcp-local-full-29aa61988666.json"
+      },
+      {
+        "provider": "gcp",
+        "run_id": "cloud360-deploy-gcp-local-up-e828c7f9b274",
+        "status": "PASS",
+        "passed": 8,
+        "total": 8,
+        "started_utc": "2026-12-08T03:53:22+00:00",
+        "finished_utc": "2026-12-08T03:53:47+00:00",
+        "sha256": "a35920b2ca01ef76a19655eea7a3121229041f7831ea9390c71db0460bc3b557",
+        "artifact": "_private/cloud360/evidence/deploy_gcp/cloud360-deploy-gcp-local-up-e828c7f9b274.json"
+      },
+      {
+        "provider": "gcp",
+        "run_id": "cloud360-deploy-gcp-gcp-up-d29c26b98ada",
+        "status": "PASS",
+        "passed": 15,
+        "total": 15,
+        "started_utc": "2026-12-08T04:18:50+00:00",
+        "finished_utc": "2026-12-08T04:21:08+00:00",
+        "sha256": "fb318fb6a9f6d10884d8c03afbce52ae8983a264ef8a9187793a3d3997c22bca",
+        "artifact": "_private/cloud360/evidence/deploy_gcp/cloud360-deploy-gcp-gcp-up-d29c26b98ada.json"
+      },
+      {
+        "provider": "gcp",
+        "run_id": "cloud360-deploy-gcp-gcp-down-b320f75a131e",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "started_utc": "2026-12-08T04:42:55+00:00",
+        "finished_utc": "2026-12-08T04:43:33+00:00",
+        "sha256": "6fcfa11738a5e3078e9f21abd020e4c17decf2ef32b9b03931334c3517e7447f",
+        "artifact": "_private/cloud360/evidence/deploy_gcp/cloud360-deploy-gcp-gcp-down-b320f75a131e.json"
+      },
+      {
+        "provider": "gcp",
+        "run_id": "cloud360-deploy-gcp-local-down-0edb20634fd3",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "started_utc": "2026-12-08T04:46:05+00:00",
+        "finished_utc": "2026-12-08T04:46:15+00:00",
+        "sha256": "87ce3d3243985c428757f0894f889526752e313c252bfcd5b8b5c176d4207d0b",
+        "artifact": "_private/cloud360/evidence/deploy_gcp/cloud360-deploy-gcp-local-down-0edb20634fd3.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-local-full-6becc2ea665e",
+        "status": "FAIL",
+        "passed": 5,
+        "total": 6,
+        "started_utc": "2026-12-08T03:49:05+00:00",
+        "finished_utc": "2026-12-08T03:50:51+00:00",
+        "sha256": "cb48ff9471dfbcb8e5646a6a635c15f25904245480cbea690f51da54449503df",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-local-full-6becc2ea665e.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-local-full-1aad24885c59",
+        "status": "PASS",
+        "passed": 10,
+        "total": 10,
+        "started_utc": "2026-12-08T03:52:02+00:00",
+        "finished_utc": "2026-12-08T03:52:15+00:00",
+        "sha256": "db131b0fcb1ef83ed1aeeca024ba05c1469e71eb44af5c52a5aa06ba6cba3636",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-local-full-1aad24885c59.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-local-up-07c0c5279de5",
+        "status": "PASS",
+        "passed": 9,
+        "total": 9,
+        "started_utc": "2026-12-08T03:53:54+00:00",
+        "finished_utc": "2026-12-08T03:54:02+00:00",
+        "sha256": "d1ee2eed89fc1db616f54d0dfc159d3edd3e29c8c85a51dd53a05a40dfd95080",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-local-up-07c0c5279de5.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-azure-up-1d6f2bf8e527",
+        "status": "FAIL",
+        "passed": 4,
+        "total": 5,
+        "started_utc": "2026-12-08T04:19:52+00:00",
+        "finished_utc": "2026-12-08T04:20:40+00:00",
+        "sha256": "0eeb5ccc3d700860f96b6edc230523e73d2bb9b0b24fdfd61796eb4945134367",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-azure-up-1d6f2bf8e527.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-azure-up-1a807bda11c3",
+        "status": "PASS",
+        "passed": 13,
+        "total": 13,
+        "started_utc": "2026-12-08T04:25:20+00:00",
+        "finished_utc": "2026-12-08T04:28:18+00:00",
+        "sha256": "809d3fa51ebe5e7e20d3dad08a5baf96b42648a1b9651d70ccb96d2400c41f0a",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-azure-up-1a807bda11c3.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-azure-down-2d9bfa20cf02",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "started_utc": "2026-12-08T04:43:37+00:00",
+        "finished_utc": "2026-12-08T04:45:04+00:00",
+        "sha256": "fea30fe64f0635ea5c31ca643d18bf2131bb901a921b99a774f207bcfa94e7c4",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-azure-down-2d9bfa20cf02.json"
+      },
+      {
+        "provider": "azure",
+        "run_id": "cloud360-deploy-azure-local-down-a6e08072febb",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "started_utc": "2026-12-08T04:46:23+00:00",
+        "finished_utc": "2026-12-08T04:46:29+00:00",
+        "sha256": "71ff6886e5320b379effa55ccc28789a58805062970b93bf1f40cdd6a8d0d24e",
+        "artifact": "_private/cloud360/evidence/deploy_azure/cloud360-deploy-azure-local-down-a6e08072febb.json"
+      }
+    ],
+    "failed_then_fixed": {
+      "cloud360-deploy-aws-aws-up-220ace0a442d": "papel deployer sem iam:ListRolePolicies; restos (API, log group, role) removidos e inventário zerado; nova rodada com o perfil argus-lab sem mudar a IAM",
+      "cloud360-deploy-azure-azure-up-1d6f2bf8e527": "assinatura nova sem Microsoft.Storage/Microsoft.Web registrados; registrados (sem custo) e kit passou a checar antes de criar",
+      "cloud360-deploy-azure-local-full-6becc2ea665e": "Docker Desktop não monta arquivo único do G:; host substituto passou a ser copiado para o staging"
+    },
+    "capture": {
+      "run_id": "cloud360-clouds-live-fcd6e1505d4f",
+      "artifact": "_private/cloud360/evidence/clouds_live/cloud360-clouds-live-fcd6e1505d4f/cloud360-clouds-live-fcd6e1505d4f.json",
+      "sha256": "0b1684f5f53fcde23a8be3259360016d6b7a667e81cc7daab52eeeffa5051983",
+      "public_screenshots": {
+        "nuvens-desktop": {
+          "file": "docs/evidence/cloud360/clouds/clouds-live-nuvens-desktop.png",
+          "sha256": "f5a98151cb5e53ecc437e8d4e3a805346b95a15d993f85c24f4c632ff93dc94e"
+        },
+        "nuvens-mobile": {
+          "file": "docs/evidence/cloud360/clouds/clouds-live-nuvens-mobile.png",
+          "sha256": "75e6dfcf8e833614305e01e44219a525777f5168e2c7cfbbc02c24b2b46aa0df"
+        }
+      }
+    },
+    "security_findings": [
+      "papel argus-platform-lab-deployer pode alterar a própria policy (padrão argus-platform-*); correção proposta em platform/terraform/06-identity/main.tf, não aplicada por decisão do dono"
+    ]
   }
 }

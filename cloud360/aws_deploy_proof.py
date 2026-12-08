@@ -180,7 +180,11 @@ class Proof:
                 left += subprocess.run(["docker", "ps", "-a", "--filter", f"name=floci-aws-{self.prefix}",
                                         "--format", "{{.Names}}"], capture_output=True, text=True).stdout.split()
                 self.check("floci_teardown_verified", not left, left=left)
-            shutil.rmtree(self.workdir, ignore_errors=True)
+            teardown = [c for c in self.checks if c["name"] in ("destroy_state_empty", "aws_resources_gone")]
+            if all(c["status"] == "PASS" for c in teardown):
+                shutil.rmtree(self.workdir, ignore_errors=True)
+            else:  # keep the Terraform state so the leftovers can be found and destroyed again
+                self.facts["state_kept_at"] = str(self.workdir)
         return self.finish(started)
 
     def static_checks(self):

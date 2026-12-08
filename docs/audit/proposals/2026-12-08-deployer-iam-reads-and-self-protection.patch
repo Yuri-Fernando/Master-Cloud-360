@@ -1,0 +1,31 @@
+diff --git a/platform/terraform/06-identity/main.tf b/platform/terraform/06-identity/main.tf
+index 0071ba1..b001e0e 100644
+--- a/platform/terraform/06-identity/main.tf
++++ b/platform/terraform/06-identity/main.tf
+@@ -144,12 +144,25 @@ resource "aws_iam_role_policy" "deployer_iam_scoped" {
+       Action = ["iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:TagRole", "iam:UpdateAssumeRolePolicy",
+         "iam:AttachRolePolicy", "iam:DetachRolePolicy", "iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:PassRole",
+         "iam:CreatePolicy", "iam:DeletePolicy", "iam:CreatePolicyVersion", "iam:DeletePolicyVersion",
+-      "iam:CreateOpenIDConnectProvider", "iam:DeleteOpenIDConnectProvider", "iam:TagOpenIDConnectProvider"]
++        "iam:CreateOpenIDConnectProvider", "iam:DeleteOpenIDConnectProvider", "iam:TagOpenIDConnectProvider",
++        # Reads Terraform needs right after CreateRole and before DeleteRole; without them apply and destroy fail.
++        "iam:ListRolePolicies", "iam:ListAttachedRolePolicies", "iam:GetRolePolicy", "iam:ListInstanceProfilesForRole",
++      "iam:ListRoleTags", "iam:UntagRole", "iam:GetPolicy", "iam:GetPolicyVersion", "iam:ListPolicyVersions"]
+       Resource = [
+         "arn:aws:iam::${local.account}:role/${var.project}-*",
+         "arn:aws:iam::${local.account}:policy/${var.project}-*",
+         "arn:aws:iam::${local.account}:oidc-provider/*"
+       ]
++      }, {
++      # The pattern above also matches the identity roles themselves: never let the deployer rewrite them.
++      Sid    = "NeverModifyTheIdentityRoles"
++      Effect = "Deny"
++      Action = ["iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:AttachRolePolicy", "iam:DetachRolePolicy",
++      "iam:UpdateAssumeRolePolicy", "iam:DeleteRole", "iam:TagRole", "iam:UntagRole"]
++      Resource = [
++        "arn:aws:iam::${local.account}:role/${local.name_prefix}-deployer",
++        "arn:aws:iam::${local.account}:role/${local.name_prefix}-mcp-readonly"
++      ]
+     }]
+   })
+ }
