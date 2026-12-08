@@ -368,16 +368,18 @@ async function observabilitySection() {
   }
 }
 
+const oneDecimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+
 function aiopsVps(vps) {
   if (!vps || vps.state !== "REAL_READ_ONLY") return;
-  const pct = (value) => value == null ? "—" : `${decimal.format(value * 100)}%`;
+  const pct = (value) => value == null ? "—" : `${oneDecimal.format(value * 100)}%`;
   const facts = [];
   const { watch, drill, replay } = vps;
   if (watch?.latest) {
     const l = watch.latest;
     facts.push(["Observação", `${watch.status} · ${watch.finished_utc ?? ""}`],
       ["CPU · memória · disco", `${pct(l.cpu_busy)} · ${pct(l.memory_used)} · ${pct(l.disk_used)}`],
-      ["Latência p95 da vitrine", l.p95_latency_s == null ? "—" : `${decimal.format(l.p95_latency_s * 1000)} ms`],
+      ["Latência p95 da vitrine", l.p95_latency_s == null ? "—" : `${oneDecimal.format(l.p95_latency_s * 1000)} ms`],
       ["Sinais anômalos", watch.anomalous?.length ? watch.anomalous.join(", ") : "Nenhum"],
       ["Ações automáticas", "Nenhuma: só recomenda, alvos na VPS bloqueados pela política"]);
   }

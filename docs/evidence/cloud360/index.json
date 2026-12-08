@@ -3800,6 +3800,20 @@
         "passed": 6,
         "total": 6,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr28-market-9b617d2bb5bf",
+        "status": "PASS",
+        "started_utc": "2026-12-08T07:08:09+00:00",
+        "finished_utc": "2026-12-08T07:08:10+00:00",
+        "source_commit": "0346b336ca1c3ff59cc6ea3e86df1740be59aa00",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-9b617d2bb5bf.json",
+        "sha256": "fdd6697c89d2e20b1b3719bd449f129610ab1479367e480393bfbfd1b87b734d",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": [],
+        "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
       }
     ],
     "next": "rodada em árvore limpa",
@@ -5212,12 +5226,32 @@
       {
         "run_id": "cloud360-reproof-b779cda6e45c",
         "reason": "postgres (PostgreSQL 16 ausente no WSL: o reproof passa --bootstrap), observability e bi (porta 19090 presa pelo túnel do drill, que iniciou antes da troca para 29090) e lb (IndexError na saída vazia do runtime do HAProxy logo após subir) falharam e passaram nas reexecuções seguintes."
+      },
+      {
+        "run_id": "cloud360-pr16-ui-(execução anterior a 9e4455760cbf)",
+        "reason": "A matriz de mercado foi regenerada pelo registro de módulos e o hash mudou; a prova pr28 ainda apontava o hash antigo e o painel marcou a seção como EVIDENCE_INVALID, como deve. A prova da matriz rodou de novo (cloud360-pr28-market-9b617d2bb5bf) e entrou no reproof_all."
       }
     ],
     "report": "docs/audit/CAPABILITY_AUDIT.md",
     "next": "Republicar a vitrine com o snapshot novo; README fica para depois, a pedido do dono.",
     "commits": [
       "475e918"
+    ],
+    "dashboard_ui_runs": [
+      {
+        "run_id": "cloud360-pr16-ui-9e4455760cbf",
+        "status": "PASS",
+        "started_utc": null,
+        "finished_utc": null,
+        "source_commit": "0346b336ca1c3ff59cc6ea3e86df1740be59aa00",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-9e4455760cbf.json",
+        "sha256": "ef57731df6261e2b1c014555fda804810c1cc364a4463ddc4fda2967d1b5e509",
+        "passed": 6,
+        "total": 6,
+        "failed_checks": [],
+        "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
+      }
     ]
   }
 }

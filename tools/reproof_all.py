@@ -41,6 +41,8 @@ PROOFS = [
     ("chaos_proof", "cloud360.chaos_proof", 1200),
     ("finops_proof", "cloud360.finops_proof", 1200),
     ("bi_proof", "cloud360.bi_proof", 1200),
+    # The matrix is regenerated from the module registry; its proof pins the matrix hash the dashboard reads.
+    ("market_matrix", "tools.market_matrix proof", 300),
     ("k8s_proof", "cloud360.k8s_proof", 1800),
     ("drift_proof", "cloud360.aiops.drift_proof", 900),
     ("aiops_evaluation", "cloud360.aiops.evaluation", 600),

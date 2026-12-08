@@ -140,3 +140,6 @@ details ul { padding-left: 1rem; }
 .clouds-legend-box { margin-top: .8rem; font-size: .875rem; }
 .clouds-legend-box summary { cursor: pointer; font-weight: 600; }
 .class-count { border-color: #6fbf98 !important; }
+
+#aiops-vps { margin-top: 1rem; padding: 1rem 1.25rem; }
+#aiops-vps h3 { margin: 0 0 .25rem; }
