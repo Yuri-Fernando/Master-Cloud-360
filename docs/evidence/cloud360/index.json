@@ -6,7 +6,9 @@
     "local": "2026-11-23T17:25:05-03:00",
     "phase": "F0",
     "branch": "feat/cloud360-f0",
-    "real_cloud_spend_brl": 0
+    "real_cloud_spend_brl": 0,
+    "status": "SESSION_MARKER",
+    "status_audit_2026_12_08": "Marca o início da fase F0 (data, branch, gasto R$ 0). Não é prova e não tem artefato; não conta para nível de prova."
   },
   "toolchain": {
     "python": "3.10.8",
@@ -185,7 +187,9 @@
     "recovery": "Shallow clones without checkout. AWS emulator uses partial clone after full transfer timeout.",
     "checked_utc": "2026-11-23T20:37:12+00:00",
     "checked_local": "2026-11-23T17:37:12-03:00",
-    "manifest_sha256": "bd9553f3b834581fa3eac426e79365172674fcec72f4088ac6c93fc66997ef7b"
+    "manifest_sha256": "bd9553f3b834581fa3eac426e79365172674fcec72f4088ac6c93fc66997ef7b",
+    "status": "PENDING_PRIVATE_JARVIS_INTEGRATION",
+    "status_audit_2026_12_08": "Status copiado de workspace_status. Verificação de 11 objetos de commit com manifesto por SHA-256; a integração privada com o Jarvis segue pendente e é limitação de disponibilidade, não falha."
   },
   "source_reconciliation_sha256": "b3f1bae5768e2a7c7596a91563621e879f97ea75b8f2757435fe27c5e931c46e",
   "pr02": {
@@ -1435,7 +1439,9 @@
         "status": "DATA_PLANE_VERIFIED_LOCAL",
         "sha256": "f758a0f94308d31b6643b094d9a5194bde9e04a7210f5e73778b43d87743ed82"
       }
-    ]
+    ],
+    "status": "DATA_PLANE_VERIFIED_LOCAL",
+    "status_audit_2026_12_08": "Referência incompleta: a entrada não tinha status no topo. Copiado do artefato (SHA-256 conferido) e de attempts[0]; nenhuma reexecução."
   },
   "pr07": {
     "base_commit": "5b5cad9",
