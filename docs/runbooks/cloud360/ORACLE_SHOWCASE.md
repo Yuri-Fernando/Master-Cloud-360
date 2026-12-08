@@ -88,6 +88,39 @@ Nada foi reinstalado. Integração na stack existente:
 | Grafana | Dashboard novo "Cloud 360 · vitrine pública": up, requisições por rota e por classe, latência p95, memória, CPU e logs | [`cloud360-showcase.json`](../../../deploy/oracle/observability/cloud360-showcase.json) |
 | Loki | Nenhuma: o Alloy já coleta os logs de todos os contêineres. O contêiner aparece como `container="cloud360-showcase"`. | — |
 
+## AIOps sobre a VPS real (somente leitura)
+
+O mesmo motor de AIOps avaliado nos cenários sintéticos lê as métricas reais da VPS. Código em
+[`cloud360/aiops/vps_watch.py`](../../../cloud360/aiops/vps_watch.py). Testes em
+[`test_reaudit.py`](../../../cloud360/tests/test_reaudit.py). Evidência na chave `aiops_vps_2026_12_08` do índice.
+
+- **Acesso.** Um túnel SSH pelo Tailscale (`127.0.0.1:29090` → Prometheus da VPS em `127.0.0.1:9090`). Ele fecha no
+  fim da execução. Nada é instalado na VPS.
+- **O que roda.** Detectores estático, EWMA e MAD nos sinais da vitrine (queda, erros, p95) e do host (CPU, memória,
+  disco, carga). Previsão de disco e memória. RCA na topologia Funnel → vitrine → host.
+- **O que não roda.** Nenhuma ação. A remediação fica em `recommend_only`, e todo alvo na VPS sai como
+  `blocked_by_policy`.
+- **Regra aprendida com dado real.** No primeiro simulado, EWMA e MAD acusaram o disco plano em 26 %, e o RCA culpou
+  o host. Agora um sinal de saturação só conta como anomalia estatística com o valor em pelo menos 50 % do limite.
+
+| Execução | Resultado |
+|---|---|
+| `cloud360-aiops-vps-6bb6e8413de4` (observação de 6 h) | PASS: nenhum incidente; CPU 28 %, memória 27 %, disco 26 %, p95 4,7 ms |
+| `cloud360-aiops-vps-drill-f92f9fb5db5c` (simulado de queda) | FAIL: detectou em 42,6 s, mas o RCA apontou o host (falso positivo do disco). Ficou registrado. |
+| `cloud360-aiops-vps-replay-4c3c9132d8e0` | PASS: a mesma janela, reavaliada com a correção, aponta a vitrine |
+| `cloud360-aiops-vps-drill-0638d2213f2f` (segundo simulado) | PASS: Prometheus viu em 41,9 s, AIOps em 43,1 s, alerta real disparou em 330 s, fora do ar por 331 s, alerta resolvido |
+| `cloud360-aiops-vps-replay-ab9c5188d56c` | PASS: vitrine em primeiro, sem falso positivo de recurso, nenhuma ação |
+| `cloud360-aiops-vps-ccf0f39f651f` (observação depois dos simulados) | PASS: nenhum sinal anômalo |
+
+```bash
+py -3.10 -B -m cloud360.aiops.vps_watch                 # observação somente leitura
+py -3.10 -B -m cloud360.aiops.vps_watch --drill         # para só o cloud360-showcase, mede e religa
+py -3.10 -B -m cloud360.aiops.vps_watch --replay <id>   # reavalia um simulado com as séries guardadas
+```
+
+O simulado derruba a vitrine por cerca de 5 minutos, de propósito, para o alerta `Cloud360ShowcaseDown`
+(`for: 5m`) disparar de verdade. Nenhum outro contêiner é tocado.
+
 ## Operação
 
 ```bash

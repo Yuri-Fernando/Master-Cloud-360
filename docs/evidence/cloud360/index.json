@@ -2221,6 +2221,20 @@
           },
           "p95_s": 0.9369294605809128
         }
+      },
+      {
+        "run_id": "cloud360-pr15-obs-9c3d6e411072",
+        "status": "PASS",
+        "started_utc": "2026-12-08T06:36:24+00:00",
+        "finished_utc": "2026-12-08T06:43:21+00:00",
+        "source_commit": "6b5fad82360d427a5dfb51ea1188e7958361f1b7",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-9c3d6e411072.json",
+        "sha256": "04e4a647313b2cb11f3dc9c9a9d29539fe1cc492aac798fe798adde68e994b2a",
+        "passed": 24,
+        "total": 24,
+        "failed_checks": [],
+        "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
       }
     ],
     "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference. Fifth reference run (20 checks, with traces) on 19a9b5e belongs to PR-16.",
@@ -2944,6 +2958,20 @@
         "passed": 15,
         "total": 15,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr22-lb-a82b114666df",
+        "status": "PASS",
+        "started_utc": "2026-12-08T06:43:26+00:00",
+        "finished_utc": "2026-12-08T06:46:02+00:00",
+        "source_commit": "6b5fad82360d427a5dfb51ea1188e7958361f1b7",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr22/cloud360-pr22-lb-a82b114666df.json",
+        "sha256": "01fe4cbe469c59d33e14ef3cffe3e4b6526e8a2ae07bbb80bdb2c009bfa9ace2",
+        "passed": 18,
+        "total": 18,
+        "failed_checks": [],
+        "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
       }
     ],
     "next": "multi-tenant feito no PR-23",
@@ -3336,6 +3364,22 @@
         "passed": 19,
         "total": 19,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr24-rag-6abb39cc6be6",
+        "status": "FAIL",
+        "started_utc": "2026-12-08T06:12:05+00:00",
+        "finished_utc": "2026-12-08T06:14:28+00:00",
+        "source_commit": "6b5fad82360d427a5dfb51ea1188e7958361f1b7",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr24/cloud360-pr24-rag-6abb39cc6be6.json",
+        "sha256": "793895befccb0fa78458826b2d4e2e2a0ee08ba4346c69cdce693956df7427aa",
+        "passed": 18,
+        "total": 19,
+        "failed_checks": [
+          "omnimind_never_answers_from_wrong_source"
+        ],
+        "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
       }
     ],
     "next": "F15 chaos e FinOps",
@@ -3389,7 +3433,16 @@
           "tenant_rows": 3
         }
       }
-    ]
+    ],
+    "regression_2026_12_08": {
+      "run_id": "cloud360-pr24-rag-6abb39cc6be6",
+      "status": "FAIL",
+      "failed_check": "omnimind_never_answers_from_wrong_source",
+      "cause": "O corpus cresceu: o commit 0240ed3 (FINOPS.md) entrou 18 min depois do último PASS e trouxe a frase 'Um Lambda real teria cold start, e o runtime Python...'. O backend de comparação só vetorial (OmniMind fixado) deixa SERVERLESS_LAB_A.md fora do top-3 e responde a pergunta lambda_runtime com FINOPS.md.",
+      "governed_path": "O caminho governado (híbrido BM25 + OmniMind) seguiu com hit@3 1,0 e acurácia 1,0 no mesmo run.",
+      "rejected_fix": "Exigir suporte proporcional ao tamanho da pergunta (run cloud360-pr24-rag-ce30b4af9247): não corrigiu o caso e quebrou oci_socket e azure_identity; revertido.",
+      "decision": "A checagem não foi afrouxada. O backend só vetorial fica como comparação com regressão conhecida; o agente usa o híbrido."
+    }
   },
   "pr25": {
     "status": "PASS",
@@ -3644,6 +3697,20 @@
         "passed": 12,
         "total": 12,
         "failed_checks": []
+      },
+      {
+        "run_id": "cloud360-pr27-bi-7aa1e45f5bd1",
+        "status": "PASS",
+        "started_utc": "2026-12-08T06:46:04+00:00",
+        "finished_utc": "2026-12-08T06:51:18+00:00",
+        "source_commit": "6b5fad82360d427a5dfb51ea1188e7958361f1b7",
+        "worktree_dirty": true,
+        "artifact": "_private/cloud360/evidence/pr27/cloud360-pr27-bi-7aa1e45f5bd1.json",
+        "sha256": "38d7366bbc19b3abccd7bf194023d437f9e6fca75e0889972072b92b70d9b56e",
+        "passed": 12,
+        "total": 12,
+        "failed_checks": [],
+        "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
       }
     ],
     "next": "matriz de mercado e vagas; gate MCP_CONNECTION_READY",
@@ -4956,5 +5023,201 @@
     },
     "next": "Auditoria de capacidades (sintético, emulado, real) e segurança; README final; renomear e push pelo dono.",
     "live_version": "8c371be"
+  },
+  "aiops_vps_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "AIOps somente leitura e só recomendação sobre as métricas reais da VPS Oracle (Prometheus existente por túnel SSH privado em 127.0.0.1:29090). Detectores estático, EWMA e MAD; RCA na topologia funnel → vitrine → host; remediação recommend_only, alvos na VPS bloqueados pela política. O simulado de queda para só o contêiner cloud360-showcase e o religa.",
+    "commands": [
+      "py -3.10 -B -m cloud360.aiops.vps_watch",
+      "py -3.10 -B -m cloud360.aiops.vps_watch --drill",
+      "py -3.10 -B -m cloud360.aiops.vps_watch --replay <drill_run_id>"
+    ],
+    "runs": [
+      {
+        "kind": "watch",
+        "artifact": "_private/cloud360/evidence/aiops_vps/cloud360-aiops-vps-6bb6e8413de4.json",
+        "sha256": "3b4c68a2267e080cd9ae9a038c329f53c37730f817e4322c38f86c5c2056b193",
+        "run_id": "cloud360-aiops-vps-6bb6e8413de4",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:05:24+00:00"
+      },
+      {
+        "kind": "drill",
+        "artifact": "_private/cloud360/evidence/aiops_vps/cloud360-aiops-vps-drill-f92f9fb5db5c.json",
+        "sha256": "cb035f409fc9d33dd5e0da9a29e12b9e24a1c826f821aa987eeaa9854d81ade0",
+        "run_id": "cloud360-aiops-vps-drill-f92f9fb5db5c",
+        "status": "FAIL",
+        "finished_utc": "2026-12-08T06:12:15+00:00"
+      },
+      {
+        "kind": "replay",
+        "artifact": "_private/cloud360/evidence/aiops_vps/cloud360-aiops-vps-replay-4c3c9132d8e0.json",
+        "sha256": "d074dd4895b0c560a2b4e0b318a2b4d2b52d36eab7fc34dc5aee3af6be41c08a",
+        "run_id": "cloud360-aiops-vps-replay-4c3c9132d8e0",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:13:09+00:00"
+      },
+      {
+        "kind": "drill",
+        "artifact": "_private/cloud360/evidence/aiops_vps/cloud360-aiops-vps-drill-0638d2213f2f.json",
+        "sha256": "0c35d4f5f8e7ce68a3f808e0b3ae65c3ee7d63d5f726eceee278ed73721f8f72",
+        "run_id": "cloud360-aiops-vps-drill-0638d2213f2f",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:19:31+00:00"
+      },
+      {
+        "kind": "replay",
+        "artifact": "_private/cloud360/evidence/aiops_vps/cloud360-aiops-vps-replay-ab9c5188d56c.json",
+        "sha256": "19862efe024780ab8ad079464b4ed9248959db7913b11b1193cffcfcd19a208a",
+        "run_id": "cloud360-aiops-vps-replay-ab9c5188d56c",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:36:00+00:00"
+      },
+      {
+        "kind": "watch",
+        "artifact": "_private/cloud360/evidence/aiops_vps/cloud360-aiops-vps-ccf0f39f651f.json",
+        "sha256": "3a1ea2fce0b59a6197a868cc58435550198f37e97a40d92ddc479bd0d09337f2",
+        "run_id": "cloud360-aiops-vps-ccf0f39f651f",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:36:04+00:00"
+      }
+    ],
+    "measured_drill": {
+      "mttd_prometheus_s": 41.9,
+      "mttd_aiops_s": 43.1,
+      "alert_firing_s": 330.0,
+      "downtime_s": 331.0
+    },
+    "failed_then_fixed": [
+      {
+        "run_id": "cloud360-aiops-vps-drill-f92f9fb5db5c",
+        "reason": "EWMA e MAD marcaram o disco plano em 26 % como anômalo e o RCA culpou o host durante a queda da vitrine. Correção: sinais de saturação só contam com valor >= 50 % do limite (EFFECT_FLOOR). O replay da mesma janela e o segundo simulado passaram."
+      }
+    ],
+    "next": "Manter recommend_only; qualquer ação na VPS exige aprovação do dono."
+  },
+  "floci_sweep_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Varredura de serviços AWS do catálogo sem prova local, no Floci AWS 2.4.0 (127.0.0.1:14566, sem socket do Docker), por boto3: o menor ciclo criar, escrever, ler de volta, comparar, apagar e verificar. Credenciais fixas de teste e hook que recusa qualquer URL fora do loopback.",
+    "command": "py -3.10 -B -m cloud360.floci_sweep_proof",
+    "runs": [
+      {
+        "artifact": "_private/cloud360/evidence/floci_sweep/cloud360-floci-sweep-ba6776f33fcd.json",
+        "sha256": "14e92cedd38c7abf90d74d2858d99ed29bfeadd942c527f39efb84c72d57505c",
+        "run_id": "cloud360-floci-sweep-ba6776f33fcd",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:56:16+00:00"
+      }
+    ],
+    "counts": {
+      "DATA_PLANE": 12,
+      "CONTROL_PLANE": 5,
+      "UNSUPPORTED": 2,
+      "FAILED": 0
+    },
+    "unsupported": {
+      "aws.container-registry": "O ECR do Floci usa um registro de apoio iniciado pelo socket do Docker; o floci-aws do laboratório não tem socket (por política). Criar e descrever funcionaram.",
+      "aws.resource-management": "O Floci só aceita grupos de reserva de capacidade; grupos por consulta de tags não são emulados."
+    },
+    "failed_then_fixed": [
+      {
+        "run_id": "cloud360-floci-sweep-faf9239b23e6",
+        "reason": "ECR e Resource Groups marcados FAILED; eram limites do emulador. Classificação corrigida pela mensagem do emulador e pela falta do socket."
+      },
+      {
+        "run_id": "cloud360-floci-sweep-82dbab0209bd",
+        "reason": "Erro operacional: rodou junto com o lb_proof no mesmo projeto Compose e a rede conflitou. Provas do laboratório rodam uma de cada vez."
+      },
+      {
+        "run_id": "cloud360-floci-sweep-4c212c040940",
+        "reason": "Esperar 40 s pelo registro do ECR não resolve: ele nunca sobe sem o socket."
+      }
+    ],
+    "next": "Os 19 serviços entram no catálogo com o nível provado; os demais seguem sem prova."
+  },
+  "catalog_current": {
+    "status": "PASS",
+    "artifact": "_private/cloud360/catalog/catalog-v1-current.json",
+    "sha256": "c7747ca983f5e15e453d6e6f54108db77a0dd7883359121d2d1db2185de9e2ae",
+    "built_utc": "2026-12-08",
+    "command": "py -3.10 -B -m cloud360.catalog current",
+    "source": "catálogo v1 (a carga v2 continua bloqueada: o arquivo fonte não está no disco)",
+    "services": 232,
+    "proof_level": {
+      "NOT_VERIFIED": 154,
+      "EMULATOR_CONTROL_PLANE": 4,
+      "PATTERN_OSS_LOCAL": 47,
+      "DATA_PLANE_VERIFIED_LOCAL": 18,
+      "REAL_VALIDATED": 8,
+      "REAL_ACTIVE": 1
+    },
+    "rule": "Cada nível vem de uma execução PASS no índice com o SHA-256 do artefato conferido; o resto fica NOT_VERIFIED."
+  },
+  "reaudit_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Reauditoria completa: reexecução local de 24 provas (sem alvo de nuvem real), AIOps somente leitura sobre a VPS real, varredura de serviços AWS no Floci, catálogo com nível de prova por serviço e auditoria de capacidades e segurança.",
+    "commands": [
+      "py -3.10 -B -m tools.reproof_all",
+      "py -3.10 -B -m tools.capability_audit --markdown docs/audit/CAPABILITY_AUDIT.md"
+    ],
+    "runs": [
+      {
+        "kind": "reproof",
+        "artifact": "_private/cloud360/evidence/reproof/cloud360-reproof-b779cda6e45c.json",
+        "sha256": "49a32cbd5d7fc9e9c3ce261185cceabdd1a36015ffaa94af731dc4e02fac37a4",
+        "run_id": "cloud360-reproof-b779cda6e45c",
+        "status": "FAIL",
+        "finished_utc": "2026-12-08T06:31:46+00:00"
+      },
+      {
+        "kind": "reproof",
+        "artifact": "_private/cloud360/evidence/reproof/cloud360-reproof-3e05623fa6be.json",
+        "sha256": "aba4d6c4aa9ccf420e0843e7064064375e9565589b1ae2e0ba0b59646cc7c39c",
+        "run_id": "cloud360-reproof-3e05623fa6be",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:51:19+00:00"
+      },
+      {
+        "kind": "reproof",
+        "artifact": "_private/cloud360/evidence/reproof/cloud360-reproof-2de8192e85f0.json",
+        "sha256": "3fc61415e9985eda9aebbcf4a02e44a68558952d25fd202474c5d89426fd6c4c",
+        "run_id": "cloud360-reproof-2de8192e85f0",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T06:52:14+00:00"
+      },
+      {
+        "kind": "capability_audit",
+        "artifact": "_private/cloud360/evidence/capability_audit/cloud360-capability-audit-00f0af5726ed.json",
+        "sha256": "9171833b49957d13fe5a4f1ef6ab26fba302c840b7d9a166edb0b3a0240bea0f",
+        "run_id": "cloud360-capability-audit-00f0af5726ed",
+        "status": "PASS_WITH_FINDINGS",
+        "finished_utc": "2026-12-08T07:02:30+00:00"
+      }
+    ],
+    "result": {
+      "reproof_latest": "23/24 PASS (rag_proof FAIL, ver pr24.regression_2026_12_08)",
+      "tests": "278 OK",
+      "evidence_artifacts_ok": 296,
+      "secrets_found": 0,
+      "integration": "0 quebradas, 26 lacunas por desenho, 0 órfãos",
+      "catalog_proven": "78/232"
+    },
+    "failed_then_fixed": [
+      {
+        "run_id": "cloud360-reproof-b779cda6e45c",
+        "reason": "postgres (PostgreSQL 16 ausente no WSL: o reproof passa --bootstrap), observability e bi (porta 19090 presa pelo túnel do drill, que iniciou antes da troca para 29090) e lb (IndexError na saída vazia do runtime do HAProxy logo após subir) falharam e passaram nas reexecuções seguintes."
+      }
+    ],
+    "report": "docs/audit/CAPABILITY_AUDIT.md",
+    "next": "Republicar a vitrine com o snapshot novo; README fica para depois, a pedido do dono.",
+    "commits": [
+      "475e918"
+    ]
   }
 }

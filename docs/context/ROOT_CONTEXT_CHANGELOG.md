@@ -133,6 +133,13 @@ Mais tarde, o dono pediu um projeto reprodutível, versionado e com backup exter
 Conflitos: nenhum. O Funnel na porta 8443 foi autorizado de forma explícita. Resultado:
 [vitrine Oracle](../runbooks/cloud360/ORACLE_SHOWCASE.md).
 
+## 2026-12-08 · Reauditoria completa
+
+Pedido do dono: refazer a auditoria de tudo, com AIOps e balanceamento, cobrir os serviços sem prova local e mostrar
+todos os ambientes na seção de módulos. Nenhum arquivo novo chegou na raiz nem no inbox. Conflitos: nenhum. A
+carga v2 do catálogo continua bloqueada pela falta do arquivo fonte. Resultado:
+[auditoria de capacidades e segurança](../audit/CAPABILITY_AUDIT.md).
+
 ## Uso contínuo
 
 ```powershell

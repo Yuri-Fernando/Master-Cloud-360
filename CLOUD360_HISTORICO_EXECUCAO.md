@@ -304,6 +304,10 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   [runbook](docs/runbooks/cloud360/ORACLE_SHOWCASE.md)).
 - O painel passou a classificar cada item em real ativo, desligado após validação, evidência histórica, emulado,
   simulado ou sob demanda.
+- Reauditoria completa: 24 provas locais reexecutadas (23/24 PASS), AIOps somente leitura sobre a VPS real com
+  simulado de queda medido, AIOps no failover do HAProxy, varredura de 19 serviços AWS no Floci, nível de prova por
+  serviço do catálogo (78/232) e auditoria de capacidades e segurança
+  ([relatório](docs/audit/CAPABILITY_AUDIT.md), chave `reaudit_2026_12_08`).
 
 ## Continuação registrada
 

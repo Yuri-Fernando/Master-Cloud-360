@@ -37,6 +37,7 @@
 | Matriz de mercado e vagas (semente × amostra de 10 vagas × módulos provados) | [Runbook](runbooks/cloud360/MARKET_MATRIX.md) e [matriz](market/CLOUD360_MARKET_MATRIX.md) |
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md); contratos e checklist da sessão conjunta em [MCP_CONNECTION_CONTRACTS](audit/MCP_CONNECTION_CONTRACTS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
+| Saber o que é real, emulado ou sintético, e o que foi reexecutado | [Auditoria de capacidades e segurança](audit/CAPABILITY_AUDIT.md), gerada por `py -3.10 -B -m tools.capability_audit --markdown docs/audit/CAPABILITY_AUDIT.md` |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |
 | Registrar documentos recebidos | [Inbox local](../handoff/README.md), [histórico de contexto](context/ROOT_CONTEXT_CHANGELOG.md) e [conflitos](context/CONFLICTS_AND_DECISIONS.md) |
 | Consultar o índice privado de clones | [Integração Jarvis](integrations/JARVIS_WORKSPACE.md) |
