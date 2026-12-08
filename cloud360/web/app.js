@@ -708,6 +708,7 @@ async function topologySection() {
 
 const cloudStates = {RUNNING: ["no ar", "pass"], EXPIRED: ["expirada · destrua agora", "warn"], OFF: ["desligada", "off"]};
 const modeLabels = {real: "Nuvem real", emulator: "Emulador local"};
+const proofActions = {up: "subida", down: "destruição verificada", full: "ciclo completo", verify: "verificação pública"};
 const classTones = {ACTIVE_REAL: "pass", OFF_AFTER_VALIDATION: "off", HISTORICAL_EVIDENCE: "off", EMULATED: "warn",
   SIMULATED: "warn", ON_DEMAND: "off"};
 let cloudAccountsLoaded = false;
@@ -734,7 +735,7 @@ function cloudSlot(account) {
   }
   const proof = account.latest_proof;
   facts.push([account.evidence_class === "HISTORICAL_EVIDENCE" ? "Evidência histórica" : "Última prova",
-    proof ? `${proof.status} · ${proof.passed}/${proof.total} checks · ` +
+    proof ? `${proof.status}${proof.action ? " · " + (proofActions[proof.action] ?? proof.action) : ""} · ${proof.passed}/${proof.total} checks · ` +
     dateFormat.format(new Date(proof.finished_utc)) : "nenhuma ainda"]);
   const list = element("dl", undefined, "facts");
   list.append(...facts.flatMap(([k, v]) => [element("dt", k), element("dd", v)]));

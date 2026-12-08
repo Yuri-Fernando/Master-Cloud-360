@@ -67,6 +67,22 @@ def _answer(path):
         return UNAVAILABLE
 
 
+def oracle_proof(evidence=ROOT / "_private/cloud360/evidence/oracle_showcase"):
+    """Newest verification of the Oracle deployment, in the latest_proofs shape (empty before the first one)."""
+    runs = []
+    for path in Path(evidence).glob("cloud360-oracle-verify-*.json") if Path(evidence).is_dir() else ():
+        try:
+            runs.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    if not runs:
+        return {}
+    run = max(runs, key=lambda r: str(r.get("finished_utc", "")))
+    return {"oci-oci": {"run_id": run.get("run_id"), "status": run.get("status"), "action": "verify",
+                        "finished_utc": run.get("finished_utc"), "passed": run.get("passed"),
+                        "total": run.get("total"), "spend_brl": 0}}
+
+
 def export(out=OUT, now=None):
     """Freeze every API answer of the local dashboard into a snapshot; refuse to write it if anything leaks."""
     now = now or datetime.now(timezone.utc)
@@ -77,7 +93,7 @@ def export(out=OUT, now=None):
         "catalog_state": list(dashboard.catalog_view(index)),
         "inventory": {stage: {provider or "all": dashboard.inventory_view(index, provider, stage)
                               for provider in (None, *dashboard.catalog.PROVIDERS)} for stage in dashboard.STAGES},
-        "proofs": clouds.latest_proofs(),
+        "proofs": {**clouds.latest_proofs(), **oracle_proof()},
     }
     text = json.dumps(snapshot, ensure_ascii=False, sort_keys=True)
     found = leaks(text)
