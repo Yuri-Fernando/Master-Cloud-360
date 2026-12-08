@@ -42,6 +42,8 @@
 | F13 · latência e saturação | E2E 24/24 em `9bca93b` (árvore limpa): alertas de erro, latência e saturação disparam, são entregues e resolvem. |
 | F17 · contratos MCP | Contratos por provedor e checklist de autorização em [MCP_CONNECTION_CONTRACTS](../audit/MCP_CONNECTION_CONTRACTS.md). |
 | Atualização das imagens (04/12/2026) | 10 imagens trocadas por decisão do dono; 13 provas rodaram de novo, todas PASS (chave `image_refresh_2026_12_04`). Scan: críticas 46 → 7, altas 1.040 → 434, nenhuma imagem com o sistema base fora de suporte. Clones de referência só no pool do Jarvis. |
+| Nuvens reais (08/12/2026) | AWS Lambda + HTTP API, Cloud Run privado e Azure Functions no ar ao mesmo tempo, PASS 12/12, 15/15 e 13/13; destruídas com verificação. Hoje estão **desligadas após validação** (chave `clouds_live_2026_12_08`). |
+| Vitrine Oracle (08/12/2026) | **No ar**, permanente, somente leitura, em ARM64 Always Free. Verificação pública PASS 26/26 e backup externo PASS 4/4 (chave `oracle_showcase_2026_12_08`, [runbook](../runbooks/cloud360/ORACLE_SHOWCASE.md)). |
 | Gate MCP_CONNECTION_READY | Pré-requisitos locais prontos; teste de conexão AWS somente leitura (`tools/aws_connection_check.py`) pronto para a sessão conjunta. Estado por fase em [prontidão MCP](../audit/MCP_READINESS.md). |
 | Próximas fatias | Sequência local concluída. O que resta é a sessão conjunta do gate e as decisões do dono, listadas em [prontidão MCP](../audit/MCP_READINESS.md#próxima-sequência-sugerida). |
 

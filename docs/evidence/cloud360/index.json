@@ -4826,5 +4826,100 @@
     "security_findings": [
       "papel argus-platform-lab-deployer pode alterar a própria policy (padrão argus-platform-*); correção proposta em platform/terraform/06-identity/main.tf, não aplicada por decisão do dono"
     ]
+  },
+  "oracle_showcase_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Vitrine pública somente leitura do dashboard na VPS Oracle Always Free (VM.Standard.A1.Flex ARM64, sa-saopaulo-1): projeto Compose isolado, contêiner endurecido em loopback, HTTPS público pelo Tailscale Funnel :8443, métricas no Prometheus existente, logs pelo Alloy/Loki existentes, regras de alerta e dashboard do Grafana novos, backup externo. Os contêineres existentes, a OCI, o UFW, o rpcbind e as portas 8000/6001/6002 não foram alterados.",
+    "commits": [
+      "e39fe57",
+      "0563552"
+    ],
+    "runs": [
+      {
+        "run_id": "cloud360-oracle-deploy-956c98a35b5e",
+        "kind": "deploy",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "started_utc": "2026-12-08T05:18:56+00:00",
+        "finished_utc": "2026-12-08T05:19:29+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-deploy-956c98a35b5e.json",
+        "sha256": "5860990d4fea9315921199c47e92ba10059c57e8c0929e11f5342bd9fab82617"
+      },
+      {
+        "run_id": "cloud360-oracle-verify-0bfb5c8e7a7e",
+        "kind": "verify",
+        "status": "PASS",
+        "passed": 26,
+        "total": 26,
+        "started_utc": "2026-12-08T05:20:16+00:00",
+        "finished_utc": "2026-12-08T05:20:40+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-0bfb5c8e7a7e.json",
+        "sha256": "1707c96bec5dafb623f87d5a8b984a5fea178aa338e931558c96072efa4586e1"
+      },
+      {
+        "run_id": "cloud360-oracle-backup-387414e804f9",
+        "kind": "backup",
+        "status": "PASS",
+        "passed": 4,
+        "total": 4,
+        "started_utc": "2026-12-08T05:20:52+00:00",
+        "finished_utc": "2026-12-08T05:20:54+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-backup-387414e804f9.json",
+        "sha256": "1cedaf01be98695fc068c5f4ecdfb6d58b9a72e99100af93ddb97c8bd4171bbf"
+      },
+      {
+        "run_id": "cloud360-oracle-deploy-b71c9127fe3e",
+        "kind": "deploy",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "started_utc": "2026-12-08T05:22:11+00:00",
+        "finished_utc": "2026-12-08T05:22:53+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-deploy-b71c9127fe3e.json",
+        "sha256": "e5e558d053850f06bc20427e7e4b2c7749aba6a71c64cf3a8da3d475e9b6b658"
+      },
+      {
+        "run_id": "cloud360-oracle-verify-54ba3e91b07c",
+        "kind": "verify",
+        "status": "PASS",
+        "passed": 26,
+        "total": 26,
+        "started_utc": "2026-12-08T05:22:53+00:00",
+        "finished_utc": "2026-12-08T05:23:17+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-54ba3e91b07c.json",
+        "sha256": "1f5affac8414223058142b1a6c21bae7b2e29b40cf186e3d02cb2bde715dbbfb"
+      },
+      {
+        "run_id": "cloud360-oracle-verify-f88e07a4b8b5",
+        "kind": "verify",
+        "status": "FAIL",
+        "passed": 25,
+        "total": 26,
+        "started_utc": "2026-12-08T05:19:30+00:00",
+        "finished_utc": "2026-12-08T05:19:54+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-f88e07a4b8b5.json",
+        "sha256": "71d12d58063998fe0fdf97e0874e31aa1c76ab38bbeb2831f779620760ef574d"
+      }
+    ],
+    "failed_then_fixed": [
+      {
+        "run_id": "cloud360-oracle-verify-f88e07a4b8b5",
+        "reason": "logs_in_existing_loki = 0: consulta feita antes da primeira ingestão do Alloy; a verificação seguinte achou 105 linhas"
+      }
+    ],
+    "screenshots": {
+      "docs/evidence/cloud360/oracle/oracle-showcase-nuvens-desktop.png": "807925cfd244da18bdecb3f98f6874441786d1c561952773ca4ccc5387d1dbdb",
+      "docs/evidence/cloud360/oracle/oracle-showcase-nuvens-mobile.png": "0039616307132ed9fd8f735057230945f699bb644ef85e166adf7df2ac9a7e4d",
+      "docs/evidence/cloud360/oracle/oracle-showcase-top-desktop.png": "13e015ae00fa1651e957a864ca4beac928be9861a8ae54313b47db3641063f9d"
+    },
+    "vps_audit": {
+      "host": "ARM64 Ubuntu 24.04, 2 OCPU, 12 GB, sem swap, 107 GB livres",
+      "coolify_version": "4.7.10",
+      "finding": "Coolify publica 8000/6001/6002 em 0.0.0.0; o Docker contorna o UFW e só a Security List da OCI bloqueia. Reportado, não alterado."
+    },
+    "next": "Auditoria de capacidades (sintético, emulado, real) e segurança; README final; renomear e push pelo dono."
   }
 }

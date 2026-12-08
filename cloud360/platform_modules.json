@@ -1491,6 +1491,46 @@
     "dashboard",
     "lab_runtime"
    ]
+  },
+  {
+   "id": "oracle_showcase",
+   "name": "Vitrine pública somente leitura na VPS Oracle Always Free (ARM64)",
+   "layer": "dashboard",
+   "code": [
+    "cloud360/showcase.py",
+    "cloud360/cloud_accounts.showcase.json",
+    "deploy/oracle/Dockerfile",
+    "deploy/oracle/compose.yaml",
+    "deploy/oracle/deploy.sh",
+    "deploy/oracle/rollback.sh",
+    "deploy/oracle/observability/prometheus-job.yml",
+    "deploy/oracle/observability/cloud360-rules.yml",
+    "deploy/oracle/observability/cloud360-showcase.json",
+    "tools/oracle_showcase.py"
+   ],
+   "status": "E2E_VALIDATED",
+   "capabilities": [
+    "CLOUD-001"
+   ],
+   "api": [
+    "/api/v1/clouds"
+   ],
+   "mcp_tools": [],
+   "metrics": [
+    "cloud360_http_requests_total",
+    "cloud360_http_request_duration_seconds"
+   ],
+   "evidence": [
+    "oracle_showcase_2026_12_08"
+   ],
+   "tests": [
+    "cloud360/tests/test_showcase.py"
+   ],
+   "depends_on": [
+    "dashboard",
+    "live_clouds",
+    "telemetry"
+   ]
   }
  ]
 }

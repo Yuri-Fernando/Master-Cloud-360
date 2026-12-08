@@ -14,6 +14,6 @@
     {"id": "azure-lab", "provider": "azure", "label": "Azure · avaliação gratuita (Diretório Padrão)", "mode": "real", "target": "azure",
      "region": "eastus", "subscription_alias": "Azure subscription 1", "service": "Functions (Consumption)"},
     {"id": "oci-vps", "provider": "oci", "label": "Oracle · VPS Always Free", "mode": "real", "target": "oci",
-     "region": "<region>", "service": "Dashboard + Prometheus na VPS", "notes": "Etapa final, feita junto com o dono."}
+     "region": "sa-saopaulo-1", "service": "Vitrine do painel (ARM64 Always Free)", "notes": "Vitrine permanente somente leitura; ver docs/runbooks/cloud360/ORACLE_SHOWCASE.md."}
   ]
 }

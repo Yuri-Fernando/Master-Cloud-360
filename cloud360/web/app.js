@@ -734,7 +734,8 @@ function cloudSlot(account) {
     }
   }
   const proof = account.latest_proof;
-  facts.push([account.evidence_class === "HISTORICAL_EVIDENCE" ? "Evidência histórica" : "Última prova",
+  facts.push([account.classification === "ACTIVE_REAL" ? "Última verificação" :
+    account.evidence_class === "HISTORICAL_EVIDENCE" ? "Evidência histórica" : "Última prova",
     proof ? `${proof.status}${proof.action ? " · " + (proofActions[proof.action] ?? proof.action) : ""} · ${proof.passed}/${proof.total} checks · ` +
     dateFormat.format(new Date(proof.finished_utc)) : "nenhuma ainda"]);
   const list = element("dl", undefined, "facts");

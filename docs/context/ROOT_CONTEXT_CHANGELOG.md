@@ -121,6 +121,18 @@ restrições anteriores; o orçamento real continua R$ 0 e a ativação de MCP
 continua reservada à sessão conjunta. Resultado: PR-15 e
 [prontidão MCP](../audit/MCP_READINESS.md).
 
+## 2026-12-08 · Organização da raiz e brief da vitrine Oracle
+
+Três itens da raiz (o megaprompt, o adendo e o `chat.md`) foram movidos com hash conferido para
+`handoff/inbox/2026-12-cloud360-real/`, que fica fora do Git. Rascunhos, brainstorms e notas da raiz entraram no
+`.gitignore`. O brief do dono para a VPS Oracle pedia: auditoria só de leitura antes; Compose isolado ou Coolify;
+reaproveitar Prometheus, Grafana, Loki, Alloy e Alertmanager sem duplicar; acesso público separado da
+administração, com HTTPS; nenhum visitante provisionando nada; e seis classificações explícitas no painel.
+Mais tarde, o dono pediu um projeto reprodutível, versionado e com backup externo. Restrições: não reabrir 8000,
+6001, 6002 e 111; não mexer em OCI, UFW e Tailscale sem autorização; não tocar nos contêineres existentes; R$ 0.
+Conflitos: nenhum. O Funnel na porta 8443 foi autorizado de forma explícita. Resultado:
+[vitrine Oracle](../runbooks/cloud360/ORACLE_SHOWCASE.md).
+
 ## Uso contínuo
 
 ```powershell

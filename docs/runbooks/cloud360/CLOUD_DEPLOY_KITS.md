@@ -99,3 +99,9 @@ Achados que só apareceram na conta real:
   foi aplicada, por decisão do dono.
 - **Azure:** uma assinatura nova não tem `Microsoft.Storage` nem `Microsoft.Web` registrados. O registro é gratuito,
   e o kit agora confere esses provedores antes de criar.
+
+## Oracle: vitrine permanente
+
+A quarta nuvem não usa kit de prova: ela hospeda a vitrine pública somente leitura do painel, que fica no ar o
+tempo todo na VPS Always Free. Na vitrine, AWS, Google Cloud e Azure aparecem como **nuvem real desligada após
+validação**, com a última prova como evidência histórica. Detalhes em [ORACLE_SHOWCASE.md](ORACLE_SHOWCASE.md).

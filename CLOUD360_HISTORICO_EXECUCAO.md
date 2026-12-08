@@ -292,6 +292,19 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 
 **Commits** `e99b8b3`, `2ab9af7`. 91 testes passaram. Desembolso real: R$ 0.
 
+## Nuvens reais e vitrine Oracle · 08/12/2026
+
+- Kits de deploy com ações `full`, `up` e `down` para AWS (Lambda + HTTP API), Google Cloud (Cloud Run privado) e
+  Azure (Functions Consumption), cada um com alvo local de custo zero. As três nuvens reais ficaram no ar ao mesmo
+  tempo, o painel mostrou 3 reais e 3 emuladores, e as seis pilhas foram destruídas com verificação
+  (chave `clouds_live_2026_12_08`).
+- Vitrine pública somente leitura na VPS Oracle Always Free: auditoria só de leitura antes, plano aprovado pelo dono,
+  Compose isolado, HTTPS pelo Tailscale Funnel, job e regras no Prometheus existente, logs pelo Alloy/Loki existentes,
+  dashboard novo no Grafana e backup externo. Verificação PASS 26/26 (chave `oracle_showcase_2026_12_08`,
+  [runbook](docs/runbooks/cloud360/ORACLE_SHOWCASE.md)).
+- O painel passou a classificar cada item em real ativo, desligado após validação, evidência histórica, emulado,
+  simulado ou sob demanda.
+
 ## Continuação registrada
 
 > **03/12/2026:** a prova de observabilidade foi feita no PR-15. A próxima

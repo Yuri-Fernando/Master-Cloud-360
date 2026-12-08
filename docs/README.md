@@ -30,6 +30,8 @@
 | Lab C em k3s: rollout, rollback, self-healing, drift e HPA | [Runbook](runbooks/cloud360/K8S_LAB.md) |
 | SQS e DynamoDB no Floci AWS pelo boto3 | [Runbook](runbooks/cloud360/AWS_DATA_PLANE.md) |
 | Scan offline de vulnerabilidades das imagens do lab | [Runbook](runbooks/cloud360/IMAGE_SCAN.md) |
+| Kits de deploy AWS, Google Cloud e Azure e seção Nuvens | [Runbook](runbooks/cloud360/CLOUD_DEPLOY_KITS.md) |
+| Vitrine pública na VPS Oracle: arquitetura, segurança, observabilidade, backup e rollback | [Runbook](runbooks/cloud360/ORACLE_SHOWCASE.md) |
 | ADWIN e detecção de drift no AIOps | [Runbook](runbooks/cloud360/AIOPS_DRIFT.md) |
 | Referências do megaprompt com licença, consumidor e decisão de clone | [Referências](integrations/CLOUD360_REFERENCES.md) |
 | Matriz de mercado e vagas (semente × amostra de 10 vagas × módulos provados) | [Runbook](runbooks/cloud360/MARKET_MATRIX.md) e [matriz](market/CLOUD360_MARKET_MATRIX.md) |
