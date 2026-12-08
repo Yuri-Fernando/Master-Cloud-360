@@ -141,6 +141,11 @@ def handler_for(workload):
             self.send_header("X-Correlation-Id", correlation)
             self.send_header("X-Trace-Id", self.span.trace_id)
             pending = self.headers.get("Content-Length", "0")
+            if not self.body_read and pending.isdecimal() and 0 < int(pending) <= MAX_BODY:
+                # Drain a bounded unread body (e.g. a PUT answered 405): closing a socket with unread bytes makes
+                # Windows send RST, and the client can lose the response (WSAECONNABORTED seen in the full suite).
+                self.rfile.read(int(pending))
+                self.body_read = True
             if not self.body_read and pending.isdecimal() and int(pending) > 0:
                 self.send_header("Connection", "close")  # unread request body: do not reuse the connection
                 self.close_connection = True
