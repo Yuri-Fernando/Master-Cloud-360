@@ -13,6 +13,21 @@ Todos os números saem de artefatos com SHA-256 conferido em `_private/cloud360/
 
 A coluna "Final" segue as mesmas regras da coluna da baseline.
 
+## Errata (2026-12-08, depois de `b8387d0`)
+
+Três afirmações da versão de `b8387d0` estavam erradas e foram corrigidas na tabela abaixo:
+
+1. **Módulo novo.** O 47º módulo atribuído ao `lab_runtime` é, na verdade, `provider_multicloud_sweep`, que entrou em
+   `36af71d`. O `lab_runtime` já existia entre os 46 da baseline e foi conferido no `platform_modules.json` de
+   `99d199b`. Os 47 IDs são únicos.
+2. **Provas da baseline depois das reexecuções.** O número é 23/24, não 24/24. A entrada `reaudit_2026_12_08`
+   registra o `rag_proof` ainda em FAIL depois das reexecuções; a regressão só foi resolvida em `01a14db`.
+3. **Testes com `-S`.** A suíte `cloud360/tests` depende de pacotes de terceiros instalados no Python 3.10 canônico
+   (boto3, PyYAML, cryptography, scikit-learn e outros). O `-S` desliga o `site-packages`, então os 12 erros de
+   importação eram do comando, não dos testes. O comando correto é
+   `py -3.10 -B -m unittest discover -s cloud360/tests`, sem `-S`; `tools/tests` passa com e sem `-S`. O roteiro de
+   retomada foi corrigido.
+
 ## Veredito
 
 **PASS_WITH_FINDINGS.** Integração: `INTEGRATED_WITH_GAPS` (1 lacuna aberta, ver abaixo). Este documento não força
@@ -22,11 +37,11 @@ PASS.
 
 | Métrica | Baseline `99d199b` | Final | Observação |
 |---|---|---|---|
-| Módulos da plataforma | 46 | 47 | novo `lab_runtime` (lock exclusivo do laboratório) |
+| Módulos da plataforma | 46 | 47 | novo `provider_multicloud_sweep` (`36af71d`); ver errata |
 | Testes (`cloud360/tests`) | 279 OK | 354 OK, 5 skipped | `tools/tests`: 10 OK. Com `-S`, 12 testes falham ao importar pacotes de terceiros (boto3/botocore, yaml). Não é falha de lógica. |
 | Artefatos de evidência verificados | 297 | 342 | 0 divergências de SHA-256; 80,3 MB em `_private/cloud360/evidence` |
 | Provas na rodada completa | 23/24 | 28/30 | ver "Rodada completa" |
-| Provas depois das reexecuções isoladas | 24/24 | 30/30 | as duas falhas passaram sem mudança de código |
+| Provas depois das reexecuções isoladas | 23/24 | 30/30 | as duas falhas passaram sem mudança de código; ver errata |
 | Serviços com prova no catálogo (232) | 77 com prova, 155 sem | 161 com prova, 71 sem | só conta PASS com SHA-256 |
 | Integrações quebradas | 0 | 0 | |
 | Órfãos | 0 | 0 | |

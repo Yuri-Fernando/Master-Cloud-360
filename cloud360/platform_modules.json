@@ -1681,18 +1681,22 @@
    "layer": "jarvis_integration",
    "code": [
     "tools/repos.py",
-    "tools/references.py"
+    "tools/references.py",
+    "tools/repo_pins.py"
    ],
-   "status": "DOCUMENTED",
+   "status": "LOCALLY_TESTED",
    "capabilities": [
     "C360-008"
    ],
    "api": [],
    "mcp_tools": [],
    "metrics": [],
-   "evidence": [],
+   "evidence": [
+    "repo_pins_2026_12_08"
+   ],
    "tests": [
-    "cloud360/tests/test_references.py"
+    "cloud360/tests/test_references.py",
+    "cloud360/tests/test_repo_pins.py"
    ],
    "depends_on": [],
    "environments": [

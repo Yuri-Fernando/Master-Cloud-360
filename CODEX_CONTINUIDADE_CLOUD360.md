@@ -70,7 +70,7 @@ runbook. A prova de bootstrap PostgreSQL usa pacotes públicos Ubuntu no WSL.
 | Provar observabilidade + AIOps | `py -3.10 -B -m cloud360.observability_proof --approve-lab-remediation` | [PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md) |
 | Medir capacidade com k6 | `py -3.10 -B -m cloud360.capacity_proof --scale 0.5 --max-inflight 16` | [PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md) |
 | Auditar a integração global | `py -3.10 -B -m tools.integration_audit --markdown docs/audit/INTEGRATION_AUDIT.md` | [Auditoria](docs/audit/INTEGRATION_AUDIT.md) |
-| Executar suítes existentes | `py -3.10 -B -S -m unittest discover -s cloud360/tests` e `py -3.10 -B -S -m unittest discover -s tools/tests` | [Índice das provas](docs/evidence/cloud360/index.json) |
+| Executar suítes existentes | `py -3.10 -B -m unittest discover -s cloud360/tests` (sem `-S`: a suíte importa boto3, PyYAML, cryptography e scikit-learn do Python 3.10 canônico) e `py -3.10 -B -S -m unittest discover -s tools/tests` | [Índice das provas](docs/evidence/cloud360/index.json) |
 
 O Spark/Delta do PR-14 foi provado com script de laboratório independente.
 A tarefa da etapa 3 inclui versionar o runner reproduzível que conecta essa

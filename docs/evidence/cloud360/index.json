@@ -6262,5 +6262,24 @@
       "Para acelerar, os containers floci e floci-aws-eks-argus-platform-lab-eks, que estavam fora do laboratório, foram parados com autorização do usuário. Não foram removidos. O estado EKS em memória se perde: para restaurar, rodar docker start e reaplicar o Terraform.",
       "A primeira execução da auditoria recusou o markdown porque o texto de SECRET_SCAN_LIMITS citava prefixos literais de segredo. O texto foi reescrito e o guard não foi afrouxado."
     ]
+  },
+  "repo_pins_2026_12_08": {
+    "status": "PASS_WITH_FINDINGS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Prova local dos pins do ecossistema: commit fixado presente, HEAD, árvore suja, submódulos, licença e hash dos arquivos autorizados no próprio pin. Sem fetch, pull ou clone. Repositório privado sem URL nem caminho na saída.",
+    "command": "py -3.10 -B -m tools.repo_pins",
+    "runs": [
+      {
+        "run_id": "cloud360-repo-pins-92c4841fd365",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": null,
+        "finished_utc": "2026-12-08T23:24:00+00:00",
+        "artifact": "_private/cloud360/evidence/repo_pins/cloud360-repo-pins-92c4841fd365.json",
+        "sha256": "5ba6d72679c80cf19d970a8e8296ff8adaef6f901293cf4ad277bed030d73abd",
+        "source_commit": "b8387d0021f76debcf31b5068735ef89c5d0b312",
+        "worktree_dirty": true
+      }
+    ]
   }
 }
