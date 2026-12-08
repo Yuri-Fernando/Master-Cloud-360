@@ -1,0 +1,8 @@
+  # cloud360 (added by deploy/oracle/deploy.sh; backup of the previous file kept next to it)
+  - job_name: cloud360
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - cloud360-showcase:8765
+        labels:
+          project: cloud360

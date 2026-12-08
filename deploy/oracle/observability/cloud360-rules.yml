@@ -1,0 +1,21 @@
+groups:
+  - name: cloud360
+    rules:
+      - alert: Cloud360ShowcaseDown
+        expr: up{job="cloud360"} == 0 or absent(up{job="cloud360"})
+        for: 5m
+        labels:
+          severity: warning
+          project: cloud360
+        annotations:
+          summary: Vitrine Cloud 360 fora do ar
+          description: O Prometheus não consegue ler /metrics do contêiner cloud360-showcase há 5 minutos.
+      - alert: Cloud360Http5xx
+        expr: sum(rate(cloud360_http_requests_total{job="cloud360",code="5xx"}[10m])) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+          project: cloud360
+        annotations:
+          summary: Vitrine Cloud 360 devolvendo erros 5xx
+          description: Mais de 0,05 respostas 5xx por segundo nos últimos 10 minutos.

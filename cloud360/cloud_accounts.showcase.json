@@ -1,0 +1,75 @@
+{
+  "_comment": "Accounts shown by the public showcase on the Oracle VPS. No account numbers, GUIDs, profiles or project ids.",
+  "accounts": [
+    {
+      "id": "aws-floci",
+      "provider": "aws",
+      "label": "AWS · Floci (emulador local)",
+      "mode": "emulator",
+      "target": "floci",
+      "region": "us-east-1",
+      "service": "Lambda + HTTP API",
+      "notes": "Roda na máquina do dono sob demanda; não roda na VPS."
+    },
+    {
+      "id": "aws-lab",
+      "provider": "aws",
+      "label": "AWS · Free Plan (conta de laboratório)",
+      "mode": "real",
+      "target": "aws",
+      "region": "us-east-1",
+      "service": "Lambda + HTTP API",
+      "notes": "Subiu na sessão real de 08/12/2026, passou na prova e foi destruída com verificação."
+    },
+    {
+      "id": "gcp-local",
+      "provider": "gcp",
+      "label": "Google Cloud · contêiner Cloud Run local",
+      "mode": "emulator",
+      "target": "local",
+      "region": "loopback",
+      "service": "Cloud Run (mesma imagem)",
+      "notes": "Roda na máquina do dono sob demanda; não roda na VPS."
+    },
+    {
+      "id": "gcp-lab",
+      "provider": "gcp",
+      "label": "Google Cloud · projeto cloud360-lab",
+      "mode": "real",
+      "target": "gcp",
+      "region": "us-central1",
+      "service": "Cloud Run + Artifact Registry",
+      "notes": "Subiu na sessão real de 08/12/2026, passou na prova e foi destruída com verificação."
+    },
+    {
+      "id": "azure-local",
+      "provider": "azure",
+      "label": "Azure · Function local (modelo v2)",
+      "mode": "emulator",
+      "target": "local",
+      "region": "loopback",
+      "service": "Azure Functions (mesmo pacote)",
+      "notes": "Roda na máquina do dono sob demanda; não roda na VPS."
+    },
+    {
+      "id": "azure-lab",
+      "provider": "azure",
+      "label": "Azure · avaliação gratuita (Diretório Padrão)",
+      "mode": "real",
+      "target": "azure",
+      "region": "eastus",
+      "service": "Functions (Consumption)",
+      "notes": "Subiu na sessão real de 08/12/2026, passou na prova e foi destruída com verificação."
+    },
+    {
+      "id": "oci-vps",
+      "provider": "oci",
+      "label": "Oracle · VPS Always Free",
+      "mode": "real",
+      "target": "oci",
+      "region": "sa-saopaulo-1",
+      "service": "Painel Cloud 360 (VM.Standard.A1.Flex ARM64, Always Free)",
+      "notes": "Vitrine permanente: contêiner isolado, observabilidade já existente, HTTPS pelo Tailscale Funnel."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Cloud 360 showcase on the Oracle VPS. Isolated compose project "cloud360": it touches no other container.
+# Published only on loopback; the public HTTPS entry is Tailscale Funnel :8443 -> 127.0.0.1:8780.
+name: cloud360
+services:
+  showcase:
+    build:
+      context: ./bundle
+    image: cloud360-showcase:${CLOUD360_VERSION:?set CLOUD360_VERSION}
+    container_name: cloud360-showcase
+    restart: unless-stopped
+    read_only: true
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /run/cloud360:size=1m,mode=1777
+      - /tmp:size=4m,mode=1777
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    environment:
+      CLOUD360_ALLOWED_HOSTS: "${CLOUD360_PUBLIC_HOST:?set CLOUD360_PUBLIC_HOST},${CLOUD360_PUBLIC_HOST}:8443,cloud360-showcase:8765,127.0.0.1:8765,127.0.0.1:8780"
+      CLOUD360_PUBLIC_URL: "https://${CLOUD360_PUBLIC_HOST}:8443/"
+      CLOUD360_REGION: sa-saopaulo-1
+    ports:
+      - "127.0.0.1:8780:8765"
+    networks: [infra-observability]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    labels:
+      org.cloud360.role: public-read-only-showcase
+      org.cloud360.version: "${CLOUD360_VERSION}"
+networks:
+  infra-observability:
+    external: true

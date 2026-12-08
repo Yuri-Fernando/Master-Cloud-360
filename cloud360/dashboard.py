@@ -162,7 +162,7 @@ def positive_number(values, key, default, maximum):
     return int(value)
 
 
-def services_view(index, query):
+def services_view(index, query, catalog_state=None):
     values = query_values(query, {"q", "provider", "verified", "page", "limit"})
     provider = select_provider(values)
     search, verified = values.get("q", "").strip().casefold(), values.get("verified", "0")
@@ -170,7 +170,7 @@ def services_view(index, query):
         raise ValueError("invalid search or verified filter")
     page = positive_number(values, "page", 1, 1000)
     limit = positive_number(values, "limit", 12, 100)
-    meta, payload = catalog_view(index)
+    meta, payload = catalog_state or catalog_view(index)
     rows = [row for row in (payload["services"] if payload else ())
             if (provider is None or row["provider"] == provider)
             and (verified == "0" or row["runtime_status"] == "DATA_PLANE_VERIFIED_LOCAL")
@@ -210,6 +210,10 @@ def api_view(path, query):
 
 class DashboardHandler(BaseHTTPRequestHandler):
     request_counter, latency_histogram = REQUESTS, LATENCY
+    extra_headers = ()
+
+    def api(self, path, query):
+        return api_view(path, query)
 
     def log_request(self, code="-", size="-"):
         self.log_message("%s %s", self.command, code)
@@ -228,6 +232,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; "
                          "object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        for name, value in self.extra_headers:
+            self.send_header(name, value)
         if status == HTTPStatus.METHOD_NOT_ALLOWED:
             self.send_header("Allow", "GET, HEAD")
         self.end_headers()
@@ -268,7 +274,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             return
         try:
-            payload = api_view(target.path, target.query)
+            payload = self.api(target.path, target.query)
         except (OSError, KeyError, TypeError):
             self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "evidence_unavailable"})
         except ValueError:

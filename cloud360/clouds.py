@@ -31,6 +31,22 @@ SECRET_NAME = re.compile(r"key|token|secret|passw|credential|signature", re.I)
 ACCOUNT_ID = re.compile(r"(?<![0-9])[0-9]{12}(?![0-9])")
 GUID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 LIMIT = 256 * 1024
+PERMANENT = "9999-12-31"  # expires_at of a stack meant to stay up (the Oracle showcase), shown as "permanente"
+CLASSES = {
+    "ACTIVE_REAL": ("Infraestrutura real ativa",
+                    "Recurso real no ar agora, verificado pelo próprio arquivo de status ou healthcheck."),
+    "OFF_AFTER_VALIDATION": ("Nuvem real desligada após validação",
+                             "Subiu numa conta real, passou na prova e foi destruída com verificação de zero."),
+    "HISTORICAL_EVIDENCE": ("Evidência histórica de execução real",
+                            "Registro de uma execução real que já terminou; não é recurso ativo."),
+    "EMULATED": ("Emulado", "API compatível rodando em emulador ou contêiner local, nunca na nuvem real."),
+    "SIMULATED": ("Simulado", "Dados ou eventos sintéticos gerados pelo laboratório, sem cliente nem tráfego real, "
+                              "como a atividade de clientes da camada Gold e os eventos de AIOps, caos e carga. "
+                              "Nenhum slot de nuvem é simulado."),
+    "ON_DEMAND": ("Sob demanda", "Desligado agora; sobe com um comando do dono e é derrubado ao fim da prova."),
+}
+MODULE_CLASSES = {"AWS_REAL_HISTORICAL": "HISTORICAL_EVIDENCE", "E2E_VALIDATED": "OFF_AFTER_VALIDATION",
+                  "EMULATOR_API": "EMULATED", "MOCKED": "SIMULATED", "STUBBED": "SIMULATED"}
 
 
 def mask(value):
@@ -110,7 +126,7 @@ def _live_stack(path, today, now):
         return {**base, "state": "INVALID", "problems": problems}
     since = datetime.fromisoformat(data["since_utc"])
     since = since if since.tzinfo else since.replace(tzinfo=timezone.utc)
-    expired = today > date.fromisoformat(data["expires_at"])
+    expired = data["expires_at"] != PERMANENT and today > date.fromisoformat(data["expires_at"])
     stack = {key: data[key] for key in (*LIVE_REQUIRED, *LIVE_OPTIONAL) if key in data}
     stack["resources"] = len(data["resources"])
     return mask({**base, **stack, "state": "EXPIRED" if expired else "RUNNING",
@@ -148,7 +164,22 @@ def latest_proofs(evidence=EVIDENCE):
     return latest
 
 
-def view(account=None, *, accounts_path=None, live=LIVE, evidence=EVIDENCE, today=None, now=None):
+def classify(account, stack, proof):
+    """One of CLASSES for a slot. A switched-off or emulated slot is never ACTIVE_REAL."""
+    real = account.get("mode") == "real"
+    if stack and stack.get("state") in ("RUNNING", "EXPIRED"):
+        return "ACTIVE_REAL" if real else "EMULATED"
+    if real and proof and proof.get("status") == "PASS":
+        return "OFF_AFTER_VALIDATION"
+    return "ON_DEMAND"
+
+
+def legend():
+    return [{"id": key, "label": label, "description": text} for key, (label, text) in CLASSES.items()]
+
+
+def view(account=None, *, accounts_path=None, live=LIVE, evidence=EVIDENCE, today=None, now=None, proofs=None,
+         deployment=None):
     now = now or datetime.now(timezone.utc)
     today = today or now.date()
     registry = load_accounts(accounts_path)
@@ -157,7 +188,7 @@ def view(account=None, *, accounts_path=None, live=LIVE, evidence=EVIDENCE, toda
         raise ValueError("unknown account")
     selected = [row for row in accounts if account is None or row["id"] == account]
     stacks = [_live_stack(path, today, now) for path in sorted(Path(live).glob("*.json"))] if Path(live).is_dir() else []
-    proofs = latest_proofs(evidence)
+    proofs = latest_proofs(evidence) if proofs is None else proofs
     wanted = {(row["provider"], row["target"]) for row in selected}
     stacks = [row for row in stacks if account is None or (row["provider"], row["target"]) in wanted]
     by_slot = {(row["provider"], row["target"]): row for row in stacks if row["state"] != "INVALID"}
@@ -165,18 +196,24 @@ def view(account=None, *, accounts_path=None, live=LIVE, evidence=EVIDENCE, toda
     for row in selected:
         slot = (row["provider"], row["target"])
         stack = by_slot.get(slot)
+        proof = proofs.get(f"{slot[0]}-{slot[1]}")
+        cls = classify(row, stack, proof)
         providers.setdefault(row["provider"], {"name": PROVIDERS[row["provider"]], "accounts": []})["accounts"].append(
-            {**row, "live": stack, "state": stack["state"] if stack else "OFF",
-             "latest_proof": proofs.get(f"{slot[0]}-{slot[1]}")})
+            {**row, "live": stack, "state": stack["state"] if stack else "OFF", "latest_proof": proof,
+             "classification": cls, "classification_label": CLASSES[cls][0],
+             "evidence_class": "HISTORICAL_EVIDENCE" if proof and row["mode"] == "real" else None})
     target_mode = {(row["provider"], row["target"]): row["mode"] for row in accounts}
     running = [row for row in stacks if row["state"] in ("RUNNING", "EXPIRED")]
     summary = {"running_real": sum(target_mode.get((r["provider"], r["target"])) == "real" for r in running),
                "running_emulator": sum(target_mode.get((r["provider"], r["target"])) == "emulator" for r in running),
                "expired": sum(row["state"] == "EXPIRED" for row in stacks),
-               "invalid": sum(row["state"] == "INVALID" for row in stacks)}
+               "invalid": sum(row["state"] == "INVALID" for row in stacks),
+               "by_class": {key: sum((a["evidence_class"] if key == "HISTORICAL_EVIDENCE" else a["classification"]) == key
+                                     for v in providers.values() for a in v["accounts"]) for key in CLASSES}}
     return {"state": "LIVE_STACKS" if running else "NO_LIVE_STACKS", "account": account,
             "accounts_source": registry["source"], "accounts": accounts, "providers": providers,
             "invalid": [row for row in stacks if row["state"] == "INVALID"], "summary": summary,
+            "legend": legend(), "deployment": deployment or {"mode": "local", "label": "Painel local do dono (loopback)"},
             "generated_utc": now.isoformat(timespec="seconds"),
             "note": "Leitura local dos arquivos de status gravados pelas provas de deploy. "
                     "O painel não chama nuvem nem guarda credenciais."}

@@ -708,6 +708,8 @@ async function topologySection() {
 
 const cloudStates = {RUNNING: ["no ar", "pass"], EXPIRED: ["expirada · destrua agora", "warn"], OFF: ["desligada", "off"]};
 const modeLabels = {real: "Nuvem real", emulator: "Emulador local"};
+const classTones = {ACTIVE_REAL: "pass", OFF_AFTER_VALIDATION: "off", HISTORICAL_EVIDENCE: "off", EMULATED: "warn",
+  SIMULATED: "warn", ON_DEMAND: "off"};
 let cloudAccountsLoaded = false;
 
 function cloudSlot(account) {
@@ -715,18 +717,24 @@ function cloudSlot(account) {
   const [label, tone] = cloudStates[account.state] ?? [account.state, "bad"];
   const slot = element("div", undefined, "cloud-slot " + account.state.toLowerCase());
   const title = element("h4", modeLabels[account.mode] ?? account.mode);
-  slot.append(title, element("span", label, "pill " + tone), element("p", account.label, "run-meta"));
+  slot.append(title, element("span", label, "pill " + tone));
+  if (account.classification) {
+    slot.append(" ", element("span", account.classification_label, "pill class " + (classTones[account.classification] ?? "off")));
+  }
+  slot.append(element("p", account.label, "run-meta"));
+  if (account.notes) slot.append(element("p", account.notes, "run-meta"));
   const facts = [["Serviço", live?.service ?? account.service ?? "—"], ["Região", live?.region ?? account.region ?? "—"]];
   if (live) {
     facts.push(["No ar desde", dateFormat.format(new Date(live.since_utc)) + ` (${live.age_minutes} min)`],
-      ["Expira em", live.expires_at], ["Recursos", String(live.resources)]);
+      ["Expira em", live.expires_at === "9999-12-31" ? "permanente" : live.expires_at], ["Recursos", String(live.resources)]);
     if (live.endpoint) facts.push(["Endpoint", live.endpoint]);
     if (live.latency_ms && typeof live.latency_ms === "object") {
       facts.push(["Latência", Object.entries(live.latency_ms).map(([k, v]) => `${k} ${v} ms`).join(" · ")]);
     }
   }
   const proof = account.latest_proof;
-  facts.push(["Última prova", proof ? `${proof.status} · ${proof.passed}/${proof.total} checks · ` +
+  facts.push([account.evidence_class === "HISTORICAL_EVIDENCE" ? "Evidência histórica" : "Última prova",
+    proof ? `${proof.status} · ${proof.passed}/${proof.total} checks · ` +
     dateFormat.format(new Date(proof.finished_utc)) : "nenhuma ainda"]);
   const list = element("dl", undefined, "facts");
   list.append(...facts.flatMap(([k, v]) => [element("dt", k), element("dd", v)]));
@@ -758,6 +766,13 @@ async function cloudsSection() {
     $("clouds-expired").textContent = s.expired;
     $("clouds-invalid").textContent = s.invalid;
     $("clouds-summary").hidden = false;
+    const deployment = data.deployment ?? {};
+    $("deployment-banner").hidden = deployment.mode !== "showcase";
+    if (deployment.mode === "showcase") {
+      $("deployment-banner").textContent = `${deployment.label}. ${deployment.note} Versão ${deployment.git_sha}.`;
+    }
+    $("clouds-legend").replaceChildren(...(data.legend ?? []).flatMap(row => [
+      element("dt", `${row.label} (${s.by_class?.[row.id] ?? 0})`), element("dd", row.description)]));
     status.textContent = (data.state === "LIVE_STACKS" ? "Há pilhas no ar." : "Nenhuma pilha no ar agora: tudo desligado.") +
       ` Atualizado em ${dateFormat.format(new Date(data.generated_utc))} (Brasília).` +
       (s.expired ? " Atenção: há pilha expirada, rode o comando de desligamento." : "");
