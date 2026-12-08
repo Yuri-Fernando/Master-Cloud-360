@@ -1,0 +1,19 @@
+{
+  "_comment": "Non-secret account labels for the dashboard 'Nuvens' section. Copy to _private/cloud360/cloud_accounts.json to customize. Never put keys, tokens, account numbers or GUIDs here: the loader refuses secret-like field names.",
+  "accounts": [
+    {"id": "aws-floci", "provider": "aws", "label": "AWS · Floci (emulador local)", "mode": "emulator", "target": "floci",
+     "region": "us-east-1", "service": "Lambda + HTTP API"},
+    {"id": "aws-lab", "provider": "aws", "label": "AWS · Free Plan (conta de laboratório)", "mode": "real", "target": "aws",
+     "region": "us-east-1", "profile": "argus-lab-deploy-session", "service": "Lambda + HTTP API"},
+    {"id": "gcp-local", "provider": "gcp", "label": "Google Cloud · contêiner Cloud Run local", "mode": "emulator", "target": "local",
+     "region": "loopback", "service": "Cloud Run (mesma imagem)"},
+    {"id": "gcp-lab", "provider": "gcp", "label": "Google Cloud · projeto cloud360-lab", "mode": "real", "target": "gcp",
+     "region": "us-central1", "project": "<project-id>", "service": "Cloud Run + Artifact Registry"},
+    {"id": "azure-local", "provider": "azure", "label": "Azure · Function local (modelo v2)", "mode": "emulator", "target": "local",
+     "region": "loopback", "service": "Azure Functions (mesmo pacote)"},
+    {"id": "azure-lab", "provider": "azure", "label": "Azure · avaliação gratuita (Diretório Padrão)", "mode": "real", "target": "azure",
+     "region": "eastus", "subscription_alias": "Azure subscription 1", "service": "Functions (Consumption)"},
+    {"id": "oci-vps", "provider": "oci", "label": "Oracle · VPS Always Free", "mode": "real", "target": "oci",
+     "region": "<region>", "service": "Dashboard + Prometheus na VPS", "notes": "Etapa final, feita junto com o dono."}
+  ]
+}

@@ -706,6 +706,80 @@ async function topologySection() {
   }
 }
 
+const cloudStates = {RUNNING: ["no ar", "pass"], EXPIRED: ["expirada · destrua agora", "warn"], OFF: ["desligada", "off"]};
+const modeLabels = {real: "Nuvem real", emulator: "Emulador local"};
+let cloudAccountsLoaded = false;
+
+function cloudSlot(account) {
+  const live = account.live;
+  const [label, tone] = cloudStates[account.state] ?? [account.state, "bad"];
+  const slot = element("div", undefined, "cloud-slot " + account.state.toLowerCase());
+  const title = element("h4", modeLabels[account.mode] ?? account.mode);
+  slot.append(title, element("span", label, "pill " + tone), element("p", account.label, "run-meta"));
+  const facts = [["Serviço", live?.service ?? account.service ?? "—"], ["Região", live?.region ?? account.region ?? "—"]];
+  if (live) {
+    facts.push(["No ar desde", dateFormat.format(new Date(live.since_utc)) + ` (${live.age_minutes} min)`],
+      ["Expira em", live.expires_at], ["Recursos", String(live.resources)]);
+    if (live.endpoint) facts.push(["Endpoint", live.endpoint]);
+    if (live.latency_ms && typeof live.latency_ms === "object") {
+      facts.push(["Latência", Object.entries(live.latency_ms).map(([k, v]) => `${k} ${v} ms`).join(" · ")]);
+    }
+  }
+  const proof = account.latest_proof;
+  facts.push(["Última prova", proof ? `${proof.status} · ${proof.passed}/${proof.total} checks · ` +
+    dateFormat.format(new Date(proof.finished_utc)) : "nenhuma ainda"]);
+  const list = element("dl", undefined, "facts");
+  list.append(...facts.flatMap(([k, v]) => [element("dt", k), element("dd", v)]));
+  slot.append(list);
+  if (live?.teardown) {
+    slot.append(element("p", "Desligar:", "run-meta"), element("pre", live.teardown));
+  }
+  return slot;
+}
+
+async function cloudsSection() {
+  const status = $("clouds-status");
+  const account = $("clouds-account").value;
+  try {
+    const params = new URLSearchParams();
+    if (account) params.set("account", account);
+    const data = await api("clouds", params);
+    if (!cloudAccountsLoaded) {
+      $("clouds-account").append(...data.accounts.map(row => {
+        const option = element("option", `${row.label}`);
+        option.value = row.id;
+        return option;
+      }));
+      cloudAccountsLoaded = true;
+    }
+    const s = data.summary;
+    $("clouds-real").textContent = s.running_real;
+    $("clouds-emulator").textContent = s.running_emulator;
+    $("clouds-expired").textContent = s.expired;
+    $("clouds-invalid").textContent = s.invalid;
+    $("clouds-summary").hidden = false;
+    status.textContent = (data.state === "LIVE_STACKS" ? "Há pilhas no ar." : "Nenhuma pilha no ar agora: tudo desligado.") +
+      ` Atualizado em ${dateFormat.format(new Date(data.generated_utc))} (Brasília).` +
+      (s.expired ? " Atenção: há pilha expirada, rode o comando de desligamento." : "");
+    $("clouds-providers").replaceChildren(...Object.entries(data.providers).map(([key, provider]) => {
+      const card = element("article", undefined, "run cloud-provider");
+      card.append(element("h3", provider.name));
+      const slots = element("div", undefined, "cloud-slots");
+      slots.append(...provider.accounts.map(cloudSlot));
+      card.append(slots);
+      return card;
+    }));
+  } catch {
+    status.textContent = "Não foi possível consultar as nuvens.";
+  }
+}
+
+$("clouds-filters").addEventListener("submit", (event) => {
+  event.preventDefault();
+  cloudsSection();
+});
+$("clouds-account").addEventListener("change", () => cloudsSection());
+
 async function imagesSection() {
   const status = $("images-status");
   try {
@@ -760,6 +834,7 @@ async function storageSection() {
   }
 }
 
+cloudsSection();
 platformSection();
 observabilitySection();
 aiopsSection();

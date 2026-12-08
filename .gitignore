@@ -56,3 +56,13 @@ __pycache__/
 /MASTER_CLOUD_360_*
 /LEIA_PRIMEIRO.txt
 /discussao.txt
+
+# Rascunhos e conversas de trabalho na raiz (brainstorm, megaprompt, adendos, chats) — ficam no inbox local
+/MEGAPROMPT*
+/adendo*
+/chat*.md
+/*brainstorm*
+/*BRAINSTORM*
+/*rascunho*
+/*notas*.md
+/*.txt

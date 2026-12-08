@@ -372,6 +372,13 @@ def image_scan_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def clouds_view(account=None):
+    """Live clouds per account: stacks the deploy proofs left running (read-only, masked)."""
+    from cloud360 import clouds
+
+    return clouds.view(account)
+
+
 def drift_view(index=None):
     """Latest PR-34 proof: ADWIN against Page-Hinkley on synthetic drift and in the incident evaluation."""
     index = index if index is not None else read_json(INDEX)

@@ -53,6 +53,18 @@ details[open] { max-width: 32rem; }
 details ul { padding-left: 1rem; }
 .pagination { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; font-size: .9rem; }
 .pagination p { margin-right: auto; }
+.clouds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: .85rem; margin-top: .85rem; }
+.clouds-summary { margin: .85rem 0 0; }
+.cloud-provider h3 { display: flex; align-items: center; gap: .5rem; }
+.cloud-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; margin-top: .6rem; }
+.cloud-slot { border: 1px dashed var(--rule); border-radius: .5rem; padding: .6rem .7rem; font-size: .875rem; }
+.cloud-slot.running { border-style: solid; border-color: #6fbf98; background: #f4fbf7; }
+.cloud-slot.expired { border-style: solid; border-color: #e0a43a; background: #fffaf0; }
+.cloud-slot h4 { font-size: .95rem; margin: 0 0 .3rem; }
+.cloud-slot .facts { margin-top: .4rem; font-size: .82rem; }
+.cloud-slot pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; background: #f3f5f7; padding: .35rem .45rem; border-radius: .35rem; margin: .4rem 0 0; }
+.pill.off { background: #eef0f2; color: #4a5560; }
+.pill.bad { background: #fde4e1; color: #7a1c10; }
 .inventory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: .85rem; }
 .run { padding: .85rem 1rem; overflow-wrap: anywhere; }
 .run h3 { font-size: 1.1rem; }

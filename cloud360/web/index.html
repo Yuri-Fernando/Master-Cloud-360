@@ -12,6 +12,7 @@
     <div class="shell toolbar">
       <a class="brand" href="/">Cloud <strong>360</strong></a>
       <nav aria-label="Seções">
+        <a href="#nuvens">Nuvens</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#inventario">Inventário</a>
         <a href="#gold">Gold RetentIQ</a>
@@ -45,6 +46,25 @@
         <div><dt>Serviços com prova local</dt><dd id="verified-count">—</dd></div>
         <div><dt>Tipos de recurso observados</dt><dd id="type-count">—</dd></div>
       </dl>
+    </section>
+
+    <section id="nuvens" aria-labelledby="clouds-title">
+      <div class="section-title">
+        <h2 id="clouds-title">Nuvens · o que está no ar agora</h2>
+        <p>Emulador local e nuvem real lado a lado, por conta. O painel só lê os arquivos de status que as provas de deploy gravam: não chama nuvem nem guarda credenciais. Toda pilha tem data de expiração e um comando de desligamento.</p>
+      </div>
+      <form id="clouds-filters" class="controls" aria-label="Seleção de conta">
+        <label>Conta <select id="clouds-account"><option value="">Todas as contas</option></select></label>
+        <button type="submit">Atualizar</button>
+      </form>
+      <p id="clouds-status" role="status">Verificando as nuvens…</p>
+      <dl class="stats clouds-summary" id="clouds-summary" aria-label="Resumo das nuvens" hidden>
+        <div><dt>Pilhas reais no ar</dt><dd id="clouds-real">—</dd></div>
+        <div><dt>Pilhas em emulador</dt><dd id="clouds-emulator">—</dd></div>
+        <div><dt>Expiradas</dt><dd id="clouds-expired">—</dd></div>
+        <div><dt>Status inválidos</dt><dd id="clouds-invalid">—</dd></div>
+      </dl>
+      <div id="clouds-providers" class="clouds-grid"></div>
     </section>
 
     <section id="catalogo" aria-labelledby="catalog-title">

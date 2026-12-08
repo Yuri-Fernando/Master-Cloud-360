@@ -38,7 +38,7 @@ PLATFORM_ROUTES = {
     "/api/v1/aiops/drift": platform.drift_view,
 }
 API_ROUTES = ("/api/v1/overview", "/api/v1/catalog/services", "/api/v1/catalog/capabilities", "/api/v1/inventory",
-              "/api/v1/data/activity/gold", *PLATFORM_ROUTES)
+              "/api/v1/data/activity/gold", "/api/v1/clouds", *PLATFORM_ROUTES)
 METRIC_ROUTES = (*API_ROUTES, "/metrics", "asset", "other")
 METRICS = Registry()
 REQUESTS = Counter(METRICS, "cloud360_http_requests_total", "Dashboard requests by route and status class",
@@ -181,6 +181,8 @@ def services_view(index, query):
 
 
 def api_view(path, query):
+    if path == "/api/v1/clouds":
+        return platform.clouds_view(query_values(query, {"account"}).get("account"))
     if path in PLATFORM_ROUTES:
         query_values(query, set())
         return PLATFORM_ROUTES[path]()

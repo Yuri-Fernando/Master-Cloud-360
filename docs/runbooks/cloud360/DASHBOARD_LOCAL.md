@@ -89,3 +89,9 @@ A rodada de navegador `cloud360-pr16-ui-50cd336cdc6d`, em `3fca938` com a
 desenhados e 17 imagens listadas, sem erro de console ou de requisição e sem
 rolagem horizontal da página. O grafo rola dentro do próprio painel.
 
+
+## Nuvens (kits de deploy)
+
+A seção **Nuvens** abre o painel. Ela mostra o que as provas de deploy deixaram no ar: emulador local
+e nuvem real lado a lado para AWS, Google Cloud, Azure e Oracle, com um seletor de conta. Veja
+[kits de deploy e seção Nuvens](CLOUD_DEPLOY_KITS.md).

@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "_private/cloud360/evidence/pr16"
 VIEWPORTS = {"desktop": {"width": 1280, "height": 900}, "mobile": {"width": 390, "height": 844}}
 SECTIONS = {
+    "cloud_slots": "#clouds-providers .cloud-slot",
     "catalog_rows": "#services tr",
     "platform_rows": "#platform-rows tr",
     "observability_checks": "#obs-checks li",

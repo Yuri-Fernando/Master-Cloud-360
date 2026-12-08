@@ -1450,6 +1450,43 @@
    "evidence": [],
    "tests": [],
    "depends_on": []
+  },
+  {
+   "id": "live_clouds",
+   "name": "Nuvens ao vivo: pilhas que as provas de deploy deixaram no ar, por conta (Floci, AWS, GCP, Azure, OCI)",
+   "layer": "provider_adapters",
+   "code": [
+    "cloud360/clouds.py",
+    "cloud360/cloud_accounts.example.json",
+    "cloud360/aws_deploy_proof.py",
+    "cloud360/gcp_deploy_proof.py",
+    "cloud360/azure_deploy_proof.py",
+    "cloud360/deploy_common.py",
+    "cloud360/serverless/Dockerfile.cloudrun",
+    "cloud360/serverless/azure_function/function_app.py",
+    "cloud360/serverless/azure_local_host.py"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-001"
+   ],
+   "api": [
+    "/api/v1/clouds"
+   ],
+   "mcp_tools": [
+    "cloud360_platform"
+   ],
+   "metrics": [],
+   "evidence": [],
+   "tests": [
+    "cloud360/tests/test_clouds.py",
+    "cloud360/tests/test_aws_deploy.py",
+    "cloud360/tests/test_gcp_deploy.py",
+    "cloud360/tests/test_azure_deploy.py"
+   ],
+   "depends_on": [
+    "lab_runtime"
+   ]
   }
  ]
 }
