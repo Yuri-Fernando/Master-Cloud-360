@@ -1,6 +1,6 @@
 # Auditoria de capacidades e segurança · Cloud 360
 
-Gerado por [`tools/capability_audit.py`](../../tools/capability_audit.py) · execução `cloud360-capability-audit-00f0af5726ed` · commit `475e918` · veredito **PASS_WITH_FINDINGS**.
+Gerado por [`tools/capability_audit.py`](../../tools/capability_audit.py) · execução `cloud360-capability-audit-afaded5f6b3e` · commit `99d199b` · veredito **PASS_WITH_FINDINGS**.
 
 Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e se a prova dele foi reexecutada. Ele não inventa nada: cada linha sai do registro de módulos, do índice de evidências, dos arquivos de evidência conferidos pelo SHA-256 e da última reexecução local.
 
@@ -12,7 +12,7 @@ Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e
 | Classificação | Simulado 18 · Sob demanda 14 · Emulado 7 · Infraestrutura real ativa 3 · Nuvem real desligada após validação 2 · Evidência histórica de execução real 2 |
 | Natureza dos dados | not_applicable 20 · real 6 · synthetic 20 |
 | Integração | 0 quebradas, 26 lacunas, 0 órfãos |
-| Artefatos de evidência | OK 296 |
+| Artefatos de evidência | OK 297 |
 | Reexecução local | 23/24 PASS; FAIL: rag_proof |
 | Segredos em arquivos rastreados e no histórico | 0 |
 | Arquivos sensíveis rastreados | 0 |
@@ -68,7 +68,7 @@ Os dados de clientes, eventos de AIOps, caos e carga são sintéticos. As nuvens
 | `chaos_lab` | Simulado | synthetic | local | LOCALLY_TESTED | pr25: OK 4 | chaos_proof PASS |
 | `finops_lab` | Simulado | synthetic | local | LOCALLY_TESTED | pr26: OK 4 | finops_proof PASS |
 | `bi_lab` | Simulado | synthetic | local | LOCALLY_TESTED | pr27: OK 4 | bi_proof PASS |
-| `market_matrix` | Sob demanda | real | local | LOCALLY_TESTED | pr28: OK 5 | — |
+| `market_matrix` | Sob demanda | real | local | LOCALLY_TESTED | pr28: OK 6 | — |
 | `loadgen` | Simulado | synthetic | local | LOCALLY_TESTED | pr15: OK 17 | capacity_proof PASS |
 | `observability_stack` | Sob demanda | not_applicable | local | LOCALLY_TESTED | pr15: OK 17; pr16: OK 2 | observability_proof PASS |
 | `aiops` | Evidência histórica de execução real | synthetic | local, evidência histórica | LOCALLY_TESTED | pr15: OK 17; aiops_vps_2026_12_08: OK 6 | aiops_evaluation PASS |
@@ -123,15 +123,15 @@ Fonte: CURRENT_V1 · 232 serviços.
 |---|---|
 | Real ativo agora | 1 |
 | Real validado e desligado | 8 |
-| Plano de dados provado no emulador | 18 |
+| Plano de dados provado no emulador | 17 |
 | Plano de controle provado no emulador | 4 |
 | Mesmo artefato provado em contêiner local | 0 |
 | Padrão provado com equivalente open source local | 47 |
-| Sem prova | 154 |
+| Sem prova | 155 |
 
 | Provedor | Real ativo agora | Real validado e desligado | Plano de dados provado no emulador | Plano de controle provado no emulador | Mesmo artefato provado em contêiner local | Padrão provado com equivalente open source local | Sem prova |
 |---|---|---|---|---|---|---|---|
-| aws | 0 | 4 | 14 | 4 | 0 | 8 | 28 |
+| aws | 0 | 4 | 13 | 4 | 0 | 8 | 29 |
 | azure | 0 | 2 | 0 | 0 | 0 | 13 | 43 |
 | gcp | 0 | 2 | 2 | 0 | 0 | 13 | 41 |
 | oci | 1 | 0 | 2 | 0 | 0 | 13 | 42 |
@@ -140,9 +140,9 @@ Fonte: CURRENT_V1 · 232 serviços.
 
 | Verificação | Resultado |
 |---|---|
-| Arquivos rastreados / de texto varridos | 422 / 395 |
+| Arquivos rastreados / de texto varridos | 423 / 396 |
 | Valores de segredo em arquivos rastreados | 0 |
-| Commits com padrão de segredo (todas as refs, 121 commits) | 0 |
+| Commits com padrão de segredo (todas as refs, 124 commits) | 0 |
 | E-mails fora da lista permitida | 0 |
 | Arquivos sensíveis rastreados (.env, .pem, .key, credenciais) | 0 |
 | Caminhos que precisam ficar ignorados | `_private/cloud360/x.json` ok, `_private/cloud360/cloud_accounts.json` ok, `_private/cloud360/oracle.json` ok, `.env` ok, `deploy/oracle/.env` ok, `secrets/x.pem` ok, `handoff/inbox/x.json` ok, `00_INBOX_REFERENCIAS/x.json` ok |

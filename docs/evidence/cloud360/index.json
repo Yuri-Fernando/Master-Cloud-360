@@ -4914,9 +4914,10 @@
     "real_cloud_spend_brl": 0,
     "scope": "Vitrine pública somente leitura do dashboard na VPS Oracle Always Free (VM.Standard.A1.Flex ARM64, sa-saopaulo-1): projeto Compose isolado, contêiner endurecido em loopback, HTTPS público pelo Tailscale Funnel :8443, métricas no Prometheus existente, logs pelo Alloy/Loki existentes, regras de alerta e dashboard do Grafana novos, backup externo. Os contêineres existentes, a OCI, o UFW, o rpcbind e as portas 8000/6001/6002 não foram alterados.",
     "commits": [
-      "e39fe57",
       "0563552",
-      "8c371be"
+      "8c371be",
+      "99d199b",
+      "e39fe57"
     ],
     "runs": [
       {
@@ -5017,6 +5018,94 @@
         "finished_utc": "2026-12-08T05:31:16+00:00",
         "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-backup-2ccc8db2d3dd.json",
         "sha256": "d7c94a1c549fe5329db3e7a6020ca929d2f453fb3784bbcde0a055a0890675bb"
+      },
+      {
+        "run_id": "cloud360-oracle-deploy-b84067886b6c",
+        "kind": "deploy",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "started_utc": "2026-12-08T07:04:35+00:00",
+        "finished_utc": "2026-12-08T07:05:14+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-deploy-b84067886b6c.json",
+        "sha256": "9303af638cf58d2496419ce11853e898629a86e68d0e879e78514de9512dd709"
+      },
+      {
+        "run_id": "cloud360-oracle-verify-3cdff32089db",
+        "kind": "verify",
+        "status": "PASS",
+        "passed": 26,
+        "total": 26,
+        "started_utc": "2026-12-08T07:05:14+00:00",
+        "finished_utc": "2026-12-08T07:05:38+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-3cdff32089db.json",
+        "sha256": "9a28e360cc6281924629141742478ec99eb977c7c13c3cc0ad780c9bfed0c66f"
+      },
+      {
+        "run_id": "cloud360-oracle-backup-fead91c3acd7",
+        "kind": "backup",
+        "status": "PASS",
+        "passed": 4,
+        "total": 4,
+        "started_utc": "2026-12-08T07:06:04+00:00",
+        "finished_utc": "2026-12-08T07:06:05+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-backup-fead91c3acd7.json",
+        "sha256": "2e34aff5d6e768e34bfa96e7fb27361410fed4332b33fca5a768c2976f3e05de"
+      },
+      {
+        "run_id": "cloud360-oracle-deploy-2e2f299e6887",
+        "kind": "deploy",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "started_utc": "2026-12-08T07:09:47+00:00",
+        "finished_utc": "2026-12-08T07:10:26+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-deploy-2e2f299e6887.json",
+        "sha256": "43218f2e5a4b04e43a49f5aabb43c709905f488b4bf8ea3de5832d74c00f8b05"
+      },
+      {
+        "run_id": "cloud360-oracle-verify-f231a0e4e197",
+        "kind": "verify",
+        "status": "PASS",
+        "passed": 26,
+        "total": 26,
+        "started_utc": "2026-12-08T07:10:26+00:00",
+        "finished_utc": "2026-12-08T07:10:51+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-f231a0e4e197.json",
+        "sha256": "44246fabbc52a9a1f6c1dded72d424832d114e0e59732779ab05545e20e2f622"
+      },
+      {
+        "run_id": "cloud360-oracle-deploy-e0b3a0aa6a46",
+        "kind": "deploy",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "started_utc": "2026-12-08T07:14:33+00:00",
+        "finished_utc": "2026-12-08T07:15:12+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-deploy-e0b3a0aa6a46.json",
+        "sha256": "09b409e99d5d2b1f20c9b4711efd7a405b1f153ef1e7e07ca363f66e50d37296"
+      },
+      {
+        "run_id": "cloud360-oracle-verify-3b66c95d9f03",
+        "kind": "verify",
+        "status": "PASS",
+        "passed": 26,
+        "total": 26,
+        "started_utc": "2026-12-08T07:15:12+00:00",
+        "finished_utc": "2026-12-08T07:15:35+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-3b66c95d9f03.json",
+        "sha256": "3825e8d57bd0fc10206e61a9f6db932059679e2de29f3eef40a4671fcf29ed62"
+      },
+      {
+        "run_id": "cloud360-oracle-backup-cd3f480c1efe",
+        "kind": "backup",
+        "status": "PASS",
+        "passed": 4,
+        "total": 4,
+        "started_utc": "2026-12-08T07:15:44+00:00",
+        "finished_utc": "2026-12-08T07:15:45+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-backup-cd3f480c1efe.json",
+        "sha256": "b895c6eafa9377f2d3ee87f48ab6577e9be880320b5a9c9ae705ba7b8cb79b06"
       }
     ],
     "failed_then_fixed": [
@@ -5028,7 +5117,9 @@
     "screenshots": {
       "docs/evidence/cloud360/oracle/oracle-showcase-nuvens-desktop.png": "807925cfd244da18bdecb3f98f6874441786d1c561952773ca4ccc5387d1dbdb",
       "docs/evidence/cloud360/oracle/oracle-showcase-nuvens-mobile.png": "0039616307132ed9fd8f735057230945f699bb644ef85e166adf7df2ac9a7e4d",
-      "docs/evidence/cloud360/oracle/oracle-showcase-top-desktop.png": "13e015ae00fa1651e957a864ca4beac928be9861a8ae54313b47db3641063f9d"
+      "docs/evidence/cloud360/oracle/oracle-showcase-top-desktop.png": "13e015ae00fa1651e957a864ca4beac928be9861a8ae54313b47db3641063f9d",
+      "docs/evidence/cloud360/oracle/oracle-showcase-aiops-desktop.png": "44c6c8702a9fc881f7038ac94bd7a560a4bda6bd9cfcf7f02fc33876b7d591ea",
+      "docs/evidence/cloud360/oracle/oracle-showcase-catalogo-desktop.png": "349126720144a80373e5e91b20a40959b2947182e1b935e4606964749d1a9fd0"
     },
     "vps_audit": {
       "host": "ARM64 Ubuntu 24.04, 2 OCPU, 12 GB, sem swap, 107 GB livres",
@@ -5036,7 +5127,7 @@
       "finding": "Coolify publica 8000/6001/6002 em 0.0.0.0; o Docker contorna o UFW e só a Security List da OCI bloqueia. Reportado, não alterado."
     },
     "next": "Auditoria de capacidades (sintético, emulado, real) e segurança; README final; renomear e push pelo dono.",
-    "live_version": "8c371be"
+    "live_version": "99d199b"
   },
   "aiops_vps_2026_12_08": {
     "status": "PASS",
@@ -5151,25 +5242,29 @@
         "reason": "Esperar 40 s pelo registro do ECR não resolve: ele nunca sobe sem o socket."
       }
     ],
-    "next": "Os 19 serviços entram no catálogo com o nível provado; os demais seguem sem prova."
+    "next": "Os 19 serviços entram no catálogo com o nível provado; os demais seguem sem prova.",
+    "catalog_credit": "17 dos 19 ciclos rodaram; 16 dão crédito no catálogo (o SSM Parameter Store é substituto do AWS Config e não conta)."
   },
   "catalog_current": {
     "status": "PASS",
     "artifact": "_private/cloud360/catalog/catalog-v1-current.json",
-    "sha256": "c7747ca983f5e15e453d6e6f54108db77a0dd7883359121d2d1db2185de9e2ae",
+    "sha256": "ff27a4ac27bb99ca1cb9aaf21daddc90684393e4fd9c644dbf48c83ec5b6fd21",
     "built_utc": "2026-12-08",
     "command": "py -3.10 -B -m cloud360.catalog current",
     "source": "catálogo v1 (a carga v2 continua bloqueada: o arquivo fonte não está no disco)",
     "services": 232,
     "proof_level": {
-      "NOT_VERIFIED": 154,
+      "NOT_VERIFIED": 155,
       "EMULATOR_CONTROL_PLANE": 4,
       "PATTERN_OSS_LOCAL": 47,
-      "DATA_PLANE_VERIFIED_LOCAL": 18,
+      "DATA_PLANE_VERIFIED_LOCAL": 17,
       "REAL_VALIDATED": 8,
       "REAL_ACTIVE": 1
     },
-    "rule": "Cada nível vem de uma execução PASS no índice com o SHA-256 do artefato conferido; o resto fica NOT_VERIFIED."
+    "rule": "Cada nível vem de uma execução PASS no índice com o SHA-256 do artefato conferido; o resto fica NOT_VERIFIED.",
+    "substitutes_without_credit": {
+      "aws.configuration-policy": "A varredura provou o SSM Parameter Store; o AWS Config não é emulado pelo Floci e fica sem prova."
+    }
   },
   "reaudit_2026_12_08": {
     "status": "PASS",
@@ -5207,20 +5302,20 @@
       },
       {
         "kind": "capability_audit",
-        "artifact": "_private/cloud360/evidence/capability_audit/cloud360-capability-audit-00f0af5726ed.json",
-        "sha256": "9171833b49957d13fe5a4f1ef6ab26fba302c840b7d9a166edb0b3a0240bea0f",
-        "run_id": "cloud360-capability-audit-00f0af5726ed",
+        "artifact": "_private/cloud360/evidence/capability_audit/cloud360-capability-audit-afaded5f6b3e.json",
+        "sha256": "3889051468816b2465b86bb65661b231c3f3c8b95874fe400ee44fec73698ca7",
+        "run_id": "cloud360-capability-audit-afaded5f6b3e",
         "status": "PASS_WITH_FINDINGS",
         "finished_utc": "2026-12-08T07:02:30+00:00"
       }
     ],
     "result": {
       "reproof_latest": "23/24 PASS (rag_proof FAIL, ver pr24.regression_2026_12_08)",
-      "tests": "278 OK",
-      "evidence_artifacts_ok": 296,
+      "tests": "279 OK",
+      "evidence_artifacts_ok": 297,
       "secrets_found": 0,
       "integration": "0 quebradas, 26 lacunas por desenho, 0 órfãos",
-      "catalog_proven": "78/232"
+      "catalog_proven": "77/232"
     },
     "failed_then_fixed": [
       {
@@ -5235,7 +5330,10 @@
     "report": "docs/audit/CAPABILITY_AUDIT.md",
     "next": "Republicar a vitrine com o snapshot novo; README fica para depois, a pedido do dono.",
     "commits": [
-      "475e918"
+      "475e918",
+      "0346b33",
+      "92d68f6",
+      "99d199b"
     ],
     "dashboard_ui_runs": [
       {
