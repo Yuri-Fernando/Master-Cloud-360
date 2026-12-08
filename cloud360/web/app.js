@@ -426,6 +426,43 @@ async function aiopsSection() {
   } catch {
     status.textContent = "Não foi possível consultar a avaliação AIOps.";
   }
+  aiopsStudy();
+}
+
+async function aiopsStudy() {
+  const status = $("aiops-study-status");
+  try {
+    const data = await api("aiops/study");
+    if (data.state !== "HISTORICAL_EVIDENCE") return;
+    const pct = (value) => value == null ? "—" : `${oneDecimal.format(value * 100)}%`;
+    const num = (value) => value == null ? "—" : decimal.format(value);
+    status.textContent = `Execução ${data.run_id} · ${data.status} · ${data.floor.series} séries de saturação e `
+      + `${data.incidents.runs} incidentes sintéticos (sementes de validação a partir de ${data.floor.seed_offset}); `
+      + "não descrevem produção.";
+    const labels = ["Política", "Família", "F1 acionável", "Recall", "Alarmes falsos / 1000 pontos", "MTTD (min)"];
+    $("aiops-study-rows").replaceChildren(...data.floor.policies.map((row) => labelledRow(labels, [
+      row.policy === data.floor.deployed ? pill(`${row.policy} (na VPS)`, "pass") : row.policy, row.family,
+      num(row.f1), pct(row.recall), num(row.false_alarms_per_1000_points), num(row.mttd_steps_mean)])));
+    const t = data.incidents.totals;
+    const methods = ["watch", "watch_effect", "static_baseline"];
+    const measures = [["Detecção", "detection_rate", pct], ["RCA top-1", "rca_top1", pct], ["RCA top-3", "rca_top3", pct],
+      ["Execuções com declaração falsa", "false_incident_rate", pct], ["MTTD médio (s)", "mttd_s_mean", num]];
+    const incidentLabels = ["Medida", "Regra da VPS", "Regra + piso de efeito", "Base estática"];
+    $("aiops-study-incidents").replaceChildren(...measures.map(([label, key, format]) =>
+      labelledRow(incidentLabels, [label, ...methods.map((method) => format(t[method]?.[key]))])));
+    const facts = [["Regra adotada na VPS", `${data.floor.deployed} (antes ${data.floor.previous}; F1 +${num(data.floor.deployed_vs_previous_f1)})`]];
+    if (data.drill) {
+      facts.push(["Simulado real: Prometheus antes do AIOps", `${num(data.drill.prometheus_before_aiops_s)} s`],
+        ["Simulado real: AIOps até o disparo do alerta", `${num(data.drill.gap_aiops_to_firing_s)} s, ${pct(data.drill.share_of_gap_explained_by_for)} explicados pelo for: ${data.drill.rule_for_s / 60} min da regra`]);
+    }
+    facts.push(...Object.entries(data.local_evidence).map(([name, group]) =>
+      [`Provas locais · ${name}`, `${group.pass}/${group.total} verificações aprovadas`]));
+    $("aiops-study-facts").replaceChildren(...facts.flatMap(([label, value]) => [element("dt", label), element("dd", String(value))]));
+    $("aiops-study-findings").replaceChildren(...data.findings.map((text) => element("li", text)));
+    $("aiops-study").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar o estudo do AIOps.";
+  }
 }
 
 const eventNames = {registered: "Registrada", rejected: "Recusada", gate: "Gate avaliado", promoted: "Promovida",

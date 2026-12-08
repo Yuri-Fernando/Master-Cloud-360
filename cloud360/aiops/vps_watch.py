@@ -18,6 +18,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import socket
+from statistics import median
 import subprocess
 from time import monotonic, sleep, time
 from uuid import uuid4
@@ -53,6 +54,11 @@ TOPOLOGY = {"tailscale-funnel": ["cloud360-showcase"], "cloud360-showcase": ["vp
 # EWMA and MAD flagged a flat 26 % disk series and RCA then blamed the host during the outage drill).
 SATURATION = {"cpu_busy", "memory_used", "disk_used", "load1_per_cpu", "showcase_memory_mb"}
 EFFECT_FLOOR = 0.5  # a statistical alarm on a saturation signal also needs the value at >= 50 % of its limit
+# ... and a rise of >= 5 % of the limit over its recent median. The level floor alone still paged on flat signals
+# above 50 % with very low variance; adding this effect-size floor raised F1 on actionable saturation from 0.67 to
+# 0.74 and halved false pages on held-out synthetic seeds (docs/audit/AIOPS_STUDY.md). It only removes statistical
+# alarms, so the static path and the outage signal are unchanged.
+MIN_EFFECT = 0.05
 SIGNAL_SERVICE = {"showcase_down": "cloud360-showcase", "error_ratio": "cloud360-showcase", "p95_latency_s": "cloud360-showcase",
                   "showcase_memory_mb": "cloud360-showcase", "cpu_busy": "vps-host", "memory_used": "vps-host",
                   "disk_used": "vps-host", "load1_per_cpu": "vps-host"}
@@ -105,6 +111,28 @@ class Tunnel:
                 self.process.kill()
 
 
+def signal_flags(values, limit):
+    """Per-point flags of the three detectors the watch combines (all causal: point t uses values[:t+1])."""
+    return {"static": detectors.static_threshold(values, limit), "ewma": detectors.ewma(values, warmup=10),
+            "mad": detectors.mad(values, warmup=10)}
+
+
+def alarm_at(values, flags, limit, end, saturation, floor=EFFECT_FLOOR, tail=5, min_effect=MIN_EFFECT, baseline=60):
+    """The watch's decision after seeing values[:end]: static limit, or EWMA and MAD together in the last ``tail``
+    points. On a saturation signal the statistical path also needs the value at >= ``floor`` of its limit and,
+    when ``min_effect`` is set, a rise of >= ``min_effect`` of the limit over the median of the ``baseline``
+    points before the window (an effect-size floor instead of a level floor)."""
+    window = slice(max(0, end - tail), end)
+    firing = {method: any(series[window]) for method, series in flags.items()}
+    statistical = firing["ewma"] and firing["mad"]
+    if saturation and statistical:
+        statistical = max(values[window]) >= floor * limit
+        if statistical and min_effect is not None:
+            past = values[max(0, end - tail - baseline):max(0, end - tail)]
+            statistical = bool(past) and max(values[window]) - median(past) >= min_effect * limit
+    return firing["static"] or statistical, firing
+
+
 def analyse(signals, alerts, now):
     findings, onsets = {}, {}
     for name, limit in LIMITS.items():
@@ -113,14 +141,8 @@ def analyse(signals, alerts, now):
         if len(values) < 10:
             findings[name] = {"state": "insufficient_data", "points": len(values)}
             continue
-        flags = {"static": detectors.static_threshold(values, limit), "ewma": detectors.ewma(values, warmup=10),
-                 "mad": detectors.mad(values, warmup=10)}
-        tail = slice(-5, None)
-        firing = {method: any(series[tail]) for method, series in flags.items()}
-        statistical = firing["ewma"] and firing["mad"]
-        if name in SATURATION:
-            statistical = statistical and max(values[tail]) >= EFFECT_FLOOR * limit
-        anomalous = firing["static"] or statistical
+        flags = signal_flags(values, limit)
+        anomalous, firing = alarm_at(values, flags, limit, len(values), name in SATURATION)
         state = "anomalous" if anomalous else "normal"
         onset = next((points[i][0] for i, flag in enumerate(flags["static"]) if flag), None)
         if anomalous:

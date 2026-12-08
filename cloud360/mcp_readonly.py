@@ -77,7 +77,8 @@ def platform_state(section="modules"):
 
 
 def aiops(section="evaluation"):
-    return read_view({"evaluation": "aiops/evaluation", "incident": "observability", "drift": "aiops/drift"}[section])
+    return read_view({"evaluation": "aiops/evaluation", "incident": "observability", "drift": "aiops/drift",
+                      "study": "aiops/study"}[section])
 
 
 TOOLS = {
@@ -94,8 +95,9 @@ TOOLS = {
                                                                   "loadbalancer", "tenants", "rag", "chaos",
                                                                   "finops", "bi", "market", "k8s", "ci", "aws_data", "images",
                                                                   "clouds", "coverage"]}}, []),
-    "cloud360_aiops": (aiops, "Show the AIOps evaluation, the drift-detector proof or the last observed incident proof (read-only).",
-                       {"section": {"type": "string", "enum": ["evaluation", "incident", "drift"]}}, []),
+    "cloud360_aiops": (aiops, "Show the AIOps evaluation, the drift-detector proof, the last observed incident proof "
+                              "or the consolidation study (EFFECT_FLOOR, incident catalogue, forecasting, drills) (read-only).",
+                       {"section": {"type": "string", "enum": ["evaluation", "incident", "drift", "study"]}}, []),
 }
 
 

@@ -2441,17 +2441,18 @@
       }
     },
     "dashboard_ui_run": {
-      "run_id": "cloud360-pr16-ui-20751a13d0dc",
+      "run_id": "cloud360-pr16-ui-eef8bcb2d634",
       "status": "PASS",
-      "source_commit": "19078b37b0326a65938dc48a4c4e2d5223d2fe61",
+      "source_commit": "36af71de2a84cd43a65677dd18ae9ba4f2f7aae3",
       "worktree_dirty": true,
-      "utc": "2026-12-08T16:46:46+00:00",
-      "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc.json",
-      "sha256": "3cc1cf510e7981e7b757dd478c75e3472e7a5bd0473cb73f1ac4d271f1ae268f",
+      "utc": "2026-12-08T17:46:29+00:00",
+      "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-eef8bcb2d634.json",
+      "sha256": "f0556272164b0210b84e906874fbeba15f8db986085ac1f67666f44457f2c164",
       "checks": [
         {
           "counts": {
             "aiops_rows": 8,
+            "aiops_study_rows": 22,
             "bi_rows": 8,
             "catalog_rows": 12,
             "chaos_rows": 4,
@@ -2486,6 +2487,7 @@
         {
           "counts": {
             "aiops_rows": 8,
+            "aiops_study_rows": 22,
             "bi_rows": 8,
             "catalog_rows": 12,
             "chaos_rows": 4,
@@ -2520,15 +2522,15 @@
       ],
       "screenshots": {
         "desktop": {
-          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc-desktop.png",
-          "sha256": "add5fabec0c42e830d83fb153499cb399158bca87ccb7115fa9a9438edfaebb5"
+          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-eef8bcb2d634-desktop.png",
+          "sha256": "4fc0405a57eb6757d926617ef9baac93feaeaa6b7cc72bfdd68be8374e323023"
         },
         "mobile": {
-          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc-mobile.png",
-          "sha256": "efb992aa8766e817234ff095a5052d8746a075bab57f49d79d05e84e9af2f544"
+          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-eef8bcb2d634-mobile.png",
+          "sha256": "fae931ab0da2957a9486ec3b6a963b51dfd5756fb6286034d944e9bea4cfe3df"
         }
       },
-      "note": "Inclui as seções de cobertura (coverage_provider_rows, coverage_unproven_rows) adicionadas na consolidação de 2026-12-08."
+      "note": "Inclui a seção do estudo do AIOps (aiops_study_rows) adicionada em 2026-12-08."
     },
     "customer360_check": {
       "artifact": "_private/cloud360/evidence/pr12/cloud360-pr12-7da4a4ce8504.json",
@@ -2573,6 +2575,96 @@
             "sha256": "8661c1314c7780798e650471dd2e3ebf684765454b9324b6cc30c0c813d3d5b9"
           }
         }
+      },
+      {
+        "run_id": "cloud360-pr16-ui-20751a13d0dc",
+        "status": "PASS",
+        "source_commit": "19078b37b0326a65938dc48a4c4e2d5223d2fe61",
+        "worktree_dirty": true,
+        "utc": "2026-12-08T16:46:46+00:00",
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc.json",
+        "sha256": "3cc1cf510e7981e7b757dd478c75e3472e7a5bd0473cb73f1ac4d271f1ae268f",
+        "checks": [
+          {
+            "counts": {
+              "aiops_rows": 8,
+              "bi_rows": 8,
+              "catalog_rows": 12,
+              "chaos_rows": 4,
+              "cloud_slots": 7,
+              "coverage_provider_rows": 4,
+              "coverage_unproven_rows": 71,
+              "finops_rows": 3,
+              "image_rows": 17,
+              "k8s_rows": 3,
+              "loadbalancer_rows": 2,
+              "market_rows": 10,
+              "mlops_rows": 7,
+              "observability_checks": 24,
+              "platform_rows": 47,
+              "rag_rows": 3,
+              "storage_meters": 5,
+              "tenant_rows": 3,
+              "topology_nodes": 47
+            },
+            "name": "desktop_sections_rendered",
+            "status": "PASS"
+          },
+          {
+            "name": "desktop_no_console_or_request_errors",
+            "status": "PASS"
+          },
+          {
+            "name": "desktop_no_horizontal_overflow",
+            "overflow_px": 0,
+            "status": "PASS"
+          },
+          {
+            "counts": {
+              "aiops_rows": 8,
+              "bi_rows": 8,
+              "catalog_rows": 12,
+              "chaos_rows": 4,
+              "cloud_slots": 7,
+              "coverage_provider_rows": 4,
+              "coverage_unproven_rows": 71,
+              "finops_rows": 3,
+              "image_rows": 17,
+              "k8s_rows": 3,
+              "loadbalancer_rows": 2,
+              "market_rows": 10,
+              "mlops_rows": 7,
+              "observability_checks": 24,
+              "platform_rows": 47,
+              "rag_rows": 3,
+              "storage_meters": 5,
+              "tenant_rows": 3,
+              "topology_nodes": 47
+            },
+            "name": "mobile_sections_rendered",
+            "status": "PASS"
+          },
+          {
+            "name": "mobile_no_console_or_request_errors",
+            "status": "PASS"
+          },
+          {
+            "name": "mobile_no_horizontal_overflow",
+            "overflow_px": 0,
+            "status": "PASS"
+          }
+        ],
+        "screenshots": {
+          "desktop": {
+            "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc-desktop.png",
+            "sha256": "add5fabec0c42e830d83fb153499cb399158bca87ccb7115fa9a9438edfaebb5"
+          },
+          "mobile": {
+            "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc-mobile.png",
+            "sha256": "efb992aa8766e817234ff095a5052d8746a075bab57f49d79d05e84e9af2f544"
+          }
+        },
+        "note": "Inclui as seções de cobertura (coverage_provider_rows, coverage_unproven_rows) adicionadas na consolidação de 2026-12-08."
       }
     ]
   },
@@ -3916,6 +4008,16 @@
         "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-ee2735e572a5.json",
         "sha256": "01264c3d98a66addf783e6b96befc1f79f1fb47de47384de363644494467591f",
         "source_commit": "19078b37b0326a65938dc48a4c4e2d5223d2fe61",
+        "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-pr28-market-026921887d63",
+        "status": "PASS",
+        "started_utc": "2026-12-08T17:47:29+00:00",
+        "finished_utc": "2026-12-08T17:47:32+00:00",
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-026921887d63.json",
+        "sha256": "1557b4b61044ffbdf409863f2d56dcda1a1b66847c4c4f57876e55ab5ae7efe7",
+        "source_commit": "36af71de2a84cd43a65677dd18ae9ba4f2f7aae3",
         "worktree_dirty": true
       }
     ],
@@ -5626,6 +5728,140 @@
       "sha256": "d6c920a3546e6a367b9c35ccff1986cc47cf2238cda0185c6dac10b82eb485db",
       "section": "#cobertura",
       "data": "emulador/local; nenhum recurso real ativo"
+    }
+  },
+  "aiops_study_2026_12_08": {
+    "status": "PASS_WITH_FINDINGS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "REAUDITORIA §5: estudo offline do AIOps (EFFECT_FLOOR, 22 cenários de incidente, previsão com validação temporal, calibração do RCA) sobre geradores sintéticos com sementes de validação 100+, mais leitura verificada dos dois simulados Oracle e das provas locais de remediação, rollback e failover. Sem rede, contêiner ou VPS.",
+    "command": "py -3.10 -B -m cloud360.aiops.study --markdown docs/audit/AIOPS_STUDY.md",
+    "report": "docs/audit/AIOPS_STUDY.md",
+    "runs": [
+      {
+        "run_id": "cloud360-aiops-study-d2baa5b4f9dc",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-08T17:25:13+00:00",
+        "finished_utc": "2026-12-08T17:29:19+00:00",
+        "artifact": "_private/cloud360/evidence/aiops_study/cloud360-aiops-study-d2baa5b4f9dc.json",
+        "sha256": "68202b8084da0c1ef568464dfc055e6a93bcae1f4f1e54a8596e34bb4a3a6f1a",
+        "source_commit": "36af71de2a84cd43a65677dd18ae9ba4f2f7aae3",
+        "worktree_dirty": true,
+        "passed": 11,
+        "total": 11,
+        "findings": 10,
+        "note": "Substituída: rótulo acionável ainda podia cair fora da série (gradual_trend, leak_low_fast, progressive_saturation, seasonal_growth); o teste test_actionable_windows_cross_the_limit_within_the_horizon apontou e o gerador foi corrigido. A regra da VPS ainda era só o piso de nível."
+      },
+      {
+        "run_id": "cloud360-aiops-study-16bc1a588fdf",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-08T17:33:22+00:00",
+        "finished_utc": "2026-12-08T17:37:11+00:00",
+        "artifact": "_private/cloud360/evidence/aiops_study/cloud360-aiops-study-16bc1a588fdf.json",
+        "sha256": "4658e4456ef09e7ffe20ca1d55495000f914b9b4f99bffde7c1b8ef358ac108a",
+        "source_commit": "36af71de2a84cd43a65677dd18ae9ba4f2f7aae3",
+        "worktree_dirty": true,
+        "passed": 12,
+        "total": 12,
+        "findings": 9,
+        "note": "Substituída: mesma medição da final; o texto do achado do EFFECT_FLOOR ainda citava o load1 em vez da falta de antecedência do caminho estatístico."
+      },
+      {
+        "run_id": "cloud360-aiops-study-06605d9bbf1a",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-08T17:37:42+00:00",
+        "finished_utc": "2026-12-08T17:41:45+00:00",
+        "artifact": "_private/cloud360/evidence/aiops_study/cloud360-aiops-study-06605d9bbf1a.json",
+        "sha256": "3737b6269f6ce88dfc81f4410cb6d4b5cdb1c7628159133fe3101a09172e3ac2",
+        "source_commit": "36af71de2a84cd43a65677dd18ae9ba4f2f7aae3",
+        "worktree_dirty": true,
+        "passed": 12,
+        "total": 12,
+        "findings": 9,
+        "note": "Final."
+      }
+    ],
+    "decisions": [
+      "vps_watch.alarm_at ganhou MIN_EFFECT=0.05 (piso de tamanho do efeito) somado ao EFFECT_FLOOR=0.5: F1 acionável de saturação 0.8402 -> 0.9107 nas sementes de validação; só remove alarmes estatísticos, então o caminho estático e o sinal de queda não mudam.",
+      "Limite estático de aviso em 80 % e caminho estatístico só informativo em sinais de saturação ficam como recomendação: na VPS real o load1 chega a 88-92 % do limite em picos (execuções watch verificadas).",
+      "Persistência antes do RCA em vps_watch.analyse fica como recomendação: no catálogo multisserviço, inícios sem persistência derrubavam o RCA; na VPS ela atrasaria a detecção da queda em cerca de 2 min."
+    ],
+    "headline": {
+      "floor_best_actionable": "static",
+      "floor_f1_actionable": {
+        "static": 0.9979,
+        "static_warn_80": 0.8896,
+        "watch_floor_0.0": 0.566,
+        "watch_floor_0.5": 0.8402,
+        "watch_floor_0.5_effect_0.05": 0.9107,
+        "forecast_breach_4h": 0.6683,
+        "isolation_forest": 0.2731
+      },
+      "incidents_totals": {
+        "watch": {
+          "false_incident_rate": 0.419,
+          "detection_rate": 1.0,
+          "mttd_s_mean": 412.0,
+          "rca_top1": 0.9238,
+          "rca_top3": 0.9714,
+          "temporal_baseline_top1": 0.8905
+        },
+        "watch_effect": {
+          "false_incident_rate": 0.3667,
+          "detection_rate": 0.9952,
+          "mttd_s_mean": 482.3,
+          "rca_top1": 0.9187,
+          "rca_top3": 0.9713,
+          "temporal_baseline_top1": 0.89
+        },
+        "static_baseline": {
+          "false_incident_rate": 0.019,
+          "detection_rate": 0.981,
+          "mttd_s_mean": 641.7,
+          "rca_top1": 0.9903,
+          "rca_top3": 1.0,
+          "temporal_baseline_top1": 0.9612
+        }
+      },
+      "drill_gap_share_explained_by_for": 1.0,
+      "local_evidence_groups": {
+        "remediation": "17/17",
+        "self_healing": "24/29",
+        "rollback": "9/10",
+        "failover": "19/20",
+        "autoscaling": "3/3"
+      }
+    },
+    "failed_then_fixed": [
+      {
+        "what": "rótulo acionável circular (incluía 'acima de 80 %', o mesmo limiar de static_warn_80)",
+        "fix": "rótulo passou a ser só 'cruza o limite em até 4 h'"
+      },
+      {
+        "what": "incidentes sintéticos fáceis demais (top-1 100 %)",
+        "fix": "severidade 0,6-1,4x, atraso 0-3 passos, picos benignos e mudanças-isca"
+      },
+      {
+        "what": "harness aceitava alarmes de pico isolado como início de anomalia para o RCA e como não recuperação",
+        "fix": "inícios e recuperação exigem a mesma persistência da declaração"
+      },
+      {
+        "what": "cruzamento do limite podia cair fora da série",
+        "fix": "gerador limita o cruzamento à série e confere o rótulo nos valores gerados (14 de 500 janelas reclassificadas nas sementes de desenho+validação)"
+      }
+    ],
+    "not_measured": {
+      "mtta": "sem registro de reconhecimento humano: nenhum plantão real foi simulado",
+      "mttr_real": "o único incidente real (simulado da vitrine) foi restaurado por comando do operador após o disparo; o AIOps na VPS só recomenda, então não há MTTR de remediação automática a medir",
+      "recurrence": "não há histórico de produção; reincidência exige meses de incidentes reais",
+      "slo_impact_real": "a vitrine não tem tráfego de usuários; o impacto em SLO só existe nos cenários sintéticos e locais"
+    },
+    "next": "Revisar com o usuário as recomendações (aviso em 80 %, persistência antes do RCA) antes de qualquer mudança na regra da VPS.",
+    "dashboard_screenshot": {
+      "file": "docs/evidence/cloud360/local/local-aiops-estudo-desktop.png",
+      "sha256": "bd7c5cae9da47a6eba79f606f19277085d8522f38ca1e516faa4e8714483b7fc",
+      "section": "#aiops-study",
+      "data": "sintético e evidências verificadas; nenhum recurso real ativo"
     }
   }
 }

@@ -463,6 +463,52 @@ def drift_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def aiops_study_view(index=None):
+    """Latest AIOps consolidation study (REAUDITORIA 5): synthetic comparisons plus verified real and local evidence."""
+    index = index if index is not None else read_json(INDEX)
+    keys = sorted(key for key in index if key.startswith("aiops_study_") and isinstance(index[key], dict))
+    rows = [row for key in keys for row in index[key].get("runs", [])]
+    if not rows:
+        return {"state": "NO_EVIDENCE"}
+    ref = max(rows, key=lambda row: row.get("finished_utc", ""))
+    try:
+        run = _artifact(ref, "aiops_study")
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING", "run_id": ref["run_id"]}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID", "run_id": ref["run_id"]}
+    result = run["result"]
+    floor, incidents, fc = result["floor"], result["incidents"], result["forecast"]
+    policies = [{"policy": name, "family": floor["policies"][name]["family"],
+                 **{key: floor["policies"][name]["actionable"][key] for key in (
+                     "f1", "recall", "precision", "false_alarms_per_1000_points", "mttd_steps_mean")},
+                 "anomaly_recall": floor["policies"][name]["anomaly"]["recall"],
+                 "cost_ms_per_1000_points": floor["policies"][name]["cost_ms_per_1000_points"]}
+                for name in floor["ranking_actionable"]]
+    drill = next((row for row in result["drills"]["drills"] if row.get("decomposition")), None)
+    return {"state": "HISTORICAL_EVIDENCE", "environment": "SYNTHETIC_AND_EVIDENCE", "run_id": run["run_id"],
+            "status": run["status"], "finished_utc": run["finished_utc"], "source_commit": run["source_commit"],
+            "scope": run["scope"], "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "findings": run["findings"],
+            "floor": {"series": floor["series"], "seed_offset": floor["seed_offset"], "best": floor["best_actionable"],
+                      "deployed": floor["deployed_rule"], "previous": floor["previous_rule"],
+                      "deployed_vs_previous_f1": floor["deployed_vs_previous_f1"], "policies": policies},
+            "incidents": {"scenarios": incidents["scenarios"], "runs": incidents["runs"], "totals": incidents["totals"],
+                          "per_scenario": {name: {method: {key: row[method].get(key) for key in (
+                              "detection_rate", "rca_top1", "rca_top3", "false_declarations")}
+                              for method in row} for name, row in incidents["per_scenario"].items()}},
+            "forecast": {"split": fc["split"], "best_by_family": {name: row["best_by_mase"]
+                                                                  for name, row in fc["accuracy"].items()},
+                         "saturation_lead": {model: {key: row[key] for key in (
+                             "warned_in_time_rate", "median_abs_error_steps", "false_warning_rate")}
+                             for model, row in fc["saturation_lead"].items()}},
+            "drill": {"run_id": drill["run_id"], "after_stop_s": drill["after_stop_s"],
+                      **drill["decomposition"]} if drill else None,
+            "local_evidence": {name: {"pass": group["pass"], "total": group["total"]}
+                               for name, group in result["local_evidence"]["groups"].items()},
+            "not_measured": result["not_measured"], "evidence_sha256": ref["sha256"]}
+
+
 def ci_view(index=None):
     """Latest PR-30 CI run: the gates of tools/ci.py on a clean copy of the commit."""
     index = index if index is not None else read_json(INDEX)

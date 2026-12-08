@@ -30,6 +30,7 @@ SECTIONS = {
     "platform_rows": "#platform-rows tr",
     "observability_checks": "#obs-checks li",
     "aiops_rows": "#aiops-rows tr",
+    "aiops_study_rows": "#aiops-study-rows tr",
     "loadbalancer_rows": "#lb-rows tr",
     "tenant_rows": "#tenants-rows tr",
     "mlops_rows": "#mlops-rows tr",

@@ -1,6 +1,6 @@
 """Capacity forecasting baselines with walk-forward validation and prediction intervals.
 
-Models: naive, seasonal naive, linear trend (OLS on a recent window) and Holt's
+Models: naive, seasonal naive, moving average, linear trend (OLS on a recent window) and Holt's
 additive-trend exponential smoothing (ETS(A,A,N)). ARIMA/Prophet/neural models are
 optional extensions and are only kept when they beat these baselines on MASE.
 """
@@ -41,7 +41,13 @@ def holt(history, horizon, season=None, alpha=0.3, beta=0.1):
     return [level + step * trend for step in range(1, horizon + 1)]
 
 
-MODELS = {"naive": naive, "seasonal_naive": seasonal_naive, "linear_trend": linear_trend, "holt": holt}
+def moving_average(history, horizon, season=None, window=30):
+    recent = history[-window:]
+    return [sum(recent) / len(recent)] * horizon
+
+
+MODELS = {"naive": naive, "seasonal_naive": seasonal_naive, "moving_average": moving_average,
+          "linear_trend": linear_trend, "holt": holt}
 
 
 def mae(actual, predicted):

@@ -61,10 +61,10 @@ Capacidades citadas na amostra e ainda sem prova local, pela pontuação:
 | ID | Capacidade | Prioridade (semente) | Demanda | Empresas | Provedores (AWS · Azure · GCP · OCI) | Suporte Floci (documental) | Alternativa open source no lab | Repositório planejado | Teste | Evidência | Nível | Pontuação |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C360-001 | Load testing e capacity planning | — | 0/10 | — | — | — | k6 1.2, HAProxy 3.0 | AWS-Project | `test_loadbalancer.py`, `test_reaudit.py`, `test_workload_loadgen.py` | pr15, pr22 | D3 | 52.5 |
-| C360-002 | Deteccao de anomalias (AIOps) | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_reaudit.py` | aiops_vps_2026_12_08, pr15, pr34 | D3 | 52.5 |
-| C360-003 | Previsao de capacidade e saturacao | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_reaudit.py` | aiops_vps_2026_12_08, pr15 | D3 | 52.5 |
-| C360-004 | Root cause analysis por grafo de dependencias | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_reaudit.py` | aiops_vps_2026_12_08, pr15 | D3 | 52.5 |
-| C360-005 | Self-healing governado (recommend-only, dry-run, aprovado) | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_reaudit.py` | aiops_vps_2026_12_08, pr15 | D3 | 52.5 |
+| C360-002 | Deteccao de anomalias (AIOps) | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_aiops_study.py`, `test_reaudit.py` | aiops_study_2026_12_08, aiops_vps_2026_12_08, pr15, pr34 | D3 | 52.5 |
+| C360-003 | Previsao de capacidade e saturacao | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_aiops_study.py`, `test_reaudit.py` | aiops_study_2026_12_08, aiops_vps_2026_12_08, pr15 | D3 | 52.5 |
+| C360-004 | Root cause analysis por grafo de dependencias | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_aiops_study.py`, `test_reaudit.py` | aiops_study_2026_12_08, aiops_vps_2026_12_08, pr15 | D3 | 52.5 |
+| C360-005 | Self-healing governado (recommend-only, dry-run, aprovado) | — | 0/10 | — | — | — | — | AWS-Project | `test_aiops.py`, `test_aiops_study.py`, `test_reaudit.py` | aiops_study_2026_12_08, aiops_vps_2026_12_08, pr15 | D3 | 52.5 |
 | C360-006 | Chaos engineering controlado | — | 0/10 | — | — | — | — | AWS-Project | `test_chaos.py`, `test_workload_loadgen.py` | pr15, pr16, pr25 | D3 | 52.5 |
 | C360-007 | SLI, SLO, error budget e burn-rate | — | 1/10 | Bunge | — | — | Prometheus 2.55, Grafana 11.3 | AWS-Project | `test_platform.py`, `test_tracing.py` | pr15, pr16 | D3 | 58.3 |
 | C360-008 | Gerenciamento de armazenamento e dependencias | — | 0/10 | — | — | — | — | AWS-Project | `test_platform.py`, `test_jarvis_workspace.py` | jarvis, pr15 | D3 | 52.5 |

@@ -323,9 +323,11 @@
    ],
    "tests": [
     "cloud360/tests/test_aiops.py",
+    "cloud360/tests/test_aiops_study.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "aiops_study_2026_12_08",
     "aiops_vps_2026_12_08",
     "pr15",
     "pr34"
@@ -366,9 +368,11 @@
    ],
    "tests": [
     "cloud360/tests/test_aiops.py",
+    "cloud360/tests/test_aiops_study.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "aiops_study_2026_12_08",
     "aiops_vps_2026_12_08",
     "pr15"
    ],
@@ -408,9 +412,11 @@
    ],
    "tests": [
     "cloud360/tests/test_aiops.py",
+    "cloud360/tests/test_aiops_study.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "aiops_study_2026_12_08",
     "aiops_vps_2026_12_08",
     "pr15"
    ],
@@ -450,9 +456,11 @@
    ],
    "tests": [
     "cloud360/tests/test_aiops.py",
+    "cloud360/tests/test_aiops_study.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "aiops_study_2026_12_08",
     "aiops_vps_2026_12_08",
     "pr15"
    ],

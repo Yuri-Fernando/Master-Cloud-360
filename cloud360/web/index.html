@@ -267,6 +267,33 @@
         <p id="aiops-vps-status"></p>
         <dl class="facts" id="aiops-vps-facts"></dl>
       </div>
+      <div id="aiops-study" hidden>
+        <h3>Estudo de consolidação · dados sintéticos e evidências verificadas</h3>
+        <p id="aiops-study-status" role="status"></p>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Políticas de alarme em sinais de saturação">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Políticas de alarme em sinais de saturação, ordenadas pelo F1 no rótulo acionável</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Política</th><th scope="col">Família</th><th scope="col">F1 acionável</th>
+              <th scope="col">Recall</th><th scope="col">Alarmes falsos / 1000 pontos</th><th scope="col">MTTD (min)</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="aiops-study-rows"></tbody>
+          </table>
+        </div>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Catálogo de incidentes">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Catálogo de 22 incidentes sintéticos: regra da VPS contra a base estática</caption>
+            <thead role="rowgroup"><tr role="row">
+              <th scope="col">Medida</th><th scope="col">Regra da VPS</th><th scope="col">Regra + piso de efeito</th>
+              <th scope="col">Base estática</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="aiops-study-incidents"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="aiops-study-facts"></dl>
+        <h4>Achados e limitações</h4>
+        <ul class="findings" id="aiops-study-findings"></ul>
+      </div>
     </section>
 
     <section id="balanceamento" aria-labelledby="lb-title">
