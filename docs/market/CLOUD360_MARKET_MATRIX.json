@@ -860,15 +860,18 @@
     "CreditScore"
    ],
    "modules": [
+    "provider_multicloud_sweep",
     "provider_storage",
     "sandbox"
    ],
    "tests": [
     "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_consolidation.py",
     "cloud360/tests/test_gcp_pubsub.py",
     "cloud360/tests/test_storage.py"
    ],
    "evidence": [
+    "floci_multicloud_2026_12_08",
     "pr02",
     "pr03",
     "pr20"
@@ -1132,9 +1135,11 @@
    ],
    "tests": [
     "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_consolidation.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "catalog_v2",
     "pr04",
     "pr20"
    ],
@@ -1446,18 +1451,21 @@
    ],
    "modules": [
     "provider_aws_data",
+    "provider_multicloud_sweep",
     "provider_queue_oci",
     "sandbox"
    ],
    "tests": [
     "cloud360/tests/test_aws_data.py",
     "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_consolidation.py",
     "cloud360/tests/test_gcp_pubsub.py",
     "cloud360/tests/test_oci_queue.py",
     "cloud360/tests/test_reaudit.py",
     "cloud360/tests/test_storage.py"
    ],
    "evidence": [
+    "floci_multicloud_2026_12_08",
     "floci_sweep_2026_12_08",
     "pr02",
     "pr03",
@@ -1517,6 +1525,7 @@
    ],
    "modules": [
     "customer_activity",
+    "provider_multicloud_sweep",
     "provider_pubsub",
     "sandbox"
    ],
@@ -1524,11 +1533,13 @@
     "cloud360/tests/test_activity_gold.py",
     "cloud360/tests/test_activity_medallion.py",
     "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_consolidation.py",
     "cloud360/tests/test_customer_activity.py",
     "cloud360/tests/test_gcp_pubsub.py",
     "cloud360/tests/test_storage.py"
    ],
    "evidence": [
+    "floci_multicloud_2026_12_08",
     "pr02",
     "pr03",
     "pr06",
@@ -1798,12 +1809,14 @@
    ],
    "tests": [
     "cloud360/tests/test_catalog_inventory.py",
+    "cloud360/tests/test_consolidation.py",
     "cloud360/tests/test_customer360.py",
     "cloud360/tests/test_dashboard.py",
     "cloud360/tests/test_market_matrix.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "catalog_v2",
     "pr04",
     "pr05",
     "pr08",

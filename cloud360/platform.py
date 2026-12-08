@@ -506,6 +506,52 @@ def k8s_view(index=None):
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
 
 
+def _sweep_summary(index, key, prefix):
+    """Newest run of a sweep entry, verified against its SHA-256; counts only (the rows live in the artifact)."""
+    rows = [row for row in index.get(key, {}).get("runs", []) if isinstance(row, dict)]
+    if not rows:
+        return {"state": "NO_EVIDENCE"}
+    ref = max(rows, key=lambda row: str(row.get("finished_utc", "")))
+    try:
+        run = _artifact(ref, prefix)
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING", "run_id": ref["run_id"]}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID", "run_id": ref["run_id"]}
+    return {"state": "HISTORICAL_EVIDENCE", "status": run["status"], "run_id": run["run_id"],
+            "counts": run["counts"], "by_provider": run.get("by_provider"),
+            "images": run.get("images") or {"aws": run.get("image")},
+            "unsupported": {k: v.get("error_code") for k, v in run["services"].items() if v["level"] == "UNSUPPORTED"},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def coverage_view(index=None):
+    """Canonical catalog v2 coverage: level per provider and category, and why each unproven service stays so."""
+    from cloud360 import catalog, coverage
+    index = index if index is not None else read_json(INDEX)
+    ref = index.get("catalog_v2")
+    if not ref:
+        return {"state": "NO_EVIDENCE"}
+    try:
+        payload = catalog.read_json(catalog.REGISTRY / "catalog-v2.json", ref["sha256"])
+    except FileNotFoundError:
+        return {"state": "EVIDENCE_MISSING"}
+    except ValueError:
+        return {"state": "EVIDENCE_INVALID"}
+    data = coverage.report(payload)
+    return {"state": "HISTORICAL_EVIDENCE", "catalog_sha256": ref["sha256"], "source_sha256": data["source_sha256"],
+            "services": data["services"], "proven": data["proven"], "unproven": data["unproven"],
+            "proof_level": data["proof_level"], "levels": catalog.PROOF_LEVELS,
+            "by_provider": data["by_provider"], "by_category": data["by_category"], "by_tier": data["by_tier"],
+            "unproven_by_category": data["unproven_by_category"],
+            "categories": {k: {"meaning": v[0], "would_unlock": v[1]} for k, v in coverage.CATEGORIES.items()},
+            "unproven_rows": data["unproven_rows"],
+            "consistent": not data["missing_justification"] and not data["stale_justification"],
+            "baseline": ref.get("baseline"),
+            "sweeps": {"aws": _sweep_summary(index, "floci_sweep_2026_12_08", "floci_sweep"),
+                       "multicloud": _sweep_summary(index, "floci_multicloud_2026_12_08", "floci_multicloud")}}
+
+
 def market_view(index=None):
     """Latest PR-28 market matrix proof plus the committed matrix summary (selection of 10 postings, not a census)."""
     index = index if index is not None else read_json(INDEX)

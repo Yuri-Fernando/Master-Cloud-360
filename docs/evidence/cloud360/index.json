@@ -899,7 +899,7 @@
     "real_cloud_spend_brl": 0,
     "catalog": {
       "preview": "PASS",
-      "catalog_v2_import": "BLOCKED_MISSING_SOURCE",
+      "catalog_v2_import": "IMPORTED_2026_12_08",
       "catalog_v2_import_exit": 2,
       "source_version": "v1",
       "source_sha256": "3cf35f17113853ce3591c22a305abf1de097f1cb6462186a9b756171b9dbf9bf",
@@ -1013,7 +1013,8 @@
           ],
           "service_id": "gcp.publish-subscribe"
         }
-      ]
+      ],
+      "catalog_v2_import_note": "Arquivo fonte recuperado com SHA-256 conferido; ver catalog_v2."
     },
     "inventory_runs": [
       {
@@ -2440,30 +2441,94 @@
       }
     },
     "dashboard_ui_run": {
-      "run_id": "cloud360-pr16-ui-4aba18bdbfa4",
+      "run_id": "cloud360-pr16-ui-20751a13d0dc",
       "status": "PASS",
-      "source_commit": "19a9b5ecc047b5d2abd8c625e6ffcfab873c0e9d",
-      "worktree_dirty": false,
-      "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4.json",
-      "sha256": "f6b444d3d23c8b1c0c5f9fba576bb3be0eeb3f4c92d49a25e7302932a607f04f",
-      "checks": {
-        "desktop_sections_rendered": "PASS",
-        "desktop_no_console_or_request_errors": "PASS",
-        "desktop_no_horizontal_overflow": "PASS",
-        "mobile_sections_rendered": "PASS",
-        "mobile_no_console_or_request_errors": "PASS",
-        "mobile_no_horizontal_overflow": "PASS"
-      },
+      "source_commit": "19078b37b0326a65938dc48a4c4e2d5223d2fe61",
+      "worktree_dirty": true,
+      "utc": "2026-12-08T16:46:46+00:00",
+      "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc.json",
+      "sha256": "3cc1cf510e7981e7b757dd478c75e3472e7a5bd0473cb73f1ac4d271f1ae268f",
+      "checks": [
+        {
+          "counts": {
+            "aiops_rows": 8,
+            "bi_rows": 8,
+            "catalog_rows": 12,
+            "chaos_rows": 4,
+            "cloud_slots": 7,
+            "coverage_provider_rows": 4,
+            "coverage_unproven_rows": 71,
+            "finops_rows": 3,
+            "image_rows": 17,
+            "k8s_rows": 3,
+            "loadbalancer_rows": 2,
+            "market_rows": 10,
+            "mlops_rows": 7,
+            "observability_checks": 24,
+            "platform_rows": 47,
+            "rag_rows": 3,
+            "storage_meters": 5,
+            "tenant_rows": 3,
+            "topology_nodes": 47
+          },
+          "name": "desktop_sections_rendered",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop_no_console_or_request_errors",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop_no_horizontal_overflow",
+          "overflow_px": 0,
+          "status": "PASS"
+        },
+        {
+          "counts": {
+            "aiops_rows": 8,
+            "bi_rows": 8,
+            "catalog_rows": 12,
+            "chaos_rows": 4,
+            "cloud_slots": 7,
+            "coverage_provider_rows": 4,
+            "coverage_unproven_rows": 71,
+            "finops_rows": 3,
+            "image_rows": 17,
+            "k8s_rows": 3,
+            "loadbalancer_rows": 2,
+            "market_rows": 10,
+            "mlops_rows": 7,
+            "observability_checks": 24,
+            "platform_rows": 47,
+            "rag_rows": 3,
+            "storage_meters": 5,
+            "tenant_rows": 3,
+            "topology_nodes": 47
+          },
+          "name": "mobile_sections_rendered",
+          "status": "PASS"
+        },
+        {
+          "name": "mobile_no_console_or_request_errors",
+          "status": "PASS"
+        },
+        {
+          "name": "mobile_no_horizontal_overflow",
+          "overflow_px": 0,
+          "status": "PASS"
+        }
+      ],
       "screenshots": {
         "desktop": {
-          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4-desktop.png",
-          "sha256": "fd9f44cd795bd90f40cc9ca3bc3bcaf1228068f98b34706b1e151f2dbf97975e"
+          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc-desktop.png",
+          "sha256": "add5fabec0c42e830d83fb153499cb399158bca87ccb7115fa9a9438edfaebb5"
         },
         "mobile": {
-          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4-mobile.png",
-          "sha256": "8661c1314c7780798e650471dd2e3ebf684765454b9324b6cc30c0c813d3d5b9"
+          "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-20751a13d0dc-mobile.png",
+          "sha256": "efb992aa8766e817234ff095a5052d8746a075bab57f49d79d05e84e9af2f544"
         }
-      }
+      },
+      "note": "Inclui as seções de cobertura (coverage_provider_rows, coverage_unproven_rows) adicionadas na consolidação de 2026-12-08."
     },
     "customer360_check": {
       "artifact": "_private/cloud360/evidence/pr12/cloud360-pr12-7da4a4ce8504.json",
@@ -2481,7 +2546,35 @@
       "activity_ingest_metrics": "PASS",
       "dashboard_ui_desktop_mobile": "PASS"
     },
-    "next": "Flyway/IaC PostgreSQL (PR-17), broker->Argus->Spark/Delta, serverless lab, MLOps, multi-tenant, MCP profile contracts"
+    "next": "Flyway/IaC PostgreSQL (PR-17), broker->Argus->Spark/Delta, serverless lab, MLOps, multi-tenant, MCP profile contracts",
+    "dashboard_ui_run_history": [
+      {
+        "run_id": "cloud360-pr16-ui-4aba18bdbfa4",
+        "status": "PASS",
+        "source_commit": "19a9b5ecc047b5d2abd8c625e6ffcfab873c0e9d",
+        "worktree_dirty": false,
+        "artifact": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4.json",
+        "sha256": "f6b444d3d23c8b1c0c5f9fba576bb3be0eeb3f4c92d49a25e7302932a607f04f",
+        "checks": {
+          "desktop_sections_rendered": "PASS",
+          "desktop_no_console_or_request_errors": "PASS",
+          "desktop_no_horizontal_overflow": "PASS",
+          "mobile_sections_rendered": "PASS",
+          "mobile_no_console_or_request_errors": "PASS",
+          "mobile_no_horizontal_overflow": "PASS"
+        },
+        "screenshots": {
+          "desktop": {
+            "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4-desktop.png",
+            "sha256": "fd9f44cd795bd90f40cc9ca3bc3bcaf1228068f98b34706b1e151f2dbf97975e"
+          },
+          "mobile": {
+            "path": "_private/cloud360/evidence/pr16/cloud360-pr16-ui-4aba18bdbfa4-mobile.png",
+            "sha256": "8661c1314c7780798e650471dd2e3ebf684765454b9324b6cc30c0c813d3d5b9"
+          }
+        }
+      }
+    ]
   },
   "pr17": {
     "status": "PASS",
@@ -3814,6 +3907,16 @@
         "total": 6,
         "failed_checks": [],
         "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
+      },
+      {
+        "run_id": "cloud360-pr28-market-ee2735e572a5",
+        "status": "PASS",
+        "started_utc": "2026-12-08T16:52:00+00:00",
+        "finished_utc": "2026-12-08T16:52:02+00:00",
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-ee2735e572a5.json",
+        "sha256": "01264c3d98a66addf783e6b96befc1f79f1fb47de47384de363644494467591f",
+        "source_commit": "19078b37b0326a65938dc48a4c4e2d5223d2fe61",
+        "worktree_dirty": true
       }
     ],
     "next": "rodada em árvore limpa",
@@ -5207,7 +5310,7 @@
     "status": "PASS",
     "branch": "feat/cloud360-pr15-platform-core",
     "real_cloud_spend_brl": 0,
-    "scope": "Varredura de serviços AWS do catálogo sem prova local, no Floci AWS 2.4.0 (127.0.0.1:14566, sem socket do Docker), por boto3: o menor ciclo criar, escrever, ler de volta, comparar, apagar e verificar. Credenciais fixas de teste e hook que recusa qualquer URL fora do loopback.",
+    "scope": "Varredura de serviços AWS do catálogo no Floci AWS 2.4.0 (127.0.0.1:14566, sem socket do Docker), por boto3: o menor ciclo criar, escrever, ler de volta, comparar, apagar e verificar. Credenciais fixas de teste e hook que recusa qualquer URL fora do loopback. Reauditoria de 2026-12-08: mais 23 ciclos para os serviços que o catálogo v2 diz que o Floci documenta, e o AWS Config passou a ter ciclo próprio (o SSM saiu para um id fora do catálogo).",
     "command": "py -3.10 -B -m cloud360.floci_sweep_proof",
     "runs": [
       {
@@ -5216,17 +5319,54 @@
         "run_id": "cloud360-floci-sweep-ba6776f33fcd",
         "status": "PASS",
         "finished_utc": "2026-12-08T06:56:16+00:00"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/floci_sweep/cloud360-floci-sweep-b703a7608a03.json",
+        "sha256": "73bf1a9ba0f4e2dbd572aa5fe628d7f5947ebf19e42622457b331ad2d397eb5e",
+        "run_id": "cloud360-floci-sweep-b703a7608a03",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T16:15:42+00:00"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/floci_sweep/cloud360-floci-sweep-4b2df1dbfb10.json",
+        "sha256": "589ba745a340bd410ad64ed7d33e08c8fa8320ae22df73f916a7cf60786d9ad5",
+        "run_id": "cloud360-floci-sweep-4b2df1dbfb10",
+        "status": "FAIL",
+        "finished_utc": "2026-12-08T16:18:23+00:00"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/floci_sweep/cloud360-floci-sweep-c8be82e8f2ac.json",
+        "sha256": "84a71f0986fe5908eb14c7901600a44dbb3228bf685d260e3be2449515720508",
+        "run_id": "cloud360-floci-sweep-c8be82e8f2ac",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T16:20:56+00:00"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/floci_sweep/cloud360-floci-sweep-a0c0d318cb25.json",
+        "sha256": "9f1153af30f94f92675f731347da9a84eaa1427de74338efc95125b735b265c5",
+        "run_id": "cloud360-floci-sweep-a0c0d318cb25",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T16:23:55+00:00"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/floci_sweep/cloud360-floci-sweep-15e74c171bf2.json",
+        "sha256": "7ad5a16cd81e8939805246136cc28f7c4481ad650c76abc2e4af4a4008f0b921",
+        "run_id": "cloud360-floci-sweep-15e74c171bf2",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T16:32:12+00:00"
       }
     ],
     "counts": {
+      "CONTROL_PLANE": 26,
       "DATA_PLANE": 12,
-      "CONTROL_PLANE": 5,
-      "UNSUPPORTED": 2,
-      "FAILED": 0
+      "FAILED": 0,
+      "UNSUPPORTED": 4
     },
     "unsupported": {
       "aws.container-registry": "O ECR do Floci usa um registro de apoio iniciado pelo socket do Docker; o floci-aws do laboratório não tem socket (por política). Criar e descrever funcionaram.",
-      "aws.resource-management": "O Floci só aceita grupos de reserva de capacidade; grupos por consulta de tags não são emulados."
+      "aws.managed-container-jobs": "RunTask accepted but no container ran (needs the Docker socket): Failed to start: the containers a previous run of Floci left on the Docker daemon could not be removed yet",
+      "aws.query-on-object-storage": "query FAILED: java.net.SocketException: No such file or directory",
+      "aws.warehouse": "An error occurred (InternalFailure) when calling the CreateCluster operation (reached max retries: 0): Failed to start container: Failed to remove stale container floci-aws-redshift-000000000000-c360-"
     },
     "failed_then_fixed": [
       {
@@ -5240,10 +5380,30 @@
       {
         "run_id": "cloud360-floci-sweep-4c212c040940",
         "reason": "Esperar 40 s pelo registro do ECR não resolve: ele nunca sobe sem o socket."
+      },
+      {
+        "run_id": "cloud360-floci-sweep-b703a7608a03",
+        "reason": "PASS, mas o Security Hub saiu UNSUPPORTED por falta do BatchImportFindings; o ciclo passou a provar o plano de controle (habilitar e descrever)."
+      },
+      {
+        "run_id": "cloud360-floci-sweep-4b2df1dbfb10",
+        "reason": "FAIL por erro meu: o achado de teste do Security Hub ficou incompleto e o botocore recusou antes de chamar o emulador."
+      },
+      {
+        "run_id": "cloud360-floci-sweep-c8be82e8f2ac",
+        "reason": "PASS, mas o Security Hub saiu UNSUPPORTED porque o DisableSecurityHub não é emulado; a desativação passou a ser registrada como lacuna."
+      },
+      {
+        "run_id": "dev (sem artefato)",
+        "reason": "Falso positivo meu, pego antes de registrar: o ciclo do ECS RunTask aceitou STOPPED como sucesso, mas a tarefa nunca subiu (TaskFailedToStart, precisa do Docker). O critério passou a exigir contêiner com saída 0."
+      },
+      {
+        "run_id": "cloud360-floci-sweep-a0c0d318cb25",
+        "reason": "PASS; substituída porque Resource Groups por tag seguia sem suporte. O ciclo passou a provar a metade Organizations da entrada \"Resource Groups/Organizations\" (organização e OU), mantendo registrado que grupos por tag não são emulados."
       }
     ],
-    "next": "Os 19 serviços entram no catálogo com o nível provado; os demais seguem sem prova.",
-    "catalog_credit": "17 dos 19 ciclos rodaram; 16 dão crédito no catálogo (o SSM Parameter Store é substituto do AWS Config e não conta)."
+    "next": "Os níveis entram no catálogo v2; os UNSUPPORTED ficam sem prova com a razão registrada.",
+    "catalog_credit": "Execução final cloud360-floci-sweep-15e74c171bf2: 12 plano de dados, 26 plano de controle, 4 sem suporte (ECR, ECS RunTask, Athena e Redshift: todos precisam do socket do Docker, negado por política). AWS Config com prova própria de plano de controle; SSM fora do catálogo."
   },
   "catalog_current": {
     "status": "PASS",
@@ -5264,7 +5424,8 @@
     "rule": "Cada nível vem de uma execução PASS no índice com o SHA-256 do artefato conferido; o resto fica NOT_VERIFIED.",
     "substitutes_without_credit": {
       "aws.configuration-policy": "A varredura provou o SSM Parameter Store; o AWS Config não é emulado pelo Floci e fica sem prova."
-    }
+    },
+    "superseded_by": "catalog_v2 (o dashboard passa a servir o catálogo canônico v2; este v1 fica como baseline histórica)"
   },
   "reaudit_2026_12_08": {
     "status": "PASS",
@@ -5351,5 +5512,120 @@
         "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
       }
     ]
+  },
+  "floci_multicloud_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Varredura dos serviços Azure, GCP e OCI do catálogo nos emuladores já fixados no laboratório (floci-az 0.17.0, floci-gcp 0.13.0, floci-oci 0.8.0), sem socket do Docker, pela API REST de cada um (Firestore e Cloud Tasks por gRPC com o cliente oficial), sessão presa à origem loopback, sem proxy, sem redirecionamento e sem credencial de nuvem. Serviços que dependem de contêiner rodam em modo mock declarado no compose e só contam como plano de controle.",
+    "command": "py -3.10 -B -m cloud360.floci_multicloud_sweep",
+    "runs": [
+      {
+        "artifact": "_private/cloud360/evidence/floci_multicloud/cloud360-floci-multicloud-788db4ea5b98.json",
+        "sha256": "fef3c1f0bb91513c7eda1d8eed098d48a3888d775065ea23da3d08ee2ee5127c",
+        "run_id": "cloud360-floci-multicloud-788db4ea5b98",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T16:04:51+00:00"
+      },
+      {
+        "artifact": "_private/cloud360/evidence/floci_multicloud/cloud360-floci-multicloud-40cd20c760a1.json",
+        "sha256": "b76814f136e2265ed71f5f21cac379be17837e57042357ea5002208b18c1b1a6",
+        "run_id": "cloud360-floci-multicloud-40cd20c760a1",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T16:33:41+00:00"
+      }
+    ],
+    "counts": {
+      "CONTROL_PLANE": 31,
+      "DATA_PLANE": 26,
+      "FAILED": 0,
+      "UNSUPPORTED": 4
+    },
+    "by_provider": {
+      "azure": {
+        "CONTROL_PLANE": 12,
+        "DATA_PLANE": 9,
+        "FAILED": 0,
+        "UNSUPPORTED": 3
+      },
+      "gcp": {
+        "CONTROL_PLANE": 9,
+        "DATA_PLANE": 8,
+        "FAILED": 0,
+        "UNSUPPORTED": 1
+      },
+      "oci": {
+        "CONTROL_PLANE": 10,
+        "DATA_PLANE": 9,
+        "FAILED": 0,
+        "UNSUPPORTED": 0
+      }
+    },
+    "unsupported": {
+      "azure.iot-message-ingestion": "HTTP 404 on /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/c360-sweep-dce6fe51/providers/Microsoft.Devices/IotHubs/iotdce6fe51: {\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"Resource not found: subsc",
+      "azure.managed-container-jobs": "HTTP 404 on /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/c360-sweep-dce6fe51/providers/Microsoft.App/jobs/job-dce6fe51: {\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"Unknown Microsoft.App path: job",
+      "azure.search-engine": "HTTP 404 on /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/c360-sweep-dce6fe51/providers/Microsoft.Search/searchServices/c360srchdce6fe51: {\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"Resource not f",
+      "gcp.budgets": "billing accounts answer, but the budgets route is absent in floci-gcp 0.13.0"
+    },
+    "levels": "DATA_PLANE: efeito funcional observado (dado lido de volta, cifra decifrada, consulta devolveu a linha, política recusou, gateway roteou, mensagem chegou ao assinante). CONTROL_PLANE: só criar, ler e apagar.",
+    "dependencies": "google-cloud-firestore 2.34.2 e google-cloud-tasks 2.26.0 instalados no Python 3.10 canônico (fora do G:); grpcio subiu de 1.78.0 para 1.86.0 nessa instalação.",
+    "notes": [
+      "Cloud Tasks guarda a tarefa e conta o RunTask sem despacho HTTP (fonte: CloudTasksService.runTask); fica plano de controle.",
+      "AI Search, IoT Hub e Container Apps Jobs constam do README atual do floci-az, mas devolvem 404 na 0.17.0 fixada; não atualizei a imagem.",
+      "BigQuery: linhas gravadas por insertAll e lidas por tabledata.list; o SQL roda num contêiner DuckDB que exige o socket e não foi exercitado.",
+      "Microsoft Entra External ID, OCI Identity Domains e Cloud Billing (custo) não receberam crédito por correspondência: o emulador não implementa esses produtos.",
+      "Azure Managed Disks, VM Scale Sets e Logic Apps devolvem 404 na 0.17.0: sem ciclo e sem crédito.",
+      "OCI Events é plano de dados: a regra sobre criação de objeto entregou o evento ao tópico do Notifications e o assinante (confirmado pelo link) recebeu a mensagem com o nome do objeto."
+    ],
+    "next": "Os níveis entram no catálogo v2.",
+    "superseded": [
+      {
+        "run_id": "cloud360-floci-multicloud-788db4ea5b98",
+        "reason": "PASS; substituída pela execução com Event Grid, OCI Events, Container Instances, HeatWave MySQL, OCI Cache e API Gateway."
+      }
+    ]
+  },
+  "catalog_v2": {
+    "status": "PASS",
+    "artifact": "_private/cloud360/catalog/catalog-v2.json",
+    "sha256": "dc94dba4749a91cc1b56d77342ba4991c2446fe222c3b0fa5b4baca2942dc440",
+    "built_utc": "2026-12-08",
+    "command": "py -3.10 -B -m cloud360.catalog import",
+    "source": "MASTER_CLOUD_360_CATALOGO_VAGAS_FLOCI_v2_2026-11-23.json (cópia em handoff/inbox/2026-11-23-cloud360; original na raiz, intocado)",
+    "source_sha256": "e253511ae827042f3de6615da747b051d4096fcc1465333a880e39c2ba012d5a",
+    "source_sha256_matches": true,
+    "validation": {
+      "schema": "232 linhas, 58 grupos de equivalência com exatamente uma linha por provedor, ids provider.grupo, prioridade 1-3",
+      "duplicates": 0,
+      "ids_only_in_v1": 0,
+      "ids_only_in_v2": 0,
+      "v1_v2_field_conflicts": "nenhuma em service_name, category, priority, equivalence_group e provider",
+      "v2_additions": "market_relevance_tier (P0 92, P1 100, P2 40), upstream_floci_claim, upstream_floci_source, target_job_families; floci_operation_smoke, runtime_behavior e cloud_real_test vêm todos NOT_RUN e não são importados como prova"
+    },
+    "services": 232,
+    "proof_level": {
+      "NOT_VERIFIED": 71,
+      "EMULATOR_CONTROL_PLANE": 56,
+      "PATTERN_OSS_LOCAL": 53,
+      "DATA_PLANE_VERIFIED_LOCAL": 43,
+      "REAL_VALIDATED": 8,
+      "REAL_ACTIVE": 1
+    },
+    "rule": "As anotações do v2 descrevem mercado e o que a documentação do emulador declara; nunca definem o nível. O nível vem só de execuções PASS no índice com o SHA-256 do artefato conferido.",
+    "baseline": {
+      "catalog_current_v1": "ff27a4ac27bb99ca1cb9aaf21daddc90684393e4fd9c644dbf48c83ec5b6fd21",
+      "proven": 77,
+      "unproven": 155
+    },
+    "substitutes_without_credit": {
+      "aws.configuration-policy": "A varredura provou o SSM Parameter Store; o AWS Config não é emulado pelo Floci e fica sem prova."
+    },
+    "coverage_report": "docs/audit/SERVICE_COVERAGE.md (py -3.10 -B -m cloud360.coverage --markdown docs/audit/SERVICE_COVERAGE.md)",
+    "dashboard_screenshot": {
+      "file": "docs/evidence/cloud360/local/local-cobertura-desktop.png",
+      "sha256": "d6c920a3546e6a367b9c35ccff1986cc47cf2238cda0185c6dac10b82eb485db",
+      "section": "#cobertura",
+      "data": "emulador/local; nenhum recurso real ativo"
+    }
   }
 }

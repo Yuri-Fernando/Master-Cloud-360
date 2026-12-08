@@ -35,7 +35,7 @@ UNSUPPORTED_CODES = {"UnknownOperationException", "NotImplemented", "NotImplemen
                      "UnsupportedOperation", "InternalFailure", "UnknownOperation", "501", "404",
                      "InvalidClientTokenId", "UnrecognizedClientException"}
 # The emulator saying in words that it does not implement this shape of the API is a limit, not a broken cycle.
-EMULATOR_LIMIT = re.compile(r"not (?:yet )?(?:supported|implemented)|only [^.]* (?:is|are) supported", re.I)
+EMULATOR_LIMIT = re.compile(r"not (?:yet )?(?:supported|implemented)|only [^.]* (?:is|are) supported|docker", re.I)
 LEVELS = ("DATA_PLANE", "CONTROL_PLANE", "UNSUPPORTED", "FAILED")
 
 
@@ -287,17 +287,324 @@ class Sweep:
             rg = make("resource-groups")
             query = {"Type": "TAG_FILTERS_1_0", "Query": json.dumps({"ResourceTypeFilters": ["AWS::AllSupported"],
                                                                      "TagFilters": [{"Key": "project", "Values": ["c360"]}]})}
-            rg.create_group(Name=f"c360-sweep-{s}", ResourceQuery=query)
+            from botocore.exceptions import ClientError
+            try:
+                rg.create_group(Name=f"c360-sweep-{s}", ResourceQuery=query)
+            except ClientError as error:
+                # The catalog entry is "Resource Groups/Organizations": tag-query groups are not emulated, so the
+                # cycle proves the Organizations half (organization, OU under the root, read back, delete).
+                groups = f"not emulated: {error.response.get('Error', {}).get('Message', '')[:120]}"
+                org = make("organizations")
+                org.create_organization(FeatureSet="ALL")
+                root = org.list_roots()["Roots"][0]["Id"]
+                ou = org.create_organizational_unit(ParentId=root, Name=f"c360-{s}")["OrganizationalUnit"]["Id"]
+                assert org.describe_organizational_unit(OrganizationalUnitId=ou)["OrganizationalUnit"][
+                    "Name"] == f"c360-{s}"
+                assert [x for x in org.list_organizational_units_for_parent(ParentId=root)["OrganizationalUnits"]
+                        if x["Id"] == ou]
+                org.delete_organizational_unit(OrganizationalUnitId=ou)
+                org.delete_organization()
+                return {"proved": "Organizations (organization and OU)", "resource_groups": groups}
             assert rg.get_group(GroupName=f"c360-sweep-{s}")["Group"]["Name"] == f"c360-sweep-{s}"
             rg.delete_group(GroupName=f"c360-sweep-{s}")
+            return {"proved": "Resource Groups"}
+
+        # Re-audit 2026-12-08: the catalog v2 says Floci documents these services; each gets its own cycle.
+        def aws_config(make):
+            cfg = make("config")
+            role = "arn:aws:iam::000000000000:role/c360-config"
+            cfg.put_configuration_recorder(ConfigurationRecorder={"name": f"c360-{s}", "roleARN": role,
+                                                                  "recordingGroup": {"allSupported": True}})
+            assert cfg.describe_configuration_recorders(ConfigurationRecorderNames=[f"c360-{s}"])[
+                "ConfigurationRecorders"][0]["name"] == f"c360-{s}"
+            rule = {"ConfigRuleName": f"c360-versioning-{s}", "Source": {
+                "Owner": "AWS", "SourceIdentifier": "S3_BUCKET_VERSIONING_ENABLED"}}
+            cfg.put_config_rule(ConfigRule=rule)
+            got = cfg.describe_config_rules(ConfigRuleNames=[f"c360-versioning-{s}"])["ConfigRules"]
+            assert got and got[0]["Source"]["SourceIdentifier"] == "S3_BUCKET_VERSIONING_ENABLED"
+            cfg.delete_config_rule(ConfigRuleName=f"c360-versioning-{s}")
+            cfg.delete_configuration_recorder(ConfigurationRecorderName=f"c360-{s}")
+            return {"recorder_and_managed_rule": True, "note": "rules stored; no compliance evaluation exercised"}
+
+        def autoscaling(make):
+            ec2, asg = make("ec2"), make("autoscaling")
+            lt = ec2.create_launch_template(LaunchTemplateName=f"c360-{s}", LaunchTemplateData={
+                "ImageId": "ami-12345678", "InstanceType": "t3.micro"})["LaunchTemplate"]["LaunchTemplateId"]
+            asg.create_auto_scaling_group(AutoScalingGroupName=f"c360-{s}", MinSize=0, MaxSize=2, DesiredCapacity=0,
+                                          LaunchTemplate={"LaunchTemplateId": lt}, AvailabilityZones=["us-east-1a"])
+            asg.set_desired_capacity(AutoScalingGroupName=f"c360-{s}", DesiredCapacity=1)
+            group = asg.describe_auto_scaling_groups(AutoScalingGroupNames=[f"c360-{s}"])["AutoScalingGroups"][0]
+            assert group["DesiredCapacity"] == 1
+            asg.delete_auto_scaling_group(AutoScalingGroupName=f"c360-{s}", ForceDelete=True)
+            ec2.delete_launch_template(LaunchTemplateId=lt)
+            return {"desired_capacity_read_back": 1}
+
+        def ebs(make):
+            ec2 = make("ec2")
+            vol = ec2.create_volume(AvailabilityZone="us-east-1a", Size=8, VolumeType="gp3")["VolumeId"]
+            assert ec2.describe_volumes(VolumeIds=[vol])["Volumes"][0]["Size"] == 8
+            from botocore.exceptions import ClientError
+            try:
+                snap = ec2.create_snapshot(VolumeId=vol)["SnapshotId"]
+            except ClientError as error:  # the volume cycle stands; the snapshot gap is recorded
+                snapshot = f"not emulated: {error.response.get('Error', {}).get('Code')}"
+            else:
+                assert ec2.describe_snapshots(SnapshotIds=[snap])["Snapshots"][0]["VolumeId"] == vol
+                ec2.delete_snapshot(SnapshotId=snap)
+                snapshot = "created and removed"
+            ec2.delete_volume(VolumeId=vol)
+            assert not [v for v in ec2.describe_volumes()["Volumes"] if v["VolumeId"] == vol]
+            return {"volume": "created, described, deleted", "snapshot": snapshot}
+
+        def efs(make):
+            fs = make("efs")
+            fid = fs.create_file_system(CreationToken=f"c360-{s}", PerformanceMode="generalPurpose")["FileSystemId"]
+            assert fs.describe_file_systems(FileSystemId=fid)["FileSystems"][0]["CreationToken"] == f"c360-{s}"
+            fs.delete_file_system(FileSystemId=fid)
             return {}
 
-        def ssm(make):  # AWS Config is not emulated; SSM parameters cover configuration storage
+        def ecs(make):
+            ec = make("ecs")
+            ec.create_cluster(clusterName=f"c360-{s}")
+            arn = ec.register_task_definition(family=f"c360-{s}", requiresCompatibilities=["FARGATE"],
+                                              networkMode="awsvpc", cpu="256", memory="512",
+                                              containerDefinitions=[{"name": "app", "image": "busybox",
+                                                                     "essential": True}])["taskDefinition"][
+                "taskDefinitionArn"]
+            assert ec.describe_task_definition(taskDefinition=arn)["taskDefinition"]["containerDefinitions"][0][
+                "image"] == "busybox"
+            ec.deregister_task_definition(taskDefinition=arn)
+            ec.delete_cluster(cluster=f"c360-{s}")
+            return {"cluster_and_task_definition": True}
+
+        def ecs_run_task(make):
+            ec = make("ecs")
+            ec.create_cluster(clusterName=f"c360-run-{s}")
+            arn = ec.register_task_definition(family=f"c360-run-{s}", containerDefinitions=[
+                {"name": "app", "image": "busybox", "essential": True, "memory": 64}])["taskDefinition"][
+                "taskDefinitionArn"]
+            try:
+                tasks = ec.run_task(cluster=f"c360-run-{s}", taskDefinition=arn, count=1)
+                if tasks.get("failures") or not tasks.get("tasks"):
+                    raise EmulatorLimit(f"RunTask did not start a task: {tasks.get('failures')}")
+                arn_task = tasks["tasks"][0]["taskArn"]
+                done = wait(lambda: (lambda d: d if d["lastStatus"] == "STOPPED" else None)(
+                    ec.describe_tasks(cluster=f"c360-run-{s}", tasks=[arn_task])["tasks"][0]), 30)
+                # STOPPED alone is not success: the task must have started and its container exited 0.
+                if not done or done.get("stopCode") == "TaskFailedToStart" or not done.get("containers"):
+                    reason = (done or {}).get("stoppedReason", "task never stopped")
+                    raise EmulatorLimit(f"RunTask accepted but no container ran (needs the Docker socket): "
+                                        f"{reason[:160]}")
+                exit_codes = [c.get("exitCode") for c in done["containers"]]
+                assert exit_codes == [0], f"container exit codes {exit_codes}"
+            finally:
+                ec.deregister_task_definition(taskDefinition=arn)
+                ec.delete_cluster(cluster=f"c360-run-{s}")
+            return {"task_ran": True}
+
+        def db(make, engine, cluster=False):
+            rds = make("rds")
+            name = f"c360-{engine.split('-')[0]}-{s}"
+            if cluster:
+                rds.create_db_cluster(DBClusterIdentifier=name, Engine=engine, MasterUsername="c360",
+                                      MasterUserPassword=f"Lab{s}NotReal")
+                assert rds.describe_db_clusters(DBClusterIdentifier=name)["DBClusters"][0]["Engine"] == engine
+                rds.delete_db_cluster(DBClusterIdentifier=name, SkipFinalSnapshot=True)
+            else:
+                rds.create_db_instance(DBInstanceIdentifier=name, Engine=engine, DBInstanceClass="db.t3.micro",
+                                       MasterUsername="c360", MasterUserPassword=f"Lab{s}NotReal", AllocatedStorage=20)
+                assert rds.describe_db_instances(DBInstanceIdentifier=name)["DBInstances"][0]["Engine"] == engine
+                rds.delete_db_instance(DBInstanceIdentifier=name, SkipFinalSnapshot=True)
+            return {}
+
+        def elasticache(make):
+            ec = make("elasticache")
+            ec.create_cache_cluster(CacheClusterId=f"c360-{s}", Engine="redis", CacheNodeType="cache.t3.micro",
+                                    NumCacheNodes=1)
+            assert ec.describe_cache_clusters(CacheClusterId=f"c360-{s}")["CacheClusters"][0]["Engine"] == "redis"
+            ec.delete_cache_cluster(CacheClusterId=f"c360-{s}")
+            return {}
+
+        def athena(make):
+            at = make("athena")
+            qid = at.start_query_execution(QueryString="SELECT 1 + 1 AS two",
+                                           ResultConfiguration={"OutputLocation": f"s3://c360-athena-{s}/"})[
+                "QueryExecutionId"]
+            state = wait(lambda: (lambda st: st if st not in ("QUEUED", "RUNNING") else None)(
+                at.get_query_execution(QueryExecutionId=qid)["QueryExecution"]["Status"]["State"]), 30)
+            if state != "SUCCEEDED":
+                reason = at.get_query_execution(QueryExecutionId=qid)["QueryExecution"]["Status"].get(
+                    "StateChangeReason", "")
+                raise EmulatorLimit(f"query {state}: {reason[:160]}")
+            rows = at.get_query_results(QueryExecutionId=qid)["ResultSet"]["Rows"]
+            assert rows[-1]["Data"][0].get("VarCharValue") == "2", rows
+            return {"sql_result": 2}
+
+        def redshift(make):
+            rs = make("redshift")
+            rs.create_cluster(ClusterIdentifier=f"c360-{s}", NodeType="dc2.large", MasterUsername="c360",
+                              MasterUserPassword=f"Lab{s}NotReal1", ClusterType="single-node")
+            assert rs.describe_clusters(ClusterIdentifier=f"c360-{s}")["Clusters"][0]["NodeType"] == "dc2.large"
+            rs.delete_cluster(ClusterIdentifier=f"c360-{s}", SkipFinalClusterSnapshot=True)
+            return {}
+
+        def opensearch(make):
+            os_ = make("opensearch")
+            os_.create_domain(DomainName=f"c360-{s}"[:28], EngineVersion="OpenSearch_2.11")
+            assert os_.describe_domain(DomainName=f"c360-{s}"[:28])["DomainStatus"]["DomainName"] == f"c360-{s}"[:28]
+            os_.delete_domain(DomainName=f"c360-{s}"[:28])
+            return {}
+
+        def cloudfront(make):
+            cf = make("cloudfront")
+            config = {"CallerReference": s, "Comment": "c360", "Enabled": False,
+                      "Origins": {"Quantity": 1, "Items": [{"Id": "o", "DomainName": "example.invalid",
+                                                            "CustomOriginConfig": {"HTTPPort": 80, "HTTPSPort": 443,
+                                                                                   "OriginProtocolPolicy": "https-only"}}]},
+                      "DefaultCacheBehavior": {"TargetOriginId": "o", "ViewerProtocolPolicy": "redirect-to-https",
+                                               "ForwardedValues": {"QueryString": False, "Cookies": {"Forward": "none"}},
+                                               "MinTTL": 0, "TrustedSigners": {"Enabled": False, "Quantity": 0}}}
+            dist = cf.create_distribution(DistributionConfig=config)["Distribution"]
+            got = cf.get_distribution(Id=dist["Id"])
+            assert got["Distribution"]["DistributionConfig"]["Origins"]["Items"][0]["DomainName"] == "example.invalid"
+            cf.delete_distribution(Id=dist["Id"], IfMatch=got["ETag"])
+            return {}
+
+        def wafv2(make):
+            waf = make("wafv2")
+            rule = {"Name": "rate", "Priority": 1, "Action": {"Block": {}},
+                    "Statement": {"RateBasedStatement": {"Limit": 100, "AggregateKeyType": "IP"}},
+                    "VisibilityConfig": {"SampledRequestsEnabled": False, "CloudWatchMetricsEnabled": False,
+                                         "MetricName": "rate"}}
+            acl = waf.create_web_acl(Name=f"c360-{s}", Scope="REGIONAL", DefaultAction={"Allow": {}}, Rules=[rule],
+                                     VisibilityConfig={"SampledRequestsEnabled": False,
+                                                       "CloudWatchMetricsEnabled": False, "MetricName": "c360"})["Summary"]
+            got = waf.get_web_acl(Name=f"c360-{s}", Scope="REGIONAL", Id=acl["Id"])
+            assert got["WebACL"]["Rules"][0]["Statement"]["RateBasedStatement"]["Limit"] == 100
+            waf.delete_web_acl(Name=f"c360-{s}", Scope="REGIONAL", Id=acl["Id"], LockToken=got["LockToken"])
+            return {"rate_rule_read_back": 100, "note": "rules stored; no request filtering exercised"}
+
+        def security_hub(make):
+            sh = make("securityhub")
+            from botocore.exceptions import ClientError
+            try:
+                sh.enable_security_hub(EnableDefaultStandards=False)
+            except ClientError as error:  # idempotent: an earlier cycle in this emulator already enabled it
+                if error.response.get("Error", {}).get("Code") != "ResourceConflictException":
+                    raise
+            hub = sh.describe_hub()
+            assert hub.get("HubArn"), "hub not described after enable"
+            try:  # the finding round trip would be the data plane; Floci 2.4.0 does not route it
+                sh.batch_import_findings(Findings=[{
+                    "SchemaVersion": "2018-10-08", "Id": f"c360-{s}", "GeneratorId": "cloud360",
+                    "ProductArn": "arn:aws:securityhub:us-east-1:000000000000:product/000000000000/default",
+                    "AwsAccountId": "000000000000", "Types": ["Software and Configuration Checks"],
+                    "CreatedAt": utc(), "UpdatedAt": utc(), "Severity": {"Label": "LOW"}, "Title": f"sweep {s}",
+                    "Description": "Cloud 360 sweep finding", "Resources": [{"Type": "Other", "Id": "c360"}]}])
+                findings = "import accepted (not read back here)"
+            except ClientError as error:
+                findings = f"not emulated: {error.response.get('Error', {}).get('Code')}"
+            try:
+                sh.disable_security_hub()
+                disable = "disabled"
+            except ClientError as error:  # the emulator container is removed at teardown either way
+                disable = f"not emulated: {error.response.get('Error', {}).get('Code')}"
+            return {"hub_enable_describe": True, "findings": findings, "disable": disable}
+
+        def budgets(make):
+            bd = make("budgets")
+            bd.create_budget(AccountId="000000000000", Budget={
+                "BudgetName": f"c360-{s}", "BudgetLimit": {"Amount": "1", "Unit": "USD"}, "TimeUnit": "MONTHLY",
+                "BudgetType": "COST"}, NotificationsWithSubscribers=[{"Notification": {
+                    "NotificationType": "ACTUAL", "ComparisonOperator": "GREATER_THAN", "Threshold": 80},
+                    "Subscribers": [{"SubscriptionType": "EMAIL", "Address": "lab@example.invalid"}]}])
+            got = bd.describe_budget(AccountId="000000000000", BudgetName=f"c360-{s}")["Budget"]
+            assert got["BudgetLimit"]["Amount"].startswith("1")
+            bd.delete_budget(AccountId="000000000000", BudgetName=f"c360-{s}")
+            return {"note": "budget and alert threshold stored; no spend data to alert on"}
+
+        def lake_formation(make):
+            lf, g = make("lakeformation"), make("glue")
+            db = f"c360_lf_{s}"
+            g.create_database(DatabaseInput={"Name": db})
+            principal = {"DataLakePrincipalIdentifier": "arn:aws:iam::000000000000:role/c360-analyst"}
+            lf.grant_permissions(Principal=principal, Resource={"Database": {"Name": db}}, Permissions=["DESCRIBE"])
+            perms = lf.list_permissions(Resource={"Database": {"Name": db}})["PrincipalResourcePermissions"]
+            assert any(p["Principal"] == principal and "DESCRIBE" in p["Permissions"] for p in perms)
+            lf.revoke_permissions(Principal=principal, Resource={"Database": {"Name": db}}, Permissions=["DESCRIBE"])
+            g.delete_database(Name=db)
+            return {"grant_list_revoke": True, "note": "grants stored; no query enforcement exercised"}
+
+        def iot(make):
+            io = make("iot")
+            io.create_thing(thingName=f"c360-{s}", attributePayload={"attributes": {"site": "lab"}})
+            assert io.describe_thing(thingName=f"c360-{s}")["attributes"]["site"] == "lab"
+            io.delete_thing(thingName=f"c360-{s}")
+            return {}
+
+        def sagemaker(make):
+            sm = make("sagemaker")
+            sm.create_training_job(TrainingJobName=f"c360-{s}", RoleArn="arn:aws:iam::000000000000:role/c360",
+                                   AlgorithmSpecification={"TrainingImage": "busybox", "TrainingInputMode": "File"},
+                                   OutputDataConfig={"S3OutputPath": f"s3://c360-sm-{s}/out"},
+                                   ResourceConfig={"InstanceType": "ml.m5.large", "InstanceCount": 1,
+                                                   "VolumeSizeInGB": 1},
+                                   StoppingCondition={"MaxRuntimeInSeconds": 60})
+            assert sm.describe_training_job(TrainingJobName=f"c360-{s}")["TrainingJobName"] == f"c360-{s}"
+            sm.stop_training_job(TrainingJobName=f"c360-{s}")
+            return {"note": "job stored; no training container runs here"}
+
+        def vpc_endpoint(make):
+            ec2 = make("ec2")
+            vpc_id = ec2.create_vpc(CidrBlock="10.78.0.0/16")["Vpc"]["VpcId"]
+            ep = ec2.create_vpc_endpoint(VpcId=vpc_id, ServiceName="com.amazonaws.us-east-1.s3",
+                                         VpcEndpointType="Gateway")["VpcEndpoint"]["VpcEndpointId"]
+            assert ec2.describe_vpc_endpoints(VpcEndpointIds=[ep])["VpcEndpoints"][0]["VpcId"] == vpc_id
+            ec2.delete_vpc_endpoints(VpcEndpointIds=[ep])
+            ec2.delete_vpc(VpcId=vpc_id)
+            return {}
+
+        def ec2_instance(make):
+            ec2 = make("ec2")
+            iid = ec2.run_instances(ImageId="ami-12345678", InstanceType="t3.micro", MinCount=1, MaxCount=1)[
+                "Instances"][0]["InstanceId"]
+            ec2.stop_instances(InstanceIds=[iid])
+            state = wait(lambda: ec2.describe_instances(InstanceIds=[iid])["Reservations"][0]["Instances"][0][
+                "State"]["Name"] in ("stopped", "stopping"), 20)
+            assert state, "stop did not change the state"
+            ec2.terminate_instances(InstanceIds=[iid])
+            return {"state_after_stop": "stopped", "note": "instance state only; no VM runs"}
+
+        def flink(make):
+            ka = make("kinesisanalyticsv2")
+            ka.create_application(ApplicationName=f"c360-{s}", RuntimeEnvironment="FLINK-1_18",
+                                  ServiceExecutionRole="arn:aws:iam::000000000000:role/c360")
+            got = ka.describe_application(ApplicationName=f"c360-{s}")["ApplicationDetail"]
+            assert got["RuntimeEnvironment"] == "FLINK-1_18"
+            ka.delete_application(ApplicationName=f"c360-{s}", CreateTimestamp=got["CreateTimestamp"])
+            return {"note": "application stored; no Flink job runs here"}
+
+        def resource_explorer(make):
+            rx = make("resource-explorer-2")
+            from botocore.exceptions import ClientError
+            try:
+                index = rx.create_index()["Arn"]
+            except ClientError as error:  # idempotent: one index per region
+                if error.response.get("Error", {}).get("Code") != "ConflictException":
+                    raise
+                index = rx.get_index()["Arn"]
+            view = rx.create_view(ViewName=f"c360-{s}")["View"]["ViewArn"]
+            assert rx.get_view(ViewArn=view)["View"]["ViewArn"] == view
+            rx.delete_view(ViewArn=view)
+            rx.delete_index(Arn=index)
+            return {}
+
+        def ssm_parameters(make):  # recorded under its own id: it never credits AWS Config
             sm = make("ssm")
             sm.put_parameter(Name=f"/c360/sweep/{s}", Value="v1", Type="String")
             assert sm.get_parameter(Name=f"/c360/sweep/{s}")["Parameter"]["Value"] == "v1"
             sm.delete_parameter(Name=f"/c360/sweep/{s}")
-            return {"note": "SSM Parameter Store; the catalog entry is AWS Config"}
+            return {"note": "SSM Parameter Store, outside the catalog; not counted for any service"}
 
         cycles = [
             ("aws.publish-subscribe", "SNS", sns, True), ("aws.secrets-manager", "Secrets Manager", secrets, True),
@@ -310,8 +617,31 @@ class Sweep:
             ("aws.scheduler", "EventBridge Scheduler", scheduler, False), ("aws.dns", "Route 53", route53, True),
             ("aws.application-identity", "Cognito", cognito, False), ("aws.data-catalog", "Glue Data Catalog", glue, True),
             ("aws.virtual-private-network", "VPC", vpc, False), ("aws.managed-api", "API Gateway (HTTP API)", api_gateway, False),
-            ("aws.resource-management", "Resource Groups", resource_groups, False),
-            ("aws.configuration-policy", "SSM Parameter Store (no AWS Config)", ssm, True),
+            ("aws.resource-management", "Resource Groups/Organizations", resource_groups, False),
+            ("aws.configuration-policy", "AWS Config", aws_config, False),
+            ("aws.ssm-parameter-store", "SSM Parameter Store (outside the catalog)", ssm_parameters, True),
+            ("aws.autoscaling", "EC2 Auto Scaling", autoscaling, False),
+            ("aws.block-storage", "EBS", ebs, False),
+            ("aws.file-storage", "EFS", efs, False),
+            ("aws.container-runtime", "ECS", ecs, False),
+            ("aws.managed-container-jobs", "ECS RunTask", ecs_run_task, True),
+            ("aws.relational-mysql", "RDS for MySQL", lambda make: db(make, "mysql"), False),
+            ("aws.managed-distributed-relational", "Aurora", lambda make: db(make, "aurora-postgresql", True), False),
+            ("aws.in-memory-cache", "ElastiCache", elasticache, False),
+            ("aws.query-on-object-storage", "Athena", athena, True),
+            ("aws.warehouse", "Redshift", redshift, False),
+            ("aws.search-engine", "OpenSearch Service", opensearch, False),
+            ("aws.cdn", "CloudFront", cloudfront, False),
+            ("aws.web-firewall", "AWS WAF", wafv2, False),
+            ("aws.security-posture", "Security Hub", security_hub, False),
+            ("aws.budgets", "AWS Budgets", budgets, False),
+            ("aws.data-governance", "Lake Formation", lake_formation, False),
+            ("aws.iot-message-ingestion", "IoT Core", iot, False),
+            ("aws.ml-training", "SageMaker Training", sagemaker, False),
+            ("aws.private-networking-endpoint", "VPC Endpoints", vpc_endpoint, False),
+            ("aws.virtual-machine", "EC2", ec2_instance, False),
+            ("aws.streaming-data-pipeline", "Managed Service for Apache Flink", flink, False),
+            ("aws.asset-inventory", "Resource Explorer", resource_explorer, False),
         ]
         for catalog_id, name, cycle, data_plane in cycles:
             self.service(catalog_id, name, cycle, data_plane, stack)

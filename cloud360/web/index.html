@@ -15,6 +15,7 @@
       <nav aria-label="Seções">
         <a href="#nuvens">Nuvens</a>
         <a href="#catalogo">Catálogo</a>
+<a href="#cobertura">Cobertura</a>
         <a href="#inventario">Inventário</a>
         <a href="#gold">Gold RetentIQ</a>
         <a href="#plataforma">Plataforma</a>
@@ -101,6 +102,38 @@
         <p id="catalog-results" aria-live="polite">Carregando serviços…</p>
         <button id="prev" type="button" disabled>Anterior</button>
         <button id="next" type="button" disabled>Próxima</button>
+      </div>
+    </section>
+
+    <section id="cobertura" aria-labelledby="coverage-title">
+      <div class="section-title">
+        <h2 id="coverage-title">Cobertura · nível de prova por provedor e por que o resto fica sem prova</h2>
+        <p>Catálogo canônico v2 com o SHA-256 conferido. Plano de dados e plano de controle vêm das varreduras nos emuladores Floci; open source é padrão equivalente, não o serviço nativo; real é nuvem verdadeira (hoje só a vitrine OCI está ativa).</p>
+      </div>
+      <p id="coverage-status" role="status">Verificando a cobertura…</p>
+      <div id="coverage-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Cobertura por provedor">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Serviços com prova por provedor e nível</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Provedor</th><th scope="col">Com prova</th><th scope="col">Plano de dados</th><th scope="col">Plano de controle</th><th scope="col">Open source</th><th scope="col">Real</th><th scope="col">Sem prova</th></tr></thead>
+            <tbody role="rowgroup" id="coverage-providers"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="coverage-facts"></dl>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Cobertura por categoria">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Serviços com prova por categoria</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Categoria</th><th scope="col">Com prova</th><th scope="col">Total</th></tr></thead>
+            <tbody role="rowgroup" id="coverage-categories"></tbody>
+          </table>
+        </div>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Serviços sem prova">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Serviços sem prova e a razão de cada um</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Serviço</th><th scope="col">Faixa</th><th scope="col">Motivo</th><th scope="col">Razão</th></tr></thead>
+            <tbody role="rowgroup" id="coverage-unproven"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 

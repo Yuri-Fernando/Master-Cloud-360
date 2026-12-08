@@ -34,6 +34,16 @@ QUEUE = ("create_queue", "verify_queue_listed", "put_message", "get_message", "v
          "delete_message", "verify_no_redelivery", "put_poison_message", "deliveries_exhausted_without_delete",
          "verify_message_in_dlq", "delete_queue", "verify_queue_removed")
 LIMIT = 2 * 1024 * 1024
+# v2 research fields carried into the import. They describe the market and what the upstream docs claim;
+# they never set proof_level, which only comes from verified runs in the evidence index.
+V2_ANNOTATIONS = {
+    "market_relevance_tier": ("P0", "P1", "P2"),
+    "upstream_floci_claim": ("upstream_docs_declares", "documented_limited_behavior",
+                             "control_plane_or_related_service_only", "partial_or_related_service_only",
+                             "no_direct_emulation_confirmed", "not_verified_from_docs"),
+    "upstream_floci_source": None,
+    "target_job_families": None,
+}
 
 
 def read_json(path, expected_sha=None):
@@ -76,6 +86,11 @@ def normalize_services(rows):
             raise ValueError(f"invalid priority: {key}")
         result[key] = {field: row[field] for field in (
             "id", "provider", "equivalence_group", "service_name", "category", "priority")}
+        for field, allowed in V2_ANNOTATIONS.items():  # v2 only: research annotations, never proof
+            if field in row:
+                if allowed and row[field] not in allowed:
+                    raise ValueError(f"invalid {field}: {key}")
+                result[key][field] = row[field]
         groups.setdefault(group, set()).add(provider)
     if len(groups) != 58 or any(providers != set(PROVIDERS) for providers in groups.values()):
         raise ValueError("expected 58 groups with exactly one row per provider")
@@ -183,11 +198,26 @@ REVIEWED = (
     ("*.model-serving", OSS, "pr22", "", "workload de score com três réplicas atrás do balanceador"),
     ("*.infrastructure-as-code", OSS, "pr17", "", "Terraform com fmt, validate, plan, apply e destroy"),
     ("*.build-service", OSS, "pr30", "", "CI numa cópia limpa do commit, local e GitHub Actions"),
+    # Re-audit 2026-12-08: equivalences that an existing proof's checks really exercise (purpose, not API).
+    ("*.autoscaling", OSS, "pr29", "", "k3s HPA: réplicas escaladas sob carga de CPU (escala pods, não VMs)"),
+    ("*.streaming-data-pipeline", OSS, "pr18", "",
+     "consumo incremental do Redpanda com offsets e deduplicação até Delta (micro-lotes, sem janelas contínuas)"),
+    ("*.cost-management", OSS, "pr26", "",
+     "custo por tenant com tabela hipotética rotulada, rateio que fecha e right-sizing; gasto real R$ 0"),
+    ("*.ml-training", OSS, "pr21", "",
+     "treino local reproduzível (regressão logística IRLS, dados sintéticos) com registro assinado e gate"),
 )
 SWEEP_PREFIX = "floci_sweep_"
+# (index key prefix, run id prefix, label): the AWS sweep and, from the 2026-12-08 re-audit, Azure/GCP/OCI.
+SWEEPS = (("floci_sweep_", "cloud360-floci-sweep-", "ciclo no Floci"),
+          ("floci_multicloud_", "cloud360-floci-multicloud-", "ciclo no Floci"))
+PROVIDER_NAMES = {"aws": "AWS", "azure": "Azure", "gcp": "GCP", "oci": "OCI"}
 SWEEP_LEVELS = {"DATA_PLANE": "DATA_PLANE_VERIFIED_LOCAL", "CONTROL_PLANE": "EMULATOR_CONTROL_PLANE"}
 # A cycle run on a substitute proves the substitute, not the catalogued service: no credit in the catalog.
 SWEEP_SUBSTITUTES = {"aws.configuration-policy": "SSM Parameter Store no lugar do AWS Config, que o Floci não emula"}
+# From the 2026-12-08 re-audit the sweep calls the real AWS Config API under this id (row "service" names it);
+# only a row that names the real service is credited, so the legacy SSM row stays without credit.
+SWEEP_SUBSTITUTES_REAL = {"aws.configuration-policy": "AWS Config"}
 
 
 def _runs(entry):
@@ -235,18 +265,24 @@ def extended_proofs(index, services):
             if service_id in services:
                 found.setdefault(service_id, []).append({"level": level, "evidence_key": key,
                                                          "run_id": run["run_id"] if run else None, "proves": note})
-    sweeps = sorted(k for k in index if k.startswith(SWEEP_PREFIX) and isinstance(index[k], dict))
-    if sweeps:
+    for key_prefix, run_prefix, label in SWEEPS:
+        sweeps = sorted(k for k in index if k.startswith(key_prefix) and isinstance(index[k], dict))
+        if not sweeps:
+            continue
         entry = index[sweeps[-1]]
-        run = _verified_run(entry, "cloud360-floci-sweep-") if entry.get("status") == "PASS" else None
-        if run:
-            raw = read_json(ROOT / run["artifact"], run["sha256"])
-            for service_id, row in raw.get("services", {}).items():
-                level = SWEEP_LEVELS.get(row.get("level"))
-                if level and service_id in services and service_id not in SWEEP_SUBSTITUTES:
-                    found.setdefault(service_id, []).append({"level": level, "evidence_key": sweeps[-1],
-                                                             "run_id": run["run_id"],
-                                                             "proves": f"{row['service']}: ciclo no Floci AWS"})
+        run = _verified_run(entry, run_prefix) if entry.get("status") == "PASS" else None
+        if not run:
+            continue
+        raw = read_json(ROOT / run["artifact"], run["sha256"])
+        for service_id, row in raw.get("services", {}).items():
+            level = SWEEP_LEVELS.get(row.get("level"))
+            substitute = service_id in SWEEP_SUBSTITUTES and not row.get("service", "").startswith(
+                SWEEP_SUBSTITUTES_REAL[service_id])
+            if level and service_id in services and not substitute:
+                provider = PROVIDER_NAMES[service_id.split(".", 1)[0]]
+                found.setdefault(service_id, []).append({"level": level, "evidence_key": sweeps[-1],
+                                                         "run_id": run["run_id"],
+                                                         "proves": f"{row['service']}: {label} {provider}"})
     order = list(PROOF_LEVELS)
     return {key: sorted(rows, key=lambda r: order.index(r["level"])) for key, rows in found.items()}
 

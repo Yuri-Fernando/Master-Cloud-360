@@ -92,10 +92,11 @@
  "modules": [
   {
    "id": "catalog",
-   "name": "Catalogo de servicos e capacidades",
+   "name": "Catalogo de servicos e capacidades (v2 canonico) e cobertura justificada por servico",
    "layer": "capability_catalog",
    "code": [
-    "cloud360/catalog.py"
+    "cloud360/catalog.py",
+    "cloud360/coverage.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -104,7 +105,8 @@
    ],
    "api": [
     "/api/v1/catalog/services",
-    "/api/v1/catalog/capabilities"
+    "/api/v1/catalog/capabilities",
+    "/api/v1/platform/coverage"
    ],
    "mcp_tools": [
     "cloud360_catalog",
@@ -112,11 +114,13 @@
    ],
    "metrics": [],
    "evidence": [
-    "pr04"
+    "pr04",
+    "catalog_v2"
    ],
    "tests": [
     "cloud360/tests/test_catalog_inventory.py",
-    "cloud360/tests/test_reaudit.py"
+    "cloud360/tests/test_reaudit.py",
+    "cloud360/tests/test_consolidation.py"
    ],
    "depends_on": [],
    "environments": [
@@ -343,6 +347,44 @@
    "environments": [
     "LOCAL",
     "FLOCI_AWS"
+   ],
+   "data": "not_applicable"
+  },
+  {
+   "id": "provider_multicloud_sweep",
+   "name": "Varredura Azure, GCP e OCI nos emuladores Floci: um ciclo por servico do catalogo (REST e gRPC, loopback)",
+   "layer": "provider_adapters",
+   "code": [
+    "cloud360/floci_multicloud_sweep.py"
+   ],
+   "status": "EMULATOR_API",
+   "capabilities": [
+    "CLOUD-001",
+    "CLOUD-013",
+    "CLOUD-014"
+   ],
+   "api": [
+    "/api/v1/platform/coverage"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "floci_multicloud_2026_12_08"
+   ],
+   "tests": [
+    "cloud360/tests/test_consolidation.py"
+   ],
+   "depends_on": [
+    "lab_runtime"
+   ],
+   "environments": [
+    "LOCAL",
+    "FLOCI_AZURE",
+    "FLOCI_GCP",
+    "FLOCI_OCI"
    ],
    "data": "not_applicable"
   },

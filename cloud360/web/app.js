@@ -926,6 +926,51 @@ async function storageSection() {
   }
 }
 
+const coverageReasons = {DOCKER_SOCKET_WITHHELD: "Precisa do socket do Docker (negado)",
+  NOT_IN_PINNED_IMAGE: "Ausente na versão fixada", NO_FREE_EMULATOR: "Sem emulador gratuito",
+  NO_CORRESPONDENCE: "Sem correspondência", MANAGED_AI_PAID: "IA gerenciada paga", EDGE_NETWORK: "Rede de borda"};
+const providerNames = {aws: "AWS", azure: "Azure", gcp: "GCP", oci: "OCI"};
+
+async function coverageSection() {
+  const status = $("coverage-status");
+  try {
+    const data = await api("platform/coverage");
+    if (data.state !== "HISTORICAL_EVIDENCE") {
+      status.textContent = "Cobertura indisponível (" + data.state + ").";
+      return;
+    }
+    const pct = (a, b) => oneDecimal.format(100 * a / b) + "%";
+    status.textContent = `${data.proven} de ${data.services} serviços com alguma prova (${pct(data.proven, data.services)})` +
+      (data.baseline ? ` · baseline ${data.baseline.proven}` : "") + (data.consistent ? "" : " · justificativas inconsistentes");
+    const providerLabels = ["Provedor", "Com prova", "Plano de dados", "Plano de controle", "Open source", "Real", "Sem prova"];
+    $("coverage-providers").replaceChildren(...Object.entries(data.by_provider).map(([p, c]) => {
+      const total = Object.values(c).reduce((a, b) => a + b, 0);
+      const none = c.NOT_VERIFIED ?? 0;
+      return labelledRow(providerLabels, [providerNames[p] ?? p, `${total - none} (${pct(total - none, total)})`,
+        String(c.DATA_PLANE_VERIFIED_LOCAL ?? 0), String(c.EMULATOR_CONTROL_PLANE ?? 0),
+        String((c.PATTERN_OSS_LOCAL ?? 0) + (c.LOCAL_CONTRACT ?? 0)),
+        String((c.REAL_ACTIVE ?? 0) + (c.REAL_VALIDATED ?? 0)), String(none)]);
+    }));
+    const sweeps = data.sweeps ?? {};
+    const sweepText = (s) => s?.counts ? `${s.status} · ${s.counts.DATA_PLANE} dados · ${s.counts.CONTROL_PLANE} controle · ` +
+      `${s.counts.UNSUPPORTED} sem suporte · ${s.counts.FAILED} falhas` : "sem evidência";
+    fillFacts("coverage-facts", [
+      ["Varredura Floci AWS", sweepText(sweeps.aws)],
+      ["Varredura Floci Azure, GCP e OCI", sweepText(sweeps.multicloud)],
+      ["Sem prova por motivo", Object.entries(data.unproven_by_category).map(([k, n]) => `${coverageReasons[k] ?? k}: ${n}`).join(" · ")],
+      ["Catálogo", "SHA-256 " + data.catalog_sha256.substring(0, 12)]
+    ]);
+    $("coverage-categories").replaceChildren(...Object.entries(data.by_category).map(([k, c]) =>
+      labelledRow(["Categoria", "Com prova", "Total"], [k, String(c.proven ?? 0), String(c.total)])));
+    $("coverage-unproven").replaceChildren(...data.unproven_rows.map((r) =>
+      labelledRow(["Serviço", "Faixa", "Motivo", "Razão"], [`${r.service} (${r.id})`, r.tier ?? "—",
+        coverageReasons[r.category] ?? r.category, r.reason])));
+    $("coverage-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a cobertura.";
+  }
+}
+
 cloudsSection();
 platformSection();
 observabilitySection();
@@ -942,3 +987,4 @@ k8sSection();
 topologySection();
 imagesSection();
 storageSection();
+coverageSection();

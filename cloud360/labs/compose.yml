@@ -164,10 +164,18 @@ services:
       FLOCI_SERVICES_DOCKER_NETWORK: cloud360-lab_default
       FLOCI_SERVICES_LAMBDA_EPHEMERAL: "true"
 
+  # Azure: no Docker socket; services that would start a real container run mocked (control plane only).
   floci-azure:
     <<: *labels
     profiles: ["floci-azure"]
     image: floci/floci-az:0.17.0
+    environment:
+      FLOCI_AZ_SERVICES_MYSQL_MOCKED: "true"
+      FLOCI_AZ_SERVICES_POSTGRES_MOCKED: "true"
+      FLOCI_AZ_SERVICES_REDIS_MOCKED: "true"
+      FLOCI_AZ_SERVICES_ACR_MOCKED: "true"
+      FLOCI_AZ_SERVICES_CONTAINER_APPS_MOCKED: "true"
+      FLOCI_AZ_SERVICES_VM_MOCKED: "true"
     ports: ["127.0.0.1:14577:4577"]
     mem_limit: 512m
 
@@ -175,6 +183,13 @@ services:
     <<: *labels
     profiles: ["floci-gcp"]
     image: floci/floci-gcp:0.13.0
+    # No Docker socket: Docker-backed control planes run mocked (state only, nothing runs).
+    environment:
+      FLOCI_GCP_SERVICES_CLOUDSQL_MOCK: "true"
+      FLOCI_GCP_SERVICES_COMPUTE_MOCK: "true"
+      FLOCI_GCP_SERVICES_CLOUDRUN_MOCK: "true"
+      FLOCI_GCP_SERVICES_GKE_MOCK: "true"
+      FLOCI_GCP_SERVICES_KAFKA_MOCK: "true"
     ports: ["127.0.0.1:14588:4588"]
     mem_limit: 768m
 

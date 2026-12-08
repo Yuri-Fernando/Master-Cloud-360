@@ -25,6 +25,8 @@ VIEWPORTS = {"desktop": {"width": 1280, "height": 900}, "mobile": {"width": 390,
 SECTIONS = {
     "cloud_slots": "#clouds-providers .cloud-slot",
     "catalog_rows": "#services tr",
+    "coverage_provider_rows": "#coverage-providers tr",
+    "coverage_unproven_rows": "#coverage-unproven tr",
     "platform_rows": "#platform-rows tr",
     "observability_checks": "#obs-checks li",
     "aiops_rows": "#aiops-rows tr",
