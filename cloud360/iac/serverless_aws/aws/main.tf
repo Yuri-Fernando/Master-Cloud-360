@@ -53,8 +53,10 @@ provider "aws" {
   max_retries         = 3
 }
 
+# The account's deployer role may only create IAM roles named argus-platform-* (06-identity).
 module "scoring" {
   source       = "../module"
+  name_prefix  = "argus-platform-cloud360"
   package_path = var.package_path
   expires_at   = var.expires_at
   tags         = { Target = "aws" }

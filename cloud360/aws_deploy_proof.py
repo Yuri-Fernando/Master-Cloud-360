@@ -4,6 +4,11 @@
   py -3.10 -B -m cloud360.aws_deploy_proof --target aws --profile <deploy-profile> \
       --account-id <12 digits> --i-authorize-real-aws         # joint session only
 
+  --action full (default): up, call, destroy, verify in one run.
+  --action up:   up and call, then KEEP the stack running and write a live status file that the
+                 dashboard reads (_private/cloud360/live/aws-<target>.json). Tagged ExpiresAt.
+  --action down: destroy the kept stack and verify nothing is left; removes the status file.
+
 One Terraform module (cloud360/iac/serverless_aws/module): Lambda python3.11 with the alias
 "live" behind an HTTP API with throttling, a least-privilege role and a log group that expires
 after one day. Two roots: `floci` is fail-closed to the emulator; `aws` pins the account with
@@ -33,7 +38,9 @@ KIT = ROOT / "cloud360/iac/serverless_aws"
 EVIDENCE = ROOT / "_private/cloud360/evidence/deploy_aws"
 STAGING = Path(os.getenv("CLOUD360_STAGING", "D:/Claude Temp/staging")) / "cloud360-deploy-aws"
 PLUGIN_CACHE = Path("D:/Claude Temp/cache/terraform")
+LIVE = ROOT / "_private/cloud360/live"
 FLOCI = "http://127.0.0.1:14566"
+PREFIX = {"floci": "cloud360-lab", "aws": "argus-platform-cloud360"}
 FLAG = "--i-authorize-real-aws"
 REGION = "us-east-1"
 
@@ -70,10 +77,13 @@ def http_post(url, body, timeout=30, host=None):
 
 
 class Proof:
-    def __init__(self, target="floci", profile=None, account_id=None):
-        self.target, self.profile, self.account_id = target, profile, account_id
-        self.run_id = f"cloud360-deploy-aws-{target}-{uuid4().hex[:12]}"
-        self.workdir = STAGING / self.run_id
+    def __init__(self, target="floci", profile=None, account_id=None, action="full"):
+        self.target, self.profile, self.account_id, self.action = target, profile, account_id, action
+        self.prefix = PREFIX[target]
+        self.run_id = f"cloud360-deploy-aws-{target}-{action}-{uuid4().hex[:12]}"
+        # up/down share one persistent working folder so the state survives between the two runs
+        self.workdir = STAGING / (self.run_id if action == "full" else f"live-{target}")
+        self.status_file = LIVE / f"aws-{target}.json"
         self.root = self.workdir / target
         self.checks, self.facts = [], {"target": target, "region": REGION}
         self.expires_at = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
@@ -98,14 +108,47 @@ class Proof:
 
     # ------------------------------------------------------------------ run
     def execute(self):
+        if self.action == "down":
+            return self.take_down()
+        return self.bring_up()
+
+    def take_down(self):
+        from tools import lab
+
+        started = utc()
+        try:
+            if not (self.root / "terraform.tfstate").exists():
+                self.check("live_stack_found", False, reason="no kept stack; run --action up first")
+                return self.finish(started)
+            self.facts["package_sha256"] = sha256((self.workdir / "package.zip").read_bytes()).hexdigest()
+            self.destroy()
+            if self.target == "aws":
+                self.verify_gone_on_aws()
+        except Exception as error:
+            self.check("unexpected_error", False, error=f"{type(error).__name__}: {str(error)[:300]}")
+        finally:
+            if self.target == "floci":
+                remaining = lab.down(["floci-aws-lambda"], volumes=True)
+                left = [row["name"] for row in remaining if row["service"] == "floci-aws-lambda"]
+                self.check("floci_teardown_verified", not left, left=left)
+        if all(c["status"] in ("PASS", "SKIP") for c in self.checks):
+            self.status_file.unlink(missing_ok=True)
+            shutil.rmtree(self.workdir, ignore_errors=True)
+        return self.finish(started)
+
+    def bring_up(self):
         from cloud360 import serverless_proof
         from cloud360.serverless import scoring_core
         from tools import lab
 
-        started, floci_up, applied = utc(), False, False
+        started, floci_up, applied, keep = utc(), False, False, False
         sample = json.dumps(serverless_proof.SAMPLE).encode()
         self.reference = scoring_core.encode(scoring_core.predict("POST", sample)[1])
+        if self.action == "up" and (self.root / "terraform.tfstate").exists():
+            self.check("no_stack_already_kept", False, reason="a kept stack exists; run --action down first")
+            return self.finish(started)
         try:
+            shutil.rmtree(self.workdir, ignore_errors=True)
             shutil.copytree(KIT, self.workdir, ignore=shutil.ignore_patterns(".terraform", "*.tfstate*"))
             (self.workdir / "no-aws-config").write_text("", encoding="utf-8")
             package = serverless_proof.package_zip()
@@ -119,9 +162,14 @@ class Proof:
             applied = self.apply()
             if applied:
                 self.operate(sample)
+            keep = self.action == "up" and applied and all(c["status"] in ("PASS", "SKIP") for c in self.checks)
+            if keep:
+                self.write_live_status(started)
         except Exception as error:  # record, then always destroy
             self.check("unexpected_error", False, error=f"{type(error).__name__}: {str(error)[:300]}")
         finally:
+            if keep:  # stack stays up for the dashboard; --action down removes it
+                return self.finish(started)
             if applied or (self.root / "terraform.tfstate").exists():
                 self.destroy()
             if self.target == "aws":
@@ -129,7 +177,7 @@ class Proof:
             if floci_up:
                 remaining = lab.down(["floci-aws-lambda"], volumes=True)
                 left = [row["name"] for row in remaining if row["service"] == "floci-aws-lambda"]
-                left += subprocess.run(["docker", "ps", "-a", "--filter", "name=floci-aws-cloud360-lab",
+                left += subprocess.run(["docker", "ps", "-a", "--filter", f"name=floci-aws-{self.prefix}",
                                         "--format", "{{.Names}}"], capture_output=True, text=True).stdout.split()
                 self.check("floci_teardown_verified", not left, left=left)
             shutil.rmtree(self.workdir, ignore_errors=True)
@@ -235,6 +283,17 @@ class Proof:
                    reply.get("FunctionError") is None and payload.get("body", "").encode() == self.reference,
                    status=reply["StatusCode"])
 
+    def write_live_status(self, started):
+        LIVE.mkdir(parents=True, exist_ok=True)
+        status = {"provider": "aws", "target": self.target, "service": "Lambda + HTTP API", "region": REGION,
+                  "status": "running", "since_utc": started, "expires_at": self.expires_at, "run_id": self.run_id,
+                  "endpoint": self.outputs.get("endpoint"), "function": self.outputs.get("function_name"),
+                  "live_version": self.outputs.get("live_version"), "api_id": self.outputs.get("api_id"),
+                  "resources": self.facts.get("state", []), "latency_ms": self.facts.get("latency_ms"),
+                  "teardown": f"py -3.10 -B -m cloud360.aws_deploy_proof --target {self.target} --action down"}
+        self.status_file.write_text(json.dumps(status, indent=2), encoding="utf-8")
+        self.check("live_status_written", True, file=self.status_file.relative_to(ROOT).as_posix())
+
     def destroy(self):
         result = self.tf("destroy", "-input=false", "-no-color", "-auto-approve", *self.variables(), timeout=1200)
         left = self.tf("state", "list").stdout.split()
@@ -247,7 +306,7 @@ class Proof:
         from tools.aws_connection_check import regional_inventory
 
         session = boto3.session.Session(profile_name=self.profile, region_name=REGION)
-        name = "cloud360-lab"
+        name = self.prefix
         gone = {}
         try:
             session.client("lambda").get_function(FunctionName=f"{name}-score")
@@ -296,6 +355,7 @@ class Proof:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--target", choices=("floci", "aws"), default="floci")
+    parser.add_argument("--action", choices=("full", "up", "down"), default="full")
     parser.add_argument("--profile", help="AWS profile with short-lived deploy credentials (aws target)")
     parser.add_argument("--account-id", help="the only AWS account this run may touch (aws target)")
     parser.add_argument(FLAG, dest="authorized", action="store_true")
@@ -305,7 +365,7 @@ def main(argv=None):
             parser.exit(2, f"Nada foi chamado. O deploy na AWS real só roda na sessão conjunta, com {FLAG}.\n")
         if not (args.profile and args.account_id and args.account_id.isdigit() and len(args.account_id) == 12):
             parser.exit(2, "Informe --profile e --account-id (12 dígitos) para o alvo aws.\n")
-    proof = Proof(args.target, args.profile, args.account_id)
+    proof = Proof(args.target, args.profile, args.account_id, args.action)
     return 0 if proof.execute()["status"] == "PASS" else 1
 
 

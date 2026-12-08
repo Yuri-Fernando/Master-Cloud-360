@@ -31,7 +31,7 @@ class GateTests(unittest.TestCase):
         with patch.object(deploy, "Proof") as proof:
             proof.return_value.execute.return_value = {"status": "PASS"}
             self.assertEqual(deploy.main([]), 0)
-        proof.assert_called_once_with("floci", None, None)
+        proof.assert_called_once_with("floci", None, None, "full")
 
     def test_emulator_environment_carries_no_aws_configuration(self):
         with patch.dict("os.environ", {"AWS_PROFILE": "real", "AWS_ACCESS_KEY_ID": "x", "TF_VAR_x": "y"}):
