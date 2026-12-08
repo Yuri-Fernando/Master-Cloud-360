@@ -222,6 +222,46 @@ class GlobalIntegrationAuditTests(unittest.TestCase):
         self.assertEqual(result["broken"], [], result["broken"])
         self.assertEqual(result["unregistered_mcp_tools"], [])
 
+    def test_justified_gaps_carry_a_reason_and_none_is_stale(self):
+        result = integration_audit.audit()
+        self.assertEqual(result["stale_justifications"], [])
+        for gap in result["justified_gaps"]:
+            self.assertGreaterEqual(len(gap["reason"]), integration_audit.MIN_JUSTIFICATION, gap)
+        states = {row["id"]: row["checks"] for row in result["modules"]}
+        self.assertTrue(all(states[g["module"]][g["check"]] == "JUSTIFIED" for g in result["justified_gaps"]))
+
+    def synthetic(self, **module):
+        base = {"id": "m", "layer": "data_integration", "status": "LOCALLY_TESTED", "code": [], "tests": [],
+                "api": [], "mcp_tools": [], "evidence": [], "capabilities": ["X"], "metrics": []}
+        registry = {"modules": [{**base, **module}]}
+        with patch.object(integration_audit.platform, "load_registry", return_value=registry):
+            return integration_audit.audit()
+
+    def test_justification_never_passes_and_short_reasons_do_not_count(self):
+        result = self.synthetic(gap_justifications={"api": "x" * 40, "tests": "curto"})
+        checks = result["modules"][0]["checks"]
+        self.assertEqual((checks["api"], checks["tests"]), ("JUSTIFIED", "GAP"))
+        self.assertIn({"module": "m", "check": "tests"}, result["gaps"])
+
+    def test_justification_cannot_hide_broken_wiring_and_is_reported_stale(self):
+        result = self.synthetic(api=["/nao/existe"], gap_justifications={"api": "y" * 40})
+        self.assertEqual(result["modules"][0]["checks"]["api"], "BROKEN")
+        self.assertEqual(result["summary"]["verdict"], "BROKEN_WIRING")
+        self.assertEqual(result["stale_justifications"], [{"module": "m", "check": "api", "state": "BROKEN"}])
+
+    def test_all_gaps_justified_leaves_no_open_gap(self):
+        reasons = {name: "z" * 40 for name in ("tests", "api", "mcp_ready", "evidence", "observability")}
+        result = self.synthetic(gap_justifications=reasons)
+        self.assertEqual((result["summary"]["gaps"], result["summary"]["justified_gaps"]), (0, 5))
+
+    def test_verdict_order(self):
+        v = integration_audit.verdict
+        self.assertEqual(v([1], [], [], [], []), "BROKEN_WIRING")
+        self.assertEqual(v([], [], [], [1], [1]), "INTEGRATED_WITH_GAPS")  # a stale reason reopens the verdict
+        self.assertEqual(v([], [1], [], [], [1]), "INTEGRATED_WITH_GAPS")
+        self.assertEqual(v([], [], [], [], [1]), "INTEGRATED_WITH_JUSTIFIED_GAPS")
+        self.assertEqual(v([], [], [], [], []), "INTEGRATED")
+
 
 if __name__ == "__main__":
     unittest.main()

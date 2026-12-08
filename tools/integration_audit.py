@@ -21,6 +21,10 @@ if str(ROOT) not in sys.path:
 
 from cloud360 import platform  # noqa: E402
 
+# A GAP may be accepted by design only with a written reason in the module's ``gap_justifications``: it becomes
+# JUSTIFIED (never PASS), is listed with the reason, never covers BROKEN wiring, and a reason left on a check that is
+# no longer a gap is reported as stale (verdict back to INTEGRATED_WITH_GAPS) so it cannot linger unnoticed.
+MIN_JUSTIFICATION = 40
 RUNTIME_LAYERS = {"workload_management", "observability", "dashboard", "aiops", "data_integration"}
 IGNORED = {"__init__.py"}
 
@@ -47,11 +51,19 @@ def test_corpus():
                      for path in (ROOT / folder).glob("test_*.py"))
 
 
+def verdict(broken, gaps, orphans, stale, justified):
+    if broken:
+        return "BROKEN_WIRING"
+    if gaps or orphans or stale:
+        return "INTEGRATED_WITH_GAPS"
+    return "INTEGRATED_WITH_JUSTIFIED_GAPS" if justified else "INTEGRATED"
+
+
 def audit():
     registry = platform.load_registry()
     index = platform.read_json(platform.INDEX)
     routes, tools, tests_text = served_routes(), mcp_tools(), test_corpus()
-    broken, gaps, modules = [], [], []
+    broken, gaps, modules, justified, stale = [], [], [], [], []
     registered_code = set()
     for module in registry["modules"]:
         key = module["id"]
@@ -74,9 +86,16 @@ def audit():
                              ("mcp_ready", unknown_tools), ("evidence", missing_evidence)):
             if values:
                 broken.append({"module": key, "check": name, "missing": values})
+        reasons = module.get("gap_justifications", {})
         for name, state in row["checks"].items():
-            if state == "GAP":
+            reason = str(reasons.get(name, "")).strip()
+            if state == "GAP" and len(reason) >= MIN_JUSTIFICATION:
+                row["checks"][name] = "JUSTIFIED"
+                justified.append({"module": key, "check": name, "reason": reason})
+            elif state == "GAP":
                 gaps.append({"module": key, "check": name})
+        stale.extend({"module": key, "check": name, "state": row["checks"].get(name)}
+                     for name in reasons if row["checks"].get(name) != "JUSTIFIED")
         modules.append(row)
 
     code_files = [path.relative_to(ROOT).as_posix() for folder in ("cloud360", "tools")
@@ -105,11 +124,13 @@ def audit():
     unregistered_tools = sorted(tool for tool in tools
                                 if not any(tool in module["mcp_tools"] for module in registry["modules"]))
     summary = {
-        "modules": len(modules), "broken": len(broken), "gaps": len(gaps), "orphans": len(orphans),
+        "modules": len(modules), "broken": len(broken), "gaps": len(gaps), "justified_gaps": len(justified),
+        "stale_justifications": len(stale), "orphans": len(orphans),
         "untested_routes": len(untested_routes), "untested_tools": len(untested_tools),
-        "verdict": "BROKEN_WIRING" if broken else "INTEGRATED_WITH_GAPS" if gaps or orphans else "INTEGRATED",
+        "verdict": verdict(broken, gaps, orphans, stale, justified),
     }
-    return {"summary": summary, "modules": modules, "broken": broken, "gaps": gaps, "orphans": orphans,
+    return {"summary": summary, "modules": modules, "broken": broken, "gaps": gaps, "justified_gaps": justified,
+            "stale_justifications": stale, "orphans": orphans,
             "duplicated_constants": shared, "conflicting_pins": conflicting, "untested_routes": untested_routes,
             "untested_mcp_tools": untested_tools, "unregistered_mcp_tools": unregistered_tools}
 
@@ -119,7 +140,8 @@ def markdown(result):
              "Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do "
              "dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.", "",
              f"**Veredito** `{result['summary']['verdict']}` · módulos {result['summary']['modules']} · "
-             f"ligações quebradas {result['summary']['broken']} · lacunas {result['summary']['gaps']} · "
+             f"ligações quebradas {result['summary']['broken']} · lacunas abertas {result['summary']['gaps']} · "
+             f"lacunas justificadas {result['summary']['justified_gaps']} · "
              f"código sem registro {result['summary']['orphans']}", "",
              "| Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -139,8 +161,14 @@ def markdown(result):
               for name, paths in result["duplicated_constants"].items()] or ["- nenhuma"]
     lines += ["", "## Pins conflitantes em requirements", ""]
     lines += [f"- `{name}`: {', '.join(values)}" for name, values in result["conflicting_pins"].items()] or ["- nenhum"]
-    lines += ["", "## Lacunas por módulo", ""]
+    lines += ["", "## Lacunas abertas por módulo", ""]
     lines += [f"- `{gap['module']}`: {gap['check']}" for gap in result["gaps"]] or ["- nenhuma"]
+    lines += ["", "## Lacunas justificadas por desenho (não contam como PASS)", ""]
+    lines += [f"- `{gap['module']}` · {gap['check']}: {gap['reason']}" for gap in result["justified_gaps"]] \
+        or ["- nenhuma"]
+    lines += ["", "## Justificativas obsoletas (a checagem não é mais lacuna)", ""]
+    lines += [f"- `{s['module']}` · {s['check']}: {s['state']}" for s in result["stale_justifications"]] \
+        or ["- nenhuma"]
     return "\n".join(lines) + "\n"
 
 

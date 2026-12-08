@@ -252,10 +252,10 @@ def audit():
     summary["verdict"] = "FAIL" if summary["secrets_found"] or mismatches or summary["sensitive_files_tracked"] \
         else ("PASS_WITH_FINDINGS" if summary["reproof"]["fail"] or summary["gitignore_gaps"] or emails else "PASS")
     return {"summary": summary, "modules": modules, "reproof": reproof_rows, "catalog": catalog_summary(index),
-            "security": security, "findings": findings(index, integration)}
+            "security": security, "findings": findings(index, integration, catalog_summary(index))}
 
 
-def findings(index, integration):
+def findings(index, integration, cat=None):
     """Known limits and findings, read from the index so the report never drifts from the evidence."""
     out = []
     rag = index.get("pr24", {}).get("regression_2026_12_08")
@@ -268,12 +268,15 @@ def findings(index, integration):
     vps = index.get("oracle_showcase_2026_12_08", {}).get("vps_audit", {})
     if vps.get("finding"):
         out.append(("VPS Oracle", vps["finding"]))
-    out.append(("Catálogo", "A carga canônica v2 continua bloqueada: o arquivo fonte não está no disco. O painel "
-                            "usa o catálogo v1 com as provas de hoje (CURRENT_V1)."))
-    gaps = Counter(f"{k}" for row in integration["modules"] for k, v in row["checks"].items() if v == "GAP")
-    out.append(("Integração", "Lacunas por desenho: " + ", ".join(f"{k} {v}" for k, v in sorted(gaps.items()))
-                + ". São ferramentas offline e provas sem rota de API, além de registros históricos da AWS sem teste "
-                  "executável."))
+    cat = cat or {}
+    proven = cat.get("services", 0) - cat.get("proof_levels", {}).get("NOT_VERIFIED", 0)
+    out.append(("Catálogo", f"Estado {cat.get('state')}: {proven} de {cat.get('services', 0)} serviços com prova "
+                            "(execução PASS no índice e SHA-256 conferido); o resto fica NOT_VERIFIED."))
+    for kind, label in (("GAP", "Lacunas abertas"), ("JUSTIFIED", "Lacunas justificadas por desenho")):
+        gaps = Counter(k for row in integration["modules"] for k, v in row["checks"].items() if v == kind)
+        if gaps:
+            out.append(("Integração", f"{label}: " + ", ".join(f"{k} {v}" for k, v in sorted(gaps.items()))
+                        + " (motivo de cada uma em docs/audit/INTEGRATION_AUDIT.md)."))
     for key in ("aiops_vps_2026_12_08", "oracle_showcase_2026_12_08", "floci_sweep_2026_12_08"):
         for row in index.get(key, {}).get("failed_then_fixed", []):
             out.append(("Falhou e foi corrigido", f"`{row['run_id']}`: {row['reason']}"))
@@ -298,7 +301,8 @@ def markdown(result, run_id, commit, dirty=False):
            "| Classificação | " + " · ".join(f"{CLASS_LABEL.get(k, k)} {v}" for k, v in
                                            sorted(s["classification"].items(), key=lambda x: -x[1])) + " |",
            "| Natureza dos dados | " + " · ".join(f"{k} {v}" for k, v in sorted(s["data"].items())) + " |",
-           f"| Integração | {s['integration']['broken']} quebradas, {s['integration']['gaps']} lacunas, "
+           f"| Integração | {s['integration']['broken']} quebradas, {s['integration']['gaps']} lacunas abertas, "
+           f"{s['integration'].get('justified_gaps', 0)} justificadas, "
            f"{s['integration']['orphans']} órfãos |",
            "| Artefatos de evidência | " + " · ".join(f"{k} {v}" for k, v in sorted(s["evidence_artifacts"].items()))
            + " |",

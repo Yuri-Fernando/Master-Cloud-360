@@ -507,7 +507,10 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "api": "Prova em lote sem serviço de longa duração: o resultado é o artefato verificado por SHA-256, lido pela ferramenta MCP cloud360_evidence; /api/v1/platform/modules lista a chave da prova. Uma rota própria só repetiria o mesmo JSON."
+   }
   },
   {
    "id": "incremental_sql",
@@ -538,7 +541,11 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "api": "Prova em lote sem serviço de longa duração: o resultado é o artefato verificado por SHA-256, lido pela ferramenta MCP cloud360_evidence; /api/v1/platform/modules lista a chave da prova. Uma rota própria só repetiria o mesmo JSON.",
+    "observability": "Execução em lote de segundos a minutos, sem processo para o Prometheus raspar; as medidas (contagens, tempos, reconciliação) ficam no artefato da prova. Uma métrica de processo morto seria sempre vazia."
+   }
   },
   {
    "id": "postgres_dbre",
@@ -575,7 +582,11 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "api": "Prova em lote sem serviço de longa duração: o resultado é o artefato verificado por SHA-256, lido pela ferramenta MCP cloud360_evidence; /api/v1/platform/modules lista a chave da prova. Uma rota própria só repetiria o mesmo JSON.",
+    "observability": "Execução em lote de segundos a minutos, sem processo para o Prometheus raspar; as medidas (contagens, tempos, reconciliação) ficam no artefato da prova. Uma métrica de processo morto seria sempre vazia. O PostgreSQL do laboratório sobe e desce dentro da prova."
+   }
   },
   {
    "id": "iac_postgres",
@@ -613,7 +624,10 @@
     "LOCAL",
     "FLOCI_AWS"
    ],
-   "data": "not_applicable"
+   "data": "not_applicable",
+   "gap_justifications": {
+    "api": "Módulo Terraform aplicado contra o emulador dentro da prova (plan/apply/destroy); não há estado vivo a consultar depois. O resultado é lido pela ferramenta MCP cloud360_evidence."
+   }
   },
   {
    "id": "model_manifest",
@@ -642,7 +656,10 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "api": "Prova em lote sem serviço de longa duração: o resultado é o artefato verificado por SHA-256, lido pela ferramenta MCP cloud360_evidence; /api/v1/platform/modules lista a chave da prova. Uma rota própria só repetiria o mesmo JSON."
+   }
   },
   {
    "id": "mlops_registry",
@@ -708,7 +725,10 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "api": "Adaptador de contrato chamado dentro de outros fluxos (RAG, remediação); uma rota que aceitasse política arbitrária abriria superfície de decisão sem auditoria. As decisões registradas saem pela ferramenta MCP cloud360_evidence."
+   }
   },
   {
    "id": "image_scan",
@@ -778,7 +798,10 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "not_applicable"
+   "data": "not_applicable",
+   "gap_justifications": {
+    "api": "É o próprio servidor MCP: a interface dele são as seis ferramentas registradas, que leem as mesmas funções das rotas do dashboard. Uma rota HTTP para o MCP duplicaria a superfície."
+   }
   },
   {
    "id": "dashboard",
@@ -974,7 +997,11 @@
     "CLOUD_REAL_DISCONNECTED",
     "HISTORICAL_EVIDENCE"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "api": "Prova em lote sem serviço de longa duração: o resultado é o artefato verificado por SHA-256, lido pela ferramenta MCP cloud360_evidence; /api/v1/platform/modules lista a chave da prova. Uma rota própria só repetiria o mesmo JSON. O runtime Lambda emulado existe só durante a prova.",
+    "observability": "Execução em lote de segundos a minutos, sem processo para o Prometheus raspar; as medidas (contagens, tempos, reconciliação) ficam no artefato da prova. Uma métrica de processo morto seria sempre vazia. Duração e cold start medidos ficam no artefato."
+   }
   },
   {
    "id": "load_balancer_lab",
@@ -1274,7 +1301,10 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "observability": "Carga em lote para o schema bi do PostgreSQL; o Grafana do laboratório lê as tabelas direto. Não há processo do Cloud 360 rodando para expor métricas; volumes por tabela ficam no artefato pr27."
+   }
   },
   {
    "id": "market_matrix",
@@ -1475,7 +1505,10 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "observability": "Avaliação offline de detectores sobre séries sintéticas com rótulo; publicar métricas de uma avaliação offline confundiria com monitoramento real. Os números saem por /api/v1/aiops/drift a partir do artefato verificado."
+   }
   },
   {
    "id": "lab_runtime",
@@ -1600,7 +1633,11 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "not_applicable"
+   "data": "not_applicable",
+   "gap_justifications": {
+    "api": "Ferramenta do operador que lê o workspace privado (_private/, pool Jarvis, handoffs não confiáveis). Expor por API ou MCP publicaria caminhos locais e material não revisado; fica só em CLI por segurança.",
+    "mcp_ready": "Ferramenta do operador que lê o workspace privado (_private/, pool Jarvis, handoffs não confiáveis). Expor por API ou MCP publicaria caminhos locais e material não revisado; fica só em CLI por segurança."
+   }
   },
   {
    "id": "jarvis_workspace",
@@ -1628,7 +1665,11 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "not_applicable"
+   "data": "not_applicable",
+   "gap_justifications": {
+    "api": "Ferramenta do operador que lê o workspace privado (_private/, pool Jarvis, handoffs não confiáveis). Expor por API ou MCP publicaria caminhos locais e material não revisado; fica só em CLI por segurança.",
+    "mcp_ready": "Ferramenta do operador que lê o workspace privado (_private/, pool Jarvis, handoffs não confiáveis). Expor por API ou MCP publicaria caminhos locais e material não revisado; fica só em CLI por segurança."
+   }
   },
   {
    "id": "ecosystem_repos",
@@ -1653,7 +1694,11 @@
    "environments": [
     "LOCAL"
    ],
-   "data": "not_applicable"
+   "data": "not_applicable",
+   "gap_justifications": {
+    "api": "Ferramenta do operador que lê o workspace privado (_private/, pool Jarvis, handoffs não confiáveis). Expor por API ou MCP publicaria caminhos locais e material não revisado; fica só em CLI por segurança. Os pins públicos estão em ecosystem/repos.json no repositório.",
+    "mcp_ready": "Ferramenta do operador que lê o workspace privado (_private/, pool Jarvis, handoffs não confiáveis). Expor por API ou MCP publicaria caminhos locais e material não revisado; fica só em CLI por segurança."
+   }
   },
   {
    "id": "mcp_real_profiles",
@@ -1685,7 +1730,11 @@
     "LOCAL",
     "CLOUD_REAL_DISCONNECTED"
    ],
-   "data": "not_applicable"
+   "data": "not_applicable",
+   "gap_justifications": {
+    "api": "Ativa perfil MCP de conta real e sessão com MFA digitado pelo dono. Expor por API ou MCP permitiria abrir conexão real a partir do painel, o que a regra R$ 0 e a autorização por sessão proíbem.",
+    "mcp_ready": "Ativa perfil MCP de conta real e sessão com MFA digitado pelo dono. Expor por API ou MCP permitiria abrir conexão real a partir do painel, o que a regra R$ 0 e a autorização por sessão proíbem."
+   }
   },
   {
    "id": "aws_real_records",
@@ -1705,12 +1754,19 @@
    "mcp_tools": [],
    "metrics": [],
    "evidence": [],
-   "tests": [],
+   "tests": [
+    "cloud360/tests/test_real_records.py"
+   ],
    "depends_on": [],
    "environments": [
     "HISTORICAL_EVIDENCE"
    ],
-   "data": "real"
+   "data": "real",
+   "gap_justifications": {
+    "api": "Registros da AWS real derivados de states Terraform locais; os brutos ficam fora do Git. O painel mostra só a classificação 'evidência histórica' do overview, nunca o registro, para não sugerir infraestrutura ativa.",
+    "mcp_ready": "Mesmo motivo da API: dados reais históricos não passam por ferramenta de agente; o inventário mascarado está em docs/aws-real/INVENTARIO.md para leitura humana.",
+    "evidence": "A sessão real (2026-11-12) é anterior ao índice de provas e não pode ser reexecutada: tocar a AWS real é proibido nesta etapa. O registro é o inventário mascarado em docs/aws-real/, não uma prova PASS."
+   }
   },
   {
    "id": "live_clouds",
