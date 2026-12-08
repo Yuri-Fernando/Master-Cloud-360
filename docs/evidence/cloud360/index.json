@@ -2242,6 +2242,26 @@
         "total": 24,
         "failed_checks": [],
         "note": "reauditoria 08/12/2026 (tools/reproof_all.py)"
+      },
+      {
+        "run_id": "cloud360-pr15-obs-f60186017e2d",
+        "status": "FAIL",
+        "started_utc": "2026-12-08T19:44:19+00:00",
+        "finished_utc": "2026-12-08T19:51:44+00:00",
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-f60186017e2d.json",
+        "sha256": "868df28815e4b388892bbd1d7bfca36c149342d83189492ee2e28d5eeef42404",
+        "source_commit": "54df1dfae6bcc1817400eb5679e3f06e7754285a",
+        "worktree_dirty": false
+      },
+      {
+        "run_id": "cloud360-pr15-obs-226e4560a900",
+        "status": "PASS",
+        "started_utc": "2026-12-08T20:41:51+00:00",
+        "finished_utc": "2026-12-08T20:48:24+00:00",
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-226e4560a900.json",
+        "sha256": "cb12097f3f2e2eeaf8f3a73591e2c162cdec25a1f8e6210d141dbe7006f9b904",
+        "source_commit": "54df1dfae6bcc1817400eb5679e3f06e7754285a",
+        "worktree_dirty": false
       }
     ],
     "history_note": "First run FAIL (SLI rule empty without 5xx series; audit dir missing), fixed and rerun. Second run PASS on a dirty worktree; third run PASS on the committed SHA is the reference. Fourth run PASS on 2ab9af7 (keep-alive workload) is the current reference. Fifth reference run (20 checks, with traces) on 19a9b5e belongs to PR-16.",
@@ -6153,5 +6173,94 @@
       "A revisão de runtime lê o compose do laboratório; contêineres de terceiros já existentes na VPS não são alterados nem inspecionados aqui."
     ],
     "next": "Decidir com o dono quais serviços do laboratório recebem read_only/cap_drop/limites (cada um com sua prova)."
+  },
+  "reaudit_final_2026_12_08": {
+    "status": "PASS_WITH_FINDINGS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "baseline_commit": "99d199b",
+    "real_cloud_spend_brl": 0,
+    "scope": "Fechamento da REAUDITORIA §3-16: reexecução local das 30 provas (sem alvo de nuvem real), reexecução isolada das duas que falharam na rodada completa e auditoria final de capacidades, integração e segredos.",
+    "commands": [
+      "py -3.10 -B -m tools.reproof_all",
+      "py -3.10 -B -m cloud360.aws_deploy_proof",
+      "py -3.10 -B -m cloud360.observability_proof",
+      "py -3.10 -B -m tools.capability_audit --markdown docs/audit/CAPABILITY_AUDIT.md",
+      "py -3.10 -B -m unittest discover -s cloud360/tests",
+      "py -3.10 -B -S -m unittest discover -s tools/tests"
+    ],
+    "runs": [
+      {
+        "kind": "reproof",
+        "artifact": "_private/cloud360/evidence/reproof/cloud360-reproof-76b5459eaea7.json",
+        "sha256": "eeb0324e80f798b6edf1680a8e4bec1b9eecc6adaa7ca6e9db7d0cb7e787cead",
+        "run_id": "cloud360-reproof-76b5459eaea7",
+        "status": "FAIL",
+        "finished_utc": "2026-12-08T20:35:24+00:00"
+      },
+      {
+        "kind": "rerun_aws_deploy_floci",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-floci-full-5ee747d692f0.json",
+        "sha256": "ae5a85353c22a836ca19a376bf0f4ede403a4301f8add7e483ecfbc7c1e09d37",
+        "run_id": "cloud360-deploy-aws-floci-full-5ee747d692f0",
+        "status": "FAIL",
+        "finished_utc": "2026-12-08T20:25:58+00:00"
+      },
+      {
+        "kind": "rerun_aws_deploy_floci",
+        "artifact": "_private/cloud360/evidence/deploy_aws/cloud360-deploy-aws-floci-full-bd57d7a0b55c.json",
+        "sha256": "f3a1ea703b320a6d39096595f5a0120d5060c6e62e80bea777003633b0a0b927",
+        "run_id": "cloud360-deploy-aws-floci-full-bd57d7a0b55c",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T20:40:00+00:00"
+      },
+      {
+        "kind": "rerun_observability",
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-f60186017e2d.json",
+        "sha256": "868df28815e4b388892bbd1d7bfca36c149342d83189492ee2e28d5eeef42404",
+        "run_id": "cloud360-pr15-obs-f60186017e2d",
+        "status": "FAIL",
+        "finished_utc": "2026-12-08T19:51:44+00:00"
+      },
+      {
+        "kind": "rerun_observability",
+        "artifact": "_private/cloud360/evidence/pr15/cloud360-pr15-obs-226e4560a900.json",
+        "sha256": "cb12097f3f2e2eeaf8f3a73591e2c162cdec25a1f8e6210d141dbe7006f9b904",
+        "run_id": "cloud360-pr15-obs-226e4560a900",
+        "status": "PASS",
+        "finished_utc": "2026-12-08T20:48:24+00:00"
+      },
+      {
+        "kind": "capability_audit",
+        "artifact": "_private/cloud360/evidence/capability_audit/cloud360-capability-audit-efee1e6eb316.json",
+        "sha256": "ed3f06eb8ded0d8f8eebe7f7d2522f22ec1922ed6482fa03316064f3fd497731",
+        "run_id": "cloud360-capability-audit-efee1e6eb316",
+        "status": "PASS_WITH_FINDINGS",
+        "finished_utc": "2026-12-08T20:51:36+00:00"
+      }
+    ],
+    "result": {
+      "reproof_full_run": "28/30 PASS (aws_deploy_floci e observability_proof FAIL na rodada completa)",
+      "reruns": "aws_deploy_floci PASS 13/13 e observability_proof PASS 24/24, reexecutadas sozinhas",
+      "tests": "cloud360/tests 354 OK (5 skipped) com o site-packages do Python 3.10; tools/tests 10 OK",
+      "tests_limitation": "com -S, 12 testes de cloud360/tests falham na importação de pacotes de terceiros (boto3/botocore, yaml); não é falha de lógica",
+      "evidence_artifacts_ok": 342,
+      "secrets_found": 0,
+      "integration": "47 módulos, 0 quebradas, 1 lacuna aberta, 24 justificadas, 0 órfãos, 0 justificativas vencidas",
+      "catalog_proven": "161/232"
+    },
+    "failed_then_fixed": [
+      {
+        "run_id": "cloud360-deploy-aws-floci-full-5ee747d692f0",
+        "reason": "compose up falhou durante a rodada completa, com o host disputado por outros containers. Reexecutada sozinha, passou 13/13 (bd57d7a0b55c). O código não mudou."
+      },
+      {
+        "run_id": "cloud360-pr15-obs-f60186017e2d",
+        "reason": "RemoteDisconnected depois de 21 checks PASS, sob contenção de carga na rodada completa. O teardown foi verificado. Reexecutada sozinha, passou 24/24 (226e4560a900). O código não mudou."
+      }
+    ],
+    "notes": [
+      "Para acelerar, os containers floci e floci-aws-eks-argus-platform-lab-eks, que estavam fora do laboratório, foram parados com autorização do usuário. Não foram removidos. O estado EKS em memória se perde: para restaurar, rodar docker start e reaplicar o Terraform.",
+      "A primeira execução da auditoria recusou o markdown porque o texto de SECRET_SCAN_LIMITS citava prefixos literais de segredo. O texto foi reescrito e o guard não foi afrouxado."
+    ]
   }
 }

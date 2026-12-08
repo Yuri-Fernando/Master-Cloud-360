@@ -2,6 +2,7 @@
 
 | Preciso de | Onde consultar |
 | --- | --- |
+| Entender o projeto inteiro: arquitetura, domínios, resultados e limites | [Visão técnica definitiva](CLOUD360_VISAO_TECNICA.md) e [comparativo com a baseline 99d199b](audit/REAUDITORIA_COMPARATIVO.md) |
 | Consultar o planejamento detalhado até o MCP das nuvens | [Plano mestre](../CLOUD360_PLANO_MESTRE.md) e [retomada pelo Codex](../CODEX_CONTINUIDADE_CLOUD360.md) |
 | Consultar o que foi entregue desde o F0 | [Histórico de execução](../CLOUD360_HISTORICO_EXECUCAO.md) |
 | Retomar o trabalho e entender o estado | [Arquivo mestre](progress/CLOUD360_MASTER.md), [status](progress/CLOUD360_STATUS.md), [changelog](progress/CLOUD360_CHANGELOG.md) e [decisões](progress/CLOUD360_DECISION_LOG.md) |
@@ -38,6 +39,9 @@
 | Ver a integração global e a prontidão para o gate MCP | [Auditoria de integração](audit/INTEGRATION_AUDIT.md) e [prontidão MCP F0–F18](audit/MCP_READINESS.md); contratos e checklist da sessão conjunta em [MCP_CONNECTION_CONTRACTS](audit/MCP_CONNECTION_CONTRACTS.md) |
 | Acompanhar as etapas antes do MCP das nuvens | [Checklist pré-cloud](runbooks/cloud360/PRE_CLOUD.md) |
 | Saber o que é real, emulado ou sintético, e o que foi reexecutado | [Auditoria de capacidades e segurança](audit/CAPABILITY_AUDIT.md), gerada por `py -3.10 -B -m tools.capability_audit --markdown docs/audit/CAPABILITY_AUDIT.md` |
+| Ver estudos experimentais do AIOps e da recuperação do RAG | [AIOPS_STUDY](audit/AIOPS_STUDY.md) e [RAG_RETRIEVAL_STUDY](audit/RAG_RETRIEVAL_STUDY.md) |
+| Conferir SBOM, licenças, endurecimento por serviço e o restore do backup | [SUPPLY_CHAIN](audit/SUPPLY_CHAIN.md) e `py -3.10 -B -m tools.oracle_restore` |
+| Preparar mudanças na infraestrutura real que dependem de autorização | [Endurecimento do Coolify](runbooks/cloud360/COOLIFY_HARDENING_PROPOSAL.md) e [limpeza do projeto GCP](runbooks/cloud360/GCP_LAB_CLEANUP.md) |
 | Auditar a baseline e conferir resultados | [Baseline AWS](audit/BASELINE_AS_BUILT.md) e [índice de evidências Cloud 360](evidence/cloud360/index.json) |
 | Registrar documentos recebidos | [Inbox local](../handoff/README.md), [histórico de contexto](context/ROOT_CONTEXT_CHANGELOG.md) e [conflitos](context/CONFLICTS_AND_DECISIONS.md) |
 | Consultar o índice privado de clones | [Integração Jarvis](integrations/JARVIS_WORKSPACE.md) |

@@ -140,7 +140,7 @@ def scan_tracked(files):
 
 SECRET_SCAN_LIMITS = (
     "Detecção por formato conhecido (regex): chaves AWS AKIA/ASIA, chave privada PEM, tokens GitHub, chave Google "
-    "AIza, sk-, Supabase sbp_, OAuth GOCSPX-, Stripe whsec_, Slack xox* e JWT. Senha "
+    "AIza, sk-, Supabase sbp_, segredo OAuth do Google (prefixo GOCSPX), segredo de webhook do Stripe (prefixo whsec), Slack xox* e JWT. Senha "
     "arbitrária, connection string sem prefixo e segredo de alta entropia sem formato não são detectados.",
     "Arquivos atuais: só extensões de texto conhecidas, até 2 MB e em UTF-8; binários, imagens, PDFs e arquivos em "
     "outra codificação ficam fora. Linhas que definem a própria regex são puladas.",

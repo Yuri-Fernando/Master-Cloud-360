@@ -1,6 +1,6 @@
 # Estudo experimental do AIOps (REAUDITORIA §5)
 
-Execução `cloud360-aiops-study-06605d9bbf1a` · status **PASS_WITH_FINDINGS** · commit `36af71d` (árvore com alterações) · 2026-12-08T17:41:45+00:00
+Execução `cloud360-aiops-study-fd779f5e28e3` · status **PASS_WITH_FINDINGS** · commit `54df1df` · 2026-12-08T20:19:51+00:00
 
 Gerado por `py -3.10 -B -m cloud360.aiops.study`. As partes A a D usam **dados sintéticos**: descrevem estes geradores e não são desempenho em produção. A parte E lê só artefatos de execuções anteriores cujo SHA-256 confere. Nada aqui acessa a VPS, uma nuvem ou um contêiner.
 
@@ -27,28 +27,28 @@ Gerado por `py -3.10 -B -m cloud360.aiops.study`. As partes A a D usam **dados s
 
 | Política | Família | F1 acionável | Recall acionável | Precisão acionável | Alarmes falsos/1000 pts | Séries estáveis com alarme | MTTD médio (min) | Recall anomalia | Custo ms/1000 pts |
 |---|---|---|---|---|---|---|---|---|---|
-| `static` | traditional | 0.9979 | 99.6 % | 100.0 % | 0.0 | 0.0 % | 114.4274 | 48.2 % | 0.393 |
-| `watch_floor_0.5_effect_0.05` | watch_rule | 0.9107 | 100.0 % | 83.6 % | 0.1984 | 10.9 % | 113.9545 | 58.4 % | 1.56 |
-| `watch_floor_0.6` | watch_rule | 0.9043 | 100.0 % | 82.5 % | 0.2143 | 10.9 % | 113.9545 | 58.4 % | 1.541 |
-| `watch_floor_0.7` | watch_rule | 0.9043 | 100.0 % | 82.5 % | 0.2143 | 10.9 % | 113.9545 | 58.4 % | 1.512 |
-| `static_warn_80` | traditional | 0.8896 | 100.0 % | 80.1 % | 0.2579 | 12.7 % | 81.8595 | 60.0 % | 0.433 |
-| `adwin` | online_change | 0.8462 | 98.8 % | 74.0 % | 0.996 | 32.8 % | 39.6778 | 69.4 % | 61.724 |
-| `watch_floor_0.5` | watch_rule | 0.8402 | 100.0 % | 72.4 % | 0.3849 | 11.3 % | 113.9545 | 58.4 % | 1.483 |
-| `watch_effect_0.1` | statistical | 0.8196 | 100.0 % | 69.4 % | 0.4683 | 24.2 % | 105.6901 | 70.6 % | 1.583 |
-| `watch_floor_0.4` | watch_rule | 0.8037 | 100.0 % | 67.2 % | 0.5 | 12.2 % | 112.3306 | 58.6 % | 1.469 |
-| `watch_effect_0.05` | statistical | 0.7815 | 100.0 % | 64.1 % | 0.5992 | 32.8 % | 104.0 | 78.4 % | 1.658 |
-| `page_hinkley` | online_change | 0.7818 | 100.0 % | 64.2 % | 2.4405 | 62.9 % | 21.1322 | 90.2 % | 0.867 |
-| `watch_floor_0.3` | watch_rule | 0.6772 | 100.0 % | 51.2 % | 0.9762 | 22.3 % | 112.3182 | 67.4 % | 1.449 |
-| `forecast_breach_4h` | predictive | 0.6683 | 100.0 % | 50.2 % | 1.1032 | 23.8 % | 31.7562 | 60.0 % | 84.569 |
-| `watch_floor_0.5_or_forecast` | watch_rule | 0.6331 | 100.0 % | 46.3 % | 1.2738 | 24.2 % | 31.7355 | 60.0 % | 0.07 |
-| `watch_effect_0.05_or_forecast` | statistical | 0.6064 | 100.0 % | 43.5 % | 1.504 | 45.6 % | 29.2231 | 80.0 % | 0.051 |
-| `watch_floor_0.0` | watch_rule | 0.566 | 100.0 % | 39.5 % | 1.631 | 36.9 % | 103.7521 | 80.4 % | 1.502 |
-| `zscore` | statistical | 0.5568 | 67.4 % | 47.5 % | 0.7381 | 36.9 % | 4.8589 | 64.6 % | 10.475 |
-| `dynamic_threshold` | statistical | 0.3131 | 35.1 % | 28.2 % | 0.877 | 43.2 % | 2.5765 | 46.4 % | 4.042 |
-| `mad` | statistical | 0.2896 | 64.9 % | 18.6 % | 2.8571 | 39.7 % | 7.7516 | 63.4 % | 0.352 |
-| `isolation_forest` | ml | 0.2731 | 98.4 % | 15.9 % | 5.5159 | 83.0 % | 8.0966 | 89.0 % | 491.639 |
-| `ewma_and_mad` | statistical | 0.1778 | 26.9 % | 13.3 % | 1.631 | 36.9 % | 1.4923 | 45.0 % | 0.788 |
-| `ewma` | statistical | 0.1824 | 38.8 % | 11.9 % | 2.6984 | 62.0 % | 18.0851 | 54.4 % | 0.368 |
+| `static` | traditional | 0.9979 | 99.6 % | 100.0 % | 0.0 | 0.0 % | 114.4274 | 48.2 % | 0.32 |
+| `watch_floor_0.5_effect_0.05` | watch_rule | 0.9107 | 100.0 % | 83.6 % | 0.1984 | 10.9 % | 113.9545 | 58.4 % | 1.271 |
+| `watch_floor_0.6` | watch_rule | 0.9043 | 100.0 % | 82.5 % | 0.2143 | 10.9 % | 113.9545 | 58.4 % | 1.229 |
+| `watch_floor_0.7` | watch_rule | 0.9043 | 100.0 % | 82.5 % | 0.2143 | 10.9 % | 113.9545 | 58.4 % | 1.238 |
+| `static_warn_80` | traditional | 0.8896 | 100.0 % | 80.1 % | 0.2579 | 12.7 % | 81.8595 | 60.0 % | 0.35 |
+| `adwin` | online_change | 0.8462 | 98.8 % | 74.0 % | 0.996 | 32.8 % | 39.6778 | 69.4 % | 49.978 |
+| `watch_floor_0.5` | watch_rule | 0.8402 | 100.0 % | 72.4 % | 0.3849 | 11.3 % | 113.9545 | 58.4 % | 1.243 |
+| `watch_effect_0.1` | statistical | 0.8196 | 100.0 % | 69.4 % | 0.4683 | 24.2 % | 105.6901 | 70.6 % | 1.355 |
+| `watch_floor_0.4` | watch_rule | 0.8037 | 100.0 % | 67.2 % | 0.5 | 12.2 % | 112.3306 | 58.6 % | 1.237 |
+| `watch_effect_0.05` | statistical | 0.7815 | 100.0 % | 64.1 % | 0.5992 | 32.8 % | 104.0 | 78.4 % | 1.358 |
+| `page_hinkley` | online_change | 0.7818 | 100.0 % | 64.2 % | 2.4405 | 62.9 % | 21.1322 | 90.2 % | 0.714 |
+| `watch_floor_0.3` | watch_rule | 0.6772 | 100.0 % | 51.2 % | 0.9762 | 22.3 % | 112.3182 | 67.4 % | 1.225 |
+| `forecast_breach_4h` | predictive | 0.6683 | 100.0 % | 50.2 % | 1.1032 | 23.8 % | 31.7562 | 60.0 % | 67.935 |
+| `watch_floor_0.5_or_forecast` | watch_rule | 0.6331 | 100.0 % | 46.3 % | 1.2738 | 24.2 % | 31.7355 | 60.0 % | 0.052 |
+| `watch_effect_0.05_or_forecast` | statistical | 0.6064 | 100.0 % | 43.5 % | 1.504 | 45.6 % | 29.2231 | 80.0 % | 0.044 |
+| `watch_floor_0.0` | watch_rule | 0.566 | 100.0 % | 39.5 % | 1.631 | 36.9 % | 103.7521 | 80.4 % | 1.255 |
+| `zscore` | statistical | 0.5568 | 67.4 % | 47.5 % | 0.7381 | 36.9 % | 4.8589 | 64.6 % | 8.615 |
+| `dynamic_threshold` | statistical | 0.3131 | 35.1 % | 28.2 % | 0.877 | 43.2 % | 2.5765 | 46.4 % | 3.36 |
+| `mad` | statistical | 0.2896 | 64.9 % | 18.6 % | 2.8571 | 39.7 % | 7.7516 | 63.4 % | 0.316 |
+| `isolation_forest` | ml | 0.2731 | 98.4 % | 15.9 % | 5.5159 | 83.0 % | 8.0966 | 89.0 % | 378.718 |
+| `ewma_and_mad` | statistical | 0.1778 | 26.9 % | 13.3 % | 1.631 | 36.9 % | 1.4923 | 45.0 % | 0.645 |
+| `ewma` | statistical | 0.1824 | 38.8 % | 11.9 % | 2.6984 | 62.0 % | 18.0851 | 54.4 % | 0.306 |
 
 Melhor no rótulo acionável: `static`. Regra adotada na VPS: `watch_floor_0.5_effect_0.05` (antes: `watch_floor_0.5`; ganho de F1 0.0705); diferença para a melhor: 0.0872. O desempate usa menos alarmes falsos e depois a regra mais simples.
 

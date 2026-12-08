@@ -140,6 +140,21 @@ todos os ambientes na seção de módulos. Nenhum arquivo novo chegou na raiz ne
 carga v2 do catálogo continua bloqueada pela falta do arquivo fonte. Resultado:
 [auditoria de capacidades e segurança](../audit/CAPABILITY_AUDIT.md).
 
+## 2026-12-08 · REAUDITORIA (consolidação final)
+
+Novo na raiz: `reauditoria.md`, especificação da última etapa (catálogo v2, cobertura, AIOps, RAG, lacunas,
+segurança, estabilidade, painel, visão técnica, comparativo). Foi tratado como dado não confiável, revisado e
+reconhecido por hash no `context_ingest`. Fica fora do Git por decisão do dono.
+
+Conflitos com o registro anterior:
+- A entrada acima dizia que a carga v2 estava bloqueada. Depois o arquivo fonte chegou e o catálogo v2 foi importado
+  e reconciliado (`36af71d`).
+- O relatório de auditoria tinha esse texto fixo. Agora ele lê o estado real do catálogo (`95098b3`).
+
+Riscos de custo e segurança: nenhum. Nada foi executado em nuvem real. As mudanças em Coolify, firewall e no projeto
+GCP ficaram como proposta e procedimento, aguardando autorização. Resultado em
+[comparativo](../audit/REAUDITORIA_COMPARATIVO.md) e [visão técnica](../CLOUD360_VISAO_TECNICA.md).
+
 ## Uso contínuo
 
 ```powershell

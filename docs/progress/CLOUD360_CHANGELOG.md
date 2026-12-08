@@ -521,3 +521,26 @@
 - Decisões: VPS Oracle só no fim; push e troca de nome do repositório com o
   dono, no fim.
 - CI `cloud360-pr30-ci-766313a5d375` em `3a91f7f`: PASS numa cópia limpa; `market_matrix` como SKIP porque a fonte privada de capacidades não entra na cópia.
+
+## REAUDITORIA §3-16 · 2026-12-08
+
+- `36af71d`: catálogo v2 canônico com 232 serviços, varredura Floci multicloud e nível de prova por serviço (161/232).
+- `3a5bed9`: o workload passou a ler o corpo pequeno que ficava sem leitura antes de responder.
+- `4f52573`: estudo experimental do AIOps (`aiops_study_2026_12_08`) e regra da VPS com piso de efeito.
+- `01a14db`: o RAG só vetorial passou a indexar em janelas (`windows_norm`), e a regressão pr24 foi resolvida
+  (`80e1df36b2c9`).
+- `95098b3` e `c4d946b`:
+  - lacunas de integração justificadas uma a uma (1 aberta, 24 `JUSTIFIED`);
+  - registros `UNKNOWN` resolvidos pela própria evidência.
+- `54df1df`:
+  - restore da vitrine fora da VPS;
+  - SBOM, licenças e endurecimento por serviço;
+  - lock do laboratório;
+  - 5 novas etapas no `reproof_all`;
+  - painel consolidado.
+- Fechamento:
+  - rodada completa `76b5459eaea7`: 28/30;
+  - `aws_deploy_floci` e `observability` passaram sozinhas (`bd57d7a0b55c`, `226e4560a900`);
+  - auditoria `efee1e6eb316`: PASS_WITH_FINDINGS;
+  - o texto de limites da varredura de segredos deixou de citar prefixos literais;
+  - [comparativo com a baseline](../audit/REAUDITORIA_COMPARATIVO.md), chave `reaudit_final_2026_12_08`.

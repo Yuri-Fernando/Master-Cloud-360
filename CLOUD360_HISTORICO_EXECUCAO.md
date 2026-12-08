@@ -308,6 +308,19 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   simulado de queda medido, AIOps no failover do HAProxy, varredura de 19 serviços AWS no Floci, nível de prova por
   serviço do catálogo (77/232) e auditoria de capacidades e segurança
   ([relatório](docs/audit/CAPABILITY_AUDIT.md), chave `reaudit_2026_12_08`).
+- REAUDITORIA §3-16 fechada, PASS_WITH_FINDINGS.
+  - Entregas:
+    - catálogo v2 canônico com varredura Floci multicloud;
+    - estudo experimental do AIOps;
+    - correção do RAG só vetorial (indexação em janelas);
+    - lacunas de integração justificadas uma a uma;
+    - restore da vitrine fora da VPS;
+    - SBOM, licenças e endurecimento por serviço;
+    - lock do laboratório;
+    - painel consolidado.
+  - Rodada completa: 28/30. As 2 falhas, ambas transitórias com o host disputado, passaram sozinhas.
+  - Números: 354 testes e 161/232 serviços com prova. Na baseline eram 279 testes e 77/232 serviços.
+  - Relatório: [comparativo](docs/audit/REAUDITORIA_COMPARATIVO.md), chave `reaudit_final_2026_12_08`.
 
 ## Continuação registrada
 
