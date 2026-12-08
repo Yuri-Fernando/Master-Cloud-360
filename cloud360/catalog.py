@@ -186,6 +186,8 @@ REVIEWED = (
 )
 SWEEP_PREFIX = "floci_sweep_"
 SWEEP_LEVELS = {"DATA_PLANE": "DATA_PLANE_VERIFIED_LOCAL", "CONTROL_PLANE": "EMULATOR_CONTROL_PLANE"}
+# A cycle run on a substitute proves the substitute, not the catalogued service: no credit in the catalog.
+SWEEP_SUBSTITUTES = {"aws.configuration-policy": "SSM Parameter Store no lugar do AWS Config, que o Floci não emula"}
 
 
 def _runs(entry):
@@ -241,7 +243,7 @@ def extended_proofs(index, services):
             raw = read_json(ROOT / run["artifact"], run["sha256"])
             for service_id, row in raw.get("services", {}).items():
                 level = SWEEP_LEVELS.get(row.get("level"))
-                if level and service_id in services:
+                if level and service_id in services and service_id not in SWEEP_SUBSTITUTES:
                     found.setdefault(service_id, []).append({"level": level, "evidence_key": sweeps[-1],
                                                              "run_id": run["run_id"],
                                                              "proves": f"{row['service']}: ciclo no Floci AWS"})

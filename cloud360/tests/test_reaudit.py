@@ -111,6 +111,20 @@ class CatalogProofLevelTests(unittest.TestCase):
              "sha256": "0" * 64}]}}
         self.assertEqual(catalog.extended_proofs(index, {"oci.virtual-machine": {}}), {})
 
+    def test_a_substitute_in_the_sweep_gives_no_credit(self):
+        with TemporaryDirectory() as folder, patch.object(catalog, "ROOT", Path(folder)):
+            data = json.dumps({"services": {
+                "aws.configuration-policy": {"level": "DATA_PLANE", "service": "SSM Parameter Store"},
+                "aws.secrets-manager": {"level": "DATA_PLANE", "service": "Secrets Manager"}}}).encode()
+            path = Path(folder) / "_private/cloud360/evidence/floci_sweep/s.json"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(data)
+            index = {"floci_sweep_x": {"status": "PASS", "runs": [
+                {"run_id": "cloud360-floci-sweep-1", "status": "PASS", "finished_utc": "t",
+                 "artifact": "_private/cloud360/evidence/floci_sweep/s.json", "sha256": sha256(data).hexdigest()}]}}
+            found = catalog.extended_proofs(index, {"aws.configuration-policy": {}, "aws.secrets-manager": {}})
+        self.assertEqual(list(found), ["aws.secrets-manager"])
+
     def test_levels_are_ordered_strongest_first(self):
         self.assertEqual(list(catalog.PROOF_LEVELS)[0], "REAL_ACTIVE")
         self.assertEqual(list(catalog.PROOF_LEVELS)[-1], "NOT_VERIFIED")
