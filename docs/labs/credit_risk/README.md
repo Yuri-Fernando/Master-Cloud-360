@@ -16,7 +16,7 @@ custo R$ 0. Dados públicos (UCI Taiwan 2005, nos pins do RiskCredit) e sintéti
 | [AUDIT_CREDIT_RISK_COMPARATIVE.md](AUDIT_CREDIT_RISK_COMPARATIVE.md) | antes × depois, achados do RiskCredit, Definition of Done |
 | [OWNER_DECISIONS.md](OWNER_DECISIONS.md) | o que depende de autorização do dono |
 | [P0_RESOLUTION.md](P0_RESOLUTION.md) · [patch RiskCredit](../../patches/riskcredit/README.md) | fechamento de E00/E08/E09/E12, maldição do vencedor medida, serving isolado, hipóteses H1–H3 |
-| [`notebooks/credit_risk/`](../../../notebooks/credit_risk/) | notebooks 01–10 executados localmente |
+| [`notebooks/credit_risk/`](../../../notebooks/credit_risk/) | notebooks 01–09 executados localmente |
 
 ```powershell
 py -3.10 -B -m cloud360.credit_risk_proof                    # prova E00–E13 (≈ 4 min, rede bloqueada)

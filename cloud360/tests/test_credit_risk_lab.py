@@ -156,10 +156,10 @@ class Notebooks(unittest.TestCase):
         from cloud360.credit_risk import notebooks
         expected = ["01_problem_data_target", "02_woe_iv_scorecard", "03_model_evaluation_and_calibration",
                     "04_shap_local_global", "05_drift_and_label_maturity", "06_financial_impact_and_ecl",
-                    "07_registry_serving_parity", "08_production_incident_case", "09_challenger_rollback",
-                    "10_interview_walkthrough"]
+                    "07_registry_serving_parity", "08_production_incident_case", "09_challenger_rollback"]
         self.assertEqual(list(notebooks.NOTEBOOKS), expected)
-        for name, cells in notebooks.NOTEBOOKS.items():
+        self.assertEqual(notebooks.PRIVATE_OUT.relative_to(notebooks.ROOT).parts[:2], ("docs", "private"))
+        for name, cells in {**notebooks.NOTEBOOKS, **notebooks.PRIVATE_NOTEBOOKS}.items():
             self.assertEqual(cells[0][0], "md", name)
             self.assertIn("**Tipo de saída:**", cells[0][1], name)
             source = "\n".join(src for _, src in cells)

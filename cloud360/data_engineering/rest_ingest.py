@@ -1,7 +1,7 @@
 """REST ingestion to the landing zone: local mock API (loopback only) + resilient paginated client.
 
 Plays the role of an ADF Copy activity with a REST source (or a Databricks ingestion notebook). The mock API
-injects the failures an interviewer asks about, deterministically:
+injects the failures a real API produces, deterministically:
 
 - HTTP 429 with ``Retry-After`` on the first call of one page;
 - HTTP 500 on the first call of another page;

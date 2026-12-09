@@ -17,7 +17,7 @@ Baseline informada: commit `b8387d0` (fechamento da reauditoria). Estado verific
 | Impacto financeiro | economia no RiskCredit (com horizonte inconsistente) | EL no mesmo horizonte, cutoff econômico, Vasicek/Kupiec, IFRS17 só como referência separada |
 | Dashboard / MCP | sem seção de crédito | rota `/api/v1/credit-risk`, seção *Crédito*, MCP somente leitura |
 | Testes | 354 + 10 aprovados (histórico informado) | cloud360 **405** OK (medido nesta etapa), tools 10 OK |
-| Material de estudo | apostila anterior (tratava turnover como default) | guia de 34 perguntas, exercícios, SQL, roteiro de demo, notebooks 01–10, errata privada |
+| Material de estudo | apostila anterior (tratava turnover como default) | material de estudo local (fora do Git), roteiro de demo, notebooks 01–09 públicos |
 
 ## Achados sobre o RiskCredit (upstream; **não alterado**, patch só com autorização)
 

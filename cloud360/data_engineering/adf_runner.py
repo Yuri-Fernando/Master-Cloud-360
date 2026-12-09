@@ -1,6 +1,6 @@
 """Local runner for a SUBSET of Azure Data Factory pipeline JSON (semantic equivalence: PARTIAL).
 
-What it interprets (the parts an interviewer probes):
+What it interprets (the parts that decide whether a pipeline is correct):
 - activities: Lookup, Copy, GetMetadata, IfCondition, ForEach (isSequential / batchCount), ExecutePipeline,
   DatabricksNotebook, Web, Wait, Until, SetVariable, AppendVariable, Fail;
 - ``dependsOn`` with Succeeded / Failed / Completed / Skipped conditions (AND across dependencies);

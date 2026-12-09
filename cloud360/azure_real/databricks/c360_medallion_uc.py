@@ -70,7 +70,7 @@ res["checks"]["late_event_lost"] = spark.table(silver).where("seq = 3 AND amount
 res["timings_s"]["silver_merge"] = round(t() - t0, 2)
 
 # COMMAND ----------
-# GOLD + the interview filter: amount > 1000.00, APPROVED, last 30 calendar days inclusive of as_of (BRT)
+# GOLD + the business filter: amount > 1000.00, APPROVED, last 30 calendar days inclusive of as_of (BRT)
 t0 = t()
 as_of = "2025-07-30"
 tx = spark.table(silver).withColumn("business_date_brt", F.to_date(F.from_utc_timestamp("txn_ts", "America/Sao_Paulo")))

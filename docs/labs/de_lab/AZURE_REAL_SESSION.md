@@ -49,7 +49,7 @@ IDs de assinatura, tenant e e-mails ficam fora deste arquivo. A evidência bruta
 - Tempos: bronze 20,6 s, silver MERGE 33,5 s, gold 16,3 s, todos num nó D4ds_v4.
 - Histórico da tabela gold: `CREATE OR REPLACE TABLE AS SELECT`, `DELETE`, **`OPTIMIZE` (automático)**, …, `SET TBLPROPERTIES`, `DELETE`.
 - Mesmo com a propriedade da tabela, o RESTORE sofreu **1 conflito** e o retry limitado resolveu na segunda tentativa.
-  Lição para entrevista: no Databricks, um job de DML sequencial disputa commits com a manutenção automática.
+  Lição: no Databricks, um job de DML sequencial disputa commits com a manutenção automática.
   Por isso o retry idempotente é parte do desenho, não um remendo.
 ### ADF orquestrando o Databricks (P2)
 

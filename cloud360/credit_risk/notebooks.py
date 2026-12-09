@@ -1,4 +1,4 @@
-"""Build (and optionally execute) the ten study notebooks of the Credit Risk Lifecycle Lab.
+"""Build (and optionally execute) the notebooks of the Credit Risk Lifecycle Lab (nine public, one private study notebook).
 
   py -3.10 -B -m cloud360.credit_risk.notebooks              # write notebooks/credit_risk/*.ipynb (no outputs)
   py -3.10 -B -m cloud360.credit_risk.notebooks --execute    # also execute them locally (nbclient, ~2 min)
@@ -17,7 +17,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "notebooks" / "credit_risk"
-GUIDE = "../../docs/labs/credit_risk/INTERVIEW_STUDY_GUIDE.md"
 
 SETUP = """import sys, pathlib, warnings
 warnings.filterwarnings("ignore")
@@ -79,7 +78,7 @@ NOTEBOOKS = {
                  '    print("card:", champion.card["model_name"], "·", champion.card["target"])\n'
                  '    print("taxa de default no UCI:", round(raw[rc.TARGET].mean(), 4), "·", len(raw), "contas")\n'
                  '    print("achado: o nome diz 12m, o alvo é o mês seguinte → horizonte 1 no manifesto do laboratório")'),
-        ("md", "**Pergunta de entrevista:** *target de turnover vs default?* Eventos, políticas e horizontes "
+        ("md", "**Pergunta:** *target de turnover vs default?* Eventos, políticas e horizontes "
                "diferentes; não troque um pelo outro. **Aprofundamento:** e se o hazard não for constante? "
                "Curva de sobrevivência por safra."),
     ],
@@ -375,42 +374,24 @@ NOTEBOOKS = {
                  '    print("BLOCKED:", type(error).__name__)'),
         ("md", "**Pergunta:** *por que não promover champion HIGH?* Gate técnico não é aprovação humana."),
     ],
-    "10_interview_walkthrough": [
-        ("md", header("10", "Roteiro de entrevista e conferência dos gabaritos", "SIMULADO (aritmética) e HISTÓRICO (evidência indexada)",
-                      ["conferir por código os gabaritos dos 14 exercícios do guia §8",
-                       "ler a última execução da prova pela mesma view do dashboard"], "§7 e §8")),
-        ("code", SETUP),
-        ("code", 'checks = {\n'
-                 '    "1 EL": (0.08 * 0.60 * 10_000, 480),\n'
-                 '    "2 PD 12m": (round(1 - 0.99 ** 12, 4), 0.1136),\n'
-                 '    "3 PD mensal": (round(1 - 0.8 ** (1 / 12), 4), 0.0184),\n'
-                 '    "4 WoE": (round(np.log(0.05 / 0.10), 3), -0.693),\n'
-                 '    "4 IV": (round((0.05 - 0.10) * np.log(0.05 / 0.10), 4), 0.0347),\n'
-                 '    "5 PSI": (round(sum((a - e) * np.log(a / e) for e, a in [(0.2, 0.1), (0.3, 0.3), (0.5, 0.6)]), 3), 0.088),\n'
-                 '    "6 score 100:1": (round(600 - 20 / np.log(2) * np.log(50) + 20 / np.log(2) * np.log(100)), 620),\n'
-                 '    "6 PD em 600": (round(1 / 51, 4), 0.0196),\n'
-                 '    "7 Bayes": (round(0.04 / (0.04 + 0.095), 3), 0.296),\n'
-                 '    "8 maus aprovados": (round(60 / 700, 4), 0.0857),\n'
-                 '    "9 cutoff": (round(1200 / 7200, 4), 0.1667),\n'
-                 '    "10 DP": (round(np.sqrt(1000 * 0.02 * 0.98), 2), 4.43),\n'
-                 '    "11 O/E": (0.05 / 0.04, 1.25),\n'
-                 '    "12 Brier": (round((0.1 ** 2 + 0.2 ** 2) / 2, 3), 0.025),\n'
-                 '    "13 Gini": (round(2 * 0.78 - 1, 2), 0.56),\n'
-                 '    "14 Var": (round(0.1 * 0.9, 2), 0.09),\n'
-                 '}\n'
-                 'bad = {k: v for k, v in checks.items() if abs(v[0] - v[1]) > 1e-9}\n'
-                 'print("gabaritos conferidos:", len(checks) - len(bad), "/", len(checks), "· divergentes:", bad)'),
-        ("code", 'from cloud360 import platform\n'
-                 'view = platform.credit_risk_view()\n'
-                 'print("estado:", view["state"])\n'
-                 'if view["state"] == "HISTORICAL_EVIDENCE":\n'
-                 '    print("execução:", view["run_id"], "·", view["status"])\n'
-                 '    display(pd.DataFrame(view["scenarios"])[["id", "status", "title"]])\n'
-                 '    print("champion:", view["champion"])'),
-        ("md", "**Ensaio final:** responda em voz alta as perguntas 1, 2, 3, 7, 16 e 20 do guia §7 em até 90 s cada; "
-               "depois a demo de 10 minutos do `PUBLIC_DEMO_SCRIPT.md`."),
-    ],
 }
+
+# Study notebook: its cells live in docs/private/ (ignored by Git) and are built only there, never into the public
+# notebooks folder. Without that file (a clean clone) there is no private notebook to build.
+PRIVATE_OUT = ROOT / "docs" / "private" / "estudo" / "notebooks"
+PRIVATE_CELLS = PRIVATE_OUT.parent / "credit_notebooks_private.json"
+
+
+def _private_notebooks() -> dict:
+    import json
+
+    if not PRIVATE_CELLS.is_file():
+        return {}
+    data = json.loads(PRIVATE_CELLS.read_text(encoding="utf-8"))
+    return {name: [tuple(cell) for cell in cells] for name, cells in data.items()}
+
+
+PRIVATE_NOTEBOOKS = _private_notebooks()
 
 
 def build(only: str | None = None) -> list[Path]:
@@ -418,15 +399,18 @@ def build(only: str | None = None) -> list[Path]:
 
     OUT.mkdir(parents=True, exist_ok=True)
     written = []
-    for name, cells in NOTEBOOKS.items():
+    targets = [(OUT, name, cells) for name, cells in NOTEBOOKS.items()]
+    targets += [(PRIVATE_OUT, name, cells) for name, cells in PRIVATE_NOTEBOOKS.items()]
+    for folder, name, cells in targets:
         if only and not name.startswith(only):
             continue
+        folder.mkdir(parents=True, exist_ok=True)
         nb = nbformat.v4.new_notebook()
         nb.metadata = {"kernelspec": {"name": "python3", "display_name": "Python 3 (3.10)", "language": "python"},
                        "language_info": {"name": "python"}}
         nb.cells = [nbformat.v4.new_markdown_cell(src) if kind == "md" else nbformat.v4.new_code_cell(src)
                     for kind, src in cells]
-        path = OUT / f"{name}.ipynb"
+        path = folder / f"{name}.ipynb"
         nbformat.write(nb, path)
         written.append(path)
     return written
@@ -481,7 +465,7 @@ def main(argv=None) -> int:
     parser.add_argument("--only")
     args = parser.parse_args(argv)
     paths = build(args.only)
-    print(f"{len(paths)} notebook(s) em notebooks/credit_risk/")
+    print(f"{len(paths)} notebook(s): notebooks/credit_risk/ (públicos) e docs/private/estudo/notebooks/ (estudo, fora do Git)")
     if not args.execute:
         return 0
     from datetime import datetime, timezone
@@ -497,7 +481,7 @@ def main(argv=None) -> int:
               "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "status": "PASS" if all(v == "PASS" for v in results.values()) else "FAIL",
               "source_commit": git("rev-parse", "HEAD"), "worktree_dirty": bool(git("status", "--porcelain")),
-              "scope": "build + local execution of the ten study notebooks (nbclient, python3 kernel)",
+              "scope": "build + local execution of the nine public notebooks and the private study notebook (nbclient, python3 kernel)",
               "results": results, "sha256": {p.name: sha256(p.read_bytes()).hexdigest() for p in paths},
               "real_cloud_spend_brl": 0}
     evidence = ROOT / "_private/cloud360/evidence/credit_risk_notebooks"

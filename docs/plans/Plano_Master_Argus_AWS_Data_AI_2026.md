@@ -122,7 +122,7 @@ Construir **um ecossistema integrado por contratos**, e não um monorrepositóri
 - **IA Engineer:** RAG/MCP, políticas e runtime de agentes, avaliação segura, API de produção, Bedrock opcional.
 - **.NET MAUI:** manter como estudo separado apenas se uma vaga específica justificar; não integrar mobile à plataforma por obrigação.
 
-### P0 — Sprint 9: pacote de entrevistas e evidências
+### P0 — Sprint 9: pacote de demonstração e evidências
 **Entregas:** README PT/EN com diagrama C4, ADRs, gráfico de trade-offs, comparação custo ECS/EKS, métricas de throughput/p95, incidências, testes e vídeo de demo de 3–5 minutos; `portfolio_matrix.md` associando requisitos das vagas a caminhos/commits/comandos.  
 **Aceite:** recrutador técnico consegue clonar e executar uma demo local sem cloud nem segredo; consegue verificar o que de fato foi executado na AWS e o que segue pendente.
 

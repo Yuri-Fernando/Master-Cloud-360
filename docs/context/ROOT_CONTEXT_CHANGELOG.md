@@ -160,7 +160,7 @@ GCP ficaram como proposta e procedimento, aguardando autorização. Resultado em
 - Chegou na raiz um TXT de especificação (161 linhas), lido integralmente e registrado com `ack reviewed`.
   Fica fora do Git (`/*.txt`). Ele é a especificação principal desta etapa, com baseline informada `b8387d0`.
 - Requisitos novos: consolidar risco de crédito (avaliação de modelo congelado, labels atrasados, drift, SHAP,
-  impacto financeiro, governança, challenger e rollback), material de estudo para entrevista e 10 notebooks.
+  impacto financeiro, governança, challenger e rollback), material de estudo e notebooks.
 - Restrições reforçadas: R$ 0, sem nuvem real, sem privilégio novo de Docker, sem push, RiskCredit pendente
   preservado, repositório privado só para estudo privado.
 - Divergências tratadas: o comparativo anterior trocava o 47º módulo e o número de provas (errata em `cfe6fbc`);
