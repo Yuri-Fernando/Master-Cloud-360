@@ -1858,6 +1858,7 @@
    ],
    "evidence": [
     "oracle_showcase_2026_12_08",
+    "oracle_showcase_2026_12_09",
     "oracle_restore_2026_12_08"
    ],
    "tests": [
@@ -1894,7 +1895,9 @@
     "contracts/credit_outcome_event.v1.schema.json",
     "contracts/credit_monitoring_window.v1.schema.json",
     "contracts/credit_model_manifest.v1.schema.json",
-    "cloud360/credit_risk/notebooks.py"
+    "cloud360/credit_risk/notebooks.py",
+    "cloud360/credit_risk/isolated_serving.py",
+    "cloud360/credit_risk/riskcredit_p0.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -1968,7 +1971,9 @@
     "cloud360/azure_real/databricks/c360_medallion_uc.py",
     "cloud360/azure_real/databricks/job_c360_medallion.json",
     "cloud360/azure_real/adf/pl_c360_medallion.json",
-    "cloud360/azure_real/adf/ls_databricks_msi.json"
+    "cloud360/azure_real/adf/ls_databricks_msi.json",
+    "tools/azure_price_snapshot.py",
+    "tools/azure_readonly_inspect.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -2005,7 +2010,10 @@
     "LOCAL",
     "HISTORICAL_EVIDENCE"
    ],
-   "data": "synthetic"
+   "data": "synthetic",
+   "gap_justifications": {
+    "observability": "Lab em lote executado sob demanda em contêiner com --network none e numa sessão Azure real já destruída; não há processo contínuo para expor métricas. O resultado de cada etapa fica no índice de evidências e na rota /api/v1/de-lab."
+   }
   }
  ]
 }

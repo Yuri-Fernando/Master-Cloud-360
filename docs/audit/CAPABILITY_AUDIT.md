@@ -1,6 +1,6 @@
 # Auditoria de capacidades e segurança · Cloud 360
 
-Gerado por [`tools/capability_audit.py`](../../tools/capability_audit.py) · execução `cloud360-capability-audit-3a5fe4037488` · commit `5347e48` com mudanças não commitadas · veredito **PASS_WITH_FINDINGS**.
+Gerado por [`tools/capability_audit.py`](../../tools/capability_audit.py) · execução `cloud360-capability-audit-da83a98b4c92` · commit `274aa69` com mudanças não commitadas · veredito **PASS_WITH_FINDINGS**.
 
 Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e se a prova dele foi reexecutada. Ele não inventa nada: cada linha sai do registro de módulos, do índice de evidências, dos arquivos de evidência conferidos pelo SHA-256 e da última reexecução local.
 
@@ -8,11 +8,11 @@ Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e
 
 | Item | Valor |
 |---|---|
-| Módulos | 48 |
-| Classificação | Simulado 19 · Sob demanda 14 · Emulado 8 · Infraestrutura real ativa 3 · Nuvem real desligada após validação 2 · Evidência histórica de execução real 2 |
-| Natureza dos dados | not_applicable 21 · real 6 · synthetic 21 |
-| Integração | 0 quebradas, 0 lacunas abertas, 24 justificadas, 0 órfãos |
-| Artefatos de evidência | OK 347 |
+| Módulos | 49 |
+| Classificação | Simulado 19 · Sob demanda 14 · Emulado 8 · Evidência histórica de execução real 5 · Nuvem real desligada após validação 2 · Infraestrutura real ativa 1 |
+| Natureza dos dados | not_applicable 21 · real 6 · synthetic 22 |
+| Integração | 0 quebradas, 0 lacunas abertas, 25 justificadas, 0 órfãos |
+| Artefatos de evidência | OK 352 |
 | Reexecução local | 28/30 PASS; FAIL: aws_deploy_floci, observability_proof |
 | Segredos em arquivos rastreados e no histórico | 0 |
 | Arquivos sensíveis rastreados | 0 |
@@ -26,7 +26,7 @@ Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e
 - **Floci.** `aws.warehouse` sem suporte no emulador: An error occurred (InternalFailure) when calling the CreateCluster operation (reached max retries: 0): Failed to start container: Failed to remove stale container floci-aws-redshift-000000000000-c360-
 - **VPS Oracle.** Coolify publica 8000/6001/6002 em 0.0.0.0; o Docker contorna o UFW e só a Security List da OCI bloqueia. Reportado, não alterado.
 - **Catálogo.** Estado CANONICAL: 161 de 232 serviços com prova (execução PASS no índice e SHA-256 conferido); o resto fica NOT_VERIFIED.
-- **Integração.** Lacunas justificadas por desenho: api 13, evidence 1, mcp_ready 5, observability 5 (motivo de cada uma em docs/audit/INTEGRATION_AUDIT.md).
+- **Integração.** Lacunas justificadas por desenho: api 13, evidence 1, mcp_ready 5, observability 6 (motivo de cada uma em docs/audit/INTEGRATION_AUDIT.md).
 - **Falhou e foi corrigido.** `cloud360-aiops-vps-drill-f92f9fb5db5c`: EWMA e MAD marcaram o disco plano em 26 % como anômalo e o RCA culpou o host durante a queda da vitrine. Correção: sinais de saturação só contam com valor >= 50 % do limite (EFFECT_FLOOR). O replay da mesma janela e o segundo simulado passaram.
 - **Falhou e foi corrigido.** `cloud360-oracle-verify-f88e07a4b8b5`: logs_in_existing_loki = 0: consulta feita antes da primeira ingestão do Alloy; a verificação seguinte achou 105 linhas
 - **Falhou e foi corrigido.** `cloud360-floci-sweep-faf9239b23e6`: ECR e Resource Groups marcados FAILED; eram limites do emulador. Classificação corrigida pela mensagem do emulador e pela falta do socket.
@@ -63,8 +63,8 @@ Os dados de clientes, eventos de AIOps, caos e carga são sintéticos. As nuvens
 | `governance_gate` | Simulado | synthetic | local | LOCALLY_TESTED | pr10: PASS | themis_proof PASS |
 | `image_scan` | Sob demanda | not_applicable | local | LOCALLY_TESTED | pr32: OK 3; supply_chain_2026_12_08: OK 2 | supply_chain PASS |
 | `mcp_readonly` | Sob demanda | not_applicable | local | LOCALLY_TESTED | pr11: PASS | mcp_readonly_proof PASS |
-| `dashboard` | Infraestrutura real ativa | real | local, nuvem real ativa | LOCALLY_TESTED | pr05: PASS; pr08: PASS; pr16: OK 2 | dashboard_ui_proof PASS |
-| `telemetry` | Infraestrutura real ativa | real | local, nuvem real ativa | LOCALLY_TESTED | pr15: OK 19 | — |
+| `dashboard` | Evidência histórica de execução real | real | local, evidência histórica | LOCALLY_TESTED | pr05: PASS; pr08: PASS; pr16: OK 2 | dashboard_ui_proof PASS |
+| `telemetry` | Evidência histórica de execução real | real | local, evidência histórica | LOCALLY_TESTED | pr15: OK 19 | — |
 | `tracing` | Sob demanda | not_applicable | local | LOCALLY_TESTED | pr16: OK 2 | — |
 | `workload` | Simulado | synthetic | local | LOCALLY_TESTED | pr15: OK 19; pr16: OK 2 | — |
 | `serverless_lab` | Nuvem real desligada após validação | synthetic | local, Floci AWS, nuvem real desligada, evidência histórica | LOCAL_RUNTIME | pr19: OK 1 | serverless_proof PASS |
@@ -90,8 +90,9 @@ Os dados de clientes, eventos de AIOps, caos e carga são sintéticos. As nuvens
 | `mcp_real_profiles` | Sob demanda | not_applicable | local, nuvem real desligada | REAL_CONNECTION_PENDING | pr11: PASS | — |
 | `aws_real_records` | Evidência histórica de execução real | real | evidência histórica | AWS_REAL_HISTORICAL | — | — |
 | `live_clouds` | Nuvem real desligada após validação | real | local, Floci AWS, nuvem real desligada, evidência histórica | E2E_VALIDATED | clouds_live_2026_12_08: OK 17 | aws_deploy_floci FAIL, gcp_deploy_local PASS, azure_deploy_local PASS |
-| `oracle_showcase` | Infraestrutura real ativa | real | nuvem real ativa | E2E_VALIDATED | oracle_showcase_2026_12_08: OK 17; oracle_restore_2026_12_08: OK 2 | oracle_restore PASS |
-| `credit_risk_lab` | Simulado | synthetic | local | LOCALLY_TESTED | credit_risk_2026_12_08: OK 3 | — |
+| `oracle_showcase` | Infraestrutura real ativa | real | nuvem real ativa | E2E_VALIDATED | oracle_showcase_2026_12_08: OK 17; oracle_showcase_2026_12_09: OK 1; oracle_restore_2026_12_08: OK 2 | oracle_restore PASS |
+| `credit_risk_lab` | Simulado | synthetic | local | LOCALLY_TESTED | credit_risk_2026_12_08: OK 3; notebooks_credit_risk_2026_12_08: OK 1 | — |
+| `de_lab` | Evidência histórica de execução real | synthetic | local, evidência histórica | LOCALLY_TESTED | de_lab_proof_2026_12_09: OK 2; azure_real_2026_12_09: OK 1 | — |
 
 `ABSENT` quer dizer que o arquivo de evidência fica em `_private/` (fora do git) e não está nesta máquina. `OK` quer dizer que o arquivo existe e o SHA-256 confere com o índice.
 
@@ -155,15 +156,17 @@ Fonte: CANONICAL · 232 serviços.
 
 | Verificação | Resultado |
 |---|---|
-| Arquivos rastreados / de texto varridos | 478 / 440 |
+| Arquivos rastreados / de texto varridos | 563 / 513 |
 | Valores de segredo em arquivos rastreados | 0 |
-| Commits com padrão de segredo (todas as refs, 136 commits) | 0 |
-| E-mails fora da lista permitida | 2 |
+| Commits com padrão de segredo (todas as refs, 151 commits) | 0 |
+| E-mails fora da lista permitida | 4 |
 | Arquivos sensíveis rastreados (.env, .pem, .key, credenciais) | 0 |
 | Caminhos que precisam ficar ignorados | `_private/cloud360/x.json` ok, `_private/cloud360/cloud_accounts.json` ok, `_private/cloud360/oracle.json` ok, `.env` ok, `deploy/oracle/.env` ok, `secrets/x.pem` ok, `handoff/inbox/x.json` ok, `00_INBOX_REFERENCIAS/x.json` ok |
 
 Achados (arquivo e linha, nunca o valor):
 
+- `cloud360/data_engineering/bundle/resources/credit_lakehouse_job.yml:17` e-mail @example.test
+- `cloud360/data_engineering/nosql.py:48` e-mail @lake.dfs.core.windows.net
 - `cloud360/tests/test_real_records.py:11` e-mail @exemplo.com.br
 - `cloud360/tests/test_real_records.py:19` e-mail @exemplo.com.br
 
@@ -183,6 +186,8 @@ Revisão de SBOM, licenças e endurecimento por serviço: [SUPPLY_CHAIN](SUPPLY_
 | Arquivo | Imagens / FROM | Fixadas | Portas em loopback | Endurecimento |
 |---|---|---|---|---|
 | `cloud360/compose/storage.yml` | 4 | 4 | 0/0 | — |
+| `cloud360/credit_risk/Dockerfile.offline` | 1 FROM | 0 por digest | — | usuário não root: não |
+| `cloud360/data_engineering/Dockerfile` | 1 FROM | 0 por digest | — | usuário não root: não |
 | `cloud360/labs/compose.yml` | 20 | 20 | 0/0 | read_only: true 3, cap_drop 3, no-new-privileges 3, user 2, mem_limit 20, 127.0.0.1 20 |
 | `cloud360/serverless/Dockerfile.cloudrun` | 1 FROM | 0 por digest | — | usuário não root: sim |
 | `deploy/oracle/Dockerfile` | 1 FROM | 1 por digest | — | usuário não root: sim |

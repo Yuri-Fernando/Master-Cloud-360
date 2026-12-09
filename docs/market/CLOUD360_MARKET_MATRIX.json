@@ -170,14 +170,14 @@
   "seed_capabilities": 62,
   "platform_capabilities": 13,
   "seed_levels": {
-   "D0": 11,
-   "D1": 21,
-   "D3": 30
+   "D0": 10,
+   "D1": 19,
+   "D3": 33
   },
-  "documented_coverage": "51/62",
-  "proven_coverage": "30/62",
+  "documented_coverage": "52/62",
+  "proven_coverage": "33/62",
   "with_demand_in_sample": 27,
-  "with_demand_and_proof": 17
+  "with_demand_and_proof": 20
  },
  "next_up": [
   {
@@ -209,20 +209,6 @@
    "level": "D1"
   },
   {
-   "id": "CLOUD-047",
-   "capability": "Orquestração Airflow",
-   "score": 54.2,
-   "demand": 2,
-   "level": "D1"
-  },
-  {
-   "id": "CLOUD-050",
-   "capability": "Governança dados",
-   "score": 48.8,
-   "demand": 1,
-   "level": "D1"
-  },
-  {
    "id": "CLOUD-023",
    "capability": "Event streaming deliveries",
    "score": 42.2,
@@ -234,13 +220,6 @@
    "capability": "Feature Store",
    "score": 36.8,
    "demand": 1,
-   "level": "D0"
-  },
-  {
-   "id": "CLOUD-048",
-   "capability": "Spark gerenciado",
-   "score": 36.0,
-   "demand": 3,
    "level": "D0"
   },
   {
@@ -1649,13 +1628,20 @@
     "RetentIQ"
    ],
    "modules": [
+    "de_lab",
     "provider_aws_data"
    ],
    "tests": [
+    "cloud360/tests/test_adf_runner.py",
     "cloud360/tests/test_aws_data.py",
+    "cloud360/tests/test_credit_bridge.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py",
     "cloud360/tests/test_reaudit.py"
    ],
    "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09",
     "floci_sweep_2026_12_08",
     "pr31"
    ],
@@ -1883,13 +1869,20 @@
     "RetentIQ"
    ],
    "modules": [
-    "activity_stream"
+    "activity_stream",
+    "de_lab"
    ],
    "tests": [
     "cloud360/tests/test_activity_stream.py",
-    "cloud360/tests/test_customer_activity.py"
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_credit_bridge.py",
+    "cloud360/tests/test_customer_activity.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py"
    ],
    "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09",
     "pr18"
    ],
    "level": "D3",
@@ -2244,16 +2237,23 @@
    "modules": [
     "activity_stream",
     "customer360",
-    "customer_activity"
+    "customer_activity",
+    "de_lab"
    ],
    "tests": [
     "cloud360/tests/test_activity_gold.py",
     "cloud360/tests/test_activity_medallion.py",
     "cloud360/tests/test_activity_stream.py",
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_credit_bridge.py",
     "cloud360/tests/test_customer360.py",
-    "cloud360/tests/test_customer_activity.py"
+    "cloud360/tests/test_customer_activity.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py"
    ],
    "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09",
     "pr06",
     "pr07",
     "pr08",
@@ -2619,12 +2619,19 @@
     "QualityFabric-QA"
    ],
    "modules": [
-    "ci_pipeline"
+    "ci_pipeline",
+    "de_lab"
    ],
    "tests": [
-    "cloud360/tests/test_ci.py"
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_ci.py",
+    "cloud360/tests/test_credit_bridge.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py"
    ],
    "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09",
     "pr30"
    ],
    "level": "D3",
@@ -2959,6 +2966,7 @@
    ],
    "evidence": [
     "credit_risk_2026_12_08",
+    "notebooks_credit_risk_2026_12_08",
     "pr09",
     "pr21"
    ],
@@ -3025,6 +3033,7 @@
    ],
    "evidence": [
     "credit_risk_2026_12_08",
+    "notebooks_credit_risk_2026_12_08",
     "pr09",
     "pr15",
     "pr16",
@@ -3214,16 +3223,26 @@
    "planned_repos": [
     "Argus"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D1",
-   "score": 54.2,
+   "modules": [
+    "de_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_credit_bridge.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py"
+   ],
+   "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09"
+   ],
+   "level": "D3",
+   "score": 64.2,
    "factors": {
     "demand": 1.67,
     "reuse": 2.5,
     "floci": 5,
-    "proof": 0,
+    "proof": 5,
     "cost": 5
    }
   },
@@ -3265,17 +3284,27 @@
    "planned_repos": [
     "Argus"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D0",
-   "score": 36.0,
+   "modules": [
+    "de_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_credit_bridge.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py"
+   ],
+   "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09"
+   ],
+   "level": "D3",
+   "score": 54.0,
    "factors": {
     "demand": 2.5,
     "reuse": 2.5,
     "floci": 1,
-    "proof": 0,
-    "cost": 1
+    "proof": 5,
+    "cost": 5
    }
   },
   {
@@ -3359,17 +3388,27 @@
     "Argus",
     "ThemisAI"
    ],
-   "modules": [],
-   "tests": [],
-   "evidence": [],
-   "level": "D1",
-   "score": 48.8,
+   "modules": [
+    "de_lab"
+   ],
+   "tests": [
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_credit_bridge.py",
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_git_dr.py"
+   ],
+   "evidence": [
+    "azure_real_2026_12_09",
+    "de_lab_proof_2026_12_09"
+   ],
+   "level": "D3",
+   "score": 62.8,
    "factors": {
     "demand": 0.83,
     "reuse": 5,
     "floci": 3,
-    "proof": 0,
-    "cost": 3
+    "proof": 5,
+    "cost": 5
    }
   },
   {

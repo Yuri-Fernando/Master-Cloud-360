@@ -557,3 +557,15 @@
   notebooks 01–10 executados (`py -3.10 -B -m cloud360.credit_risk.notebooks --execute`), errata privada fora do Git.
 - Testes: cloud360 405 OK, tools 10 OK; auditoria de integração 0 lacunas abertas; capability audit PASS_WITH_FINDINGS
   (falhas históricas `aws_deploy_floci` e `observability` da rodada anterior).
+
+## Azure & Databricks Engineering Lab · 2026-12-09
+
+- `9d5acb2` → `0c14840`: medallion Spark/Delta local, jobs de filtro, APIs, formatos, performance, recuperação Delta,
+  streaming, ADF local, Workflow em bundle, UC por código, NoSQL, Git DR e ponte Gold para o Credit Risk Lab.
+- `b9b82b1`, `bc14944`, `856782a`: auditoria P0 do RiskCredit com patch local não aplicado no upstream; serving isolado.
+- `93a15bb`: prova integrada `de_lab_proof_2026_12_09` (FAIL preservado, depois PASS 16/16) e ferramentas Azure somente leitura.
+- `151033d`, `bc17911`: sessão Azure real (Databricks + UC + ADF) PASS, export, backup e destruição verificada (0 recursos);
+  rota `/api/v1/de-lab`, seção MCP `de_lab` e bloco no dashboard.
+- `274aa69`: vitrine Oracle republicada, 26/26.
+- Estudo: fichas F1–F14 com números reais, 10 exercícios com gabarito separado, 30 perguntas de seguimento, demo de 8 minutos,
+  glossário e notebooks 01–10 executados.

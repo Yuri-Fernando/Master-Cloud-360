@@ -2,7 +2,7 @@
 
 Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.json`, das rotas do dashboard, das ferramentas MCP-ready, do índice de evidências e das suítes de teste.
 
-**Veredito** `INTEGRATED_WITH_GAPS` · módulos 47 · ligações quebradas 0 · lacunas abertas 1 · lacunas justificadas 24 · código sem registro 0
+**Veredito** `INTEGRATED_WITH_JUSTIFIED_GAPS` · módulos 49 · ligações quebradas 0 · lacunas abertas 0 · lacunas justificadas 25 · código sem registro 0
 
 | Módulo | Camada | Estado | Código | Testes | API | MCP | Evidência | Catálogo | Observabilidade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,11 +48,13 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 | `platform_registry` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `context_ingest` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | JUSTIFIED | JUSTIFIED | PASS | PASS | N/A |
 | `jarvis_workspace` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | JUSTIFIED | JUSTIFIED | PASS | PASS | N/A |
-| `ecosystem_repos` | jarvis_integration | DOCUMENTED | PASS | PASS | JUSTIFIED | JUSTIFIED | GAP | PASS | N/A |
+| `ecosystem_repos` | jarvis_integration | LOCALLY_TESTED | PASS | PASS | JUSTIFIED | JUSTIFIED | PASS | PASS | N/A |
 | `mcp_real_profiles` | mcp_gateway_future | REAL_CONNECTION_PENDING | PASS | PASS | JUSTIFIED | JUSTIFIED | PASS | PASS | N/A |
 | `aws_real_records` | resource_inventory | AWS_REAL_HISTORICAL | PASS | PASS | JUSTIFIED | JUSTIFIED | JUSTIFIED | PASS | N/A |
 | `live_clouds` | provider_adapters | E2E_VALIDATED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
 | `oracle_showcase` | dashboard | E2E_VALIDATED | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `credit_risk_lab` | model_management | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | N/A |
+| `de_lab` | data_integration | LOCALLY_TESTED | PASS | PASS | PASS | PASS | PASS | PASS | JUSTIFIED |
 
 ## Código fora do registro (órfão ou utilitário de CLI)
 
@@ -72,7 +74,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 
 ## Constantes duplicadas entre módulos
 
-- nenhuma
+- `PROVIDERS` em `cloud360/catalog.py`, `cloud360/azure_real/azure_lab.py`, `tools/azure_readonly_inspect.py`
 
 ## Pins conflitantes em requirements
 
@@ -80,7 +82,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 
 ## Lacunas abertas por módulo
 
-- `ecosystem_repos`: evidence
+- nenhuma
 
 ## Lacunas justificadas por desenho (não contam como PASS)
 
@@ -108,6 +110,7 @@ Gerado por `tools/integration_audit.py` a partir de `cloud360/platform_modules.j
 - `aws_real_records` · api: Registros da AWS real derivados de states Terraform locais; os brutos ficam fora do Git. O painel mostra só a classificação 'evidência histórica' do overview, nunca o registro, para não sugerir infraestrutura ativa.
 - `aws_real_records` · mcp_ready: Mesmo motivo da API: dados reais históricos não passam por ferramenta de agente; o inventário mascarado está em docs/aws-real/INVENTARIO.md para leitura humana.
 - `aws_real_records` · evidence: A sessão real (2026-11-12) é anterior ao índice de provas e não pode ser reexecutada: tocar a AWS real é proibido nesta etapa. O registro é o inventário mascarado em docs/aws-real/, não uma prova PASS.
+- `de_lab` · observability: Lab em lote executado sob demanda em contêiner com --network none e numa sessão Azure real já destruída; não há processo contínuo para expor métricas. O resultado de cada etapa fica no índice de evidências e na rota /api/v1/de-lab.
 
 ## Justificativas obsoletas (a checagem não é mais lacuna)
 

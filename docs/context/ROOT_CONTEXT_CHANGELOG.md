@@ -167,6 +167,15 @@ GCP ficaram como proposta e procedimento, aguardando autorização. Resultado em
   a apostila anterior tratava turnover como default (errata privada).
 - Entregas: [laboratório](../labs/credit_risk/README.md).
 
+## 2026-12-09 · Adendo Azure, Databricks e Git
+
+- O adendo da raiz (`MASTER_CLOUD_360_ADENDO_AZURE_DATABRICKS_GIT.txt`) foi lido integralmente e fica fora do Git (`/*.txt`).
+- Requisitos novos: laboratório de engenharia de dados com PySpark, SQL, pandas-on-Spark, RDD, performance, formatos,
+  medallion, REST/CDC/streaming, ADF, Workflows/Bundles, Unity Catalog, recuperação Delta, NoSQL e Git DR, com material de estudo.
+- Autorizações dadas pelo usuário nesta data: sessão Azure real paga apenas com o crédito do Free Trial, spending limit
+  mantido, sem conversão para Pay-as-you-go; destruição ao final; republicação da vitrine na Oracle.
+- Entregas: [DE Lab](../labs/de_lab/README.md) e [sessão Azure real](../labs/de_lab/AZURE_REAL_SESSION.md).
+
 ## Uso contínuo
 
 ```powershell

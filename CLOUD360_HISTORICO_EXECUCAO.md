@@ -342,6 +342,19 @@ Prova `py -3.10 -B -m cloud360.credit_risk_proof`, chave `credit_risk_2026_12_08
 ciclo de vida governado só na família sintética; seção Crédito no dashboard; guia de estudo, roteiro de demo e
 notebooks 01–10 em [docs/labs/credit_risk](docs/labs/credit_risk/README.md). Testes: cloud360 405, tools 10.
 
+## Azure & Databricks Engineering Lab (09/12/2026)
+
+Prova local `py -3.10 -B -m cloud360.de_proof`, chave `de_lab_proof_2026_12_09`: run `80480db06d4b` FAIL
+(7 colisões de `customer_id` no gerador, preservado) e run `ec029137d55d` PASS 16/16 após a correção com teste.
+Notebooks 01–10 PASS (`de_notebooks_2026_12_09`). Guia de estudo, gabarito separado e matriz de rastreabilidade em
+[docs/labs/de_lab](docs/labs/de_lab/README.md).
+
+Sessão Azure real, chave `azure_real_2026_12_09`, nível REAL_AZURE: Databricks premium com Unity Catalog (job 5/5 na
+quarta tentativa; as três anteriores falharam por falta de capacidade da VM e por escrita concorrente da auto-compactação,
+todas registradas) e ADF com Managed Identity (Succeeded, 559,7 s). Export completo e backup local em
+`_private/cloud360/azure/`; ambiente destruído e verificado com 0 recursos. Custo estimado ≈ US$ 0,33, lançamento pendente.
+Vitrine Oracle republicada, 26/26 (`oracle_showcase_2026_12_09`).
+
 A sequência completa dos commits fica disponível no Git.
 
 ```powershell

@@ -1,6 +1,6 @@
-# Plano Azure real · Azure & Databricks Engineering Lab — **AGUARDANDO APROVAÇÃO**
+# Plano Azure real · Azure & Databricks Engineering Lab — **APROVADO E EXECUTADO (09/12/2026)**
 
-Status: **nada foi provisionado**. Este plano é a etapa que vem antes da aprovação expressa do dono, para orçamento
+Status: **aprovado pelo dono, executado e destruído em 09/12/2026**. A execução, os desvios do plano (trial recusado, VM v4 no lugar da v5) e o custo estão em [AZURE_REAL_SESSION.md](AZURE_REAL_SESSION.md). Texto original do plano abaixo; na época, nada tinha sido provisionado. Este plano é a etapa que vem antes da aprovação expressa do dono, para orçamento
 e provisionamento. Tudo que podia rodar localmente já rodou (ver [DE_REPORT.md](DE_REPORT.md)). Aqui fica só o que
 **exige** Azure real para ser comprovado.
 

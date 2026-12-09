@@ -116,3 +116,11 @@
 | 2026-12-08 | E06 redesenhado antes da execução de evidência, critérios mantidos, e o fato declarado no relatório | Na execução de desenvolvimento o ganho do vazamento ficou abaixo do limiar e o drift temporal estava confundido |
 | 2026-12-08 | Manifesto do RiskCredit com `horizon_months: 1` | O alvo real é o mês seguinte, apesar do nome `pd-12m`; o upstream não foi alterado |
 | 2026-12-08 | Guia de estudo público sem nome de empresa ou cliente; detalhes de consultoria só na errata privada | Separar estudo privado e portfólio, conforme a especificação |
+| 2026-12-09 | Colisões de `customer_id` corrigidas no gerador do DE Lab, sem tocar no `credit_risk/synthetic`; run com FAIL mantido no índice | 7 colisões (efeito aniversário) quebravam a paridade gold × oráculo; o teste novo fixa clientes únicos |
+| 2026-12-09 | Sessão Azure real só com crédito do Free Trial, spending limit On e `guard()` que recusa operar sem ele | Autorização expressa do usuário, sem conversão para Pay-as-you-go e sem custo fora do crédito |
+| 2026-12-09 | Workspace Databricks premium (o SKU trial é recusado para Free Trial) com Unity Catalog automático | `TrialSkuNotSupportedForSubscriptionType`; premium é o que habilita UC |
+| 2026-12-09 | VM D4ds_v4 no lugar da v5 | Falta de capacidade (stockout) da v5 em `eastus`, registrada como tentativa 1 |
+| 2026-12-09 | Auto-compactação desligada por propriedade da tabela e retry idempotente com limite | `DELTA_CONCURRENT_WRITE` nas tentativas 2 e 3; a conf de sessão não basta em tabela managed do UC |
+| 2026-12-09 | Pipeline ADF publicado por PUT no ARM (api 2018-06-01) com Managed Identity restrita ao workspace | A extensão `az datafactory` descarta o tipo `DatabricksJob`; sem token pessoal guardado |
+| 2026-12-09 | Ambiente destruído logo após o export, incluindo o `NetworkWatcherRG` criado automaticamente | Pedido do usuário para não haver cobrança; verificação final com 0 recursos |
+| 2026-12-09 | `real_cloud_spend_brl` mantido nulo até o lançamento no Cost Management | Atraso de 8 a 24 h; não registrar valor inventado, só a estimativa marcada como tal |

@@ -6419,5 +6419,24 @@
         "worktree_dirty": null
       }
     ]
+  },
+  "de_notebooks_2026_12_09": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "10 notebooks didáticos do DE Lab executados com nbclient sobre DE_DETAILS.json da prova completa; varredura de privacidade nas saídas.",
+    "command": "py -3.10 -B -m cloud360.data_engineering.notebooks --execute",
+    "runs": [
+      {
+        "run_id": "cloud360-de-notebooks-e0643fcbd509",
+        "status": "PASS",
+        "started_utc": "2026-12-09T15:57:27+00:00",
+        "finished_utc": "2026-12-09T16:00:39+00:00",
+        "artifact": "_private/cloud360/evidence/de_lab_notebooks/cloud360-de-notebooks-e0643fcbd509.json",
+        "sha256": "f7cf56b38dd06455fe3b00f4375dcbc8f2a55b72e36b504665aab065c452a7a6",
+        "source_commit": "274aa69a84f9ff96e670b7e07f4afd601e63130f",
+        "worktree_dirty": true
+      }
+    ]
   }
 }
