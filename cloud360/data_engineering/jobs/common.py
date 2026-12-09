@@ -14,6 +14,9 @@ import urllib.request
 from contextlib import contextmanager
 
 DELTA_JARS = sorted(glob.glob("/root/.ivy2/jars/io.delta_*.jar"))
+# Heavy data lives on a Docker named volume (VM-native disk) when LAB_DATA is set; /work is the Windows bind mount,
+# measured ~10x slower for many small files (finding recorded by the formats/filter jobs).
+DATA = os.environ.get("LAB_DATA", "/work")
 
 
 def spark_session(app: str, cores: int = 4, shuffle_partitions: int = 8, extra: dict | None = None):
@@ -27,8 +30,8 @@ def spark_session(app: str, cores: int = 4, shuffle_partitions: int = 8, extra: 
                .config("spark.driver.memory", os.environ.get("LAB_DRIVER_MEMORY", "6g"))
                .config("spark.sql.session.timeZone", "UTC")
                .config("spark.ui.port", "4040")
-               .config("spark.sql.warehouse.dir", "/work/warehouse")
-               .config("spark.driver.extraJavaOptions", "-Dderby.system.home=/work/derby")
+               .config("spark.sql.warehouse.dir", f"{DATA}/warehouse")
+               .config("spark.driver.extraJavaOptions", f"-Dderby.system.home={DATA}/derby")
                .config("spark.databricks.delta.schema.autoMerge.enabled", "false"))
     for key, value in (extra or {}).items():
         builder = builder.config(key, value)
@@ -93,6 +96,27 @@ def measured(spark, label: str, results: dict):
         row["wall_s"] = round(time.perf_counter() - started, 4)
         row["spark"] = stage_metrics(spark, before)
         results.setdefault("measurements", []).append(row)
+
+
+AS_OF_BRT = "2025-06-30"  # business reference date (America/Sao_Paulo) for "last 30 days" rules
+
+
+def transactions(spark, rows: int, seed: int = 360, partitions: int = 8, hot_share: float = 0.0, customers: int = 100_000):
+    """Deterministic synthetic card transactions (fixed partition count => F.rand is reproducible).
+
+    amount: DECIMAL(18,2) heavy-tailed; txn_ts: UTC, spread over the 90 days before AS_OF (+ a few future-dated);
+    hot_share > 0 sends that fraction of rows to one customer (skew experiments)."""
+    from pyspark.sql import functions as F
+
+    base = spark.range(0, rows, numPartitions=partitions)
+    r1, r2, r3, r4 = (F.rand(seed + k) for k in range(4))
+    end = F.to_utc_timestamp(F.lit(f"{AS_OF_BRT} 23:59:59"), "America/Sao_Paulo")
+    customer = F.when(r4 < hot_share, F.lit("c_hot")).otherwise(F.concat(F.lit("c"), (r1 * customers).cast("int").cast("string")))
+    return base.select(
+        F.col("id").alias("txn_id"), customer.alias("customer_id"),
+        (F.pow(r2, 3) * 5000).cast("decimal(18,2)").alias("amount"),
+        (end - F.make_interval(F.lit(0), F.lit(0), F.lit(0), F.lit(0), F.lit(0), F.lit(0), r3 * 90 * 86400)).alias("txn_ts"),
+        F.when(r1 < 0.97, "APPROVED").otherwise("DECLINED").alias("status"))
 
 
 def write_result(path: str, payload: dict) -> None:

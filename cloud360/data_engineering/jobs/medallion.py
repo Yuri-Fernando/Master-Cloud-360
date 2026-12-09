@@ -14,14 +14,14 @@ from pyspark.sql import Window
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
 
-from common import measured, spark_session, write_result
+from common import DATA, measured, spark_session, write_result
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--out")
 parser.add_argument("--drift-from-page", type=int, required=True)
 args = parser.parse_args()
 
-LAKE = "/work/lake"
+LAKE = f"{DATA}/lake"
 cores = int(os.environ.get("LAB_CORES", "4"))
 spark = spark_session("medallion", cores=cores, shuffle_partitions=cores * 2)
 from delta.tables import DeltaTable  # noqa: E402  (jar on the classpath only after the session exists)
@@ -202,7 +202,7 @@ with measured(spark, "gold_features", res) as m:
             .withColumn("feature_as_of", F.col("applied_at")))
     gold.write.format("delta").mode("overwrite").save(table("gold/credit_features"))
     g = spark.read.format("delta").load(table("gold/credit_features"))
-    g.drop("utilization_leaky").write.mode("overwrite").parquet("/work/export/gold_credit_features")
+    g.drop("utilization_leaky").coalesce(2).write.mode("overwrite").parquet("/work/export/gold_credit_features")
     mon = (g.withColumn("application_month", F.date_format(F.from_utc_timestamp("applied_at", "America/Sao_Paulo"), "yyyy-MM"))
            .groupBy("application_month").agg(F.count("*").alias("applications"),
                                              F.avg("default_12m").alias("default_rate"),

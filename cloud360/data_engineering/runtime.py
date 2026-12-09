@@ -81,18 +81,44 @@ def export_pin(repo_id: str, paths: list[str], dest: Path) -> dict:
     return {"repo": repo_id, "pin": pin, "paths": paths}
 
 
+VOLUME_PREFIX = "cloud360-de-lab-"
+
+
+def data_volume(name: str) -> str:
+    """Named Docker volume (VM-native disk) for heavy lake data; labelled so teardown finds only ours."""
+    vol = VOLUME_PREFIX + name
+    subprocess.run(["docker", "volume", "create", "--label", "project=cloud360-de-lab", vol], capture_output=True, check=True, timeout=60)
+    return vol
+
+
+def remove_volumes() -> list[str]:
+    """Remove only this lab's volumes (label filter + name prefix); never touches other projects."""
+    listed = subprocess.run(["docker", "volume", "ls", "-q", "--filter", "label=project=cloud360-de-lab"], capture_output=True, text=True, timeout=60)
+    names = [n for n in listed.stdout.split() if n.startswith(VOLUME_PREFIX)]
+    for name in names:
+        subprocess.run(["docker", "volume", "rm", name], capture_output=True, timeout=120)
+    return names
+
+
 def run_job(work: Path, job: str, args: list[str] | None = None, cpus: int = 4, memory: str = "9g",
-            timeout: int = 3600, env: dict | None = None) -> dict:
-    """Run ``jobs/<job>.py`` in the container; the job writes /work/out/<job>.json. Returns it plus run facts."""
+            timeout: int = 3600, env: dict | None = None, volume: str | None = None) -> dict:
+    """Run ``jobs/<job>.py`` in the container; the job writes /work/out/<job>.json. Returns it plus run facts.
+
+    ``volume``: a named volume (see ``data_volume``) mounted at /data and exported to jobs as LAB_DATA."""
     (work / "out").mkdir(exist_ok=True)
+    env = dict(env or {})
+    if volume:
+        env["LAB_DATA"] = "/data"
     result_path = work / "out" / f"{job}.json"
     result_path.unlink(missing_ok=True)
     # --hostname localhost: with --network none the JVM cannot resolve the random container hostname.
     cmd = ["docker", "run", "--rm", "--network", "none", "--hostname", "localhost", "--cpus", str(cpus), "--memory", memory,
-           "-e", "SPARK_LOCAL_IP=127.0.0.1",
+           "-e", "SPARK_LOCAL_IP=127.0.0.1", "-e", "PYARROW_IGNORE_TIMEZONE=1",
            "--security-opt", "no-new-privileges", "-e", "PYTHONHASHSEED=0", "-e", f"LAB_CORES={cpus}"]
-    for key, value in (env or {}).items():
+    for key, value in env.items():
         cmd += ["-e", f"{key}={value}"]
+    if volume:
+        cmd += ["-v", f"{volume}:/data"]
     cmd += ["-v", f"{work.as_posix()}:/work", "-w", "/work", IMAGE, "python3", f"/work/jobs/{job}.py",
             "--out", f"/work/out/{job}.json", *(args or [])]
     started = time.perf_counter()
@@ -102,4 +128,5 @@ def run_job(work: Path, job: str, args: list[str] | None = None, cpus: int = 4, 
     tail = [line for line in proc.stderr.splitlines() if "WARN" not in line][-15:]
     return {"job": job, "exit_code": proc.returncode, "container_wall_s": elapsed, "result": payload,
             "stderr_tail": tail if proc.returncode else [],
-            "isolation": {"network": "none", "cpus": cpus, "memory": memory, "docker_socket": False, "privileged": False}}
+            "isolation": {"network": "none", "cpus": cpus, "memory": memory, "docker_socket": False, "privileged": False,
+                          "data": "named volume (VM disk)" if volume else "bind mount (Windows D:)"}}
