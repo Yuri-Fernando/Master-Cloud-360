@@ -39,6 +39,8 @@ SECTIONS = {
     "finops_rows": "#finops-rows tr",
     "bi_rows": "#bi-rows tr",
     "market_rows": "#mercado-rows tr",
+    "credit_risk_rows": "#credito-rows tr",
+    "credit_risk_windows": "#credito-windows tr",
     "k8s_rows": "#kubernetes-rows tr",
     "topology_nodes": "#topology-graph .node",
     "image_rows": "#images-rows tr",

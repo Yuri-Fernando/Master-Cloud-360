@@ -4084,6 +4084,16 @@
         "sha256": "0d96d7c40a29ef4fce1a272295e44c77861900d62c435d3e0acf4e1cbc9a5bfe",
         "source_commit": "c4d946bd2a7ee8f3c0609388b7df1ef44f371641",
         "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-pr28-market-fb6d881e68a5",
+        "status": "PASS",
+        "started_utc": "2026-12-09T00:56:56+00:00",
+        "finished_utc": "2026-12-09T00:56:59+00:00",
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-fb6d881e68a5.json",
+        "sha256": "79a6454ea60ccae25520de07d944780a561df22025d9817a095641b2ac8ffa18",
+        "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
+        "worktree_dirty": true
       }
     ],
     "next": "rodada em árvore limpa",
@@ -6278,6 +6288,35 @@
         "artifact": "_private/cloud360/evidence/repo_pins/cloud360-repo-pins-92c4841fd365.json",
         "sha256": "5ba6d72679c80cf19d970a8e8296ff8adaef6f901293cf4ad277bed030d73abd",
         "source_commit": "b8387d0021f76debcf31b5068735ef89c5d0b312",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "credit_risk_2026_12_08": {
+    "status": "PASS_WITH_FINDINGS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Credit Risk Lifecycle Lab E00-E13: avaliacao offline do champion RiskCredit (UCI publico) + ciclo de vida da familia sintetica lab-scorecard; rede bloqueada; RiskCredit mantido PendingManualApproval",
+    "command": "py -3.10 -B -m cloud360.credit_risk_proof",
+    "runs": [
+      {
+        "run_id": "cloud360-credit-risk-6609166e8b33",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-09T00:30:34+00:00",
+        "finished_utc": "2026-12-09T00:34:09+00:00",
+        "artifact": "_private/cloud360/evidence/credit_risk/cloud360-credit-risk-6609166e8b33.json",
+        "sha256": "35ace3b3c2567fbbc97afef61e923b8c39857fee44ed2d48a720318aebd71370",
+        "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
+        "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-credit-risk-fdaee06d6deb",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-09T01:04:19+00:00",
+        "finished_utc": "2026-12-09T01:08:41+00:00",
+        "artifact": "_private/cloud360/evidence/credit_risk/cloud360-credit-risk-fdaee06d6deb.json",
+        "sha256": "0759f92e14f8ccf7ccd4e8aede31a677c5376be4811b8dad6bdb0bf8d6d77a95",
+        "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
         "worktree_dirty": true
       }
     ]

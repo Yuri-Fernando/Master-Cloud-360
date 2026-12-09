@@ -56,6 +56,9 @@ PROOFS = [
     ("aws_deploy_floci", "cloud360.aws_deploy_proof", 1200),
     ("gcp_deploy_local", "cloud360.gcp_deploy_proof", 900),
     ("azure_deploy_local", "cloud360.azure_deploy_proof", 900),
+    # Local pins of the reused repositories, then the credit risk lab that reads two of them at their pins.
+    ("repo_pins", "tools.repo_pins", 300),
+    ("credit_risk_proof", "cloud360.credit_risk_proof", 1200),
     ("dashboard_ui_proof", "cloud360.dashboard_ui_proof", 900),
     # Offline backup restore (needs the external backup folder of this machine) and the supply chain review.
     ("oracle_restore", "tools.oracle_restore", 1200),

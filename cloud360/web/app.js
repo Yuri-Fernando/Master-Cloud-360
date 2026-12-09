@@ -725,6 +725,32 @@ async function marketSection() {
   }
 }
 
+async function creditRiskSection() {
+  const status = $("credito-status");
+  try {
+    const data = await api("credit-risk");
+    if (!showEvidenceState(status, data)) return;
+    const passed = data.scenarios.filter(row => row.status === "PASS").length;
+    status.textContent = `Prova ${data.status} · ${passed}/${data.scenarios.length} cenários PASS, demais com achados declarados · ${data.data}`;
+    $("credito-rows").replaceChildren(...data.scenarios.map(row =>
+      labelledRow(["Cenário", "Status", "Conclusão"], [`${row.id} · ${row.title}`, row.status, row.conclusion])));
+    $("credito-windows").replaceChildren(...data.windows.map(row =>
+      labelledRow(["Meses", "Estabilidade (PSI do score)", "Desempenho", "Ação sugerida"],
+        [`${row.current_months.join(", ")} (visto no mês ${row.as_of_month})`, `${row.stability} (${decimal.format(row.score_psi)})`,
+         row.performance, row.action])));
+    const events = data.audit.map(entry => entry.event);
+    fillFacts("credito-facts", [
+      ["Champion RiskCredit", `${data.champion.model_version} · ${data.champion.approval_status} · ${data.champion.scope}`],
+      ["Família servida", `${data.lab_family.name} · ${data.lab_family.target} (${data.lab_family.horizon_months} meses)`],
+      ["Trilha do registry", `${events.length} eventos · promoções ${events.filter(e => e === "promoted").length} · rollbacks ${events.filter(e => e === "rolled_back").length}`],
+      ["Verificações da prova", Object.entries(data.checks).map(([name, value]) => `${name}: ${value}`).join(" · ")]
+    ]);
+    $("credito-content").hidden = false;
+  } catch {
+    status.textContent = "Não foi possível consultar a prova de risco de crédito.";
+  }
+}
+
 async function k8sSection() {
   const status = $("kubernetes-status");
   try {
@@ -1043,6 +1069,7 @@ chaosSection();
 finopsSection();
 biSection();
 marketSection();
+creditRiskSection();
 k8sSection();
 topologySection();
 imagesSection();

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yuri-Fernando/AWS-Project/contracts/credit_outcome_event.v1.schema.json",
+  "title": "credit_outcome_event.v1",
+  "description": "Desfecho de um contrato observado depois da predição. O label só é 0/1 quando a janela de performance fechou (MATURED); antes disso fica UNKNOWN, e um default antecipado é DEFAULTED_EARLY. Ausência de label nunca vira 0.",
+  "type": "object",
+  "required": ["schema", "request_id", "observation_month", "maturity_month", "status", "label", "origin"],
+  "properties": {
+    "schema": {"type": "string", "enum": ["credit_outcome_event.v1"]},
+    "request_id": {"type": "string", "pattern": "^[0-9a-f]{16,64}$"},
+    "observation_month": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"},
+    "event_month": {"anyOf": [{"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"}, {"type": "null"}]},
+    "maturity_month": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"},
+    "status": {"type": "string", "enum": ["UNKNOWN", "DEFAULTED_EARLY", "MATURED", "CENSORED"]},
+    "label": {"anyOf": [{"type": "integer", "minimum": 0, "maximum": 1}, {"type": "null"}]},
+    "origin": {"type": "string", "enum": ["synthetic_replay"]}
+  },
+  "additionalProperties": false
+}

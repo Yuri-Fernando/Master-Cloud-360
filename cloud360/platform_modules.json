@@ -1873,6 +1873,56 @@
     "CLOUD_REAL_CONNECTED"
    ],
    "data": "real"
+  },
+  {
+   "id": "credit_risk_lab",
+   "name": "Credit Risk Lifecycle Lab (RiskCredit offline + família sintética lab-scorecard governada)",
+   "layer": "model_management",
+   "code": [
+    "cloud360/credit_risk/metrics.py",
+    "cloud360/credit_risk/riskcredit.py",
+    "cloud360/credit_risk/explain.py",
+    "cloud360/credit_risk/synthetic.py",
+    "cloud360/credit_risk/monitoring.py",
+    "cloud360/credit_risk/financial.py",
+    "cloud360/credit_risk/governance.py",
+    "cloud360/credit_risk/serving.py",
+    "cloud360/credit_risk/scenarios.py",
+    "cloud360/credit_risk/MODEL_MONITORING_POLICY.yaml",
+    "cloud360/credit_risk_proof.py",
+    "contracts/credit_prediction_event.v1.schema.json",
+    "contracts/credit_outcome_event.v1.schema.json",
+    "contracts/credit_monitoring_window.v1.schema.json",
+    "contracts/credit_model_manifest.v1.schema.json"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-042",
+    "CLOUD-043"
+   ],
+   "api": [
+    "/api/v1/credit-risk"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "credit_risk_2026_12_08"
+   ],
+   "tests": [
+    "cloud360/tests/test_credit_metrics.py",
+    "cloud360/tests/test_credit_risk_lab.py"
+   ],
+   "depends_on": [
+    "mlops_registry",
+    "ecosystem_repos"
+   ],
+   "environments": [
+    "LOCAL"
+   ],
+   "data": "synthetic"
   }
  ]
 }

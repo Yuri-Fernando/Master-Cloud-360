@@ -1,0 +1,1528 @@
+{
+ "run_id": "cloud360-credit-risk-fdaee06d6deb",
+ "status": "PASS_WITH_FINDINGS",
+ "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
+ "finished_utc": "2026-12-09T01:08:41+00:00",
+ "evidence_sha256": "0759f92e14f8ccf7ccd4e8aede31a677c5376be4811b8dad6bdb0bf8d6d77a95",
+ "visibility": "PUBLIC_PORTFOLIO (synthetic + UCI public data)",
+ "checks": [
+  {
+   "name": "scenarios_executed",
+   "status": "PASS"
+  },
+  {
+   "name": "no_scenario_failed",
+   "status": "PASS"
+  },
+  {
+   "name": "no_network_attempted",
+   "status": "PASS"
+  },
+  {
+   "name": "monitoring_windows_match_contract",
+   "status": "PASS"
+  },
+  {
+   "name": "riskcredit_stays_pending_manual_approval",
+   "status": "PASS"
+  },
+  {
+   "name": "frozen_baseline_reproduced",
+   "status": "PASS"
+  },
+  {
+   "name": "registry_audit_chain_has_rollback",
+   "status": "PASS"
+  },
+  {
+   "name": "shap_plots_rendered",
+   "status": "PASS"
+  },
+  {
+   "name": "public_outputs_pass_privacy_scan",
+   "status": "PASS"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "E00",
+   "title": "Baseline congelado: paridade, reprodução de métricas, SHAP e export",
+   "status": "PASS_WITH_FINDINGS",
+   "seed": 2026,
+   "model_version": "riskcredit v3-20260929 + lab-scorecard-1.0.0",
+   "hypothesis": "O champion congelado reproduz exatamente o que foi reportado e a operação sintética está estável.",
+   "intervention": "nenhuma",
+   "baseline": "metrics.json do RiskCredit no pin; janela de referência meses 0-5",
+   "sample": "UCI teste 9000 linhas; SHAP 1500; sintético 6000 linhas",
+   "expected": "deltas ~0, aditividade ~0, PSI baixo",
+   "obtained": {
+    "golden_parity": {
+     "samples": 25,
+     "max_abs_delta": 0.0,
+     "tolerance": 1e-06,
+     "passed": true
+    },
+    "reproduced_vs_reported": {
+     "auc": {
+      "reported": 0.780001,
+      "reproduced": 0.780001,
+      "abs_delta": 0.0
+     },
+     "gini": {
+      "reported": 0.560002,
+      "reproduced": 0.560002,
+      "abs_delta": 0.0
+     },
+     "ks": {
+      "reported": 0.425694,
+      "reproduced": 0.425694,
+      "abs_delta": 0.0
+     },
+     "pr_auc": {
+      "reported": 0.555302,
+      "reproduced": 0.555302,
+      "abs_delta": 0.0
+     },
+     "brier": {
+      "reported": 0.135221,
+      "reproduced": 0.135221,
+      "abs_delta": 0.0
+     },
+     "ece": {
+      "reported": 0.013889,
+      "reproduced": 0.013889,
+      "abs_delta": 0.0
+     }
+    },
+    "ci95": {
+     "auc": [
+      0.768103,
+      0.791942
+     ],
+     "ks": [
+      0.403209,
+      0.449144
+     ]
+    },
+    "shap_additivity_max_abs_error": 3e-06,
+    "shap_base_logodds": -1.710295,
+    "sigmoid_of_base": 0.153125,
+    "mean_pd_explained": 0.215239,
+    "export_sha256": {
+     "model.tar.gz": "0af2121c241ae8587f3c5960da54daf5914680e9a1a78c6f7bb836b84d99a597",
+     "model_card.json": "9c763c291138f38807a51de8b6edfc247690835708f988b6e97bdc1195bdbb02",
+     "feature_schema.json": "5fa14e0998e4c6c25a736bebad7b3180da04d26d10d686faac23d3455b5b34c7",
+     "metrics.json": "a841ca869fe6ebf9d19bc6954634893487b51dde32c926c098c685689d93eb94",
+     "reference_profile.json": "851746e96b5146aec6869b2b78d1b30cfd319f27a99b5690dc48cd409d59b132",
+     "golden_samples.json": "3ed963f89c4fe1e396f3873b88a22532e52e61ade5b9d84702451d282da06f7a"
+    },
+    "card_artifact_sha256_matches_tar": true,
+    "selection_audit": {
+     "champion_selected_on_test_metrics": true,
+     "consequence": "test metrics are optimistic for the selected model (winner's curse): treat them as exploratory, confirm on data not used for selection",
+     "psi_train_test_is_random_split": true,
+     "psi_note": "PSI between a random train/test split measures sampling noise, not temporal stability"
+    },
+    "approval_status": "PendingManualApproval",
+    "synthetic_window": {
+     "score_psi": 0.001901,
+     "max_feature_psi": 0.002201,
+     "performance": {
+      "auc": 0.773237,
+      "ks": 0.410797,
+      "brier": 0.155514,
+      "ece": 0.055232,
+      "o_e": 0.825853,
+      "bad_rate": 0.253333
+     }
+    },
+    "findings": [
+     "RiskCredit champion chosen on test metrics: reported test numbers are optimistic",
+     "model name says 12m but target is next-month default",
+     "lab v1.0.0 calibration: ['o_e_out_of_band', 'ece_above_max']"
+    ]
+   },
+   "conclusion": "Métricas reportadas reproduzidas com |Δ| < 1e-6 e paridade golden aprovada; os achados são de desenho/narrativa, não de execução.",
+   "limitations": [
+    "teste UCI usado também na seleção do champion (sem holdout intocado)",
+    "UCI é transversal: não há OOT verdadeiro"
+   ],
+   "result_sha256": "ade29d9d3b1fedd1d5ab2ff94dfda6d52487c9a08f751621817f5d2bdefd9cc8"
+  },
+  {
+   "id": "E01",
+   "title": "Covariate drift sem mudança condicional",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "lab-scorecard-1.0.0",
+   "hypothesis": "P(X) muda e P(Y|X) não: PSI alerta, mas o ranking não precisa piorar.",
+   "intervention": "utilization +0,15 e debt_ratio x1,3 nos meses 12-14; verdade do gerador inalterada",
+   "baseline": "mesmos meses sem shift (contrafactual)",
+   "sample": "6000 contratos, labels maduros",
+   "expected": "PSI de features e score em alerta; AUC parecida; taxa de maus maior por composição",
+   "obtained": {
+    "feature_psi": {
+     "debt_ratio": 0.115645,
+     "delinquencies": 0.000108,
+     "utilization": 0.581538,
+     "income_k": 0.003532,
+     "tenure_years": 0.002757
+    },
+    "score_psi": 0.17097,
+    "level": "ALERT",
+    "auc_shift": 0.772646,
+    "auc_counterfactual": 0.749393,
+    "auc_change": 0.023253,
+    "bad_rate_shift": 0.3525,
+    "bad_rate_counterfactual": 0.242,
+    "o_e_shift": 0.85586,
+    "o_e_counterfactual": 0.80765,
+    "action": "consider_recalibration_on_matured_out_of_sample_cohort"
+   },
+   "conclusion": "PSI alertou e a AUC não caiu: alerta de estabilidade é motivo para investigar população e política, não para retreinar.",
+   "limitations": [
+    "shift sintético e controlado; na prática composição e conceito costumam vir juntos"
+   ],
+   "result_sha256": "7d05209d1e606ed2ef831348a7bd2b7ed5dbfc1c1bab8401fa025047eb33c212"
+  },
+  {
+   "id": "E02",
+   "title": "Concept drift controlado (P(Y|X) muda, P(X) e prevalência mantidas)",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "lab-scorecard-1.0.0",
+   "hypothesis": "Com P(X) igual, o PSI não vê nada; só labels maduros mostram a perda de discriminação.",
+   "intervention": "coeficientes verdadeiros: utilization 2,3->0,3, debt_ratio 2,2->0,8, delinquencies 0,75->1,4; intercepto resolvido para manter a taxa de maus da referência",
+   "baseline": "mesmos meses no regime base",
+   "sample": "6000 contratos maduros",
+   "expected": "PSI ~0; AUC e calibração piores com labels maduros",
+   "obtained": {
+    "score_psi": 0.004495,
+    "max_feature_psi": 0.003532,
+    "auc_concept": 0.667192,
+    "auc_base": 0.749393,
+    "ks_concept": 0.237644,
+    "ks_base": 0.362926,
+    "ece_concept": 0.089685,
+    "ece_base": 0.062234,
+    "bad_rate_concept": 0.2495,
+    "bad_rate_base": 0.242,
+    "reference_bad_rate": 0.2525,
+    "truth_used": {
+     "intercept": -1.541352,
+     "debt_ratio": 0.8,
+     "delinquencies": 1.4,
+     "utilization": 0.3,
+     "income_k": -0.008,
+     "tenure_years": -0.06
+    },
+    "action": "consider_retraining_after_diagnosis"
+   },
+   "conclusion": "PSI ficou verde enquanto a AUC caiu: estabilidade de população não prova estabilidade do modelo.",
+   "limitations": [
+    "mudança abrupta e grande para ficar visível com 6 mil contratos"
+   ],
+   "result_sha256": "8db17b958d67a1991e6c046d69d70e735fba7b2d10d2ba6a22568364715af846"
+  },
+  {
+   "id": "E03",
+   "title": "Calibração: nível muda, ranking não",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "lab-scorecard-1.0.0",
+   "hypothesis": "Mudança de taxa-base estraga a calibração sem tocar o ranking; recalibrar em coorte separada resolve.",
+   "intervention": "intercepto verdadeiro +0,7 a partir do mês 12; Platt e retreino ajustados no mês 12, avaliados no mês 13",
+   "baseline": "manter o modelo como está",
+   "sample": "ajuste 4000, avaliação 4000",
+   "expected": "AUC igual em manter/recalibrar; Brier e ECE melhores após recalibrar; retreino parecido",
+   "obtained": {
+    "platt": {
+     "intercept": 0.16471,
+     "slope": 0.816879
+    },
+    "options": {
+     "keep": {
+      "auc": 0.765652,
+      "gini": 0.531304,
+      "ks": 0.409887,
+      "pr_auc": 0.661218,
+      "prevalence": 0.3585,
+      "brier": 0.185659,
+      "log_loss": 0.554998,
+      "ece": 0.055352,
+      "ece_bins": 10,
+      "cal_intercept": 0.163713,
+      "cal_slope": 0.823137,
+      "o_e": 1.16558,
+      "mean_pd": 0.307572,
+      "bad_rate": 0.3585
+     },
+     "recalibrate": {
+      "auc": 0.765652,
+      "gini": 0.531304,
+      "ks": 0.409887,
+      "pr_auc": 0.661218,
+      "prevalence": 0.3585,
+      "brier": 0.182294,
+      "log_loss": 0.543619,
+      "ece": 0.013028,
+      "ece_bins": 10,
+      "cal_intercept": -0.002259,
+      "cal_slope": 1.007661,
+      "o_e": 0.9968,
+      "mean_pd": 0.359651,
+      "bad_rate": 0.3585
+     },
+     "retrain": {
+      "auc": 0.779584,
+      "gini": 0.559168,
+      "ks": 0.42209,
+      "pr_auc": 0.68251,
+      "prevalence": 0.3585,
+      "brier": 0.176709,
+      "log_loss": 0.529892,
+      "ece": 0.017292,
+      "ece_bins": 10,
+      "cal_intercept": 0.004329,
+      "cal_slope": 1.007682,
+      "o_e": 1.000199,
+      "mean_pd": 0.358429,
+      "bad_rate": 0.3585
+     }
+    },
+    "auc_identical_keep_vs_recalibrate": true
+   },
+   "conclusion": "Recalibrar resolveu o nível sem mexer na ordem; retreinar não trouxe ganho material de ranking e custa mais governança.",
+   "limitations": [
+    "coortes do mesmo regime e mesmo tamanho; em produção a coorte de ajuste chega com 12 meses de atraso"
+   ],
+   "result_sha256": "5452db158c5b80d5c4b7d011c375e0e429feb27be3e6c910db778cb852a0139a"
+  },
+  {
+   "id": "E04",
+   "title": "Contrato de features e serving skew",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "riskcredit v3-20260929",
+   "hypothesis": "Entradas fora do contrato são recusadas antes do score e um pré-processamento divergente é pego pela paridade golden.",
+   "intervention": "campo ausente, atributo excluído, dtype texto, NaN, fora de faixa, status não inteiro, ordem trocada e utilization em %",
+   "baseline": "golden_samples.json (25) e FeatureContract do Credit Score no pin",
+   "sample": "casos unitários + 25 goldens",
+   "expected": "todas recusadas sem ecoar valor; paridade falha só no skew",
+   "obtained": {
+    "contract_sha256": "4cfe1e74a508151e2d656a863d34dff2cbb7d7f510d96705a1cdcc4e9e833f15",
+    "refusals": {
+     "missing_field": {
+      "refused": true,
+      "codes": [
+       "campo_obrigatorio_ausente"
+      ],
+      "echoes_value": false
+     },
+     "excluded_attribute": {
+      "refused": true,
+      "codes": [
+       "atributo_excluido_do_modelo"
+      ],
+      "echoes_value": false
+     },
+     "string_dtype": {
+      "refused": true,
+      "codes": [
+       "tipo_invalido"
+      ],
+      "echoes_value": false
+     },
+     "nan_value": {
+      "refused": true,
+      "codes": [
+       "valor_nao_finito"
+      ],
+      "echoes_value": false
+     },
+     "out_of_range": {
+      "refused": true,
+      "codes": [
+       "fora_da_faixa_valida"
+      ],
+      "echoes_value": false
+     },
+     "non_integer_status": {
+      "refused": true,
+      "codes": [
+       "status_de_pagamento_deve_ser_inteiro"
+      ],
+      "echoes_value": false
+     }
+    },
+    "column_order_pd_delta": 0.0,
+    "skewed_preprocessing_parity": {
+     "samples": 25,
+     "max_abs_delta": 0.101967,
+     "tolerance": 1e-06,
+     "passed": false
+    },
+    "synthetic_validator_refusals": {
+     "missing": true,
+     "out_of_range": true
+    }
+   },
+   "conclusion": "O contrato falha fechado e a paridade golden detecta o skew de pré-processamento; o reparo é no pipeline, não um retreino.",
+   "limitations": [
+    "goldens provam paridade de implementação, não desempenho generalizável"
+   ],
+   "result_sha256": "c92b34c0e23212eed6ee896255cd6b362dd5e66efe52cc233bca05fa6bb21396"
+  },
+  {
+   "id": "E05",
+   "title": "Atraso de labels e maturidade",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "lab-scorecard-1.0.0",
+   "hypothesis": "Sem maturação, a performance não existe; tratar label ausente como 0 subestima o risco.",
+   "intervention": "mesma safra (meses 24-29) avaliada em as_of 30 (janelas abertas) e as_of 42 (maduras)",
+   "baseline": "labels completos do gerador",
+   "sample": "12000 contratos",
+   "expected": "NOT_YET_MATURED em 30; métricas em 42; recomputo idêntico; taxa ingênua < taxa real",
+   "obtained": {
+    "as_of_30": {
+     "maturity_coverage": 0.0,
+     "matured": 0,
+     "defaulted_early": 843,
+     "unknown": 11157,
+     "status": "NOT_YET_MATURED",
+     "note": "labels not mature: AUC/KS/Brier/O-E not computed; early defaults are not a bad rate"
+    },
+    "as_of_42_status": "ALERT",
+    "as_of_42_auc": 0.770024,
+    "psi_available_at_30": 0.002478,
+    "naive_bad_rate_unknown_as_good": 0.07025,
+    "true_bad_rate": 0.242,
+    "naive_auc_unknown_as_good": 0.729987,
+    "idempotent_recompute": true,
+    "outcome_events_valid": true
+   },
+   "conclusion": "Antes da maturidade só PSI e qualidade são legítimos; o recomputo após a chegada dos labels é idempotente.",
+   "limitations": [
+    "defaults antecipados ficam visíveis, mas não formam taxa de maus antes do fechamento"
+   ],
+   "result_sha256": "190435cbf78a8966ef462982cafe0b6f080f466e824d68b319ea7d796e39ec34"
+  },
+  {
+   "id": "E06",
+   "title": "Leakage e validação temporal",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "logistic (sklearn) offline",
+   "hypothesis": "Uma variável posterior ao desfecho infla a AUC; o gate de disponibilidade a barra; split aleatório é otimista sob drift.",
+   "intervention": "feature 'collections_contact' disponível só 3 meses após a aplicação; conceito que muda mês a mês",
+   "baseline": "mesmo modelo sem a feature vazada; OOT prospectivo com embargo de 12 meses",
+   "sample": "treino 12000, teste 4000; temporal 19200",
+   "expected": "AUC com vazamento muito maior; feature bloqueada; AUC aleatória > AUC OOT",
+   "obtained": {
+    "auc_clean": 0.76251,
+    "auc_with_leak": 0.949816,
+    "blocked_by_availability_gate": [
+     "collections_contact"
+    ],
+    "auc_random_split": 0.73995,
+    "auc_prospective_oot_embargo12": 0.672133,
+    "random_split_customer_overlap": 0.0
+   },
+   "conclusion": "Modelo 'bom demais' era vazamento e foi barrado antes do treino; a avaliação certa respeita o tempo e o embargo de maturação.",
+   "limitations": [
+    "vazamento construído para ser óbvio; vazamentos reais são proxies sutis (ex.: faixa de score antigo como alvo)"
+   ],
+   "result_sha256": "29cfde4d860ae9f027e72f914f69302c191c302fad53bb3faf2f519e5e15a51a"
+  },
+  {
+   "id": "E07",
+   "title": "Estabilidade das explicações (SHAP) sob deslocamento de população",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "riskcredit v3-20260929",
+   "hypothesis": "Com o mesmo modelo, a mudança de população muda as atribuições; trocar o background quebra a comparação.",
+   "intervention": "estresse 'combinado_severo' do RiskCredit ({'bill_mult': 1.2, 'pay_shift': 1, 'limit_mult': 0.8, 'payamt_mult': 0.7}) aplicado à mesma amostra",
+   "baseline": "SHAP da amostra de teste com background fixo do treino",
+   "sample": "1500 linhas; estratificado faixa média 140",
+   "expected": "ranking e magnitudes mudam; aditividade mantida; background incompatível desloca o base value",
+   "obtained": {
+    "explainer": {
+     "explainer": "TreeExplainer",
+     "shap_version": "0.49.1",
+     "feature_perturbation": "interventional",
+     "model_output": "raw (log-odds margin)",
+     "background_rows": 100,
+     "background_seed": 2026,
+     "background_source": "train",
+     "base_score_serialised": "[2.2119048E-1]",
+     "patched_only_while_loading": true
+    },
+    "global_reference": [
+     {
+      "rank": 1,
+      "feature": "PAY_0",
+      "mean_abs_shap": 0.202453,
+      "mean_signed_shap": 0.058612
+     },
+     {
+      "rank": 2,
+      "feature": "max_delay",
+      "mean_abs_shap": 0.190632,
+      "mean_signed_shap": 0.036433
+     },
+     {
+      "rank": 3,
+      "feature": "mean_delay",
+      "mean_abs_shap": 0.184607,
+      "mean_signed_shap": 0.04095
+     },
+     {
+      "rank": 4,
+      "feature": "BILL_AMT1",
+      "mean_abs_shap": 0.166323,
+      "mean_signed_shap": -0.013142
+     },
+     {
+      "rank": 5,
+      "feature": "utilization",
+      "mean_abs_shap": 0.120968,
+      "mean_signed_shap": -0.012323
+     },
+     {
+      "rank": 6,
+      "feature": "LIMIT_BAL",
+      "mean_abs_shap": 0.104865,
+      "mean_signed_shap": -0.004506
+     },
+     {
+      "rank": 7,
+      "feature": "utilization_avg",
+      "mean_abs_shap": 0.099742,
+      "mean_signed_shap": -0.011647
+     },
+     {
+      "rank": 8,
+      "feature": "PAY_AMT2",
+      "mean_abs_shap": 0.091431,
+      "mean_signed_shap": -0.008534
+     },
+     {
+      "rank": 9,
+      "feature": "PAY_AMT3",
+      "mean_abs_shap": 0.075847,
+      "mean_signed_shap": 0.013582
+     },
+     {
+      "rank": 10,
+      "feature": "bill_trend",
+      "mean_abs_shap": 0.073246,
+      "mean_signed_shap": -0.002217
+     }
+    ],
+    "drift": {
+     "rank_spearman": 0.963875,
+     "top5_ref": [
+      "PAY_0",
+      "max_delay",
+      "mean_delay",
+      "BILL_AMT1",
+      "utilization"
+     ],
+     "top5_cur": [
+      "mean_delay",
+      "PAY_0",
+      "max_delay",
+      "BILL_AMT1",
+      "utilization"
+     ],
+     "features": [
+      {
+       "feature": "PAY_0",
+       "mean_abs_ref": 0.202453,
+       "mean_abs_cur": 0.282275,
+       "signed_ref": 0.058612,
+       "signed_cur": 0.240322,
+       "phi_psi": 1.606315
+      },
+      {
+       "feature": "max_delay",
+       "mean_abs_ref": 0.190632,
+       "mean_abs_cur": 0.203971,
+       "signed_ref": 0.036433,
+       "signed_cur": 0.086509,
+       "phi_psi": 1.217461
+      },
+      {
+       "feature": "mean_delay",
+       "mean_abs_ref": 0.184607,
+       "mean_abs_cur": 0.374147,
+       "signed_ref": 0.04095,
+       "signed_cur": 0.338398,
+       "phi_psi": 1.457986
+      },
+      {
+       "feature": "BILL_AMT1",
+       "mean_abs_ref": 0.166323,
+       "mean_abs_cur": 0.136841,
+       "signed_ref": -0.013142,
+       "signed_cur": -0.003946,
+       "phi_psi": 0.44082
+      },
+      {
+       "feature": "utilization",
+       "mean_abs_ref": 0.120968,
+       "mean_abs_cur": 0.097308,
+       "signed_ref": -0.012323,
+       "signed_cur": 0.003281,
+       "phi_psi": 0.312661
+      },
+      {
+       "feature": "LIMIT_BAL",
+       "mean_abs_ref": 0.104865,
+       "mean_abs_cur": 0.095045,
+       "signed_ref": -0.004506,
+       "signed_cur": 0.018953,
+       "phi_psi": 0.128965
+      },
+      {
+       "feature": "utilization_avg",
+       "mean_abs_ref": 0.099742,
+       "mean_abs_cur": 0.078746,
+       "signed_ref": -0.011647,
+       "signed_cur": -0.01571,
+       "phi_psi": 0.18926
+      },
+      {
+       "feature": "PAY_AMT2",
+       "mean_abs_ref": 0.091431,
+       "mean_abs_cur": 0.085434,
+       "signed_ref": -0.008534,
+       "signed_cur": 0.020197,
+       "phi_psi": 0.273083
+      }
+     ]
+    },
+    "drift_same_pd_band": {
+     "rank_spearman": 0.944171,
+     "top5_ref": [
+      "BILL_AMT1",
+      "PAY_AMT3",
+      "utilization",
+      "max_delay",
+      "mean_delay"
+     ],
+     "top5_cur": [
+      "BILL_AMT1",
+      "mean_delay",
+      "max_delay",
+      "PAY_AMT3",
+      "utilization"
+     ],
+     "features": [
+      {
+       "feature": "BILL_AMT1",
+       "mean_abs_ref": 0.239429,
+       "mean_abs_cur": 0.243699,
+       "signed_ref": 0.203169,
+       "signed_cur": 0.200428,
+       "phi_psi": 0.135117
+      },
+      {
+       "feature": "PAY_AMT3",
+       "mean_abs_ref": 0.114641,
+       "mean_abs_cur": 0.099225,
+       "signed_ref": 0.053996,
+       "signed_cur": 0.05119,
+       "phi_psi": 0.277965
+      },
+      {
+       "feature": "utilization",
+       "mean_abs_ref": 0.112226,
+       "mean_abs_cur": 0.091274,
+       "signed_ref": -0.095861,
+       "signed_cur": -0.087777,
+       "phi_psi": 0.708042
+      },
+      {
+       "feature": "max_delay",
+       "mean_abs_ref": 0.108498,
+       "mean_abs_cur": 0.10028,
+       "signed_ref": -0.093461,
+       "signed_cur": -0.083662,
+       "phi_psi": 0.318353
+      },
+      {
+       "feature": "mean_delay",
+       "mean_abs_ref": 0.103382,
+       "mean_abs_cur": 0.130341,
+       "signed_ref": -0.094386,
+       "signed_cur": -0.01399,
+       "phi_psi": 0.364937
+      },
+      {
+       "feature": "LIMIT_BAL",
+       "mean_abs_ref": 0.091658,
+       "mean_abs_cur": 0.084188,
+       "signed_ref": -0.064816,
+       "signed_cur": -0.042283,
+       "phi_psi": 0.348901
+      },
+      {
+       "feature": "PAY_AMT2",
+       "mean_abs_ref": 0.08803,
+       "mean_abs_cur": 0.084257,
+       "signed_ref": 0.029911,
+       "signed_cur": 0.041505,
+       "phi_psi": 0.142535
+      },
+      {
+       "feature": "utilization_avg",
+       "mean_abs_ref": 0.084071,
+       "mean_abs_cur": 0.081189,
+       "signed_ref": -0.073922,
+       "signed_cur": -0.077936,
+       "phi_psi": 0.12221
+      }
+     ]
+    },
+    "background_mismatch_base_shift_logodds": 0.999365,
+    "additivity_shifted": 3e-06,
+    "fictitious_profiles": {
+     "low": {
+      "LIMIT_BAL": 210000.0,
+      "PAY_0": 0.0,
+      "PAY_2": 0.0,
+      "PAY_3": 0.0,
+      "PAY_4": 0.0,
+      "PAY_5": 0.0,
+      "PAY_6": 0.0,
+      "BILL_AMT1": 37881.0,
+      "BILL_AMT2": 35848.0,
+      "BILL_AMT3": 34206.0,
+      "BILL_AMT4": 31386.0,
+      "BILL_AMT5": 29928.0,
+      "BILL_AMT6": 28220.0,
+      "PAY_AMT1": 4452.0,
+      "PAY_AMT2": 4290.0,
+      "PAY_AMT3": 3637.0,
+      "PAY_AMT4": 3152.0,
+      "PAY_AMT5": 3136.0,
+      "PAY_AMT6": 3076.0
+     },
+     "medium": {
+      "LIMIT_BAL": 100000.0,
+      "PAY_0": 0.0,
+      "PAY_2": 0.0,
+      "PAY_3": 0.0,
+      "PAY_4": 0.0,
+      "PAY_5": 0.0,
+      "PAY_6": 0.0,
+      "BILL_AMT1": 19572.0,
+      "BILL_AMT2": 18500.0,
+      "BILL_AMT3": 17564.0,
+      "BILL_AMT4": 17402.0,
+      "BILL_AMT5": 14480.0,
+      "BILL_AMT6": 12174.0,
+      "PAY_AMT1": 2000.0,
+      "PAY_AMT2": 1972.0,
+      "PAY_AMT3": 1500.0,
+      "PAY_AMT4": 1100.0,
+      "PAY_AMT5": 1120.0,
+      "PAY_AMT6": 1146.0
+     },
+     "high": {
+      "LIMIT_BAL": 70000.0,
+      "PAY_0": 2.0,
+      "PAY_2": 2.0,
+      "PAY_3": 2.0,
+      "PAY_4": 2.0,
+      "PAY_5": 0.0,
+      "PAY_6": 0.0,
+      "BILL_AMT1": 40023.0,
+      "BILL_AMT2": 37616.0,
+      "BILL_AMT3": 34257.0,
+      "BILL_AMT4": 32003.0,
+      "BILL_AMT5": 29639.0,
+      "BILL_AMT6": 28978.0,
+      "PAY_AMT1": 1853.0,
+      "PAY_AMT2": 1700.0,
+      "PAY_AMT3": 1456.0,
+      "PAY_AMT4": 1100.0,
+      "PAY_AMT5": 1196.0,
+      "PAY_AMT6": 1096.0
+     }
+    },
+    "reason_codes": {
+     "low": {
+      "base_logodds": -1.710295,
+      "margin": -3.282804,
+      "pd": 0.036166,
+      "raising_risk": [
+       {
+        "feature": "BILL_AMT3",
+        "value": 34206.0,
+        "shap_logodds": 0.013409
+       },
+       {
+        "feature": "BILL_AMT6",
+        "value": 28220.0,
+        "shap_logodds": 0.007584
+       },
+       {
+        "feature": "PAY_4",
+        "value": 0.0,
+        "shap_logodds": 0.006254
+       },
+       {
+        "feature": "PAY_3",
+        "value": 0.0,
+        "shap_logodds": 0.004505
+       }
+      ],
+      "lowering_risk": [
+       {
+        "feature": "BILL_AMT1",
+        "value": 37881.0,
+        "shap_logodds": -0.214576
+       },
+       {
+        "feature": "utilization_avg",
+        "value": 0.156721,
+        "shap_logodds": -0.170696
+       },
+       {
+        "feature": "utilization",
+        "value": 0.180386,
+        "shap_logodds": -0.157529
+       },
+       {
+        "feature": "PAY_0",
+        "value": 0.0,
+        "shap_logodds": -0.155893
+       }
+      ]
+     },
+     "medium": {
+      "base_logodds": -1.710295,
+      "margin": -2.918564,
+      "pd": 0.051243,
+      "raising_risk": [
+       {
+        "feature": "PAY_AMT1",
+        "value": 2000.0,
+        "shap_logodds": 0.032825
+       },
+       {
+        "feature": "PAY_AMT5",
+        "value": 1120.0,
+        "shap_logodds": 0.0092
+       },
+       {
+        "feature": "LIMIT_BAL",
+        "value": 100000.0,
+        "shap_logodds": 0.00818
+       },
+       {
+        "feature": "PAY_4",
+        "value": 0.0,
+        "shap_logodds": 0.006169
+       }
+      ],
+      "lowering_risk": [
+       {
+        "feature": "BILL_AMT1",
+        "value": 19572.0,
+        "shap_logodds": -0.225465
+       },
+       {
+        "feature": "PAY_0",
+        "value": 0.0,
+        "shap_logodds": -0.153039
+       },
+       {
+        "feature": "utilization_avg",
+        "value": 0.166153,
+        "shap_logodds": -0.151255
+       },
+       {
+        "feature": "utilization",
+        "value": 0.19572,
+        "shap_logodds": -0.134414
+       }
+      ]
+     },
+     "high": {
+      "base_logodds": -1.710295,
+      "margin": 0.818329,
+      "pd": 0.693882,
+      "raising_risk": [
+       {
+        "feature": "PAY_0",
+        "value": 2.0,
+        "shap_logodds": 1.359475
+       },
+       {
+        "feature": "max_delay",
+        "value": 2.0,
+        "shap_logodds": 0.566564
+       },
+       {
+        "feature": "mean_delay",
+        "value": 1.333333,
+        "shap_logodds": 0.503253
+       },
+       {
+        "feature": "pay_ratio_avg",
+        "value": 0.041483,
+        "shap_logodds": 0.103621
+       }
+      ],
+      "lowering_risk": [
+       {
+        "feature": "bill_trend",
+        "value": 0.033229,
+        "shap_logodds": -0.137881
+       },
+       {
+        "feature": "BILL_AMT1",
+        "value": 40023.0,
+        "shap_logodds": -0.09288
+       },
+       {
+        "feature": "BILL_AMT2",
+        "value": 37616.0,
+        "shap_logodds": -0.035969
+       },
+       {
+        "feature": "BILL_AMT5",
+        "value": 29639.0,
+        "shap_logodds": -0.031959
+       }
+      ]
+     }
+    },
+    "permutation_importance_auc_drop": [
+     {
+      "feature": "PAY_0",
+      "auc_drop": 0.034264
+     },
+     {
+      "feature": "mean_delay",
+      "auc_drop": 0.012592
+     },
+     {
+      "feature": "BILL_AMT1",
+      "auc_drop": 0.010899
+     },
+     {
+      "feature": "utilization",
+      "auc_drop": 0.009336
+     },
+     {
+      "feature": "max_delay",
+      "auc_drop": 0.008783
+     },
+     {
+      "feature": "utilization_avg",
+      "auc_drop": 0.005883
+     },
+     {
+      "feature": "PAY_AMT2",
+      "auc_drop": 0.004493
+     },
+     {
+      "feature": "LIMIT_BAL",
+      "auc_drop": 0.004349
+     }
+    ],
+    "plots": [
+     "shap_bar_mean_abs.png",
+     "shap_beeswarm.png",
+     "shap_waterfall_low.png",
+     "shap_waterfall_medium.png",
+     "shap_waterfall_high.png",
+     "shap_dependence_top.png",
+     "shap_drift_compare.png"
+    ],
+    "mean_pd_reference": 0.215239,
+    "mean_pd_shifted": 0.329044
+   },
+   "conclusion": "As atribuições mudaram com a população e com o background; comparar explicações exige mesmo modelo, escala e background, e a mudança descreve uso do modelo, não causa.",
+   "limitations": [
+    "SHAP interventional redistribui crédito entre features correlacionadas (PAY_0, max_delay, mean_delay)",
+    "perfis fictícios são medianas por faixa, não pessoas"
+   ],
+   "result_sha256": "457af3f9320b49fbc5315b2a6d3907a8598ffe0c2df0438d2dcbd7ad0b8e22b0"
+  },
+  {
+   "id": "E08",
+   "title": "Fairness e política",
+   "status": "PASS_WITH_FINDINGS",
+   "seed": 2026,
+   "model_version": "lab-scorecard-1.0.0 + riskcredit v3-20260929",
+   "hypothesis": "Sem usar o atributo, um proxy (renda) pode gerar impacto adverso; o gate pede revisão humana.",
+   "intervention": "grupo sintético B ganha 20% menos; cutoff fixo 0.25 para todos (nenhum cutoff por grupo)",
+   "baseline": "grupo A",
+   "sample": "6000 contratos maduros",
+   "expected": "proxy moderado pode não acionar; proxy forte deve dar AIR < 0,8 e HUMAN_REVIEW_REQUIRED",
+   "obtained": {
+    "moderate_proxy_income_x0_8": {
+     "groups": {
+      "A": {
+       "n": 3936,
+       "approval_rate": 0.546494,
+       "tpr_bad_refused": 0.751788,
+       "fpr_good_refused": 0.354751,
+       "mean_pd": 0.290857,
+       "bad_rate": 0.24873,
+       "calibration_gap_pp": 4.212689
+      },
+      "B": {
+       "n": 2064,
+       "approval_rate": 0.517926,
+       "tpr_bad_refused": 0.773547,
+       "fpr_good_refused": 0.389137,
+       "mean_pd": 0.309096,
+       "bad_rate": 0.241764,
+       "calibration_gap_pp": 6.733235
+      }
+     },
+     "air_b_vs_a": 0.947726,
+     "air_ci95": [
+      0.906185,
+      0.995769
+     ],
+     "proxy_auc_group_from_features": 0.628895,
+     "decision": "NO_FLAG"
+    },
+    "strong_proxy_income_x0_45": {
+     "groups": {
+      "A": {
+       "n": 3936,
+       "approval_rate": 0.546494,
+       "tpr_bad_refused": 0.751788,
+       "fpr_good_refused": 0.354751,
+       "mean_pd": 0.290857,
+       "bad_rate": 0.24873,
+       "calibration_gap_pp": 4.212689
+      },
+      "B": {
+       "n": 2064,
+       "approval_rate": 0.421512,
+       "tpr_bad_refused": 0.830631,
+       "fpr_good_refused": 0.485752,
+       "mean_pd": 0.359424,
+       "bad_rate": 0.268895,
+       "calibration_gap_pp": 9.052832
+      }
+     },
+     "air_b_vs_a": 0.771302,
+     "air_ci95": [
+      0.732883,
+      0.815215
+     ],
+     "proxy_auc_group_from_features": 0.871687,
+     "decision": "HUMAN_REVIEW_REQUIRED"
+    },
+    "riskcredit_air_age_le25_vs_26_35": 0.563187,
+    "riskcredit_air_reported": 0.563
+   },
+   "conclusion": "Proxy moderado: NO_FLAG; proxy forte: HUMAN_REVIEW_REQUIRED. Corrigir viés não é ajustar cutoff por grupo; é revisar variáveis-proxy, política e dados.",
+   "limitations": [
+    "grupo sintético; a regra 0,8 é triagem, não teste jurídico",
+    "AIR depende do cutoff escolhido"
+   ],
+   "result_sha256": "c067557bb86eb39f814e879f2a4c92a25f051cff572fa23d3c61d2d0c7079e3e"
+  },
+  {
+   "id": "E09",
+   "title": "Impacto financeiro no mesmo horizonte",
+   "status": "PASS_WITH_FINDINGS",
+   "seed": 2026,
+   "model_version": "lab-scorecard-1.0.0 + riskcredit v3-20260929",
+   "hypothesis": "EL só soma no mesmo horizonte; correlação não muda a EL mas engorda a cauda; PD e EAD mexem a perda por canais diferentes.",
+   "intervention": "curva de cutoff, PD +0,5 log-odds vs EAD +20%, cópula de um fator com rho 0 e 0,12",
+   "baseline": "carteira sintética madura, LGD 60%, margem 12% (ilustrativas)",
+   "sample": "6000 contratos; cauda 2000",
+   "expected": "exemplo 8% x 60% x 10.000 = 480; EL igual com e sem correlação; VaR 99,9% maior com rho",
+   "obtained": {
+    "worked_example": {
+     "pd": 0.08,
+     "lgd": 0.6,
+     "ead": 10000,
+     "el": 480.0,
+     "margin_12pct": 1200.0,
+     "result_before_costs": 720.0
+    },
+    "cutoff_curve": [
+     {
+      "cutoff": 0.05,
+      "approval_rate": 0.0635,
+      "bad_rate_approved": 0.026247,
+      "expected_loss": 98046.536596,
+      "realised_loss": 86137.501163,
+      "margin_on_goods": 599931.842483,
+      "result_before_costs": 513794.34132
+     },
+     {
+      "cutoff": 0.1,
+      "approval_rate": 0.196167,
+      "bad_rate_approved": 0.053526,
+      "expected_loss": 600647.602497,
+      "realised_loss": 557803.45677,
+      "margin_on_goods": 1829984.868847,
+      "result_before_costs": 1272181.412077
+     },
+     {
+      "cutoff": 0.15,
+      "approval_rate": 0.329167,
+      "bad_rate_approved": 0.075443,
+      "expected_loss": 1448537.071608,
+      "realised_loss": 1311238.142755,
+      "margin_on_goods": 3045171.386734,
+      "result_before_costs": 1733933.243979
+     },
+     {
+      "cutoff": 0.2,
+      "approval_rate": 0.438833,
+      "bad_rate_approved": 0.09191,
+      "expected_loss": 2464796.549729,
+      "realised_loss": 2171338.97593,
+      "margin_on_goods": 4037783.128488,
+      "result_before_costs": 1866444.152557
+     },
+     {
+      "cutoff": 0.25,
+      "approval_rate": 0.529833,
+      "bad_rate_approved": 0.106952,
+      "expected_loss": 3556321.748866,
+      "realised_loss": 3098560.005026,
+      "margin_on_goods": 4827038.582988,
+      "result_before_costs": 1728478.577962
+     },
+     {
+      "cutoff": 0.3,
+      "approval_rate": 0.606833,
+      "bad_rate_approved": 0.120297,
+      "expected_loss": 4694196.4012,
+      "realised_loss": 3985772.812345,
+      "margin_on_goods": 5474736.610655,
+      "result_before_costs": 1488963.79831
+     },
+     {
+      "cutoff": 0.4,
+      "approval_rate": 0.723,
+      "bad_rate_approved": 0.142001,
+      "expected_loss": 6910364.759269,
+      "realised_loss": 5687627.0011,
+      "margin_on_goods": 6411078.597602,
+      "result_before_costs": 723451.596502
+     },
+     {
+      "cutoff": 0.6,
+      "approval_rate": 0.860167,
+      "bad_rate_approved": 0.178648,
+      "expected_loss": 10612657.410985,
+      "realised_loss": 8598276.140212,
+      "margin_on_goods": 7346322.468081,
+      "result_before_costs": -1251953.672132
+     },
+     {
+      "cutoff": 1.01,
+      "approval_rate": 1.0,
+      "bad_rate_approved": 0.236667,
+      "expected_loss": 16543419.805226,
+      "realised_loss": 13281723.622204,
+      "margin_on_goods": 7958577.848009,
+      "result_before_costs": -5323145.774196
+     }
+    ],
+    "best_cutoff_illustrative": {
+     "cutoff": 0.2,
+     "approval_rate": 0.438833,
+     "bad_rate_approved": 0.09191,
+     "expected_loss": 2464796.549729,
+     "realised_loss": 2171338.97593,
+     "margin_on_goods": 4037783.128488,
+     "result_before_costs": 1866444.152557
+    },
+    "el_decomposition": {
+     "pd_up_only": {
+      "el0": 16543419.805226,
+      "el1": 21011743.031823,
+      "delta": 4468323.226597,
+      "pd_effect": 4468323.226597,
+      "ead_effect": 0.0,
+      "check": 0.0
+     },
+     "ead_up_20pct_only": {
+      "el0": 16543419.805226,
+      "el1": 19852103.766271,
+      "delta": 3308683.961045,
+      "pd_effect": 0.0,
+      "ead_effect": 3308683.961045,
+      "check": -0.0
+     }
+    },
+    "tail": [
+     {
+      "rho": 0.0,
+      "sims": 8000,
+      "expected_loss_analytic": 5370319.262663,
+      "mean_simulated": 5369910.033606,
+      "var_0.99": 5742602.507247,
+      "es_0.99": 5802163.409533,
+      "var_0.999": 5873509.437543,
+      "es_0.999": 5955177.651782
+     },
+     {
+      "rho": 0.12,
+      "sims": 8000,
+      "expected_loss_analytic": 5370319.262663,
+      "mean_simulated": 5386256.900664,
+      "var_0.99": 9730631.945281,
+      "es_0.99": 10516127.618854,
+      "var_0.999": 11409674.951302,
+      "es_0.999": 12199150.215847
+     }
+    ],
+    "riskcredit_el_next_month_ntd": 144886186.536316,
+    "riskcredit_horizon": "next month (do not annualise by x12)",
+    "hazard_bridge_example": {
+     "monthly_pd": 0.02,
+     "constant_hazard_12m": 0.215283,
+     "wrong_x12": 0.24
+    },
+    "ifrs17_ecl_panel": {
+     "source": "IFRS17_Risk@b0640bcabad2:credit-risk-ecl-engine/reports/lifetime",
+     "population": "synthetic panel of the IFRS17_Risk repo",
+     "horizon": "lifetime (12-48 months)",
+     "not_comparable_with": [
+      "RiskCredit next-month PD",
+      "lab 12-month PD"
+     ]
+    },
+    "ifrs17_summary_keys": [
+     "audit_log",
+     "bayesian_pd",
+     "ccf",
+     "ecl",
+     "elapsed_seconds",
+     "lgd",
+     "panel",
+     "roll_rates",
+     "satellite",
+     "scenario_z",
+     "seed",
+     "sensitivity",
+     "stage2_detail",
+     "survival",
+     "validation",
+     "version",
+     "waterfall"
+    ],
+    "ifrs17_lifetime_pd": [
+     {
+      "months": 12,
+      "kaplan_meier": 0.050046,
+      "cif_competing_risk": 0.046625,
+      "cox_ph": 0.043602,
+      "weibull_aft": 0.043923,
+      "markov_chain": 0.048376,
+      "simple_formula_v2": 0.050046
+     },
+     {
+      "months": 24,
+      "kaplan_meier": 0.127407,
+      "cif_competing_risk": 0.1125,
+      "cox_ph": 0.121061,
+      "weibull_aft": 0.111364,
+      "markov_chain": 0.095004,
+      "simple_formula_v2": 0.097587
+     },
+     {
+      "months": 36,
+      "kaplan_meier": 0.186481,
+      "cif_competing_risk": 0.149087,
+      "cox_ph": 0.181813,
+      "weibull_aft": 0.184178,
+      "markov_chain": 0.130396,
+      "simple_formula_v2": 0.142749
+     },
+     {
+      "months": 48,
+      "kaplan_meier": 0.20771,
+      "cif_competing_risk": 0.158435,
+      "cox_ph": 0.204903,
+      "weibull_aft": 0.25552,
+      "markov_chain": 0.157258,
+      "simple_formula_v2": 0.185651
+     }
+    ],
+    "findings": [
+     "RiskCredit configs/v3.yaml declara economia de 12 meses sobre uma PD de mês seguinte: usar só no horizonte mensal"
+    ]
+   },
+   "conclusion": "Política e modelo afetam a perda por caminhos distintos; o cutoff ótimo depende de margem, custo e capital, não de 0,5.",
+   "limitations": [
+    "premissas monetárias ilustrativas",
+    "ECL lifetime do IFRS17_Risk é outra população sintética e não foi somada"
+   ],
+   "result_sha256": "eeb3739a24c14208963dc8412225e9cb535af6604cce523a4a21bca693d24c8d"
+  },
+  {
+   "id": "E10",
+   "title": "Challenger, shadow e promoção governada",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "lab-scorecard 1.0.0->1.1.0",
+   "hypothesis": "Promover exige gate técnico E aprovação humana independente; um candidato pior é barrado; o RiskCredit pendente não entra.",
+   "intervention": "refit logístico 1.1.0, árvore offline, candidato 1.2.0 sem utilization, tentativa de registrar o RiskCredit",
+   "baseline": "champion 1.0.0 (scoring_core)",
+   "sample": "avaliação 8000 maduros; holdout do gate 4000",
+   "expected": "sem aprovação: recusa; autoaprovação: recusa; 1.1.0 promovido; 1.2.0 recusado; RiskCredit out_of_scope_model",
+   "obtained": {
+    "comparison": {
+     "champion_1.0.0": {
+      "auc": 0.760247,
+      "gini": 0.520494,
+      "ks": 0.383047,
+      "pr_auc": 0.551747,
+      "prevalence": 0.24575,
+      "brier": 0.157501,
+      "log_loss": 0.484297,
+      "ece": 0.060568,
+      "ece_bins": 10,
+      "cal_intercept": -0.520479,
+      "cal_slope": 0.783229,
+      "o_e": 0.806574,
+      "mean_pd": 0.304684,
+      "bad_rate": 0.24575,
+      "us_per_row": 0.084303
+     },
+     "logistic_refit_1.1.0": {
+      "auc": 0.773378,
+      "gini": 0.546757,
+      "ks": 0.417615,
+      "pr_auc": 0.574665,
+      "prevalence": 0.24575,
+      "brier": 0.147007,
+      "log_loss": 0.458476,
+      "ece": 0.015412,
+      "ece_bins": 10,
+      "cal_intercept": -0.073166,
+      "cal_slope": 0.957746,
+      "o_e": 0.979839,
+      "mean_pd": 0.250807,
+      "bad_rate": 0.24575,
+      "us_per_row": 0.026457
+     },
+     "tree_offline": {
+      "auc": 0.767193,
+      "gini": 0.534385,
+      "ks": 0.400564,
+      "pr_auc": 0.565524,
+      "prevalence": 0.24575,
+      "brier": 0.149007,
+      "log_loss": 0.463359,
+      "ece": 0.014438,
+      "ece_bins": 10,
+      "cal_intercept": -0.014731,
+      "cal_slope": 1.02216,
+      "o_e": 0.978941,
+      "mean_pd": 0.251036,
+      "bad_rate": 0.24575,
+      "us_per_row": 18.893417
+     }
+    },
+    "paired_bootstrap": {
+     "v11_vs_champion_auc": {
+      "delta": 0.013132,
+      "ci95": [
+       0.008799,
+       0.01808
+      ],
+      "resamples": 300,
+      "seed": 2026
+     },
+     "tree_vs_v11_auc": {
+      "delta": -0.006186,
+      "ci95": [
+       -0.009349,
+       -0.003367
+      ],
+      "resamples": 300,
+      "seed": 2026
+     },
+     "v11_vs_champion_brier": {
+      "delta": -0.010494,
+      "ci95": [
+       -0.012846,
+       -0.008548
+      ],
+      "resamples": 300,
+      "seed": 2026
+     }
+    },
+    "shadow_band_agreement": 0.575,
+    "shadow_mean_abs_delta": 0.068809,
+    "gate_1_1_0": {
+     "version": "1.1.0",
+     "auc": 0.791864,
+     "brier": 0.144378,
+     "p95_us": 1.8,
+     "rows": 4000
+    },
+    "steps": {
+     "promote_without_approval": "no_human_approval",
+     "owner_self_approval": "segregation_of_duties",
+     "authorised_promotion": {
+      "passed_gate": true,
+      "reasons": [],
+      "previous": "1.0.0",
+      "champion_now": "1.1.0"
+     },
+     "worse_candidate": {
+      "refused": "gate_failed",
+      "gate_reasons": [
+       "auc_regression",
+       "calibration_regression"
+      ],
+      "champion_kept": "1.1.0"
+     }
+    },
+    "riskcredit_refusal": {
+     "refused_reason": "out_of_scope_model",
+     "approval_status_before": "PendingManualApproval",
+     "approval_status_after": "PendingManualApproval",
+     "registered_versions": [],
+     "audit_entries": 1
+    }
+   },
+   "conclusion": "A promoção percorreu gate, shadow e aprovação independente; os bloqueios funcionaram e o modelo público pendente continuou fora.",
+   "limitations": [
+    "aprovador é uma identidade sintética de laboratório, não uma pessoa; árvore não é registrável no registry linear"
+   ],
+   "result_sha256": "d43787135ffbcb45f678af9330bdf7981e26a1769f8246cb827ad075e8892253"
+  },
+  {
+   "id": "E11",
+   "title": "Rollback e segurança do registry",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "lab-scorecard",
+   "hypothesis": "Pacotes adulterados, de outro signer, fora de escopo ou não mais novos são recusados sem tocar o champion; rollback explícito volta a uma versão autorizada.",
+   "intervention": "hash, assinatura, signer, ordem de features, versão, paridade golden, modelo fora de escopo; revisão vencida; rollback",
+   "baseline": "champion 1.1.0",
+   "sample": "pacotes unitários + 3 goldens",
+   "expected": "cada recusa com o motivo certo; champion preservado; promoção com revisão vencida recusada; rollback para 1.0.0",
+   "obtained": {
+    "refusals": {
+     "artifact_hash_mismatch": "artifact_hash_mismatch",
+     "invalid_signature": "invalid_signature",
+     "untrusted_signer": "untrusted_signer",
+     "incompatible_features": "incompatible_features",
+     "version_not_newer": "version_not_newer",
+     "parity_regression": "parity_regression",
+     "out_of_scope_model": "out_of_scope_model"
+    },
+    "champion_preserved": true,
+    "promotion_with_overdue_review": "review_overdue",
+    "rollback_target": "1.0.0",
+    "served_version_after": "1.0.0",
+    "golden_before": [
+     "1.1.0",
+     [
+      0.01977,
+      0.84489,
+      0.999939
+     ]
+    ],
+    "golden_after_equals_reference": true,
+    "audit_entries_verified": 26,
+    "audit_events": {
+     "approval_refused": 1,
+     "gate": 4,
+     "human_approval": 4,
+     "promoted": 2,
+     "promotion_refused": 3,
+     "registered": 4,
+     "rejected": 7,
+     "rolled_back": 1
+    }
+   },
+   "conclusion": "O registry falhou fechado em todos os ataques e o rollback restaurou previsões de referência com trilha encadeada verificada.",
+   "limitations": [
+    "chave de assinatura efêmera de laboratório; não é PKI bancária"
+   ],
+   "result_sha256": "e822de6500434483f2f95328db47e9f59f79b69e2ebe1cf8b75dd99502c84cdc"
+  },
+  {
+   "id": "E12",
+   "title": "Operação: latência do serving e custo do SHAP (in-process)",
+   "status": "PARTIAL",
+   "seed": 2026,
+   "model_version": "riskcredit v3-20260929",
+   "hypothesis": "Score tabular é barato; SHAP por requisição é caro e deve ir para lote.",
+   "intervention": "medição in-process; falha de réplica/HAProxy NÃO foi reexecutada aqui",
+   "baseline": "prova pr22 (HAProxy, 3 réplicas) como referência histórica separada",
+   "sample": "300 chamadas unitárias, 100 lotes de 50, SHAP 200 linhas",
+   "expected": "ms por score; dezenas de ms por linha explicada",
+   "obtained": {
+    "riskcredit_single": {
+     "p50_ms": 38.4795,
+     "p95_ms": 89.360905,
+     "p99_ms": 131.244373,
+     "calls": 300
+    },
+    "riskcredit_batch50": {
+     "p50_ms": 48.01475,
+     "p95_ms": 136.62941,
+     "p99_ms": 170.423453,
+     "calls": 100
+    },
+    "shap_ms_per_row": 12.95547,
+    "lab_validator_batch32": {
+     "p50_ms": 0.0974,
+     "p95_ms": 0.73147,
+     "p99_ms": 2.546185,
+     "calls": 300
+    },
+    "infra_failover": "not re-run; see index pr22 (historical)"
+   },
+   "conclusion": "Explicação em lote/amostra; incidente de infraestrutura e degradação estatística são monitorados por sinais diferentes.",
+   "limitations": [
+    "medido nesta máquina, sem rede nem container; não é SLO de produção"
+   ],
+   "result_sha256": "bb9744dac0733667ce030c7c72ecf11e3f4cfa4059a44782e8326e0a108660cb"
+  },
+  {
+   "id": "E13",
+   "title": "Reprodutibilidade e dependências",
+   "status": "PASS",
+   "seed": 2026,
+   "model_version": "n/a",
+   "hypothesis": "Mesmos pins, seeds e dados geram o mesmo resultado; dependência ausente vira BLOCKED claro.",
+   "intervention": "recomputo de E05 duas vezes; sondagem de módulo inexistente",
+   "baseline": "primeira execução",
+   "sample": "E05 completo",
+   "expected": "hashes idênticos; módulos obrigatórios presentes; ausente detectado",
+   "obtained": {
+    "required_modules_missing": [],
+    "absent_dependency_reported_as": "BLOCKED",
+    "rerun_hash_identical": true,
+    "rerun_sha256": "ce6dd1d8c8198388120df6291662ffb6d3284426b4b513b042371011a4630425",
+    "pins": {
+     "riskcredit": "6f9f0cb8284ef5f6926052800b3e4a1dddc619eb",
+     "creditscore": "38b92b1ffbff0c06c36c7f6cebf8284e2dbb4f0d"
+    }
+   },
+   "conclusion": "Resultado reprodutível a partir dos pins e seeds.",
+   "limitations": [
+    "mesma máquina e mesmas versões de bibliotecas; outra versão do pandas muda o hash do frame"
+   ],
+   "result_sha256": "365faf431646cd93eb416c0c5f5eb1478c4e4321ea1a6fbf01e1d3e5db1cac3d"
+  }
+ ]
+}

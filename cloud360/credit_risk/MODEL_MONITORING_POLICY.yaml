@@ -1,0 +1,38 @@
+# Credit Risk Lifecycle Lab · monitoring policy (read by cloud360/credit_risk/monitoring.py; a test fails if a
+# key here is not consumed). Thresholds are screening heuristics for a SYNTHETIC lab family, not regulatory
+# limits; in a real portfolio they would be calibrated on history, sample size and severity.
+version: 1
+family: lab-scorecard
+horizon_months: 12
+
+data_quality:
+  max_missing_share: 0.02        # per feature, per window
+  max_out_of_range_share: 0.01
+  min_rows: 500                  # below this a window is reported but not judged
+
+stability:
+  bins: 10                       # reference quantile bins, fixed for all windows
+  psi_warn: 0.10
+  psi_alert: 0.25
+  min_n: 500                     # PSI below this sample size is flagged unreliable
+
+performance:                     # only computed on MATURED labels
+  min_maturity_coverage: 0.95    # share of the window whose 12-month window has closed
+  min_matured_bads: 30           # fewer events -> metrics reported with CI but not judged
+  auc_floor: 0.68
+  max_auc_drop: 0.03             # vs reference window
+  o_e_band: [0.85, 1.15]         # observed / expected bad rate
+  max_ece: 0.03
+
+fairness:
+  air_threshold: 0.80            # adverse impact ratio: triage heuristic, not a legal test
+  min_group_n: 200
+
+governance:
+  review_interval_days: 180
+  actions:                       # alerts open a ticket; nothing retrains or deploys automatically
+    data_quality: fix_pipeline_first
+    stability_only: investigate_population_and_policy
+    calibration_only: consider_recalibration_on_matured_out_of_sample_cohort
+    discrimination: consider_retraining_after_diagnosis
+    fairness: human_review_required

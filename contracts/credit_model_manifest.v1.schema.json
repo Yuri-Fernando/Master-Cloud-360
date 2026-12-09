@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yuri-Fernando/AWS-Project/contracts/credit_model_manifest.v1.schema.json",
+  "title": "credit_model_manifest.v1",
+  "description": "Extensão compatível de model_manifest.v1 para modelos de crédito: alvo, horizonte, uso pretendido, origem e hashes do dataset, do schema de features e do artefato, status de aprovação e nível de risco. Hash prova integridade, não qualidade estatística; assinatura prova autoria de uma chave confiável, não aprovação humana.",
+  "type": "object",
+  "required": ["model_id", "family", "version", "target_definition", "horizon_months", "intended_use", "dataset_origin", "dataset_hash", "feature_schema_hash", "artifact_hash", "approval_status", "risk_tier", "owner", "evidence"],
+  "properties": {
+    "model_id": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "training_run_id": {"type": "string"},
+    "target_definition": {"type": "string", "minLength": 10},
+    "horizon_months": {"type": "integer", "minimum": 1},
+    "cohort": {"type": "string"},
+    "intended_use": {"type": "string", "minLength": 5},
+    "dataset_origin": {"type": "string", "minLength": 3},
+    "dataset_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "feature_schema_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "signer_id": {"type": "string"},
+    "approval_status": {"type": "string", "enum": ["PendingManualApproval", "LabApproved", "Rejected", "Retired"]},
+    "risk_tier": {"type": "string", "enum": ["LOW", "LIMITED", "HIGH", "PROHIBITED"]},
+    "owner": {"type": "string", "minLength": 1},
+    "review_due": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

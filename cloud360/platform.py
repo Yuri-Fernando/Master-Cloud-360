@@ -702,3 +702,29 @@ def bi_view(index=None):
             "recommendations": [row.get("Recomendação") for row in recommendations],
             "checks": {row["name"]: row["status"] for row in run["checks"]},
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def credit_risk_view(index=None):
+    """Latest Credit Risk Lifecycle Lab proof: scenario statuses, champion scope, monitoring windows, audit chain.
+
+    Read-only. Two objects are kept apart: the public RiskCredit champion (offline evaluation only, approval
+    PendingManualApproval) and the synthetic lab-scorecard family (the only one served, approved and rolled back)."""
+    index = index if index is not None else read_json(INDEX)
+    state, run, ref = _latest_keyed(index, "credit_risk_", "credit_risk")
+    if run is None:
+        return {"state": state}
+    champion = run.get("champion") or {}
+    windows = [{"current_months": w["current_months"], "as_of_month": w["as_of_month"], "n": w["n"],
+                "stability": w["stability"]["level"], "score_psi": round(w["stability"]["score_psi"], 4),
+                "performance": w["performance"]["status"], "action": w["action"]} for w in run.get("windows", [])]
+    return {"state": state, "status": run["status"], "run_id": run["run_id"], "data": "synthetic + public UCI",
+            "champion": {"model_version": champion.get("model_version"), "approval_status": champion.get("approval_status"),
+                         "scope": "OFFLINE_EVALUATION_ONLY", "target": "default next month (UCI Taiwan 2005)",
+                         "model_sha256": (champion.get("hashes") or {}).get("model_json")},
+            "lab_family": {"name": "lab-scorecard", "target": "default_12m", "horizon_months": 12},
+            "scenarios": [{key: row.get(key) for key in ("id", "title", "status", "conclusion")} for row in run["results"]],
+            "windows": windows,
+            "audit": [{"event": e["event"], "version": e.get("version")} for e in run.get("audit", [])],
+            "plots": run.get("plots", []),
+            "checks": {row["name"]: row["status"] for row in run["checks"]},
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}

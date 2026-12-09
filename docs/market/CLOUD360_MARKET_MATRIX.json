@@ -589,16 +589,20 @@
     "AWS-Project"
    ],
    "modules": [
+    "ecosystem_repos",
     "jarvis_workspace",
     "storage_manager"
    ],
    "tests": [
     "cloud360/tests/test_platform.py",
+    "cloud360/tests/test_references.py",
+    "cloud360/tests/test_repo_pins.py",
     "tools/tests/test_jarvis_workspace.py"
    ],
    "evidence": [
     "jarvis",
-    "pr15"
+    "pr15",
+    "repo_pins_2026_12_08"
    ],
    "level": "D3",
    "score": 52.5,
@@ -2943,14 +2947,18 @@
     "RiskCredit"
    ],
    "modules": [
+    "credit_risk_lab",
     "mlops_registry",
     "model_manifest"
    ],
    "tests": [
+    "cloud360/tests/test_credit_metrics.py",
+    "cloud360/tests/test_credit_risk_lab.py",
     "cloud360/tests/test_mlops.py",
     "cloud360/tests/test_model_manifest.py"
    ],
    "evidence": [
+    "credit_risk_2026_12_08",
     "pr09",
     "pr21"
    ],
@@ -3003,16 +3011,20 @@
     "RiskCredit"
    ],
    "modules": [
+    "credit_risk_lab",
     "mlops_registry",
     "model_manifest",
     "workload"
    ],
    "tests": [
+    "cloud360/tests/test_credit_metrics.py",
+    "cloud360/tests/test_credit_risk_lab.py",
     "cloud360/tests/test_mlops.py",
     "cloud360/tests/test_model_manifest.py",
     "cloud360/tests/test_workload_loadgen.py"
    ],
    "evidence": [
+    "credit_risk_2026_12_08",
     "pr09",
     "pr15",
     "pr16",
