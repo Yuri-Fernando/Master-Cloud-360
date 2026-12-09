@@ -6427,6 +6427,26 @@
         "sha256": "38d2b5bb7f402213fb4a9a2f9c67ee22e40da78fc83493e868375249347f1b14",
         "source_commit": null,
         "worktree_dirty": null
+      },
+      {
+        "run_id": "cloud360-oracle-verify-ef23b76a1154",
+        "status": "PASS",
+        "started_utc": "2026-12-09T16:27:26+00:00",
+        "finished_utc": "2026-12-09T16:27:52+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-ef23b76a1154.json",
+        "sha256": "e42691923a83ce196867c1cbac379783a0e389b4bc64109d01e7ad3875ff5638",
+        "source_commit": null,
+        "worktree_dirty": null
+      },
+      {
+        "run_id": "cloud360-oracle-verify-89ac8208b0a6",
+        "status": "PASS",
+        "started_utc": "2026-12-09T16:32:34+00:00",
+        "finished_utc": "2026-12-09T16:32:59+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-89ac8208b0a6.json",
+        "sha256": "f824c51935a2bebadf6d868912443434a669919db5dd897a2a4c2a0005678deb",
+        "source_commit": null,
+        "worktree_dirty": null
       }
     ]
   },
