@@ -4094,6 +4094,16 @@
         "sha256": "79a6454ea60ccae25520de07d944780a561df22025d9817a095641b2ac8ffa18",
         "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
         "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-pr28-market-bbe6f2854861",
+        "status": "PASS",
+        "started_utc": "2026-12-09T16:29:18+00:00",
+        "finished_utc": "2026-12-09T16:29:21+00:00",
+        "artifact": "_private/cloud360/evidence/pr28/cloud360-pr28-market-bbe6f2854861.json",
+        "sha256": "ebfaab90fbcdacf4bca4f59c4cc4cc4d73a5696c6e82bce0c748ee59b7b3bce5",
+        "source_commit": "68accfeccd091850c3a0b710f848498a19b17818",
+        "worktree_dirty": false
       }
     ],
     "next": "rodada em árvore limpa",
