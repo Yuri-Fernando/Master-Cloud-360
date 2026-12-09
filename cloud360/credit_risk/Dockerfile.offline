@@ -1,0 +1,5 @@
+# Isolated OFFLINE serving check of the RiskCredit champion: the lab image plus xgboost (same version as the host
+# evaluation). Built once with network; every check runs with --network none, read-only inputs and no pickle.
+FROM cloud360-de-lab:3.5
+RUN pip install --no-cache-dir xgboost==3.2.0
+WORKDIR /check

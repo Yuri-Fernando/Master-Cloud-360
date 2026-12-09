@@ -6,7 +6,9 @@ Separado do trabalho concluído. Nada abaixo foi executado. Cada item precisa de
 
 | # | Decisão | Por que importa | Opções |
 |---|---|---|---|
-| 1 | Aplicar os patches propostos no RiskCredit (horizonte `pd-12m`, holdout intocado, PSI temporal, hash do JSON) | O laboratório só **registra** os achados; a especificação proíbe alterar upstream sem autorização | aplicar num branch do RiskCredit · manter como achado |
+| 1 | Aplicar o patch P0 no RiskCredit ([`docs/patches/riskcredit`](../../patches/riskcredit/README.md)): seleção na validação do treino, card `riskcredit-pd-1m` com `target_horizon_months` e `served_artifacts_sha256` | Patch **preparado e validado em cópia do pin** (40 testes, pipeline completo, mesmo modelo servido); o upstream não foi alterado | aplicar num branch do RiskCredit · manter como achado |
+| 1a | Coordenar o renome `riskcredit-pd-1m` com o Credit Score e o registry do Master | Os consumidores leem `model_name` | renomear nos três no mesmo ciclo · manter o nome e só acrescentar `target_horizon_months` |
+| 1b | Alinhar economia e PD ao mesmo horizonte (E09) | `economics` usa taxas anuais sobre PD de 1 mês | PD de 12 meses via hazard constante (premissa) · taxas mensais |
 | 2 | Aprovação humana real do champion RiskCredit | Continua `PendingManualApproval`/HIGH; nenhum fluxo aqui aprova | manter pendente (recomendado) · revisão independente fora do laboratório |
 | 3 | Licença dos repositórios próprios reutilizados (só o ArgusAI tem LICENSE) | O reúso local foi autorizado ("são meus repos, pode usar"); publicação exige licença explícita | adicionar licença · manter privado |
 | 4 | Tornar o guia de estudo público | O guia não cita empresa, cliente nem números de cliente; ainda assim, o dono decide o que expor | publicar com o repo · mover para pasta privada |
