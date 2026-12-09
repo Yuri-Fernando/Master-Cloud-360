@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ["platform/**", "repos/**", "gitops/**", "contracts/**"]
   workflow_dispatch:
+    inputs:
+      tf_log:
+        description: "TF_LOG do Terraform no up (vazio = desligado; DEBUG para diagnosticar o provider)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -64,6 +69,8 @@ jobs:
         run: docker pull rancher/k3s:v1.33.1-k3s1
 
       - name: up (00 -> 05) no floci
+        env:
+          TF_LOG: ${{ inputs.tf_log }}
         run: python platform/lab.py up --target floci
 
       - name: kubectl no EKS emulado
