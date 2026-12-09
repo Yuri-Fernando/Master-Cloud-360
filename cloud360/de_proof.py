@@ -192,7 +192,7 @@ def report(summary: dict) -> str:
         passed = sum(s["checks"].values())
         lines.append(f"| {s['name']} | {s['level']} | {s['status']} | {s['wall_s']} | {passed}/{len(s['checks'])} |")
     lines += ["", "Números completos por etapa: [DE_RESULTS.json](DE_RESULTS.json). Leitura guiada: "
-              "[ESTUDO_DE_AZURE_DATABRICKS.md](ESTUDO_DE_AZURE_DATABRICKS.md).", ""]
+              "material de estudo local, fora do repositório público.", ""]
     return "\n".join(lines)
 
 

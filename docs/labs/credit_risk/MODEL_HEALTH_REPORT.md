@@ -44,4 +44,4 @@ Gerado por `py -3.10 -B -m cloud360.credit_risk_proof`. Dois objetos, nunca mist
 - **E12 é PARTIAL:** latência medida em processo local, sem rede, fila nem concorrência real; não é SLO de produção.
 - O RiskCredit prevê inadimplência **no mês seguinte**; qualquer comparação com PD de 12 meses exige conversão de horizonte explícita (1-(1-p)^t sob hazard constante), nunca multiplicar por 12.
 
-Resultados completos e limitações por cenário: [SCENARIO_RESULTS.json](SCENARIO_RESULTS.json). Leitura guiada: [INTERVIEW_STUDY_GUIDE.md](INTERVIEW_STUDY_GUIDE.md).
+Resultados completos e limitações por cenário: [SCENARIO_RESULTS.json](SCENARIO_RESULTS.json). Leitura guiada: material de estudo local, fora do repositório público.

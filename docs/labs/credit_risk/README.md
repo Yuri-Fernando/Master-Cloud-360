@@ -6,7 +6,7 @@ custo R$ 0. Dados públicos (UCI Taiwan 2005, nos pins do RiskCredit) e sintéti
 
 | Comece por | Para |
 |---|---|
-| [INTERVIEW_STUDY_GUIDE.md](INTERVIEW_STUDY_GUIDE.md) | estudar e defender cada conceito (34 perguntas, exercícios, SQL, plano de 5 dias) |
+| material de estudo local, fora do repositório público | estudar e defender cada conceito (34 perguntas, exercícios, SQL, plano de 5 dias) |
 | [PUBLIC_DEMO_SCRIPT.md](PUBLIC_DEMO_SCRIPT.md) | demonstração de 2, 10 e 30 minutos |
 | [MODEL_HEALTH_REPORT.md](MODEL_HEALTH_REPORT.md) · [SCENARIO_RESULTS.json](SCENARIO_RESULTS.json) | resultados E00–E13 da última prova (gerados) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | ADR, componentes, fronteiras e fluxo |

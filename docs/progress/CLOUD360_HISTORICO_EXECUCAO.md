@@ -6,14 +6,14 @@
 pré-cloud em `4a93cc5`.
 
 Este histórico reúne o que foi implementado e o que foi efetivamente
-testado no AWS-Project. Consulte o [plano mestre](CLOUD360_PLANO_MESTRE.md)
-para o trabalho futuro e o [roteiro Codex](CODEX_CONTINUIDADE_CLOUD360.md)
+testado no AWS-Project. Consulte o plano mestre
+para o trabalho futuro e o roteiro Codex
 para retomar a execução.
 
-[Arquivo mestre de execução](docs/progress/CLOUD360_MASTER.md) ·
-[Changelog](docs/progress/CLOUD360_CHANGELOG.md) ·
-[Decisões](docs/progress/CLOUD360_DECISION_LOG.md) ·
-[Índice de evidências](docs/evidence/cloud360/index.json)
+[Arquivo mestre de execução](CLOUD360_MASTER.md) ·
+[Changelog](CLOUD360_CHANGELOG.md) ·
+[Decisões](CLOUD360_DECISION_LOG.md) ·
+[Índice de evidências](../evidence/cloud360/index.json)
 
 O desembolso registrado nas etapas Cloud 360 abaixo foi **R$ 0 em nuvem
 real**. O índice conserva o escopo de cada execução, seus pins e hashes.
@@ -37,8 +37,8 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   estáticas descritas na baseline. Docker Linux ficou indisponível para a
   execução ampla nova nesta etapa.
 - A baseline lista separadamente as provas AWS e Floci que já existiam.
-  [Baseline](docs/audit/BASELINE_AS_BUILT.md) ·
-  [Conflitos e decisões de contexto](docs/context/CONFLICTS_AND_DECISIONS.md)
+  [Baseline](../audit/BASELINE_AS_BUILT.md) ·
+  [Conflitos e decisões de contexto](../context/CONFLICTS_AND_DECISIONS.md)
 
 **Commit** `73ce170`.
 
@@ -51,7 +51,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   com a instalação privada do Jarvis ficou em
   `PENDING_PRIVATE_JARVIS_INTEGRATION`. Os clones e o registro completo
   ficaram em área ignorada pelo Git.
-  [Runbook Jarvis](docs/integrations/JARVIS_WORKSPACE.md)
+  [Runbook Jarvis](../integrations/JARVIS_WORKSPACE.md)
 
 **Commit** `30824c6`.
 
@@ -69,8 +69,8 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - S3 e Blob passaram. A reexecução ampla AWS/Floci passou **13/13**.
   Organizei a raiz com 14 realocações verificadas por hash, índice de
   documentação e comandos de reprodução.
-  [Runbook S3 e Blob](docs/runbooks/cloud360/STORAGE_FLOCI.md) ·
-  [Matriz Floci](docs/audit/FLOCI_SERVICE_MATRIX.md)
+  [Runbook S3 e Blob](../runbooks/cloud360/STORAGE_FLOCI.md) ·
+  [Matriz Floci](../audit/FLOCI_SERVICE_MATRIX.md)
 
 **Commits** `be25409`, `d7c7cf1`, `cdc85a0` e `59b44e4`.
 
@@ -84,7 +84,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   Corrigi também a importação dos transportes do Pub/Sub após uma tentativa
   que passou GCS e falhou antes do primeiro RPC.
 - Passaram **17 testes unitários**, a configuração dos três perfis Compose e
-  `pip check` em Python 3.10. [Runbook GCP](docs/runbooks/cloud360/GCP_FLOCI.md)
+  `pip check` em Python 3.10. [Runbook GCP](../runbooks/cloud360/GCP_FLOCI.md)
 
 **Commits** `d88c159`, `4eed35a`, `9ebec85` e `60ce63c`.
 
@@ -98,7 +98,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   de recurso, com idempotência e teardown verificados.
 - Passaram **22 testes unitários**. A fonte v2 ficou ausente, com retorno 2
   no import correspondente. A prévia histórica permaneceu disponível.
-  [Runbook catálogo e inventário](docs/runbooks/cloud360/CATALOG_INVENTORY.md)
+  [Runbook catálogo e inventário](../runbooks/cloud360/CATALOG_INVENTORY.md)
 
 **Commits** `e118a5b` e `75e0bc7`.
 
@@ -112,7 +112,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   confirmei a tela de 390 px sem rolagem lateral.
 - Passaram **28 testes**, a checagem de sintaxe JavaScript e dez verificações
   HTTP e de navegador. As capturas têm hashes no índice.
-  [Runbook do dashboard](docs/runbooks/cloud360/DASHBOARD_LOCAL.md)
+  [Runbook do dashboard](../runbooks/cloud360/DASHBOARD_LOCAL.md)
 
 **Commits** `de6d524`, `dfaaf04` e `99ec951`.
 
@@ -128,7 +128,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   leitura de retorno do Bronze. O teardown verificou a remoção dos recursos
   do run.
 - Passaram **33 testes automatizados e 39 verificações do run**.
-  [Runbook de atividade](docs/runbooks/cloud360/CUSTOMER_ACTIVITY.md)
+  [Runbook de atividade](../runbooks/cloud360/CUSTOMER_ACTIVITY.md)
 
 **Commits** `e92fc57` e `5b5cad9`.
 
@@ -142,7 +142,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   byte. A prova rejeitou um Bronze adulterado. A investigação da lentidão
   no G: identificou espera na leitura de metadados, e as duas execuções
   finais passaram no checkout de origem.
-  [Runbook Silver e Gold](docs/runbooks/cloud360/ACTIVITY_MEDALLION.md)
+  [Runbook Silver e Gold](../runbooks/cloud360/ACTIVITY_MEDALLION.md)
 
 **Commits** `ae309cb` e `dc8826a`.
 
@@ -155,7 +155,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   inválido. A prova mostrou uma compra, um cliente único e 1.990 unidades
   mínimas. Passaram **41 testes**, a checagem JavaScript e a prova Edge em
   desktop e 390 px. Os montantes são transmitidos como inteiros em texto.
-  [Gold no dashboard](docs/runbooks/cloud360/DASHBOARD_LOCAL.md#gold-retentiq)
+  [Gold no dashboard](../runbooks/cloud360/DASHBOARD_LOCAL.md#gold-retentiq)
 
 **Commits** `cccd739` e `01b2570`.
 
@@ -171,7 +171,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - Passaram **46 testes**. O card ficou em `PendingManualApproval`.
   Publicação S3, promoção, assinatura e execução da Lambda têm provas
   próprias pendentes.
-  [Runbook do manifesto](docs/runbooks/cloud360/MODEL_MANIFEST.md)
+  [Runbook do manifesto](../runbooks/cloud360/MODEL_MANIFEST.md)
 
 **Commits** `f6f4c29`, `ed9b599` e `9433b4d`.
 
@@ -186,7 +186,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - Passaram **51 testes**. Dos cinco cenários sintéticos, um foi encaminhado.
   A auditoria recusou uma cópia adulterada e o e-mail sintético ficou fora
   do log. OmniMind e LLM ficaram fora da prova com consumidor sintético.
-  [Runbook Themis](docs/runbooks/cloud360/THEMIS_GOVERNANCE.md)
+  [Runbook Themis](../runbooks/cloud360/THEMIS_GOVERNANCE.md)
 
 **Commits** `277f0f1`, `274aabe` e `b69bc8c`.
 
@@ -201,7 +201,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   rejeição de método, ferramenta e argumento fora da interface e uma
   sessão com o SDK Python MCP 2.2.0. Passaram **55 testes**, além de nove
   verificações de protocolo.
-  [Runbook MCP local](docs/runbooks/cloud360/MCP_LOCAL.md)
+  [Runbook MCP local](../runbooks/cloud360/MCP_LOCAL.md)
 
 **Commits** `0ebc305` e `5b5c6ed`.
 
@@ -214,7 +214,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - Passaram **58 testes**, sete verificações HTTP e a prova em Edge desktop e
   390 px. Validei respostas 400, 404 e 405, escopo de tenant e uma compra de
   19,90 na unidade do evento. A demo usa replay do Bronze indexado.
-  [Runbook Customer360](docs/runbooks/cloud360/CUSTOMER360.md)
+  [Runbook Customer360](../runbooks/cloud360/CUSTOMER360.md)
 
 **Commits** `3da7d29` e `60a5181`.
 
@@ -228,8 +228,8 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   configuração. O Docker Linux estava indisponível para a próxima prova de
   runtime.
 - Revisei o `chat.md` por SHA-256 como contexto privado. O arquivo permaneceu
-  fora dos commits. [Referência incremental](docs/runbooks/cloud360/PRE_CLOUD.md#referência-incremental) ·
-  [Histórico de contexto](docs/context/ROOT_CONTEXT_CHANGELOG.md)
+  fora dos commits. [Referência incremental](../runbooks/cloud360/PRE_CLOUD.md#referência-incremental) ·
+  [Histórico de contexto](../context/ROOT_CONTEXT_CHANGELOG.md)
 
 **Commits** `45e296c` e `d9c1df5`.
 
@@ -247,7 +247,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
   hashes Gold da referência DuckDB conforme a fase esperada.
 - Flyway, suíte completa do Argus ligada ao broker, stack de observabilidade
   em execução e nova prova MCP cloud seguiram pendentes.
-  [Provas pré-cloud](docs/runbooks/cloud360/PRE_CLOUD.md)
+  [Provas pré-cloud](../runbooks/cloud360/PRE_CLOUD.md)
 
 **Commits** `2fd41ee` e `2311375`.
 
@@ -259,8 +259,8 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - Liguei os arquivos ao README, AGENTS, histórico, status, changelog,
   decisões e índice de evidências. Conferi os hashes das provas do PR-14 e
   validei **43 links locais**. A revisão de contexto terminou sem itens
-  pendentes. [Plano mestre](CLOUD360_PLANO_MESTRE.md) ·
-  [Roteiro Codex](CODEX_CONTINUIDADE_CLOUD360.md)
+  pendentes. Plano mestre ·
+  Roteiro Codex
 
 **Commit** `4a93cc5`.
 
@@ -285,10 +285,10 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - A avaliação AIOps em 40 cenários sintéticos registrou os resultados como
   saíram: o naive venceu o forecast de horizonte curto, e Holt foi o único
   que avisou a saturação a tempo.
-- [Runbook PR-15](docs/runbooks/cloud360/OBSERVABILITY_AIOPS.md) ·
-  [Runbooks SRE](docs/runbooks/cloud360/SRE_RUNBOOKS.md) ·
-  [Auditoria](docs/audit/INTEGRATION_AUDIT.md) ·
-  [Prontidão MCP](docs/audit/MCP_READINESS.md)
+- [Runbook PR-15](../runbooks/cloud360/OBSERVABILITY_AIOPS.md) ·
+  [Runbooks SRE](../runbooks/cloud360/SRE_RUNBOOKS.md) ·
+  [Auditoria](../audit/INTEGRATION_AUDIT.md) ·
+  [Prontidão MCP](../audit/MCP_READINESS.md)
 
 **Commits** `e99b8b3`, `2ab9af7`. 91 testes passaram. Desembolso real: R$ 0.
 
@@ -301,13 +301,13 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 - Vitrine pública somente leitura na VPS Oracle Always Free: auditoria só de leitura antes, plano aprovado pelo dono,
   Compose isolado, HTTPS pelo Tailscale Funnel, job e regras no Prometheus existente, logs pelo Alloy/Loki existentes,
   dashboard novo no Grafana e backup externo. Verificação PASS 26/26 (chave `oracle_showcase_2026_12_08`,
-  [runbook](docs/runbooks/cloud360/ORACLE_SHOWCASE.md)).
+  [runbook](../runbooks/cloud360/ORACLE_SHOWCASE.md)).
 - O painel passou a classificar cada item em real ativo, desligado após validação, evidência histórica, emulado,
   simulado ou sob demanda.
 - Reauditoria completa: 24 provas locais reexecutadas (23/24 PASS), AIOps somente leitura sobre a VPS real com
   simulado de queda medido, AIOps no failover do HAProxy, varredura de 19 serviços AWS no Floci, nível de prova por
   serviço do catálogo (77/232) e auditoria de capacidades e segurança
-  ([relatório](docs/audit/CAPABILITY_AUDIT.md), chave `reaudit_2026_12_08`).
+  ([relatório](../audit/CAPABILITY_AUDIT.md), chave `reaudit_2026_12_08`).
 - REAUDITORIA §3-16 fechada, PASS_WITH_FINDINGS.
   - Entregas:
     - catálogo v2 canônico com varredura Floci multicloud;
@@ -320,7 +320,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
     - painel consolidado.
   - Rodada completa: 28/30. As 2 falhas, ambas transitórias com o host disputado, passaram sozinhas.
   - Números: 354 testes e 161/232 serviços com prova. Na baseline eram 279 testes e 77/232 serviços.
-  - Relatório: [comparativo](docs/audit/REAUDITORIA_COMPARATIVO.md), chave `reaudit_final_2026_12_08`.
+  - Relatório: [comparativo](../audit/REAUDITORIA_COMPARATIVO.md), chave `reaudit_final_2026_12_08`.
 
 ## Continuação registrada
 
@@ -330,7 +330,7 @@ workspace local. As contagens de testes pertencem à respectiva etapa.
 
 A próxima implementação era a prova de observabilidade local em execução.
 Flyway e IaC PostgreSQL, o CDC integrado, MLOps, OmniMind/RAG e os perfis de
-AWS, Azure e GCP seguem na ordem do [plano mestre](CLOUD360_PLANO_MESTRE.md).
+AWS, Azure e GCP seguem na ordem do plano mestre.
 O catálogo v2 e a integração com o Jarvis privado têm dependências
 próprias. A autorização de toda nova operação em conta real permanece por
 provedor e por operação.
@@ -340,14 +340,14 @@ provedor e por operação.
 Prova `py -3.10 -B -m cloud360.credit_risk_proof`, chave `credit_risk_2026_12_08`, três execuções preservadas
 (`6609166e8b33`, `fdaee06d6deb`, `59706b2b1a91`), todas PASS_WITH_FINDINGS. Avaliação offline do champion RiskCredit reproduzida a partir dos pins;
 ciclo de vida governado só na família sintética; seção Crédito no dashboard; guia de estudo, roteiro de demo e
-notebooks 01–10 em [docs/labs/credit_risk](docs/labs/credit_risk/README.md). Testes: cloud360 405, tools 10.
+notebooks 01–10 em [docs/labs/credit_risk](../labs/credit_risk/README.md). Testes: cloud360 405, tools 10.
 
 ## Azure & Databricks Engineering Lab (09/12/2026)
 
 Prova local `py -3.10 -B -m cloud360.de_proof`, chave `de_lab_proof_2026_12_09`: run `80480db06d4b` FAIL
 (7 colisões de `customer_id` no gerador, preservado) e run `ec029137d55d` PASS 16/16 após a correção com teste.
 Notebooks 01–10 PASS (`de_notebooks_2026_12_09`). Guia de estudo, gabarito separado e matriz de rastreabilidade em
-[docs/labs/de_lab](docs/labs/de_lab/README.md).
+[docs/labs/de_lab](../labs/de_lab/README.md).
 
 Sessão Azure real, chave `azure_real_2026_12_09`, nível REAL_AZURE: Databricks premium com Unity Catalog (job 5/5 na
 quarta tentativa; as três anteriores falharam por falta de capacidade da VM e por escrita concorrente da auto-compactação,

@@ -82,7 +82,7 @@ def health_report(record: dict) -> str:
               "- O RiskCredit prevê inadimplência **no mês seguinte**; qualquer comparação com PD de 12 meses exige conversão "
               "de horizonte explícita (1-(1-p)^t sob hazard constante), nunca multiplicar por 12."]
     lines += ["", "Resultados completos e limitações por cenário: [SCENARIO_RESULTS.json](SCENARIO_RESULTS.json). "
-              "Leitura guiada: [INTERVIEW_STUDY_GUIDE.md](INTERVIEW_STUDY_GUIDE.md).", ""]
+              "Leitura guiada: material de estudo local, fora do repositório público.", ""]
     return "\n".join(lines)
 
 

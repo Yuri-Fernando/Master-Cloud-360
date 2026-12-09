@@ -2006,7 +2006,8 @@
     },
     "local_links_checked": 43,
     "real_cloud_spend_brl": 0,
-    "next": "Validar a observabilidade local em execucao"
+    "next": "Validar a observabilidade local em execucao",
+    "relocation_note": "2026-12-09: CLOUD360_PLANO_MESTRE.md e CODEX_CONTINUIDADE_CLOUD360.md saíram do Git (instruções e planejamento de trabalho com IA) e ficam só no workspace local; os hashes acima são os da revisão 1.0."
   },
   "execution_history": {
     "status": "PASS",
@@ -2032,7 +2033,8 @@
     "stages_checked": 15,
     "git_references_checked": 38,
     "real_cloud_spend_brl": 0,
-    "next": "Validar a observabilidade local em execucao"
+    "next": "Validar a observabilidade local em execucao",
+    "relocation_note": "2026-12-09: movido para docs/progress/CLOUD360_HISTORICO_EXECUCAO.md; o hash acima é o da revisão 1.0."
   },
   "pr15": {
     "status": "PASS",

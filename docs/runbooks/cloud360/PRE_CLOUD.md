@@ -1,7 +1,7 @@
 # Etapas locais antes do MCP das nuvens
 
 O orçamento em nuvem real é R$ 0. A ordem e os critérios de aceite
-ficam no [plano mestre na raiz](../../../CLOUD360_PLANO_MESTRE.md). Consulte o
+ficam no plano mestre na raiz. Consulte o
 [plano ampliado](../../plans/Plano_Master_Argus_AWS_Data_AI_2026.md)
 e o [índice de evidências](../../evidence/cloud360/index.json).
 

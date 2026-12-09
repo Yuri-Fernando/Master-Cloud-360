@@ -164,10 +164,10 @@
 
 ## Planejamento pré-cloud 1.0 · 2026-12-02
 
-- Adiciona na raiz o [plano mestre](../../CLOUD360_PLANO_MESTRE.md) com
+- Adiciona na raiz o plano mestre com
   estado acumulado, backlog, critérios de aceite, dependências e a etapa
   final para AWS, Azure e GCP.
-- Adiciona o [roteiro de retomada do Codex](../../CODEX_CONTINUIDADE_CLOUD360.md)
+- Adiciona o roteiro de retomada do Codex
   com preflight, comandos locais comprovados e forma de registrar evidências.
 - Vincula os novos documentos aos registros de execução e ao índice de
   evidências. O próximo trabalho é a observabilidade local. O orçamento
@@ -175,7 +175,7 @@
 
 ## Histórico de execução 1.0 · 2026-12-02
 
-- Adiciona o [histórico de execução na raiz](../../CLOUD360_HISTORICO_EXECUCAO.md)
+- Adiciona o [histórico de execução na raiz](CLOUD360_HISTORICO_EXECUCAO.md)
   com entregas, commits, testes, falhas, correções e limites de F0 a PR-14,
   além da consolidação do planejamento pré-cloud.
 - Vincula cada etapa aos runbooks e ao índice de evidências. A validação desta

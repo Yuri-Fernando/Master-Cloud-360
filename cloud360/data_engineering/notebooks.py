@@ -43,7 +43,7 @@ def source(job, start, stop=None):
 def header(number: str, title: str, kinds: str, goals: list[str], section: str) -> str:
     bullets = "\n".join(f"- {g}" for g in goals)
     return (f"# {number} · {title}\n\n**Saídas:** {kinds}\n\n**Objetivos**\n{bullets}\n\n"
-            f"Leitura: [guia de estudo, {section}]({GUIDE}). Gerado por `cloud360/data_engineering/notebooks.py`.")
+            f"Leitura complementar: guia de estudo local, {section} (fora do repositório público). Gerado por `cloud360/data_engineering/notebooks.py`.")
 
 
 def perf_table(names: str) -> str:

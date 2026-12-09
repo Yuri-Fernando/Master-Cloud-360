@@ -12,7 +12,7 @@ REAUDITORIA §8.1 e §15. A VPS, o Coolify, o UFW, a Security List e o Tailscale
 | Portas 8000 (painel), 6001 (realtime) e 6002 (terminal) | Publicadas pelo Docker em `0.0.0.0` | idem |
 | Acesso externo a essas portas | Fechado: verificado de fora (`verify`, checagens de porta fechada para 8000, 6001, 6002 e 111) | `cloud360-oracle-verify-4cb4cea2e588` |
 | Quem bloqueia | Só a Security List da OCI. O Docker grava regras próprias de iptables, que passam por fora do UFW | idem |
-| Acesso administrativo | Pelo Tailscale (`ssh ubuntu@100.107.237.91`) | regra do dono |
+| Acesso administrativo | Pelo Tailscale (`ssh ubuntu@<ip-tailscale-da-vps>`) | regra do dono |
 | RPCbind / 111 | Desativado, porta fechada | regra do dono |
 
 O achado não mostra exposição pública hoje. É uma falha de defesa em profundidade: se uma única camada
@@ -77,7 +77,7 @@ Reverter: `iptables -D DOCKER-USER` com a mesma regra.
 
 ### C. Só túnel SSH (zero mudança no servidor)
 
-`ssh -L 8000:127.0.0.1:8000 -L 6001:127.0.0.1:6001 -L 6002:127.0.0.1:6002 ubuntu@100.107.237.91`. Isso já
+`ssh -L 8000:127.0.0.1:8000 -L 6001:127.0.0.1:6001 -L 6002:127.0.0.1:6002 ubuntu@<ip-tailscale-da-vps>`. Isso já
 funciona hoje para o operador. Não remove o bind em `0.0.0.0`, então não resolve o achado sozinho, mas serve de
 acesso de emergência para A e B.
 

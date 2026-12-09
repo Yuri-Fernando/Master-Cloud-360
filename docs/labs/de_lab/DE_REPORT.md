@@ -23,4 +23,4 @@ Gerado por `py -3.10 -B -m cloud360.de_proof`. Cada etapa declara o nível de ex
 | nosql_access_patterns_two_layouts | OSS_EQUIVALENT | PASS | 96.6 | 4/4 |
 | git_disaster_recovery | A_LOCAL_PROCESS | PASS | 47.7 | 30/30 |
 
-Números completos por etapa: [DE_RESULTS.json](DE_RESULTS.json). Leitura guiada: [ESTUDO_DE_AZURE_DATABRICKS.md](ESTUDO_DE_AZURE_DATABRICKS.md).
+Números completos por etapa: [DE_RESULTS.json](DE_RESULTS.json). Leitura guiada: material de estudo local, fora do repositório público.

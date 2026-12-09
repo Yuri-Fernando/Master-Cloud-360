@@ -15,7 +15,7 @@ Abra a seção **Crédito**. Feche abas com qualquer material privado.
 
 ## 2 minutos (sem computador)
 
-A história do [guia §2](INTERVIEW_STUDY_GUIDE.md#2-história-de-2-minutos-sem-computador) e três frases de prova:
+A história do guia §2 e três frases de prova:
 "reproduzi a avaliação do modelo público com diferença menor que 1e-6; mostrei que PSI verde não garante modelo
 estável (AUC 0,749 → 0,667 com PSI 0,004); e o registry recusa promover o modelo cuja aprovação manual está
 pendente."
@@ -37,9 +37,9 @@ pendente."
 1. Desenhe o fluxo do [ARCHITECTURE.md](ARCHITECTURE.md) (pins → adaptador → serving → eventos → labels →
    janelas → decisão → registry).
 2. Escreva a fórmula do PSI e as três regras (bins da referência, missing, suavização).
-3. Escreva o SQL point-in-time ([guia §9](INTERVIEW_STUDY_GUIDE.md#9-sql-join-point-in-time-e-maturação)).
-4. Faça os exercícios 1, 2, 6 e 9 do [guia §8](INTERVIEW_STUDY_GUIDE.md#8-exercícios-numéricos-com-gabarito).
-5. Caso "assumi o modelo hoje" ([guia §6](INTERVIEW_STUDY_GUIDE.md#6-caso-assumi-um-modelo-existente-hoje-estudo-de-caso)).
+3. Escreva o SQL point-in-time (guia §9).
+4. Faça os exercícios 1, 2, 6 e 9 do guia §8.
+5. Caso "assumi o modelo hoje" (guia §6).
 
 ## Não fazer na demo
 

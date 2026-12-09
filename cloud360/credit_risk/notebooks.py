@@ -46,7 +46,7 @@ except rc.SourceError as error:
 def header(number: str, title: str, kind: str, goals: list[str], guide: str) -> str:
     bullets = "\n".join(f"- {goal}" for goal in goals)
     return (f"# {number} · {title}\n\n**Tipo de saída:** {kind}\n\n**Objetivos**\n{bullets}\n\n"
-            f"Leitura: [guia de estudo, {guide}]({GUIDE}). Gerado por `cloud360/credit_risk/notebooks.py`.")
+            f"Leitura complementar: guia de estudo local, {guide} (fora do repositório público). Gerado por `cloud360/credit_risk/notebooks.py`.")
 
 
 NOTEBOOKS = {

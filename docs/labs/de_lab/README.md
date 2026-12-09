@@ -38,8 +38,7 @@ volumes ao terminar.
 |---|---|
 | [DE_REPORT.md](DE_REPORT.md) | Resultado da prova completa por etapa |
 | [DE_RESULTS.json](DE_RESULTS.json) / [DE_DETAILS.json](DE_DETAILS.json) | Números públicos, sanitizados e com varredura de privacidade |
-| [ESTUDO_DE_AZURE_DATABRICKS.md](ESTUDO_DE_AZURE_DATABRICKS.md) | Fichas por pergunta, exercícios, perguntas de seguimento, roteiro de demo e glossário |
-| [GABARITO_EXERCICIOS.md](GABARITO_EXERCICIOS.md) | Gabarito separado dos exercícios |
+| material de estudo local, fora do repositório público | Fichas por pergunta, exercícios, perguntas de seguimento, roteiro de demo e glossário |
 | [AZURE_REAL_PLAN.md](AZURE_REAL_PLAN.md) | Plano Azure real: custo, créditos, duração, recursos, destruição (aprovado e executado em 09/12) |
 | [AZURE_REAL_SESSION.md](AZURE_REAL_SESSION.md) | Diário da sessão real: cada ação, falha, achado, custo, backup, destruição e publicação |
 | [AZURE_REAL_RUNBOOK.md](AZURE_REAL_RUNBOOK.md) | Como replicar a sessão real com `cloud360/azure_real/azure_lab.py` |
