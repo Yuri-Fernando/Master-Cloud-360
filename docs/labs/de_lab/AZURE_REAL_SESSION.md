@@ -103,6 +103,14 @@ Activity com Integration Runtime e Self-hosted IR.
 ≈ R$ 2, pago com o crédito do Free Trial) aparece no portal com 8 a 24 h de atraso. Quando aparecer, deve ser
 registrado no índice (`azure_real_2026_12_09.real_cloud_spend_brl`), no lugar do valor estimado.
 
+### Publicação na vitrine Oracle (autorizada pelo dono: "mostra na dash da oracle … atualiza certinho na vps")
+
+| UTC | Ação | Resultado |
+|---|---|---|
+| 2026-12-09 15:55 | `py -3.10 -B -m cloud360.showcase export` | Snapshot de 25 rotas, 338.339 bytes, SHA-256 `e99259cb…`, commit `bc17911`. A varredura de vazamento (segredos, e-mails, IDs de conta, GUIDs, caminhos locais) passou. Contém `/api/v1/de-lab` com 16 etapas e o bloco Azure real em `DESTROYED_VERIFIED`. |
+| 2026-12-09 15:56 | `py -3.10 -B -m tools.oracle_showcase deploy` | Mexe só no contêiner `cloud360-showcase` e faz backup antes. **Verificação pública: 26/26 PASS** (`cloud360-oracle-verify-d1afe59b1f8c`). Resultados: contêiner saudável e endurecido (UID 65534, FS somente leitura, 256 MB); portas de administração fechadas no IP público; POST/DELETE de visitante recusados; Prometheus `up`; Grafana provisionado; os **16 contêineres preexistentes continuam rodando**. |
+| 2026-12-09 15:57 | Checagem na URL pública da vitrine | `/api/v1/de-lab` → PASS, 16 etapas, Azure real PASS, `DESTROYED_VERIFIED`, `clean=true`. A página contém as seções `delab` e "Sessão Azure real". |
+
 - Evidência bruta: `_private/cloud360/azure/runs/pilot_run{1..4}.json` e o notebook `c360_pilot.py` (SHA-256 `45525692…`).
 
 ## Garantias de custo (pedido do dono: "nenhum custo ou surpresa")

@@ -6400,5 +6400,24 @@
     "real_cloud_spend_note": "estimado ~US\\,33 (~R\\) pago com crédito Free Trial; Cost Management ainda sem lançamento (atraso 8-24 h); atualizar com o valor lançado",
     "execution_level": "REAL_AZURE",
     "environment_state": "DESTROYED_VERIFIED"
+  },
+  "oracle_showcase_2026_12_09": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Redeploy da vitrine Oracle com a seção Azure & Databricks Engineering Lab e o bloco Sessão Azure real (DESTROYED_VERIFIED); snapshot e99259cb, commit bc17911; verificação pública 26/26.",
+    "command": "py -3.10 -B -m tools.oracle_showcase deploy",
+    "runs": [
+      {
+        "run_id": "cloud360-oracle-verify-d1afe59b1f8c",
+        "status": "PASS",
+        "started_utc": "2026-12-09T15:55:47+00:00",
+        "finished_utc": "2026-12-09T15:56:11+00:00",
+        "artifact": "_private/cloud360/evidence/oracle_showcase/cloud360-oracle-verify-d1afe59b1f8c.json",
+        "sha256": "38d2b5bb7f402213fb4a9a2f9c67ee22e40da78fc83493e868375249347f1b14",
+        "source_commit": null,
+        "worktree_dirty": null
+      }
+    ]
   }
 }
