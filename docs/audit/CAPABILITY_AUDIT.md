@@ -1,6 +1,6 @@
 # Auditoria de capacidades e segurança · Cloud 360
 
-Gerado por [`tools/capability_audit.py`](../../tools/capability_audit.py) · execução `cloud360-capability-audit-efee1e6eb316` · commit `54df1df` com mudanças não commitadas · veredito **PASS_WITH_FINDINGS**.
+Gerado por [`tools/capability_audit.py`](../../tools/capability_audit.py) · execução `cloud360-capability-audit-3a5fe4037488` · commit `5347e48` com mudanças não commitadas · veredito **PASS_WITH_FINDINGS**.
 
 Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e se a prova dele foi reexecutada. Ele não inventa nada: cada linha sai do registro de módulos, do índice de evidências, dos arquivos de evidência conferidos pelo SHA-256 e da última reexecução local.
 
@@ -8,11 +8,11 @@ Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e
 
 | Item | Valor |
 |---|---|
-| Módulos | 47 |
-| Classificação | Simulado 18 · Sob demanda 14 · Emulado 8 · Infraestrutura real ativa 3 · Nuvem real desligada após validação 2 · Evidência histórica de execução real 2 |
-| Natureza dos dados | not_applicable 21 · real 6 · synthetic 20 |
-| Integração | 0 quebradas, 1 lacunas abertas, 24 justificadas, 0 órfãos |
-| Artefatos de evidência | OK 342 |
+| Módulos | 48 |
+| Classificação | Simulado 19 · Sob demanda 14 · Emulado 8 · Infraestrutura real ativa 3 · Nuvem real desligada após validação 2 · Evidência histórica de execução real 2 |
+| Natureza dos dados | not_applicable 21 · real 6 · synthetic 21 |
+| Integração | 0 quebradas, 0 lacunas abertas, 24 justificadas, 0 órfãos |
+| Artefatos de evidência | OK 347 |
 | Reexecução local | 28/30 PASS; FAIL: aws_deploy_floci, observability_proof |
 | Segredos em arquivos rastreados e no histórico | 0 |
 | Arquivos sensíveis rastreados | 0 |
@@ -26,7 +26,6 @@ Este relatório diz, para cada módulo, se ele é real, emulado ou sintético, e
 - **Floci.** `aws.warehouse` sem suporte no emulador: An error occurred (InternalFailure) when calling the CreateCluster operation (reached max retries: 0): Failed to start container: Failed to remove stale container floci-aws-redshift-000000000000-c360-
 - **VPS Oracle.** Coolify publica 8000/6001/6002 em 0.0.0.0; o Docker contorna o UFW e só a Security List da OCI bloqueia. Reportado, não alterado.
 - **Catálogo.** Estado CANONICAL: 161 de 232 serviços com prova (execução PASS no índice e SHA-256 conferido); o resto fica NOT_VERIFIED.
-- **Integração.** Lacunas abertas: evidence 1 (motivo de cada uma em docs/audit/INTEGRATION_AUDIT.md).
 - **Integração.** Lacunas justificadas por desenho: api 13, evidence 1, mcp_ready 5, observability 5 (motivo de cada uma em docs/audit/INTEGRATION_AUDIT.md).
 - **Falhou e foi corrigido.** `cloud360-aiops-vps-drill-f92f9fb5db5c`: EWMA e MAD marcaram o disco plano em 26 % como anômalo e o RCA culpou o host durante a queda da vitrine. Correção: sinais de saturação só contam com valor >= 50 % do limite (EFFECT_FLOOR). O replay da mesma janela e o segundo simulado passaram.
 - **Falhou e foi corrigido.** `cloud360-oracle-verify-f88e07a4b8b5`: logs_in_existing_loki = 0: consulta feita antes da primeira ingestão do Alloy; a verificação seguinte achou 105 linhas
@@ -77,7 +76,7 @@ Os dados de clientes, eventos de AIOps, caos e carga são sintéticos. As nuvens
 | `chaos_lab` | Simulado | synthetic | local | LOCALLY_TESTED | pr25: OK 4 | chaos_proof PASS |
 | `finops_lab` | Simulado | synthetic | local | LOCALLY_TESTED | pr26: OK 4 | finops_proof PASS |
 | `bi_lab` | Simulado | synthetic | local | LOCALLY_TESTED | pr27: OK 4 | bi_proof PASS |
-| `market_matrix` | Sob demanda | real | local | LOCALLY_TESTED | pr28: OK 10 | market_matrix_build PASS, market_matrix PASS |
+| `market_matrix` | Sob demanda | real | local | LOCALLY_TESTED | pr28: OK 11 | market_matrix_build PASS, market_matrix PASS |
 | `loadgen` | Simulado | synthetic | local | LOCALLY_TESTED | pr15: OK 19 | capacity_proof PASS |
 | `observability_stack` | Sob demanda | not_applicable | local | LOCALLY_TESTED | pr15: OK 19; pr16: OK 2 | observability_proof FAIL |
 | `aiops` | Evidência histórica de execução real | synthetic | local, evidência histórica | LOCALLY_TESTED | pr15: OK 19; aiops_vps_2026_12_08: OK 6; aiops_study_2026_12_08: OK 3 | aiops_evaluation PASS, aiops_study PASS |
@@ -87,11 +86,12 @@ Os dados de clientes, eventos de AIOps, caos e carga são sintéticos. As nuvens
 | `platform_registry` | Sob demanda | not_applicable | local | LOCALLY_TESTED | pr15: OK 19 | — |
 | `context_ingest` | Sob demanda | not_applicable | local | LOCALLY_TESTED | session: SESSION_MARKER | — |
 | `jarvis_workspace` | Sob demanda | not_applicable | local | LOCALLY_TESTED | jarvis: PENDING_PRIVATE_JARVIS_INTEGRATION | — |
-| `ecosystem_repos` | Sob demanda | not_applicable | local | DOCUMENTED | — | — |
+| `ecosystem_repos` | Sob demanda | not_applicable | local | LOCALLY_TESTED | repo_pins_2026_12_08: OK 1 | — |
 | `mcp_real_profiles` | Sob demanda | not_applicable | local, nuvem real desligada | REAL_CONNECTION_PENDING | pr11: PASS | — |
 | `aws_real_records` | Evidência histórica de execução real | real | evidência histórica | AWS_REAL_HISTORICAL | — | — |
 | `live_clouds` | Nuvem real desligada após validação | real | local, Floci AWS, nuvem real desligada, evidência histórica | E2E_VALIDATED | clouds_live_2026_12_08: OK 17 | aws_deploy_floci FAIL, gcp_deploy_local PASS, azure_deploy_local PASS |
 | `oracle_showcase` | Infraestrutura real ativa | real | nuvem real ativa | E2E_VALIDATED | oracle_showcase_2026_12_08: OK 17; oracle_restore_2026_12_08: OK 2 | oracle_restore PASS |
+| `credit_risk_lab` | Simulado | synthetic | local | LOCALLY_TESTED | credit_risk_2026_12_08: OK 3 | — |
 
 `ABSENT` quer dizer que o arquivo de evidência fica em `_private/` (fora do git) e não está nesta máquina. `OK` quer dizer que o arquivo existe e o SHA-256 confere com o índice.
 
@@ -155,9 +155,9 @@ Fonte: CANONICAL · 232 serviços.
 
 | Verificação | Resultado |
 |---|---|
-| Arquivos rastreados / de texto varridos | 448 / 417 |
+| Arquivos rastreados / de texto varridos | 478 / 440 |
 | Valores de segredo em arquivos rastreados | 0 |
-| Commits com padrão de segredo (todas as refs, 133 commits) | 0 |
+| Commits com padrão de segredo (todas as refs, 136 commits) | 0 |
 | E-mails fora da lista permitida | 2 |
 | Arquivos sensíveis rastreados (.env, .pem, .key, credenciais) | 0 |
 | Caminhos que precisam ficar ignorados | `_private/cloud360/x.json` ok, `_private/cloud360/cloud_accounts.json` ok, `_private/cloud360/oracle.json` ok, `.env` ok, `deploy/oracle/.env` ok, `secrets/x.pem` ok, `handoff/inbox/x.json` ok, `00_INBOX_REFERENCIAS/x.json` ok |

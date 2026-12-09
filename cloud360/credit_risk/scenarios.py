@@ -733,6 +733,32 @@ class Lab:
             status="PASS" if ok else ("BLOCKED" if missing else "FAIL"), model_version="n/a", dataset={})
 
 
+def model_manifests(lab) -> list[dict]:
+    """credit_model_manifest.v1 for the public champion (as found: pending, HIGH) and every lab-scorecard version."""
+    c = lab.champion
+    approval = c.producer.json("governance/approval_record.json")
+    out = [{"model_id": f"{c.card['model_name']}:{c.model_version}", "family": c.card["model_name"],
+            "version": c.model_version, "target_definition": c.card["target"], "horizon_months": 1,
+            "intended_use": c.card["intended_use"], "dataset_origin": lab.uci_meta["source"],
+            "dataset_hash": lab.uci_meta["cleaned_frame_hash"], "feature_schema_hash": c.hashes["feature_schema"],
+            "artifact_hash": c.card["artifact_sha256"], "approval_status": c.approval_status,
+            "risk_tier": approval["risk_tier"], "owner": "RiskCredit (public portfolio repository)",
+            "review_due": None, "evidence": ["credit_risk E00", "credit_risk E10 (out_of_scope_model)"]}]
+    state = lab.governed._state()
+    registered = {e["version"]: e["detail"] for e in lab.governed.registry._entries() if e["event"] == "registered"}
+    for version, record in sorted(state.items()):
+        out.append({"model_id": f"{syn.FAMILY}:{version}", "family": syn.FAMILY, "version": version,
+                    "target_definition": syn.TARGET_DEFINITION, "horizon_months": syn.HORIZON_MONTHS,
+                    "intended_use": "synthetic lab demonstration of the governed lifecycle; no credit decision",
+                    "dataset_origin": "synthetic (cloud360.credit_risk.synthetic)", "dataset_hash": digest({"generator": "cloud360.credit_risk.synthetic", "seed": SEED, "rows_per_month": ROWS}),
+                    "feature_schema_hash": digest(syn.FEATURES), "artifact_hash": registered.get(version, {}).get("artifact_sha256", ""),
+                    "signer_id": registered.get(version, {}).get("key_id"),
+                    "approval_status": "LabApproved" if record.get("approved_by") else "PendingManualApproval",
+                    "risk_tier": "LIMITED", "owner": record["owner"], "review_due": record.get("review_due"),
+                    "evidence": ["credit_risk E10", "credit_risk E11"]})
+    return jsonable(out)
+
+
 def run(workdir, plots_dir=None, shap_rows: int = 1500) -> dict:
     lab = Lab(workdir, plots_dir, shap_rows)
     lab.setup_registry()
@@ -756,7 +782,10 @@ def run(workdir, plots_dir=None, shap_rows: int = 1500) -> dict:
                    obtained={"error": f"{type(error).__name__}: {str(error)[:400]}"}, conclusion="erro de execução",
                    limitations=[], status="FAIL", model_version="-", dataset={})
     windows_valid = all(not validate("credit_monitoring_window.v1", jsonable(w)) for w in lab.windows)
+    manifests = model_manifests(lab)
+    manifest_errors = {m["model_id"]: validate("credit_model_manifest.v1", m) for m in manifests}
     return {"results": lab.results, "windows": jsonable(lab.windows), "windows_valid": windows_valid,
+            "manifests": manifests, "manifest_errors": {k: v for k, v in manifest_errors.items() if v},
             "audit": [e for e in lab.governed.registry._entries()], "explainer": lab.explainer.config if lab.explainer else None,
             "uci": lab.uci_meta, "split": lab.split, "champion": {"model_version": lab.champion.model_version,
                                                                    "approval_status": lab.champion.approval_status,

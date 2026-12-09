@@ -1,0 +1,142 @@
+{
+ "run_id": "cloud360-repo-pins-92c4841fd365",
+ "status": "PASS_WITH_FINDINGS",
+ "finished_utc": "2026-12-08T23:24:00+00:00",
+ "source_commit": "b8387d0021f76debcf31b5068735ef89c5d0b312",
+ "private_evidence_sha256": "5ba6d72679c80cf19d970a8e8296ff8adaef6f901293cf4ad277bed030d73abd",
+ "network": "none (no fetch, pull or clone)",
+ "note": "Local verification only (git cat-file/rev-list on local clones). Remote pins were not fetched: PIN_REMOTE_NOT_CHECKED. Private study repositories are verified in the private evidence and omitted here.",
+ "repos": [
+  {
+   "id": "argus",
+   "pin": "beffdbbdadc3a54d494bbf20ee8f0e471299d33c",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": true,
+   "head_contains_pin": true,
+   "head_matches_pin": true,
+   "license_at_pin": "LICENSE",
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED"
+   ]
+  },
+  {
+   "id": "retentiq",
+   "pin": "80a10a5c075f67464b3e7cf5aa1c080faca1406b",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": false,
+   "head_contains_pin": true,
+   "head_matches_pin": false,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "HEAD_AHEAD_OF_PIN",
+    "OWNER_REUSE_AUTHORISED"
+   ]
+  },
+  {
+   "id": "themis",
+   "pin": "fc69a8eca107232da65148f3f8b1bfe2a95fb892",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": false,
+   "head_contains_pin": true,
+   "head_matches_pin": true,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "OWNER_REUSE_AUTHORISED"
+   ]
+  },
+  {
+   "id": "omnimind",
+   "pin": "c3e0d0ad626bc9369b90ef8473ef6594d417c7dd",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": false,
+   "head_contains_pin": true,
+   "head_matches_pin": true,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "DIRTY",
+    "OWNER_REUSE_AUTHORISED"
+   ]
+  },
+  {
+   "id": "churn",
+   "pin": "3ce2fe0401bdd3f9ff25aa502cd4642d5c0925af",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": false,
+   "head_contains_pin": true,
+   "head_matches_pin": true,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "OWNER_REUSE_AUTHORISED"
+   ]
+  },
+  {
+   "id": "riskcredit",
+   "pin": "6f9f0cb8284ef5f6926052800b3e4a1dddc619eb",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": true,
+   "head_contains_pin": true,
+   "head_matches_pin": true,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "DIRTY",
+    "OWNER_REUSE_AUTHORISED"
+   ],
+   "authorised_files_sha256": {
+    "artifacts/champion/feature_schema.json": "5fa14e0998e4c6c25a736bebad7b3180da04d26d10d686faac23d3455b5b34c7",
+    "artifacts/champion/golden_samples.json": "3ed963f89c4fe1e396f3873b88a22532e52e61ade5b9d84702451d282da06f7a",
+    "artifacts/champion/metrics.json": "a841ca869fe6ebf9d19bc6954634893487b51dde32c926c098c685689d93eb94",
+    "artifacts/champion/model_card.json": "9c763c291138f38807a51de8b6edfc247690835708f988b6e97bdc1195bdbb02",
+    "artifacts/champion/reference_profile.json": "851746e96b5146aec6869b2b78d1b30cfd319f27a99b5690dc48cd409d59b132",
+    "artifacts/champion/xgboost-model.json": "50830ac72e1e903eee0d5b728d886fe2ff6a99de624154b82a64c33316d059f3",
+    "configs/governance.yaml": "aa491666ebf27c8a3abaf556b43743bdf0834b2b1cfebc408cc03e261df01c7b",
+    "configs/v3.yaml": "aa23581dc4087dd0a79a6f95b4b2f8c42aacef41b496b12016d9962dc54948a5"
+   }
+  },
+  {
+   "id": "creditscore",
+   "pin": "38b92b1ffbff0c06c36c7f6cebf8284e2dbb4f0d",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": true,
+   "head_contains_pin": true,
+   "head_matches_pin": false,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "DIRTY",
+    "HEAD_AHEAD_OF_PIN",
+    "OWNER_REUSE_AUTHORISED"
+   ],
+   "authorised_files_sha256": {
+    "configs/lifecycle_policy.yaml": "527cf08e885e3e249e24991c8c1237a67f3d1e8ff32235b6cd797e72bac52afe",
+    "model_artifacts/riskcredit-v3/feature_schema.json": "5fa14e0998e4c6c25a736bebad7b3180da04d26d10d686faac23d3455b5b34c7",
+    "model_artifacts/riskcredit-v3/model_card.json": "9c763c291138f38807a51de8b6edfc247690835708f988b6e97bdc1195bdbb02",
+    "model_artifacts/riskcredit-v3/xgboost-model.json": "50830ac72e1e903eee0d5b728d886fe2ff6a99de624154b82a64c33316d059f3",
+    "src/mlops/contract.py": "4cfe1e74a508151e2d656a863d34dff2cbb7d7f510d96705a1cdcc4e9e833f15",
+    "src/mlops/features.py": "34551de0f188fdbe88ac6b4a611febb0ab647aa51b201e732f9bcfea199334db",
+    "src/mlops/scoring.py": "1590108f1921f5aa0b311305941cb397cc2d46c1a3ef50bd61bb8f47c25a617d"
+   }
+  },
+  {
+   "id": "ifrs17",
+   "pin": "b0640bcabad23c5f6042c2ae4a5d73f46b56525d",
+   "status": "PIN_LOCAL_VERIFIED",
+   "required": true,
+   "head_contains_pin": true,
+   "head_matches_pin": true,
+   "license_at_pin": null,
+   "flags": [
+    "PIN_REMOTE_NOT_CHECKED",
+    "OWNER_REUSE_AUTHORISED"
+   ],
+   "authorised_files_sha256": {
+    "credit-risk-ecl-engine/reports/lifetime/lifetime_pd_benchmark.csv": "92b51cb55bb2aaaeb9917b79c10ad43620f81897a32061bb6a73f7d1b130dfcb",
+    "credit-risk-ecl-engine/reports/lifetime/summary.json": "e2064eb57cb006ae4775d9a3811a9b136c1e6d6c1604969f063ad752519fbf8c"
+   }
+  }
+ ]
+}

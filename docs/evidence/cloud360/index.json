@@ -6318,6 +6318,35 @@
         "sha256": "0759f92e14f8ccf7ccd4e8aede31a677c5376be4811b8dad6bdb0bf8d6d77a95",
         "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
         "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-credit-risk-59706b2b1a91",
+        "status": "PASS_WITH_FINDINGS",
+        "started_utc": "2026-12-09T01:23:51+00:00",
+        "finished_utc": "2026-12-09T01:29:06+00:00",
+        "artifact": "_private/cloud360/evidence/credit_risk/cloud360-credit-risk-59706b2b1a91.json",
+        "sha256": "d8bef434ad4a1cf12d39e6c783fd3e71973b95573296d2ac72cb4dc3eccc9960",
+        "source_commit": "5347e48287487079b479029eeccc1f5d8b666f13",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "notebooks_credit_risk_2026_12_08": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Notebooks de estudo 01-10 do Credit Risk Lifecycle Lab gerados e executados localmente (nbclient); saidas rotuladas SIMULADO/RUN REAL LOCAL/HISTORICO; varredura de privacidade nas saidas",
+    "command": "py -3.10 -B -m cloud360.credit_risk.notebooks --execute",
+    "runs": [
+      {
+        "run_id": "cloud360-credit-notebooks-721d91718279",
+        "status": "PASS",
+        "started_utc": "2026-12-09T02:08:17+00:00",
+        "finished_utc": "2026-12-09T02:12:06+00:00",
+        "artifact": "_private/cloud360/evidence/credit_risk_notebooks/cloud360-credit-notebooks-721d91718279.json",
+        "sha256": "9ed6f12ab900a7068107bd6800ed43b0dced8b63d952cf6959f99cc3e658daf4",
+        "source_commit": "5347e48287487079b479029eeccc1f5d8b666f13",
+        "worktree_dirty": true
       }
     ]
   }

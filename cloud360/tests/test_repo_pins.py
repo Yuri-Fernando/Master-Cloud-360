@@ -76,7 +76,7 @@ class RepoPinTests(unittest.TestCase):
         self.assertEqual(row["status"], "MISMATCH")
 
     def test_credential_in_url_is_rejected_and_not_echoed(self):
-        row = repo_pins.verify("x", self.entry(github="https://user:token@github.com/x/y.git"), folder=self.repo)
+        row = repo_pins.verify("x", self.entry(github="https://user:token@example.com/x/y.git"), folder=self.repo)
         self.assertEqual(row["status"], "REJECTED")
         self.assertNotIn("url", row)
 

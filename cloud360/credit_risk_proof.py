@@ -128,6 +128,11 @@ class Proof:
             e00 = by_id.get("E00", {}).get("obtained", {})
             self.check("frozen_baseline_reproduced", bool(e00.get("golden_parity", {}).get("passed"))
                        and max(v["abs_delta"] for v in e00.get("reproduced_vs_reported", {"x": {"abs_delta": 1}}).values()) < 1e-6)
+            manifests = outcome.get("manifests", [])
+            rc_manifest = next((m for m in manifests if not m["family"].startswith("lab")), {})
+            self.check("model_manifests_match_contract", bool(manifests) and not outcome.get("manifest_errors"),
+                       manifests=len(manifests), errors=outcome.get("manifest_errors"),
+                       riskcredit=[rc_manifest.get("approval_status"), rc_manifest.get("risk_tier"), rc_manifest.get("horizon_months")])
             audit = outcome["audit"]
             self.check("registry_audit_chain_has_rollback", any(e["event"] == "rolled_back" for e in audit), entries=len(audit))
         plots = sorted(p.name for p in plots_dir.glob("*.png")) if plots_dir.exists() else []
@@ -145,7 +150,8 @@ class Proof:
                   "worktree_dirty": dirty, "status": status, "real_cloud_spend_brl": 0, "network": "socket connect disabled",
                   "scope": "offline evaluation of the public RiskCredit champion + synthetic lab-scorecard lifecycle",
                   "checks": self.checks, "results": results, "plots": plots,
-                  "windows": outcome["windows"] if outcome else [], "audit": outcome["audit"] if outcome else [],
+                  "windows": outcome["windows"] if outcome else [],
+                  "manifests": outcome.get("manifests", []) if outcome else [], "audit": outcome["audit"] if outcome else [],
                   "explainer": outcome["explainer"] if outcome else None, "uci": outcome["uci"] if outcome else None,
                   "split": outcome["split"] if outcome else None, "champion": outcome["champion"] if outcome else None}
         EVIDENCE.mkdir(parents=True, exist_ok=True)

@@ -151,6 +151,22 @@ class Serving(unittest.TestCase):
                 self.assertIsNone(event["label"])
 
 
+class Notebooks(unittest.TestCase):
+    def test_ten_notebooks_label_their_outputs_and_load_no_secrets(self):
+        from cloud360.credit_risk import notebooks
+        expected = ["01_problem_data_target", "02_woe_iv_scorecard", "03_model_evaluation_and_calibration",
+                    "04_shap_local_global", "05_drift_and_label_maturity", "06_financial_impact_and_ecl",
+                    "07_registry_serving_parity", "08_production_incident_case", "09_challenger_rollback",
+                    "10_interview_walkthrough"]
+        self.assertEqual(list(notebooks.NOTEBOOKS), expected)
+        for name, cells in notebooks.NOTEBOOKS.items():
+            self.assertEqual(cells[0][0], "md", name)
+            self.assertIn("**Tipo de saída:**", cells[0][1], name)
+            source = "\n".join(src for _, src in cells)
+            for forbidden in (".env", "os.environ", "_private", "requests.", "urllib", "boto3"):
+                self.assertNotIn(forbidden, source, f"{name}: {forbidden}")
+
+
 class PlatformView(unittest.TestCase):
     def test_view_is_bounded_and_keeps_objects_apart(self):
         from cloud360 import platform
@@ -202,6 +218,19 @@ class RiskCreditAdapter(unittest.TestCase):
         self.assertEqual(out["refused_reason"], "out_of_scope_model")
         self.assertEqual(out["approval_status_after"], "PendingManualApproval")
         self.assertEqual(out["registered_versions"], [])
+
+    def test_model_manifests_match_contract_and_keep_champion_pending(self):
+        from cloud360.credit_risk import scenarios
+        with tempfile.TemporaryDirectory() as folder:
+            lab = scenarios.Lab(Path(folder))
+            lab.setup_registry()
+            manifests = scenarios.model_manifests(lab)
+        for manifest in manifests:
+            self.assertEqual(validate("credit_model_manifest.v1", manifest), [], manifest["model_id"])
+        champion = manifests[0]
+        self.assertEqual((champion["approval_status"], champion["risk_tier"], champion["horizon_months"]),
+                         ("PendingManualApproval", "HIGH", 1))
+        self.assertTrue(all(m["horizon_months"] == 12 for m in manifests[1:]))
 
     def test_shap_additivity_and_feature_order(self):
         from cloud360.credit_risk import explain

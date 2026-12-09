@@ -11,6 +11,7 @@
 | Abrir o painel local e consultar os endpoints | [Dashboard PR-05](runbooks/cloud360/DASHBOARD_LOCAL.md) |
 | Executar a jornada de atividade RetentIQ → Argus | [Runbook PR-06](runbooks/cloud360/CUSTOMER_ACTIVITY.md) |
 | Transformar a atividade Bronze em Silver e Gold | [Runbook PR-07](runbooks/cloud360/ACTIVITY_MEDALLION.md) |
+| Estudar e demonstrar risco de crédito: avaliação do modelo, drift, SHAP, governança e rollback | [Credit Risk Lifecycle Lab](labs/credit_risk/README.md), [guia de estudo](labs/credit_risk/INTERVIEW_STUDY_GUIDE.md) e [roteiro de demo](labs/credit_risk/PUBLIC_DEMO_SCRIPT.md) |
 | Validar o manifesto RiskCredit → Credit Score | [Runbook PR-09](runbooks/cloud360/MODEL_MANIFEST.md) |
 | Validar decisões de governança Themis | [Runbook PR-10](runbooks/cloud360/THEMIS_GOVERNANCE.md) |
 | Consultar o Cloud 360 por MCP local | [Runbook PR-11](runbooks/cloud360/MCP_LOCAL.md) |

@@ -335,6 +335,13 @@ O catálogo v2 e a integração com o Jarvis privado têm dependências
 próprias. A autorização de toda nova operação em conta real permanece por
 provedor e por operação.
 
+## Credit Risk Lifecycle Lab (08/12/2026)
+
+Prova `py -3.10 -B -m cloud360.credit_risk_proof`, chave `credit_risk_2026_12_08`, três execuções preservadas
+(`6609166e8b33`, `fdaee06d6deb`, `59706b2b1a91`), todas PASS_WITH_FINDINGS. Avaliação offline do champion RiskCredit reproduzida a partir dos pins;
+ciclo de vida governado só na família sintética; seção Crédito no dashboard; guia de estudo, roteiro de demo e
+notebooks 01–10 em [docs/labs/credit_risk](docs/labs/credit_risk/README.md). Testes: cloud360 405, tools 10.
+
 A sequência completa dos commits fica disponível no Git.
 
 ```powershell

@@ -155,6 +155,18 @@ Riscos de custo e segurança: nenhum. Nada foi executado em nuvem real. As mudan
 GCP ficaram como proposta e procedimento, aguardando autorização. Resultado em
 [comparativo](../audit/REAUDITORIA_COMPARATIVO.md) e [visão técnica](../CLOUD360_VISAO_TECNICA.md).
 
+## 2026-12-08 · Especificação do Credit Risk Lifecycle Lab
+
+- Chegou na raiz um TXT de especificação (161 linhas), lido integralmente e registrado com `ack reviewed`.
+  Fica fora do Git (`/*.txt`). Ele é a especificação principal desta etapa, com baseline informada `b8387d0`.
+- Requisitos novos: consolidar risco de crédito (avaliação de modelo congelado, labels atrasados, drift, SHAP,
+  impacto financeiro, governança, challenger e rollback), material de estudo para entrevista e 10 notebooks.
+- Restrições reforçadas: R$ 0, sem nuvem real, sem privilégio novo de Docker, sem push, RiskCredit pendente
+  preservado, repositório privado só para estudo privado.
+- Divergências tratadas: o comparativo anterior trocava o 47º módulo e o número de provas (errata em `cfe6fbc`);
+  a apostila anterior tratava turnover como default (errata privada).
+- Entregas: [laboratório](../labs/credit_risk/README.md).
+
 ## Uso contínuo
 
 ```powershell

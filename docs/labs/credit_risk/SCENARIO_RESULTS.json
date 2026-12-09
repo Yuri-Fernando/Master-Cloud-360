@@ -1,9 +1,9 @@
 {
- "run_id": "cloud360-credit-risk-fdaee06d6deb",
+ "run_id": "cloud360-credit-risk-59706b2b1a91",
  "status": "PASS_WITH_FINDINGS",
- "source_commit": "cfe6fbc0d14643f1acaddea8e3311e675d236009",
- "finished_utc": "2026-12-09T01:08:41+00:00",
- "evidence_sha256": "0759f92e14f8ccf7ccd4e8aede31a677c5376be4811b8dad6bdb0bf8d6d77a95",
+ "source_commit": "5347e48287487079b479029eeccc1f5d8b666f13",
+ "finished_utc": "2026-12-09T01:29:06+00:00",
+ "evidence_sha256": "d8bef434ad4a1cf12d39e6c783fd3e71973b95573296d2ac72cb4dc3eccc9960",
  "visibility": "PUBLIC_PORTFOLIO (synthetic + UCI public data)",
  "checks": [
   {
@@ -28,6 +28,10 @@
   },
   {
    "name": "frozen_baseline_reproduced",
+   "status": "PASS"
+  },
+  {
+   "name": "model_manifests_match_contract",
    "status": "PASS"
   },
   {
@@ -1299,7 +1303,7 @@
       "o_e": 0.806574,
       "mean_pd": 0.304684,
       "bad_rate": 0.24575,
-      "us_per_row": 0.084303
+      "us_per_row": 0.028425
      },
      "logistic_refit_1.1.0": {
       "auc": 0.773378,
@@ -1316,7 +1320,7 @@
       "o_e": 0.979839,
       "mean_pd": 0.250807,
       "bad_rate": 0.24575,
-      "us_per_row": 0.026457
+      "us_per_row": 0.025665
      },
      "tree_offline": {
       "auc": 0.767193,
@@ -1333,7 +1337,7 @@
       "o_e": 0.978941,
       "mean_pd": 0.251036,
       "bad_rate": 0.24575,
-      "us_per_row": 18.893417
+      "us_per_row": 13.18018
      }
     },
     "paired_bootstrap": {
@@ -1371,7 +1375,7 @@
      "version": "1.1.0",
      "auc": 0.791864,
      "brier": 0.144378,
-     "p95_us": 1.8,
+     "p95_us": 1.4,
      "rows": 4000
     },
     "steps": {
@@ -1404,7 +1408,7 @@
    "limitations": [
     "aprovador é uma identidade sintética de laboratório, não uma pessoa; árvore não é registrável no registry linear"
    ],
-   "result_sha256": "d43787135ffbcb45f678af9330bdf7981e26a1769f8246cb827ad075e8892253"
+   "result_sha256": "6284dfa63dd7f3e27dd3fcf422dcdcfa3b3c7699e326f250e8ef998f11c417b5"
   },
   {
    "id": "E11",
@@ -1471,22 +1475,22 @@
    "expected": "ms por score; dezenas de ms por linha explicada",
    "obtained": {
     "riskcredit_single": {
-     "p50_ms": 38.4795,
-     "p95_ms": 89.360905,
-     "p99_ms": 131.244373,
+     "p50_ms": 84.8339,
+     "p95_ms": 243.955845,
+     "p99_ms": 342.624781,
      "calls": 300
     },
     "riskcredit_batch50": {
-     "p50_ms": 48.01475,
-     "p95_ms": 136.62941,
-     "p99_ms": 170.423453,
+     "p50_ms": 127.22635,
+     "p95_ms": 332.26016,
+     "p99_ms": 504.131411,
      "calls": 100
     },
-    "shap_ms_per_row": 12.95547,
+    "shap_ms_per_row": 12.328142,
     "lab_validator_batch32": {
-     "p50_ms": 0.0974,
-     "p95_ms": 0.73147,
-     "p99_ms": 2.546185,
+     "p50_ms": 0.094,
+     "p95_ms": 0.16056,
+     "p99_ms": 0.349639,
      "calls": 300
     },
     "infra_failover": "not re-run; see index pr22 (historical)"
@@ -1495,7 +1499,7 @@
    "limitations": [
     "medido nesta máquina, sem rede nem container; não é SLO de produção"
    ],
-   "result_sha256": "bb9744dac0733667ce030c7c72ecf11e3f4cfa4059a44782e8326e0a108660cb"
+   "result_sha256": "f60387a0cce050e6e9ee62361267b315b292200ae9a4f4add8489e72bd6e0d57"
   },
   {
    "id": "E13",

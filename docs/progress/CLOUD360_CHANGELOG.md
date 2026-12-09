@@ -544,3 +544,16 @@
   - auditoria `efee1e6eb316`: PASS_WITH_FINDINGS;
   - o texto de limites da varredura de segredos deixou de citar prefixos literais;
   - [comparativo com a baseline](../audit/REAUDITORIA_COMPARATIVO.md), chave `reaudit_final_2026_12_08`.
+
+## Credit Risk Lifecycle Lab · 2026-12-08
+
+- `cfe6fbc`: prova local de pins (`tools/repo_pins.py`), entrada `ifrs17`, marcador `owner_reuse`.
+- `5347e48`: pacote `cloud360/credit_risk` (métricas, adaptador RiskCredit nos pins, SHAP, sintético, monitoramento,
+  financeiro, governança, serving), quatro contratos `credit_*`, `credit_risk_proof`, módulo `credit_risk_lab`,
+  rota `/api/v1/credit-risk`, seção MCP e seção Crédito no dashboard.
+- Prova: execuções `6609166e8b33`, `fdaee06d6deb`, `59706b2b1a91`, todas PASS_WITH_FINDINGS (E00/E08/E09 com achados, E12 PARTIAL), 10/10 verificações
+  na última; rede bloqueada; manifestos de modelo validados.
+- Estudo: guia com 34 perguntas, 14 exercícios conferidos por código, SQL point-in-time, roteiro de demo,
+  notebooks 01–10 executados (`py -3.10 -B -m cloud360.credit_risk.notebooks --execute`), errata privada fora do Git.
+- Testes: cloud360 405 OK, tools 10 OK; auditoria de integração 0 lacunas abertas; capability audit PASS_WITH_FINDINGS
+  (falhas históricas `aws_deploy_floci` e `observability` da rodada anterior).

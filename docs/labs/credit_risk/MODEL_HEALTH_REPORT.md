@@ -1,6 +1,6 @@
 # Relatório de saúde do modelo · Credit Risk Lifecycle Lab
 
-Execução `cloud360-credit-risk-fdaee06d6deb` · status **PASS_WITH_FINDINGS** · commit `cfe6fbc` (árvore com alterações) · 2026-12-09T01:08:41+00:00
+Execução `cloud360-credit-risk-59706b2b1a91` · status **PASS_WITH_FINDINGS** · commit `5347e48` (árvore com alterações) · 2026-12-09T01:29:06+00:00
 
 Gerado por `py -3.10 -B -m cloud360.credit_risk_proof`. Dois objetos, nunca misturados: o champion público do RiskCredit (UCI Taiwan 2005, PD de mês seguinte), só em avaliação offline e mantido em `PendingManualApproval`; e a família sintética `lab-scorecard` (PD de 12 meses), a única servida, aprovada por identidade de laboratório, promovida e revertida. Nenhum dado de cliente real.
 
@@ -31,6 +31,7 @@ Gerado por `py -3.10 -B -m cloud360.credit_risk_proof`. Dois objetos, nunca mist
 | `monitoring_windows_match_contract` | PASS |
 | `riskcredit_stays_pending_manual_approval` | PASS |
 | `frozen_baseline_reproduced` | PASS |
+| `model_manifests_match_contract` | PASS |
 | `registry_audit_chain_has_rollback` | PASS |
 | `shap_plots_rendered` | PASS |
 | `public_outputs_pass_privacy_scan` | PASS |

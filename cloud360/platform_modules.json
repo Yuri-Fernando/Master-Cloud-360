@@ -1893,7 +1893,8 @@
     "contracts/credit_prediction_event.v1.schema.json",
     "contracts/credit_outcome_event.v1.schema.json",
     "contracts/credit_monitoring_window.v1.schema.json",
-    "contracts/credit_model_manifest.v1.schema.json"
+    "contracts/credit_model_manifest.v1.schema.json",
+    "cloud360/credit_risk/notebooks.py"
    ],
    "status": "LOCALLY_TESTED",
    "capabilities": [
@@ -1909,7 +1910,8 @@
    ],
    "metrics": [],
    "evidence": [
-    "credit_risk_2026_12_08"
+    "credit_risk_2026_12_08",
+    "notebooks_credit_risk_2026_12_08"
    ],
    "tests": [
     "cloud360/tests/test_credit_metrics.py",
