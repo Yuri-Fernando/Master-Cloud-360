@@ -152,6 +152,7 @@ def preflight(args):
 def provision(args):
     g = guard(args.allow_paid)
     st = state()
+    st["network_watcher_created_by_lab"] = "NetworkWatcherRG" not in [x["name"] for x in az("group", "list")]
     for p in PROVIDERS:
         az("provider", "register", "--namespace", p)
     expires = (datetime.now(timezone.utc) + timedelta(hours=72)).strftime("%Y-%m-%dT%H:%MZ")
@@ -280,10 +281,16 @@ def export(args):
                            "owner": "<owner>", "properties": {k: v for k, v in (t.get("properties") or {}).items() if k.startswith("delta.")},
                            "grants": w.call("GET", f"/api/2.1/unity-catalog/permissions/table/{full}")[1].get("privilege_assignments", [])})
     snap["databricks"]["uc_tables"] = tables
-    snap["cost"] = arm("POST", f"/subscriptions/{sub}/providers/Microsoft.CostManagement/query", {
-        "type": "ActualCost", "timeframe": "MonthToDate",
-        "dataset": {"granularity": "None", "aggregation": {"c": {"name": "Cost", "function": "Sum"}},
-                    "grouping": [{"type": "Dimension", "name": "ServiceName"}]}}, api="2023-11-01")
+    query = {"type": "ActualCost", "timeframe": "MonthToDate",
+             "dataset": {"granularity": "None", "aggregation": {"c": {"name": "Cost", "function": "Sum"}},
+                         "grouping": [{"type": "Dimension", "name": "ServiceName"}]}}
+    for attempt in range(4):  # Cost Management throttles hard (429); the rest of the export must not be lost
+        try:
+            snap["cost"] = arm("POST", f"/subscriptions/{sub}/providers/Microsoft.CostManagement/query", query, api="2023-11-01")
+            break
+        except RuntimeError as exc:
+            snap["cost"] = {"error": str(exc)[-200:]}
+            time.sleep(20 * (attempt + 1))
     out = EVIDENCE / "exports" / f"azure_export_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(snap, indent=1, default=str).replace(sub, "<subscription>")
@@ -306,6 +313,10 @@ def destroy(args):
     step("delete_databricks_workspace", lambda: az("databricks", "workspace", "delete", "-n", WORKSPACE, "-g", RG, "-y", timeout=3600))
     step("delete_resource_group", lambda: az("group", "delete", "-n", RG, "-y", timeout=3600))
     step("delete_budget", lambda: arm("DELETE", f"/subscriptions/{sub}/providers/Microsoft.Consumption/budgets/{BUDGET}", api="2023-05-01"))
+    # Azure auto-creates NetworkWatcher_<region> in NetworkWatcherRG with the first VNet (the workspace's). Free, but
+    # it was not there before the lab: remove it only if the lab created it (recorded in state at provision time).
+    if st.get("network_watcher_created_by_lab", True):
+        step("delete_auto_network_watcher", lambda: az("group", "delete", "-n", "NetworkWatcherRG", "-y", check=False, timeout=1800))
     log["verify"] = verify(args, quiet=True)
     log["finished_utc"] = utc()
     out = EVIDENCE / "exports" / f"azure_destroy_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.json"

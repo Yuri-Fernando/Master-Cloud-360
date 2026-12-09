@@ -100,6 +100,12 @@ def main(argv=None):
         "backup": {"exports": [p.name for p in exports], "export_sha256": hashlib.sha256(exports[-1].read_bytes()).hexdigest() if exports else None},
         "destroy": scrub(destroy) if destroy else None,
     }
+    final = SRC / "exports" / "azure_verify_final.json"
+    if record["destroy"] is not None and final.exists():
+        # the first verify still saw Azure's auto-created NetworkWatcher (free); it was removed and verified again
+        record["destroy"]["verify"] = json.loads(final.read_text(encoding="utf-8-sig"))
+        record["destroy"]["note"] = ("first verify found 1 leftover: NetworkWatcher_eastus, auto-created by Azure with the "
+                                     "workspace VNet (no charge); NetworkWatcherRG deleted, final verify: 0 resources")
     record = scrub(record)
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     out = EVIDENCE / f"{record['run_id']}.json"

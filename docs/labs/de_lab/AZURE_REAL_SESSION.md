@@ -90,6 +90,19 @@ Activity com Integration Runtime e Self-hosted IR.
   checks, lições, tabelas UC com grants, ADF, recursos, custo, achados, comando de replicação e estado do ambiente.
 - **Replicação:** kit `cloud360/azure_real/` e [AZURE_REAL_RUNBOOK.md](AZURE_REAL_RUNBOOK.md).
 
+### Destruição e verificação (autorizada pelo dono: "destroi pra nao haver mais nenhuma cobrança")
+
+| UTC | Ação | Resultado |
+|---|---|---|
+| 2026-12-09 15:43 | Export final de backup (`azure_lab export`) | `azure_export_20261209T154330Z.json`, SHA-256 `f09279a8…`: 3 recursos, 4 tabelas UC, 2 execuções ADF, 5 runs de job. Na primeira tentativa a consulta de custo levou `429 Too Many Requests`; o export passou a tolerar o throttling com retry e registro do erro, sem perder o resto. |
+| 2026-12-09 15:44–15:49 | `azure_lab destroy --yes`: cancelamento dos runs ativos → exclusão do workspace Databricks (leva o grupo gerenciado `databricks-rg-*`: NAT Gateway, IP público, VNet, NSG, storage do workspace, identidade e access connector do UC) → exclusão do RG `rg-cloud360-de-lab` (ADF, ADLS, workspace) → exclusão do budget | As 4 etapas `ok=True`. Log em `azure_destroy_20261209T154950Z.json`. |
+| 2026-12-09 15:49 | Primeira verificação | RG do lab, grupo gerenciado e budget ausentes. **1 recurso restante:** `NetworkWatcher_eastus` em `NetworkWatcherRG`, criado **automaticamente pela Azure** junto com a VNet do workspace. A instância não tem custo, mas não existia na inspeção inicial. |
+| 2026-12-09 15:52 | `az group delete NetworkWatcherRG` e nova verificação | **0 recursos na assinatura**, igual à inspeção inicial. Os providers continuam registrados, o que não tem custo. O kit passou a tratar o Network Watcher automático no `destroy`, apagando-o só se foi o lab que o criou. |
+
+**Estado final: DESTROYED_VERIFIED.** Nada do lab permanece faturando. O consumo real (estimado em ≈ US$ 0,33,
+≈ R$ 2, pago com o crédito do Free Trial) aparece no portal com 8 a 24 h de atraso. Quando aparecer, deve ser
+registrado no índice (`azure_real_2026_12_09.real_cloud_spend_brl`), no lugar do valor estimado.
+
 - Evidência bruta: `_private/cloud360/azure/runs/pilot_run{1..4}.json` e o notebook `c360_pilot.py` (SHA-256 `45525692…`).
 
 ## Garantias de custo (pedido do dono: "nenhum custo ou surpresa")

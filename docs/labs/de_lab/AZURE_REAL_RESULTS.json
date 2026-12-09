@@ -2,11 +2,11 @@
  "run_id": "azure-real-2026-12-09",
  "status": "PASS",
  "started_utc": "2026-12-09T13:30:00+00:00",
- "finished_utc": "2026-12-09T15:31:10+00:00",
+ "finished_utc": "2026-12-09T15:52:57+00:00",
  "source_commit": null,
  "worktree_dirty": true,
  "execution_level": "REAL_AZURE",
- "environment_state": "ACTIVE",
+ "environment_state": "DESTROYED_VERIFIED",
  "subscription": {
   "offer": "FreeTrial_2014-09-01",
   "spending_limit": "On",
@@ -239,9 +239,44 @@
  "replicate": "py -3.10 -m cloud360.azure_real.azure_lab preflight|provision|run|export|destroy|verify",
  "backup": {
   "exports": [
-   "azure_export_20261209T152953Z.json"
+   "azure_export_20261209T152953Z.json",
+   "azure_export_20261209T154330Z.json"
   ],
-  "export_sha256": "b5f16121e4d76a1ab8a0181158352924d3a4c8493a00ba6b42e5eb68ad9e2a8d"
+  "export_sha256": "b2f7693b8a991b10b9a2d9019da8ee70549d48f3e9247799fb3ca40585debebb"
  },
- "destroy": null
+ "destroy": {
+  "started_utc": "2026-12-09T15:43:45+00:00",
+  "steps": [
+   {
+    "step": "cancel_active_runs",
+    "utc": "2026-12-09T15:43:48+00:00",
+    "ok": true
+   },
+   {
+    "step": "delete_databricks_workspace",
+    "utc": "2026-12-09T15:43:49+00:00",
+    "ok": true
+   },
+   {
+    "step": "delete_resource_group",
+    "utc": "2026-12-09T15:48:16+00:00",
+    "ok": true
+   },
+   {
+    "step": "delete_budget",
+    "utc": "2026-12-09T15:49:29+00:00",
+    "ok": true
+   }
+  ],
+  "verify": {
+   "utc": "2026-12-09T15:52:29+00:00",
+   "lab_rg_present": false,
+   "managed_rg_present": false,
+   "lab_budget_present": false,
+   "subscription_resources": 0,
+   "clean": true
+  },
+  "finished_utc": "2026-12-09T15:49:50+00:00",
+  "note": "first verify found 1 leftover: NetworkWatcher_eastus, auto-created by Azure with the workspace VNet (no charge); NetworkWatcherRG deleted, final verify: 0 resources"
+ }
 }

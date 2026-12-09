@@ -6390,14 +6390,15 @@
         "run_id": "azure-real-2026-12-09",
         "status": "PASS",
         "started_utc": "2026-12-09T13:30:00+00:00",
-        "finished_utc": "2026-12-09T15:31:10+00:00",
+        "finished_utc": "2026-12-09T15:52:57+00:00",
         "artifact": "_private/cloud360/evidence/azure_real/azure-real-2026-12-09.json",
-        "sha256": "1e67a4f309726ebe2a31e89bde87fa69f2d94a13ba796e70b5b198c023277472",
+        "sha256": "d0bdd383f76c2551d605f2d23fb64a1cffdc201df695fac39e1332ac0c89e301",
         "source_commit": null,
         "worktree_dirty": true
       }
     ],
     "real_cloud_spend_note": "estimado ~US\\,33 (~R\\) pago com crédito Free Trial; Cost Management ainda sem lançamento (atraso 8-24 h); atualizar com o valor lançado",
-    "execution_level": "REAL_AZURE"
+    "execution_level": "REAL_AZURE",
+    "environment_state": "DESTROYED_VERIFIED"
   }
 }

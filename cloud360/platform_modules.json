@@ -849,7 +849,7 @@
    ],
    "environments": [
     "LOCAL",
-    "CLOUD_REAL_CONNECTED"
+    "HISTORICAL_EVIDENCE"
    ],
    "data": "real"
   },
@@ -882,7 +882,7 @@
    "depends_on": [],
    "environments": [
     "LOCAL",
-    "CLOUD_REAL_CONNECTED"
+    "HISTORICAL_EVIDENCE"
    ],
    "data": "real"
   },
@@ -2003,7 +2003,7 @@
    ],
    "environments": [
     "LOCAL",
-    "CLOUD_REAL_CONNECTED"
+    "HISTORICAL_EVIDENCE"
    ],
    "data": "synthetic"
   }
