@@ -1,0 +1,29 @@
+# Unity Catalog grants as code (least privilege). Evaluated OFFLINE by uc_governance.check_grants();
+# never applied to a workspace. Privileges follow UC's model: USE CATALOG / USE SCHEMA are needed to reach
+# an object; SELECT / MODIFY act on tables or views; ALL PRIVILEGES is forbidden to groups here.
+catalog: cloud360_dev
+principals:
+  de-pipeline-sp: {kind: service_principal}
+  risk-analysts: {kind: group}
+  ml-engineers: {kind: group}
+  platform-admins: {kind: group}
+grants:
+  - {principal: de-pipeline-sp, securable: "catalog:cloud360_dev", privileges: [USE CATALOG]}
+  - {principal: de-pipeline-sp, securable: "schema:cloud360_dev.bronze", privileges: [USE SCHEMA, SELECT, MODIFY]}
+  - {principal: de-pipeline-sp, securable: "schema:cloud360_dev.silver", privileges: [USE SCHEMA, SELECT, MODIFY]}
+  - {principal: de-pipeline-sp, securable: "schema:cloud360_dev.gold", privileges: [USE SCHEMA, SELECT, MODIFY]}
+  - {principal: ml-engineers, securable: "catalog:cloud360_dev", privileges: [USE CATALOG]}
+  - {principal: ml-engineers, securable: "schema:cloud360_dev.gold", privileges: [USE SCHEMA]}
+  - {principal: ml-engineers, securable: "table:cloud360_dev.gold.credit_features", privileges: [SELECT]}
+  - {principal: risk-analysts, securable: "catalog:cloud360_dev", privileges: [USE CATALOG]}
+  - {principal: risk-analysts, securable: "schema:cloud360_dev.gold", privileges: [USE SCHEMA]}
+  - {principal: risk-analysts, securable: "view:cloud360_dev.gold.credit_features_analyst", privileges: [SELECT]}
+  - {principal: risk-analysts, securable: "table:cloud360_dev.gold.credit_monitoring_monthly", privileges: [SELECT]}
+  - {principal: platform-admins, securable: "catalog:cloud360_dev", privileges: [USE CATALOG]}
+rules:
+  - {id: no_all_privileges_to_groups}
+  - {id: analysts_never_read_restricted_tables_directly, principal: risk-analysts, classification: restricted}
+  - {id: only_pipeline_modifies, allowed_principals: [de-pipeline-sp]}
+  - {id: no_bronze_read_outside_pipeline, schema: bronze, allowed_principals: [de-pipeline-sp]}
+  - {id: reachability_requires_use_catalog_and_schema}
+# Note: the key is 'securable', not 'on': YAML 1.1 (PyYAML) parses a bare 'on' key as the boolean true.

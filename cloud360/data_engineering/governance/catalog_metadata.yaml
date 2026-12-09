@@ -1,0 +1,62 @@
+# Governance metadata for the lab's lakehouse tables, declared as code (synthetic data; fictitious people).
+# Applied as real Delta TBLPROPERTIES by jobs/catalog_export.py, then read back through Argus'
+# UnityCatalogProvider (mock client with the SDK's shape). Gaps are left on purpose so validation reports them.
+catalog: cloud360_dev
+tables:
+  bronze.applications:
+    path: bronze/applications
+    comment: "Raw REST pages (one row per record, raw JSON kept) - append-only, idempotent by file+position"
+    data_owner: credit-risk-team
+    data_steward: ana.steward
+    classification: confidential
+    retention_policy: "90 days raw (replayable from landing)"
+    technical_owner: de-pipeline-sp
+  bronze.payments_cdc:
+    path: bronze/payments_cdc
+    comment: "Raw CDC change events of payments"
+    data_owner: credit-risk-team
+    classification: confidential
+    retention_policy: "90 days raw"
+    technical_owner: de-pipeline-sp
+    # no data_steward: intentional, must surface as a pending issue
+  silver.applications:
+    path: silver/applications
+    comment: "Typed, validated and deduplicated applications; schema evolved with `channel`"
+    data_owner: credit-risk-team
+    data_steward: ana.steward
+    classification: confidential
+    retention_policy: "5 years (synthetic premise)"
+    technical_owner: de-pipeline-sp
+  silver.payments:
+    path: silver/payments
+    comment: "Current payment state from ordered CDC MERGE (tombstones kept)"
+    data_owner: credit-risk-team
+    data_steward: ana.steward
+    classification: confidential
+    retention_policy: "5 years (synthetic premise)"
+    technical_owner: de-pipeline-sp
+  silver.statements:
+    path: silver/statements
+    comment: "Card statements with utilization = balance/limit"
+    data_owner: credit-risk-team
+    data_steward: ana.steward
+    classification: confidential
+    retention_policy: "5 years (synthetic premise)"
+    technical_owner: de-pipeline-sp
+  gold.credit_features:
+    path: gold/credit_features
+    comment: "Point-in-time credit features + 12-month default label (feature_as_of = applied_at)"
+    data_owner: credit-risk-team
+    data_steward: ana.steward
+    classification: restricted
+    retention_policy: "model lifecycle + 5 years (synthetic premise)"
+    technical_owner: de-pipeline-sp
+    pii_columns: [customer_id]
+  gold.credit_monitoring_monthly:
+    path: gold/credit_monitoring_monthly
+    comment: "Monthly aggregates for monitoring (no identifiers)"
+    data_owner: credit-risk-team
+    data_steward: ana.steward
+    classification: internal
+    retention_policy: "5 years (synthetic premise)"
+    technical_owner: de-pipeline-sp
