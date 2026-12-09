@@ -95,5 +95,20 @@ class RestIngestTest(unittest.TestCase):
             self.assertEqual(len(api.log), 1)  # 404 is not retried
 
 
+class NoSqlPartitionKeyTest(unittest.TestCase):
+    def test_hot_tenant_is_flagged_and_hierarchical_key_recommended(self):
+        from cloud360.data_engineering import nosql
+
+        facts = {"docs": 1000, "avg_doc_bytes": 400, "customers": 300,
+                 "by_tenant": [{"tenant_id": "t00", "n": 350}, {"tenant_id": "t01", "n": 13}],
+                 "by_customer_top": [{"customer_id": "t00-c1", "n": 9}]}
+        out = nosql.partition_key_analysis(facts)
+        self.assertEqual(out["recommended"], "tenant_id+customer_id (hierarchical)")
+        self.assertAlmostEqual(out["candidates"]["tenant_id"]["largest_share"], 0.35)
+        self.assertNotIn("AP3", out["candidates"]["customer_id"]["single_partition"])
+        self.assertEqual(out["candidates"]["id"]["single_partition"], ["AP1"])
+        self.assertEqual(out["hot_tenant_projected_bytes_at_this_scale"], 350 * 400)
+
+
 if __name__ == "__main__":
     unittest.main()
