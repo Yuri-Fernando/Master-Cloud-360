@@ -1,0 +1,247 @@
+{
+ "run_id": "azure-real-2026-12-09",
+ "status": "PASS",
+ "started_utc": "2026-12-09T13:30:00+00:00",
+ "finished_utc": "2026-12-09T15:31:10+00:00",
+ "source_commit": null,
+ "worktree_dirty": true,
+ "execution_level": "REAL_AZURE",
+ "environment_state": "ACTIVE",
+ "subscription": {
+  "offer": "FreeTrial_2014-09-01",
+  "spending_limit": "On",
+  "credit_brl_reported_by_owner": 1173.99,
+  "credit_expires": "2027-01-06",
+  "billing_currency": "BRL"
+ },
+ "region": "eastus",
+ "resources": [
+  {
+   "type": "Microsoft.Storage/storageAccounts",
+   "name": "stc360delab*"
+  },
+  {
+   "type": "Microsoft.DataFactory/factories",
+   "name": "adf-c360-delab-*"
+  },
+  {
+   "type": "Microsoft.Databricks/workspaces",
+   "name": "dbw-c360-delab"
+  }
+ ],
+ "managed_resources": [
+  "Microsoft.Databricks/accessConnectors",
+  "Microsoft.ManagedIdentity/userAssignedIdentities",
+  "Microsoft.Network/networkSecurityGroups",
+  "Microsoft.Network/publicIPAddresses",
+  "Microsoft.Storage/storageAccounts",
+  "Microsoft.Network/natGateways",
+  "Microsoft.Network/virtualNetworks"
+ ],
+ "unity_catalog": {
+  "metastore_region": "eastus",
+  "catalogs": [
+   "dbw_c360_delab",
+   "samples",
+   "system"
+  ],
+  "tables": [
+   {
+    "name": "dbw_c360_delab.c360_bronze.transactions",
+    "type": "MANAGED",
+    "format": "DELTA",
+    "autocompact": "false",
+    "grants": []
+   },
+   {
+    "name": "dbw_c360_delab.c360_silver.transactions",
+    "type": "MANAGED",
+    "format": "DELTA",
+    "autocompact": "false",
+    "grants": []
+   },
+   {
+    "name": "dbw_c360_delab.c360_gold.customer_totals_30d",
+    "type": "MANAGED",
+    "format": "DELTA",
+    "autocompact": null,
+    "grants": [
+     {
+      "principal": "account users",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "dbw_c360_delab.c360_gold.high_value_30d",
+    "type": "MANAGED",
+    "format": "DELTA",
+    "autocompact": "false",
+    "grants": []
+   }
+  ]
+ },
+ "attempts": [
+  {
+   "label": "job_direct_1",
+   "node": "Standard_D4ds_v5",
+   "status": "FAIL",
+   "life_cycle": "INTERNAL_ERROR",
+   "result_state": "FAILED",
+   "setup_s": 202,
+   "execution_s": 0,
+   "checks": {},
+   "filter": null,
+   "recovery": {},
+   "concurrent_retries": 0,
+   "timings_s": null,
+   "spark_version": null,
+   "lesson": "SkuNotAvailable / stockout: v5 series not offered to Free Trial in eastus"
+  },
+  {
+   "label": "job_direct_2",
+   "node": "Standard_D4ds_v4",
+   "status": "FAIL",
+   "life_cycle": "INTERNAL_ERROR",
+   "result_state": "FAILED",
+   "setup_s": 472,
+   "execution_s": 181,
+   "checks": {},
+   "filter": null,
+   "recovery": {},
+   "concurrent_retries": 0,
+   "timings_s": null,
+   "spark_version": null,
+   "lesson": "DELTA_CONCURRENT_WRITE: DBR auto compaction committed between read and write"
+  },
+  {
+   "label": "job_direct_3",
+   "node": "Standard_D4ds_v4",
+   "status": "FAIL",
+   "life_cycle": "INTERNAL_ERROR",
+   "result_state": "FAILED",
+   "setup_s": 112,
+   "execution_s": 167,
+   "checks": {},
+   "filter": null,
+   "recovery": {},
+   "concurrent_retries": 0,
+   "timings_s": null,
+   "spark_version": null,
+   "lesson": "same conflict: session conf does not govern UC managed tables; table property does"
+  },
+  {
+   "label": "job_direct_4",
+   "node": "Standard_D4ds_v4",
+   "status": "PASS",
+   "life_cycle": "TERMINATED",
+   "result_state": "SUCCESS",
+   "setup_s": 112,
+   "execution_s": 247,
+   "checks": {
+    "cdc_deletes_applied": true,
+    "late_event_lost": true,
+    "dataframe_equals_sql": true,
+    "restore_equals_before": true,
+    "uc_grant_visible": true
+   },
+   "filter": {
+    "as_of_brt": "2025-07-30",
+    "rows": 63177,
+    "sql_rows": 63177,
+    "customers_over_1000": 19106
+   },
+   "recovery": {
+    "rows_before": 63177,
+    "rows_after_bad_delete": 15798,
+    "time_travel_rows": 63177,
+    "rows_after_restore": 63177,
+    "rto_s": 135.12
+   },
+   "concurrent_retries": 1,
+   "timings_s": {
+    "bronze": 20.63,
+    "silver_merge": 33.46,
+    "gold": 16.28
+   },
+   "spark_version": "4.1.0",
+   "lesson": "table property off + bounded idempotent retry: PASS (1 retry on RESTORE)"
+  },
+  {
+   "label": "adf_triggered_1",
+   "node": "Standard_D4ds_v4",
+   "status": "PASS",
+   "life_cycle": "TERMINATED",
+   "result_state": "SUCCESS",
+   "setup_s": 353,
+   "execution_s": 166,
+   "checks": {
+    "cdc_deletes_applied": true,
+    "late_event_lost": true,
+    "dataframe_equals_sql": true,
+    "restore_equals_before": true,
+    "uc_grant_visible": true
+   },
+   "filter": {
+    "as_of_brt": "2025-07-30",
+    "rows": 63177,
+    "sql_rows": 63177,
+    "customers_over_1000": 19106
+   },
+   "recovery": {
+    "rows_before": 63177,
+    "rows_after_bad_delete": 15798,
+    "time_travel_rows": 63177,
+    "rows_after_restore": 63177,
+    "rto_s": 76.97
+   },
+   "concurrent_retries": 0,
+   "timings_s": {
+    "bronze": 15.49,
+    "silver_merge": 25.97,
+    "gold": 14.84
+   },
+   "spark_version": "4.1.0",
+   "lesson": "ADF DatabricksJob activity via managed identity: PASS, 0 retries"
+  }
+ ],
+ "adf": {
+  "pipeline": "pl_c360_medallion",
+  "status": "Succeeded",
+  "duration_s": 560,
+  "activities": [
+   {
+    "name": "RunMedallionJob",
+    "type": "DatabricksJob",
+    "status": "Succeeded",
+    "duration_s": 549
+   }
+  ],
+  "auth": "managed identity (Contributor on the workspace scope only)",
+  "trigger": "none (manual run)"
+ },
+ "cost": {
+  "estimated_usd": 0.33,
+  "vm_and_dbu_seconds": 1810,
+  "basis": "list price D4ds_v4 US$0.226/h + Jobs DBU US$0.30/h x measured setup+execution, + NAT/IP ~1.5 h",
+  "posted_brl": null,
+  "posted_note": "Cost Management had posted nothing yet (8-24 h lag) at export time"
+ },
+ "findings": [
+  "SkuNotAvailable / stockout: v5 series not offered to Free Trial in eastus",
+  "DELTA_CONCURRENT_WRITE: DBR auto compaction committed between read and write",
+  "same conflict: session conf does not govern UC managed tables; table property does",
+  "Databricks `trial` SKU refused on Free Trial (TrialSkuNotSupportedForSubscriptionType)",
+  "az datafactory extension dropped the DatabricksJob activity type; pipeline published via ARM REST"
+ ],
+ "replicate": "py -3.10 -m cloud360.azure_real.azure_lab preflight|provision|run|export|destroy|verify",
+ "backup": {
+  "exports": [
+   "azure_export_20261209T152953Z.json"
+  ],
+  "export_sha256": "b5f16121e4d76a1ab8a0181158352924d3a4c8493a00ba6b42e5eb68ad9e2a8d"
+ },
+ "destroy": null
+}

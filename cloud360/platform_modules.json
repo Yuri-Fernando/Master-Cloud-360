@@ -1925,6 +1925,87 @@
     "LOCAL"
    ],
    "data": "synthetic"
+  },
+  {
+   "id": "de_lab",
+   "name": "Azure & Databricks Engineering Lab (local Spark/Delta + sessão Azure real: Databricks Premium, Unity Catalog, ADF com MSI)",
+   "layer": "data_integration",
+   "code": [
+    "cloud360/data_engineering/runtime.py",
+    "cloud360/data_engineering/sources.py",
+    "cloud360/data_engineering/rest_ingest.py",
+    "cloud360/data_engineering/orchestration.py",
+    "cloud360/data_engineering/adf_runner.py",
+    "cloud360/data_engineering/reconcile.py",
+    "cloud360/data_engineering/workflow_local.py",
+    "cloud360/data_engineering/uc_governance.py",
+    "cloud360/data_engineering/credit_bridge.py",
+    "cloud360/data_engineering/nosql.py",
+    "cloud360/data_engineering/git_dr.py",
+    "cloud360/data_engineering/notebooks.py",
+    "cloud360/data_engineering/Dockerfile",
+    "cloud360/data_engineering/jobs/catalog_export.py",
+    "cloud360/data_engineering/jobs/commit_watermark_task.py",
+    "cloud360/data_engineering/jobs/common.py",
+    "cloud360/data_engineering/jobs/delta_recovery.py",
+    "cloud360/data_engineering/jobs/filter_sql.py",
+    "cloud360/data_engineering/jobs/formats.py",
+    "cloud360/data_engineering/jobs/medallion.py",
+    "cloud360/data_engineering/jobs/pandas_apis.py",
+    "cloud360/data_engineering/jobs/performance.py",
+    "cloud360/data_engineering/jobs/smoke.py",
+    "cloud360/data_engineering/jobs/streaming.py",
+    "cloud360/data_engineering/adf/pl_credit_lakehouse.json",
+    "cloud360/data_engineering/adf/pl_reconcile_gold.json",
+    "cloud360/data_engineering/adf/tr_daily_0200_brt.json",
+    "cloud360/data_engineering/bundle/databricks.yml",
+    "cloud360/data_engineering/bundle/resources/credit_lakehouse_job.yml",
+    "cloud360/data_engineering/governance/catalog_metadata.yaml",
+    "cloud360/data_engineering/governance/uc_grants.yaml",
+    "cloud360/de_proof.py",
+    "cloud360/azure_real/azure_lab.py",
+    "cloud360/azure_real/session_record.py",
+    "cloud360/azure_real/databricks/c360_medallion_uc.py",
+    "cloud360/azure_real/databricks/job_c360_medallion.json",
+    "cloud360/azure_real/adf/pl_c360_medallion.json",
+    "cloud360/azure_real/adf/ls_databricks_msi.json"
+   ],
+   "status": "LOCALLY_TESTED",
+   "capabilities": [
+    "CLOUD-016",
+    "CLOUD-020",
+    "CLOUD-027",
+    "CLOUD-035",
+    "CLOUD-047",
+    "CLOUD-048",
+    "CLOUD-050"
+   ],
+   "api": [
+    "/api/v1/de-lab"
+   ],
+   "mcp_tools": [
+    "cloud360_platform",
+    "cloud360_evidence"
+   ],
+   "metrics": [],
+   "evidence": [
+    "de_lab_proof_2026_12_09",
+    "azure_real_2026_12_09"
+   ],
+   "tests": [
+    "cloud360/tests/test_de_lab.py",
+    "cloud360/tests/test_adf_runner.py",
+    "cloud360/tests/test_git_dr.py",
+    "cloud360/tests/test_credit_bridge.py"
+   ],
+   "depends_on": [
+    "credit_risk_lab"
+   ],
+   "environments": [
+    "LOCAL",
+    "CLOUD_REAL_CONNECTED"
+   ],
+   "data": "synthetic"
   }
  ]
 }

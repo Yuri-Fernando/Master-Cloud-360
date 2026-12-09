@@ -32,6 +32,7 @@ PLATFORM_ROUTES = {
     "/api/v1/bi": platform.bi_view,
     "/api/v1/market": platform.market_view,
     "/api/v1/credit-risk": platform.credit_risk_view,
+    "/api/v1/de-lab": platform.de_lab_view,
     "/api/v1/k8s": platform.k8s_view,
     "/api/v1/ci": platform.ci_view,
     "/api/v1/aws/data": platform.aws_data_view,

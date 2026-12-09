@@ -6349,5 +6349,55 @@
         "worktree_dirty": true
       }
     ]
+  },
+  "de_lab_proof_2026_12_09": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Azure & Databricks Engineering Lab, 16 etapas em escala completa (Spark 3.5.3/Delta 3.2.1 local --network none; ADF/Workflows equivalentes; UC mock; NoSQL OSS; Git DR). Run FAIL anterior mantido: colisão de customer_id no gerador sintético (corrigida).",
+    "command": "py -3.10 -B -m cloud360.de_proof",
+    "runs": [
+      {
+        "run_id": "cloud360-de-lab-80480db06d4b",
+        "status": "FAIL",
+        "started_utc": "2026-12-09T13:42:02+00:00",
+        "finished_utc": "2026-12-09T14:30:25+00:00",
+        "artifact": "_private/cloud360/evidence/de_lab/cloud360-de-lab-80480db06d4b.json",
+        "sha256": "10ccbfdbdeecff9f807ddae1cdce859a2c63df9b464e6a34176cd495d687649f",
+        "source_commit": "93a15bbda011e7f15ea5343c0853fb12a2160679",
+        "worktree_dirty": true
+      },
+      {
+        "run_id": "cloud360-de-lab-ec029137d55d",
+        "status": "PASS",
+        "started_utc": "2026-12-09T14:37:46+00:00",
+        "finished_utc": "2026-12-09T15:25:02+00:00",
+        "artifact": "_private/cloud360/evidence/de_lab/cloud360-de-lab-ec029137d55d.json",
+        "sha256": "b34504976292e52ba9ca328e2614bb382ba4f5075b952dfcefd80decc7b49b97",
+        "source_commit": "93a15bbda011e7f15ea5343c0853fb12a2160679",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "azure_real_2026_12_09": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": null,
+    "scope": "Sessão Azure REAL autorizada pelo dono: Azure Databricks Premium + Unity Catalog + ADF (MSI) em Free Trial com spending limit. 5 tentativas de job (3 FAIL com achados, 2 PASS) e 1 pipeline ADF Succeeded.",
+    "command": "py -3.10 -m cloud360.azure_real.azure_lab run",
+    "runs": [
+      {
+        "run_id": "azure-real-2026-12-09",
+        "status": "PASS",
+        "started_utc": "2026-12-09T13:30:00+00:00",
+        "finished_utc": "2026-12-09T15:31:10+00:00",
+        "artifact": "_private/cloud360/evidence/azure_real/azure-real-2026-12-09.json",
+        "sha256": "1e67a4f309726ebe2a31e89bde87fa69f2d94a13ba796e70b5b198c023277472",
+        "source_commit": null,
+        "worktree_dirty": true
+      }
+    ],
+    "real_cloud_spend_note": "estimado ~US\\,33 (~R\\) pago com crédito Free Trial; Cost Management ainda sem lançamento (atraso 8-24 h); atualizar com o valor lançado",
+    "execution_level": "REAL_AZURE"
   }
 }

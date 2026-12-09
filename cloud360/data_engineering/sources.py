@@ -44,6 +44,16 @@ def _month_start(month: int) -> datetime:
 def truth(months: int, rows_per_month: int, seed: int) -> pd.DataFrame:
     """Applications with known features and labels (the oracle Gold is compared against)."""
     frame = synthetic.history(range(months), rows_per_month, seed)
+    # Contract of this lab: one application per customer. The cohort generator draws customer seeds with
+    # replacement from 1e9, so at 100k rows ~5 customers collide (birthday bound) and the Gold, which correctly
+    # joins statements/payments by customer point-in-time, then legitimately differs from this per-request oracle.
+    # Re-draw only the colliding ones from a disjoint namespace; the count is reported in the manifest.
+    dup = frame["customer"].duplicated(keep="first")
+    frame.attrs["customer_collisions_reassigned"] = int(dup.sum())
+    if dup.any():
+        frame.loc[dup, "customer"] = [hashlib.sha256(f"dedup:{seed}:{rid}".encode()).hexdigest()[:16]
+                                      for rid in frame.loc[dup, "request_id"]]
+    assert frame["customer"].is_unique
     rng = np.random.default_rng(seed + 1)
     start = np.array([_month_start(int(m)).timestamp() for m in frame["application_month"]])
     frame["applied_at"] = pd.to_datetime(start + rng.uniform(0, 27 * 86400, len(frame)), unit="s", utc=True).floor("s")
@@ -192,6 +202,7 @@ def build(work: Path, months: int = 4, rows_per_month: int = 25_000, seed: int =
     oracle = frame[["request_id", *synthetic.FEATURES, synthetic.TARGET, "group", "application_month", "applied_at"]]
     oracle.to_parquet(work / "oracle.parquet", index=False)  # host-only, never mounted as a pipeline input
     manifest = {"seed": seed, "months": months, "rows_per_month": rows_per_month, "applications": len(frame),
+                "customer_collisions_reassigned": frame.attrs.get("customer_collisions_reassigned", 0),
                 "rest": {"pages": len(pages_), "page_size": page_size, "drift_from_page": drift_from_page, "records_served": len(stream), **{k: v for k, v in app_stats.items() if k != "invalid_request_ids"}},
                 "statements": len(st), "payments_cdc": cdc_stats, "outcomes": len(frame),
                 "oracle_fingerprint": synthetic.fingerprint(frame[["request_id", *synthetic.FEATURES]]),

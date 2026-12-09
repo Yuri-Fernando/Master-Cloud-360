@@ -728,3 +728,40 @@ def credit_risk_view(index=None):
             "plots": run.get("plots", []),
             "checks": {row["name"]: row["status"] for row in run["checks"]},
             "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"]}
+
+
+def de_lab_view(index=None):
+    """Latest Azure & Databricks Engineering Lab proof: one row per stage with its execution level.
+
+    Read-only. Every stage ran locally (Spark/Delta in a --network none container, ADF/Workflows by local
+    equivalents, Unity Catalog by a mock client, NoSQL by an OSS equivalent); no Azure, Databricks or AWS spend."""
+    index = index if index is not None else read_json(INDEX)
+    state, run, ref = _latest_keyed(index, "de_lab_proof_", "de_lab")
+    if run is None:
+        return {"state": state}
+    stages = []
+    for row in run.get("stages", []):
+        checks = {k: v for k, v in ((row.get("result") or {}).get("checks") or {}).items() if isinstance(v, bool)}
+        stages.append({"name": row["name"], "level": row["level"], "status": row["status"], "wall_s": row["wall_s"],
+                       "checks_passed": sum(checks.values()), "checks_total": len(checks)})
+    return {"state": state, "status": run["status"], "run_id": run["run_id"], "scale": run.get("scale"),
+            "real_cloud_spend_brl": run.get("real_cloud_spend_brl", 0), "network": run.get("network"),
+            "failed_stages": run.get("failed_stages", []), "stages": stages,
+            "levels": sorted({row["level"] for row in stages}),
+            "evidence_sha256": ref["sha256"], "source_commit": run["source_commit"],
+            "azure_real": azure_real_summary(index)}
+
+
+def azure_real_summary(index):
+    """The owner-authorised REAL Azure session (Databricks + Unity Catalog + ADF), kept apart from the local proof."""
+    state, run, ref = _latest_keyed(index, "azure_real_", "azure_real")
+    if run is None:
+        return {"state": state}
+    return {"state": state, "status": run["status"], "execution_level": run.get("execution_level"),
+            "environment_state": run.get("environment_state"), "region": run.get("region"),
+            "subscription": {k: run["subscription"].get(k) for k in ("offer", "spending_limit", "billing_currency")},
+            "attempts": [{k: a.get(k) for k in ("label", "node", "status", "setup_s", "execution_s", "checks",
+                                                 "concurrent_retries", "spark_version", "lesson")} for a in run["attempts"]],
+            "adf": run.get("adf"), "unity_catalog": run.get("unity_catalog"), "resources": run.get("resources"),
+            "cost": run.get("cost"), "findings": run.get("findings"), "replicate": run.get("replicate"),
+            "destroy": run.get("destroy"), "evidence_sha256": ref["sha256"]}

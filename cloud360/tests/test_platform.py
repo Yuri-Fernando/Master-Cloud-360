@@ -68,6 +68,8 @@ class EvidenceViewTests(unittest.TestCase):
         self.assertEqual(platform.bi_view({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.market_view({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.credit_risk_view({})["state"], "NO_EVIDENCE")
+        self.assertEqual(platform.de_lab_view({})["state"], "NO_EVIDENCE")
+        self.assertEqual(platform.azure_real_summary({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.k8s_view({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.ci_view({})["state"], "NO_EVIDENCE")
         self.assertEqual(platform.aws_data_view({})["state"], "NO_EVIDENCE")
@@ -118,7 +120,7 @@ class DashboardIntegrationTests(unittest.TestCase):
                       "/api/v1/platform/topology", "/api/v1/platform/storage", "/api/v1/observability",
                       "/api/v1/aiops/evaluation", "/api/v1/mlops/registry",
                       "/api/v1/loadbalancer", "/api/v1/tenants", "/api/v1/rag", "/api/v1/chaos", "/api/v1/finops", "/api/v1/bi",
-                      "/api/v1/market", "/api/v1/credit-risk", "/api/v1/k8s", "/api/v1/ci", "/api/v1/aws/data", "/api/v1/security/images", "/api/v1/aiops/drift"):
+                      "/api/v1/market", "/api/v1/credit-risk", "/api/v1/de-lab", "/api/v1/k8s", "/api/v1/ci", "/api/v1/aws/data", "/api/v1/security/images", "/api/v1/aiops/drift"):
             with self.subTest(route=route):
                 status, body = self.get(route)
                 self.assertIn(status, (200, 503))
@@ -150,6 +152,7 @@ class McpToolTests(unittest.TestCase):
                                 ("cloud360_platform", {"section": "bi"}),
                                 ("cloud360_platform", {"section": "market"}),
                                 ("cloud360_platform", {"section": "credit_risk"}),
+                                ("cloud360_platform", {"section": "de_lab"}),
                                 ("cloud360_platform", {"section": "k8s"}),
                                 ("cloud360_platform", {"section": "ci"}),
                                 ("cloud360_platform", {"section": "aws_data"}),

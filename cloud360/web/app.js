@@ -751,6 +751,54 @@ async function creditRiskSection() {
   }
 }
 
+function azureRealBlock(az) {
+  const status = $("azreal-status");
+  if (!showEvidenceState(status, az)) return;
+  const envLabel = {ACTIVE: "ambiente ATIVO (custo por hora correndo no crédito)", DESTROYED_VERIFIED: "ambiente destruído e verificado"};
+  status.textContent = `Execução REAL em Azure ${az.region} · ${az.status} · ${envLabel[az.environment_state] || az.environment_state} · oferta ${az.subscription.offer}, spending limit ${az.subscription.spending_limit}`;
+  $("azreal-rows").replaceChildren(...az.attempts.map(a => {
+    const checks = Object.values(a.checks || {});
+    return labelledRow(["Tentativa", "VM", "Status", "Setup / execução (s)", "Checks", "Lição"],
+      [a.label, a.node, a.status, `${a.setup_s} / ${a.execution_s}`, checks.length ? `${checks.filter(Boolean).length}/${checks.length}` : "—", a.lesson]);
+  }));
+  $("azreal-tables").replaceChildren(...(az.unity_catalog.tables || []).map(t =>
+    labelledRow(["Tabela (catálogo.schema.tabela)", "Tipo", "Formato", "Grants"],
+      [t.name, t.type, t.format, (t.grants || []).map(g => `${g.principal}: ${(g.privileges || []).join(", ")}`).join(" · ") || "somente owner"])));
+  const adf = az.adf || {};
+  fillFacts("azreal-facts", [
+    ["Data Factory", `${adf.pipeline} · ${adf.status} em ${adf.duration_s} s · ${(adf.activities || []).map(x => `${x.name} (${x.type}) ${x.status}`).join(", ")} · auth ${adf.auth} · trigger ${adf.trigger}`],
+    ["Unity Catalog", `metastore ${az.unity_catalog.metastore_region} · catálogos ${(az.unity_catalog.catalogs || []).join(", ")}`],
+    ["Recursos", (az.resources || []).map(r => `${r.type.split("/").pop()} ${r.name}`).join(" · ")],
+    ["Custo", `estimado US$ ${az.cost.estimated_usd} (${az.cost.basis}) · lançado: ${az.cost.posted_brl ?? "pendente"} · ${az.cost.posted_note}`],
+    ["Achados", (az.findings || []).join(" · ")],
+    ["Replicar", az.replicate],
+    ["Destruição", az.destroy ? `concluída · limpo: ${az.destroy.verify && az.destroy.verify.clean}` : "pendente (após registro e backup)"]
+  ]);
+  $("azreal-content").hidden = false;
+}
+
+async function deLabSection() {
+  const status = $("delab-status");
+  try {
+    const data = await api("de-lab");
+    if (!showEvidenceState(status, data)) return;
+    const passed = data.stages.filter(row => row.status === "PASS").length;
+    status.textContent = `Prova ${data.status} · ${passed}/${data.stages.length} etapas PASS · escala ${data.scale} · gasto em nuvem real R$ ${data.real_cloud_spend_brl}`;
+    $("delab-rows").replaceChildren(...data.stages.map(row =>
+      labelledRow(["Etapa", "Nível de execução", "Status", "Checks", "Tempo (s)"],
+        [row.name, row.level, row.status, row.checks_total ? `${row.checks_passed}/${row.checks_total}` : "—", decimal.format(row.wall_s)])));
+    fillFacts("delab-facts", [
+      ["Execução", `${data.run_id} · commit ${(data.source_commit || "").slice(0, 7)}`],
+      ["Rede", data.network],
+      ["Etapas com falha", data.failed_stages.length ? data.failed_stages.join(", ") : "nenhuma"]
+    ]);
+    $("delab-content").hidden = false;
+    azureRealBlock(data.azure_real || {state: "NO_EVIDENCE"});
+  } catch {
+    status.textContent = "Não foi possível consultar a prova do laboratório de engenharia de dados.";
+  }
+}
+
 async function k8sSection() {
   const status = $("kubernetes-status");
   try {
@@ -1070,6 +1118,7 @@ finopsSection();
 biSection();
 marketSection();
 creditRiskSection();
+deLabSection();
 k8sSection();
 topologySection();
 imagesSection();

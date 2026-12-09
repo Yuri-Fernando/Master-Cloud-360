@@ -31,6 +31,7 @@
 <a href="#bi">BI</a>
 <a href="#mercado">Mercado</a>
         <a href="#credito">Crédito</a>
+        <a href="#delab">DE Lab</a>
         <a href="#kubernetes">Kubernetes</a>
         <a href="#imagens">Imagens</a>
         <a href="#armazenamento">Armazenamento</a>
@@ -478,6 +479,43 @@
           </table>
         </div>
         <dl class="facts" id="credito-facts"></dl>
+      </div>
+    </section>
+
+    <section id="delab" aria-labelledby="delab-title">
+      <div class="section-title">
+        <h2 id="delab-title">Azure &amp; Databricks Engineering Lab</h2>
+        <p>Spark 3.5 e Delta 3.2 reais em contêiner local sem rede; ADF e Workflows por executores locais equivalentes, Unity Catalog por cliente mock e NoSQL por equivalente OSS. Nenhuma etapa usou Azure, Databricks ou AWS reais.</p>
+      </div>
+      <p id="delab-status" role="status">Verificando a prova do laboratório de engenharia de dados…</p>
+      <div id="delab-content" hidden>
+        <div class="panel table-scroll" tabindex="0" role="region" aria-label="Etapas da prova do laboratório de engenharia de dados">
+          <table role="table" class="cells-labelled">
+            <caption class="sr-only">Etapas da prova do laboratório de engenharia de dados</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Etapa</th><th scope="col">Nível de execução</th><th scope="col">Status</th><th scope="col">Checks</th><th scope="col">Tempo (s)</th></tr></thead>
+            <tbody role="rowgroup" id="delab-rows"></tbody>
+          </table>
+        </div>
+        <dl class="facts" id="delab-facts"></dl>
+        <h3 id="azreal-title">Sessão Azure real · Azure Databricks + Unity Catalog + Data Factory</h3>
+        <p id="azreal-status" role="status">Verificando a sessão Azure real…</p>
+        <div id="azreal-content" hidden>
+          <div class="panel table-scroll" tabindex="0" role="region" aria-labelledby="azreal-title">
+            <table role="table" class="cells-labelled">
+              <caption class="sr-only">Tentativas de job no Azure Databricks real</caption>
+              <thead role="rowgroup"><tr role="row"><th scope="col">Tentativa</th><th scope="col">VM</th><th scope="col">Status</th><th scope="col">Setup / execução (s)</th><th scope="col">Checks</th><th scope="col">Lição</th></tr></thead>
+              <tbody role="rowgroup" id="azreal-rows"></tbody>
+            </table>
+          </div>
+          <div class="panel table-scroll" tabindex="0" role="region" aria-label="Tabelas do Unity Catalog criadas na sessão real">
+            <table role="table" class="cells-labelled">
+              <caption class="sr-only">Tabelas do Unity Catalog criadas na sessão real</caption>
+              <thead role="rowgroup"><tr role="row"><th scope="col">Tabela (catálogo.schema.tabela)</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Grants</th></tr></thead>
+              <tbody role="rowgroup" id="azreal-tables"></tbody>
+            </table>
+          </div>
+          <dl class="facts" id="azreal-facts"></dl>
+        </div>
       </div>
     </section>
 

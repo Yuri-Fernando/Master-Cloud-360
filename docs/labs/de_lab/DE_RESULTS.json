@@ -1,0 +1,309 @@
+{
+ "run_id": "cloud360-de-lab-ec029137d55d",
+ "status": "PASS",
+ "scale": "full",
+ "scale_config": {
+  "months": 4,
+  "rows_per_month": 25000,
+  "page_size": 1000,
+  "filter": 1000000,
+  "apis": 1000000,
+  "formats": 1000000,
+  "recovery": 200000,
+  "perf": "100000,1000000,5000000",
+  "spill": "5000000",
+  "nosql": 500000
+ },
+ "source_commit": "93a15bbda011e7f15ea5343c0853fb12a2160679",
+ "worktree_dirty": true,
+ "finished_utc": "2026-12-09T15:25:02+00:00",
+ "real_cloud_spend_brl": 0,
+ "network": "containers --network none; host stages offline except loopback REST mock",
+ "stages": [
+  {
+   "name": "sources_rest_cdc_build",
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 95.2,
+   "checks": {},
+   "headline": {
+    "seed": 360,
+    "months": 4,
+    "rows_per_month": 25000,
+    "applications": 100000,
+    "customer_collisions_reassigned": 7,
+    "statements": 500000,
+    "outcomes": 100000,
+    "ok": true
+   }
+  },
+  {
+   "name": "adf_pipeline_S1_S4_medallion",
+   "level": "SEMANTIC_EQUIVALENT + A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 826.1,
+   "checks": {
+    "S1_succeeded_after_retry": true,
+    "S1_watermark_committed": true,
+    "S2_no_new_landing_pages": true,
+    "S2_no_new_bronze_rows": true,
+    "S3_failed_and_alerted": true,
+    "S3_watermark_unchanged": true,
+    "S4_failed_and_alerted": true,
+    "S4_watermark_unchanged": true,
+    "trigger_0200_brt_is_0500_utc": true
+   },
+   "headline": {
+    "ok": true
+   }
+  },
+  {
+   "name": "gold_vs_oracle",
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 0.3,
+   "checks": {},
+   "headline": {
+    "oracle_rows": 100000,
+    "quarantined_by_design": 500,
+    "expected_in_gold": 99500,
+    "gold_rows": 99500,
+    "missing_in_gold": 0,
+    "unexpected_in_gold": 0,
+    "label_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "name": "databricks_bundle_offline_validate",
+   "level": "OFFLINE_SCHEMA_VALIDATION",
+   "status": "PASS",
+   "wall_s": 1.7,
+   "checks": {},
+   "headline": {
+    "schema_patterns_translated_go_unicode_classes": 733,
+    "ok": true
+   }
+  },
+  {
+   "name": "databricks_workflow_local_A_B",
+   "level": "SEMANTIC_EQUIVALENT + A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 344.2,
+   "checks": {
+    "A_success": true,
+    "B_medallion_failed_after_retries": true,
+    "B_commit_skipped_upstream_failed": true,
+    "B_failure_notification": true
+   },
+   "headline": {
+    "ok": true
+   }
+  },
+  {
+   "name": "unity_catalog_governance",
+   "level": "MOCK_CLIENT + A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 83.2,
+   "checks": {
+    "all_tables_listed": true,
+    "steward_gap_reported": true,
+    "permission_denied_is_warning_not_silence": true,
+    "gold_lineage_reaches_rest_source": true,
+    "grants_least_privilege": true,
+    "negative_fixture_caught": true,
+    "masking_hides_identifier": true,
+    "alert_reaches_gold_owner": true
+   },
+   "headline": {
+    "ok": true,
+    "catalog_export_exit": 0
+   }
+  },
+  {
+   "name": "credit_bridge_gold_to_lab",
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 624.9,
+   "checks": {
+    "feature_contract": true,
+    "all_rows_served": true,
+    "serving_batch_parity": true,
+    "shap_additive": true,
+    "lake_window_judged": true,
+    "injected_shift_detected": true,
+    "el_rises_under_shift": true,
+    "promotion_needs_approval": true,
+    "promotion_or_refusal_consistent_with_gate": true,
+    "audit_chain_verified": true,
+    "riskcredit_refused_and_pending": true
+   },
+   "headline": {
+    "ok": true
+   }
+  },
+  {
+   "name": "spark_filter_sql_explain",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 42.5,
+   "checks": {
+    "api_eq_sql": true,
+    "api_eq_pandas": true,
+    "edges_all_correct": true,
+    "partition_pruning": true
+   },
+   "headline": {
+    "rows": 1000000,
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 42.46
+   }
+  },
+  {
+   "name": "spark_pandas_pandas_on_spark_rdd",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 72.1,
+   "checks": {},
+   "headline": {
+    "rows": 1000000,
+    "explain_dataframe_has_pushdown": true,
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 72.13
+   }
+  },
+  {
+   "name": "spark_formats_benchmark",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 114.0,
+   "checks": {},
+   "headline": {
+    "rows": 1000000,
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 113.98
+   }
+  },
+  {
+   "name": "delta_time_travel_restore_vacuum",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 120.2,
+   "checks": {},
+   "headline": {
+    "rows": 200000,
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 120.24
+   }
+  },
+  {
+   "name": "structured_streaming_watermark_merge",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 72.2,
+   "checks": {
+    "late_events_dropped": true,
+    "silver_no_duplicates_after_replay": true,
+    "silver_replay_bounded_by_unique_ids": true,
+    "append_duplicates_on_replay": true,
+    "window_1300_excludes_late": true
+   },
+   "headline": {
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 72.19
+   }
+  },
+  {
+   "name": "spark_performance_broadcast_skew_aqe",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 223.7,
+   "checks": {},
+   "headline": {
+    "hot_share": 0.3,
+    "cores": 4,
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 223.73
+   }
+  },
+  {
+   "name": "spark_spill_1g_driver",
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 66.4,
+   "checks": {},
+   "headline": {
+    "hot_share": 0.3,
+    "cores": 4,
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 66.4
+   }
+  },
+  {
+   "name": "nosql_access_patterns_two_layouts",
+   "level": "OSS_EQUIVALENT",
+   "status": "PASS",
+   "wall_s": 96.6,
+   "checks": {
+    "l2_ap1_single_partition": true,
+    "l2_ap1_without_full_key_fans_out": true,
+    "l2_ap2_p95_faster_than_l1": true,
+    "all_aps_measured": true
+   },
+   "headline": {
+    "rows": 500000,
+    "load_s": 75.72,
+    "ok": true
+   }
+  },
+  {
+   "name": "git_disaster_recovery",
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 47.7,
+   "checks": {
+    "force_push_overwrite.plain_push_rejected": true,
+    "force_push_overwrite.commit_lost_after_force": true,
+    "force_push_overwrite.recovered": true,
+    "force_with_lease.rejected": true,
+    "force_with_lease.reason_stale_info": true,
+    "force_with_lease.origin_kept_streaming": true,
+    "reset_hard.file_gone_after_reset": true,
+    "reset_hard.recovered": true,
+    "deleted_branch.recovered": true,
+    "revert.content_restored": true,
+    "revert.history_grew_by_2": true,
+    "cherry_pick.applied": true,
+    "cherry_pick.traceable": true,
+    "cherry_pick.release_without_later_features": true,
+    "rebase_conflict.conflict_detected": true,
+    "rebase_conflict.abort_restored_tip": true,
+    "rebase_conflict.resolved_linear": true,
+    "deleted_tag.missing_on_origin": true,
+    "deleted_tag.restored_same_object": true,
+    "deleted_tag.annotated": true,
+    "worktree.two_worktrees_listed": true,
+    "worktree.wip_untouched": true,
+    "worktree.branch_kept_after_remove": true,
+    "bundle_restore.bundle_verified": true,
+    "bundle_restore.refs_identical": true,
+    "bundle_restore.fsck_clean": true,
+    "branch_protection.force_push_main_blocked": true,
+    "branch_protection.delete_main_blocked": true,
+    "branch_protection.move_release_tag_blocked": true,
+    "branch_protection.feature_push_allowed": true
+   },
+   "headline": {
+    "ok": true,
+    "commands_run": 133
+   }
+  }
+ ]
+}

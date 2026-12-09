@@ -1,0 +1,32 @@
+{
+ "name": "c360-de-lab-medallion",
+ "max_concurrent_runs": 1,
+ "timeout_seconds": 2700,
+ "tags": {"project": "cloud360-de-lab"},
+ "parameters": [{"name": "rows", "default": "200000"}],
+ "job_clusters": [
+  {
+   "job_cluster_key": "single",
+   "new_cluster": {
+    "spark_version": "${SPARK_VERSION}",
+    "node_type_id": "${NODE_TYPE}",
+    "num_workers": 0,
+    "data_security_mode": "SINGLE_USER",
+    "single_user_name": "${USER_NAME}",
+    "spark_conf": {"spark.databricks.cluster.profile": "singleNode", "spark.master": "local[*, 4]"},
+    "custom_tags": {"ResourceClass": "SingleNode", "project": "cloud360-de-lab"},
+    "azure_attributes": {"availability": "ON_DEMAND_AZURE"}
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "task_key": "medallion",
+   "job_cluster_key": "single",
+   "max_retries": 1,
+   "min_retry_interval_millis": 30000,
+   "timeout_seconds": 2400,
+   "notebook_task": {"notebook_path": "${NOTEBOOK_PATH}", "base_parameters": {"rows": "{{job.parameters.rows}}"}}
+  }
+ ]
+}

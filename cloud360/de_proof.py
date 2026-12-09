@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -144,6 +145,28 @@ class Proof:
                 "stages": self.stages}
 
 
+DENY_KEYS = {"sandbox", "stderr_tail", "managed_location", "external_location", "repo", "paths", "data", "artifact"}
+LOCAL_PATH = re.compile(r"([A-Za-z]:[\\/]|/work/|/data/|file:/)\S*")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def sanitize(obj):
+    """Full stage results without local paths, stderr or storage locations (the privacy scan still runs after)."""
+    if isinstance(obj, dict):
+        return {k: sanitize(v) for k, v in obj.items() if k not in DENY_KEYS}
+    if isinstance(obj, list):
+        return [sanitize(v) for v in obj]
+    if isinstance(obj, str):
+        return EMAIL.sub("<email>", LOCAL_PATH.sub("<lab-path>", obj))
+    return obj
+
+
+def public_details(record: dict) -> dict:
+    return {"run_id": record["run_id"], "scale": record["scale"], "source_commit": record["source_commit"],
+            "stages": {s["name"]: {"level": s["level"], "status": s["status"], "wall_s": s["wall_s"],
+                                   "result": sanitize(s["result"])} for s in record["stages"]}}
+
+
 def public_summary(record: dict) -> dict:
     rows = []
     for s in record["stages"]:
@@ -176,26 +199,32 @@ def report(summary: dict) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--quick", action="store_true", help="small scale, same stages")
+    parser.add_argument("--publish", help="regenerate the public files from an existing private evidence JSON (no run)")
     args = parser.parse_args(argv)
     from cloud360.credit_risk_proof import privacy_findings
 
-    proof = Proof("quick" if args.quick else "full")
-    record = proof.execute()
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    path = EVIDENCE / f"{record['run_id']}.json"
-    path.write_text(json.dumps(record, indent=1, default=str), encoding="utf-8")
+    if args.publish:
+        path = Path(args.publish)
+        record = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        record = Proof("quick" if args.quick else "full").execute()
+        EVIDENCE.mkdir(parents=True, exist_ok=True)
+        path = EVIDENCE / f"{record['run_id']}.json"
+        path.write_text(json.dumps(record, indent=1, default=str), encoding="utf-8")
     summary = public_summary(record)
     text = json.dumps(summary, indent=1, ensure_ascii=False)
-    leaks = privacy_findings(text)
+    details = json.dumps(public_details(record), indent=1, ensure_ascii=False, default=str)
+    leaks = privacy_findings(text) + privacy_findings(details)
     if leaks:
         print(f"[FAIL] privacy scan blocked public output: {leaks}")
         record["status"] = "FAIL"
-    elif not args.quick:
+    elif record["scale"] == "full":
         PUBLIC.mkdir(parents=True, exist_ok=True)
         (PUBLIC / "DE_RESULTS.json").write_text(text + "\n", encoding="utf-8")
+        (PUBLIC / "DE_DETAILS.json").write_text(details + "\n", encoding="utf-8")
         (PUBLIC / "DE_REPORT.md").write_text(report(summary), encoding="utf-8")
     print(json.dumps({"run_id": record["run_id"], "status": record["status"], "failed": record["failed_stages"],
-                      "evidence": str(path.relative_to(ROOT)), "sha256": sha256(path.read_bytes()).hexdigest()}))
+                      "evidence": str(path.resolve().relative_to(ROOT)), "sha256": sha256(path.read_bytes()).hexdigest()}))
     return 0 if record["status"] == "PASS" else 1
 
 

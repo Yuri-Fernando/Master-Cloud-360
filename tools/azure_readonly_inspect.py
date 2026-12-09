@@ -52,7 +52,7 @@ def credential(interactive: bool):
         return InteractiveBrowserCredential()
     if not shutil.which("az"):
         raise SystemExit("BLOCKED_BY_CONFIGURATION: Azure CLI not installed; run with --interactive or install az and `az login`")
-    return AzureCliCredential()
+    return AzureCliCredential(process_timeout=90)  # az on Windows can take >10 s (the default) to mint a token
 
 
 def inspect(arm: ReadOnlyArm) -> dict:

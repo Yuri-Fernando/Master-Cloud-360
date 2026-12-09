@@ -20,6 +20,14 @@ class SourcesTest(unittest.TestCase):
     def setUpClass(cls):
         cls.frame = sources.truth(2, 300, seed=11)
 
+    def test_customers_are_unique_even_when_the_cohort_generator_collides(self):
+        # regression: at 100k rows the cohort generator yields ~7 colliding customer ids, which made the
+        # per-request oracle disagree with the (correct) customer-level point-in-time Gold.
+        self.assertTrue(sources.truth(2, 300, seed=11)["customer"].is_unique)
+        big = sources.truth(4, 25_000, seed=360)
+        self.assertTrue(big["customer"].is_unique)
+        self.assertGreater(big.attrs["customer_collisions_reassigned"], 0)
+
     def test_application_amounts_recompose_features(self):
         stream, stats = sources.applications(self.frame, seed=11)
         invalid = set(stats["invalid_request_ids"])

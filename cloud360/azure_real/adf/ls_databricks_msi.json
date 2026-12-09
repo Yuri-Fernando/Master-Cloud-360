@@ -1,0 +1,11 @@
+{
+ "properties": {
+  "type": "AzureDatabricks",
+  "description": "Managed-identity auth (ADF MI holds Contributor on the workspace only). No token anywhere.",
+  "typeProperties": {
+   "domain": "https://${WORKSPACE_HOST}",
+   "authentication": "MSI",
+   "workspaceResourceId": "${WORKSPACE_ID}"
+  }
+ }
+}

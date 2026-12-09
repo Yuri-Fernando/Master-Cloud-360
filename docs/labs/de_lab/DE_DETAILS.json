@@ -1,0 +1,3550 @@
+{
+ "run_id": "cloud360-de-lab-ec029137d55d",
+ "scale": "full",
+ "source_commit": "93a15bbda011e7f15ea5343c0853fb12a2160679",
+ "stages": {
+  "sources_rest_cdc_build": {
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 95.2,
+   "result": {
+    "seed": 360,
+    "months": 4,
+    "rows_per_month": 25000,
+    "applications": 100000,
+    "customer_collisions_reassigned": 7,
+    "rest": {
+     "pages": 102,
+     "page_size": 1000,
+     "drift_from_page": 51,
+     "records_served": 102000,
+     "applications": 100000,
+     "invalid_injected": 500,
+     "duplicates_injected": 2000
+    },
+    "statements": 500000,
+    "payments_cdc": {
+     "insert_then_update": 2220,
+     "insert_then_delete": 1955,
+     "duplicates": 24161,
+     "late_events": 20272,
+     "post_application_traps": 9969,
+     "out_of_order_inserts": 1756,
+     "events": 2440260
+    },
+    "outcomes": 100000,
+    "oracle_fingerprint": "fd7dc22c5eef750dfa90d212acb13e9f9249a6b8dc3fd79a38f8b0a52d3ba80a",
+    "timezone": {
+     "persisted": "UTC",
+     "business": "America/Sao_Paulo"
+    },
+    "ok": true
+   }
+  },
+  "adf_pipeline_S1_S4_medallion": {
+   "level": "SEMANTIC_EQUIVALENT + A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 826.1,
+   "result": {
+    "trigger_next_fires": [
+     {
+      "local": "2025-06-30T02:00:00-03:00",
+      "utc": "2025-06-30T05:00:00+00:00"
+     },
+     {
+      "local": "2025-07-01T02:00:00-03:00",
+      "utc": "2025-07-01T05:00:00+00:00"
+     },
+     {
+      "local": "2025-07-02T02:00:00-03:00",
+      "utc": "2025-07-02T05:00:00+00:00"
+     }
+    ],
+    "scenarios": {
+     "S1_happy_path_with_transient_notebook_failure": {
+      "faults": {
+       "fail_notebook_attempts": 1
+      },
+      "status": "Succeeded",
+      "activities": {
+       "LookupWatermark": "Succeeded",
+       "CopyApplicationsRest": "Succeeded",
+       "GetLandingMetadata": "Succeeded",
+       "IfLandingNotEmpty": "Succeeded",
+       "ForEachQualityCheck": "Succeeded",
+       "ExecReconcileGold": "Succeeded",
+       "SetNewWatermark": "Succeeded",
+       "CommitWatermark": "Succeeded",
+       "AlertOnIngestionOrMedallionFailure": "Skipped",
+       "AlertOnQualityOrReconcileFailure": "Skipped",
+       "FailAfterReconcileAlert": "Skipped",
+       "FailAfterAlert": "Skipped"
+      },
+      "attempts": [
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "LookupWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CopyApplicationsRest",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "GetLandingMetadata",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/IfLandingNotEmpty",
+        "activity": "RunMedallion",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "RuntimeError: injected: transient cluster/driver failure before the notebook started"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/IfLandingNotEmpty",
+        "activity": "RunMedallion",
+        "status": "Succeeded",
+        "attempt": 2,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "IfLandingNotEmpty",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_missing_labels]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_missing_labels]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_unexpected_rows]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_unexpected_rows]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[features_match_oracle]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[features_match_oracle]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ForEachQualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold",
+        "activity": "ReconcileGoldVsOracle",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold/IfReconcileFailed",
+        "activity": "MarkOk",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold",
+        "activity": "IfReconcileFailed",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ExecReconcileGold",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "SetNewWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CommitWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnIngestionOrMedallionFailure",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnQualityOrReconcileFailure",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterReconcileAlert",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterAlert",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       }
+      ],
+      "watermark_after": "2025-06-30",
+      "alerts": [],
+      "copy": [
+       {
+        "requests": 105,
+        "retries": 2,
+        "status_counts": {
+         "200": 103,
+         "429": 1,
+         "500": 1
+        },
+        "sleep_s": 0.208,
+        "pages_written": 102,
+        "pages_skipped_idempotent": 1,
+        "repeated_cursor": 1,
+        "records_landed": 102000,
+        "resumed_from": 0,
+        "complete": true
+       }
+      ],
+      "bronze_rows_added": [
+       {
+        "applications": 102000,
+        "statements": 500000,
+        "payments_cdc": 2440260,
+        "outcomes": 100000
+       }
+      ],
+      "container_runs": 1
+     },
+     "S2_rerun_same_date_idempotent": {
+      "faults": {},
+      "status": "Succeeded",
+      "activities": {
+       "LookupWatermark": "Succeeded",
+       "CopyApplicationsRest": "Succeeded",
+       "GetLandingMetadata": "Succeeded",
+       "IfLandingNotEmpty": "Succeeded",
+       "ForEachQualityCheck": "Succeeded",
+       "ExecReconcileGold": "Succeeded",
+       "SetNewWatermark": "Succeeded",
+       "CommitWatermark": "Succeeded",
+       "AlertOnIngestionOrMedallionFailure": "Skipped",
+       "AlertOnQualityOrReconcileFailure": "Skipped",
+       "FailAfterReconcileAlert": "Skipped",
+       "FailAfterAlert": "Skipped"
+      },
+      "attempts": [
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "LookupWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CopyApplicationsRest",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "GetLandingMetadata",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/IfLandingNotEmpty",
+        "activity": "RunMedallion",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "IfLandingNotEmpty",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[features_match_oracle]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[features_match_oracle]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_unexpected_rows]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_unexpected_rows]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_missing_labels]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_missing_labels]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ForEachQualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold",
+        "activity": "ReconcileGoldVsOracle",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold/IfReconcileFailed",
+        "activity": "MarkOk",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold",
+        "activity": "IfReconcileFailed",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ExecReconcileGold",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "SetNewWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CommitWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnIngestionOrMedallionFailure",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnQualityOrReconcileFailure",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterReconcileAlert",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterAlert",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       }
+      ],
+      "watermark_after": "2025-06-30",
+      "alerts": [],
+      "copy": [
+       {
+        "requests": 0,
+        "retries": 0,
+        "status_counts": {},
+        "sleep_s": 0.0,
+        "pages_written": 0,
+        "pages_skipped_idempotent": 0,
+        "repeated_cursor": 0,
+        "records_landed": 0,
+        "resumed_from": null,
+        "complete": true
+       }
+      ],
+      "bronze_rows_added": [
+       {
+        "applications": 0,
+        "statements": 0,
+        "payments_cdc": 0,
+        "outcomes": 0
+       }
+      ],
+      "container_runs": 1
+     },
+     "S3_permanent_copy_failure": {
+      "faults": {
+       "fail_copy": true
+      },
+      "status": "Failed",
+      "activities": {
+       "LookupWatermark": "Succeeded",
+       "CopyApplicationsRest": "Failed",
+       "GetLandingMetadata": "Skipped",
+       "IfLandingNotEmpty": "Skipped",
+       "ForEachQualityCheck": "Skipped",
+       "ExecReconcileGold": "Skipped",
+       "SetNewWatermark": "Skipped",
+       "CommitWatermark": "Skipped",
+       "AlertOnIngestionOrMedallionFailure": "Succeeded",
+       "AlertOnQualityOrReconcileFailure": "Skipped",
+       "FailAfterReconcileAlert": "Skipped",
+       "FailAfterAlert": "Failed"
+      },
+      "attempts": [
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "LookupWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CopyApplicationsRest",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "RuntimeError: injected: source API unreachable (non-transient)"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CopyApplicationsRest",
+        "status": "Failed",
+        "attempt": 2,
+        "error": "RuntimeError: injected: source API unreachable (non-transient)"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CopyApplicationsRest",
+        "status": "Failed",
+        "attempt": 3,
+        "error": "RuntimeError: injected: source API unreachable (non-transient)"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "GetLandingMetadata",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "IfLandingNotEmpty",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ForEachQualityCheck",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ExecReconcileGold",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "SetNewWatermark",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CommitWatermark",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnIngestionOrMedallionFailure",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnQualityOrReconcileFailure",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterReconcileAlert",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterAlert",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "AdfError: Fail activity: handled failure re-raised so the run is marked Failed (try/catch would mark it Succeeded) (PIPELINE_FAILED)"
+       }
+      ],
+      "watermark_after": "2025-06-30",
+      "alerts": [
+       "credit lakehouse failed for 2025-07-01"
+      ],
+      "copy": [],
+      "bronze_rows_added": [],
+      "container_runs": 0
+     },
+     "S4_reconcile_failure_blocks_watermark": {
+      "faults": {
+       "tamper_reconcile": true
+      },
+      "status": "Failed",
+      "activities": {
+       "LookupWatermark": "Succeeded",
+       "CopyApplicationsRest": "Succeeded",
+       "GetLandingMetadata": "Succeeded",
+       "IfLandingNotEmpty": "Succeeded",
+       "ForEachQualityCheck": "Succeeded",
+       "ExecReconcileGold": "Failed",
+       "SetNewWatermark": "Skipped",
+       "CommitWatermark": "Skipped",
+       "AlertOnIngestionOrMedallionFailure": "Skipped",
+       "AlertOnQualityOrReconcileFailure": "Succeeded",
+       "FailAfterReconcileAlert": "Failed",
+       "FailAfterAlert": "Skipped"
+      },
+      "attempts": [
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "LookupWatermark",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CopyApplicationsRest",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "GetLandingMetadata",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/IfLandingNotEmpty",
+        "activity": "RunMedallion",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "IfLandingNotEmpty",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[features_match_oracle]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[features_match_oracle]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_unexpected_rows]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_unexpected_rows]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_missing_labels]",
+        "activity": "QualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse/ForEachQualityCheck[no_missing_labels]",
+        "activity": "CollectResult",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ForEachQualityCheck",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold",
+        "activity": "ReconcileGoldVsOracle",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_reconcile_gold/IfReconcileFailed",
+        "activity": "FailReconcile",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "AdfError: Fail activity: Gold does not reconcile with the oracle (RECONCILE)"
+       },
+       {
+        "pipeline": "pl_reconcile_gold",
+        "activity": "IfReconcileFailed",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "AdfError: branch ifTrueActivities failed: {'FailReconcile': 'Failed'}"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "ExecReconcileGold",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "AdfError: child pipeline pl_reconcile_gold Failed"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "SetNewWatermark",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "CommitWatermark",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnIngestionOrMedallionFailure",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "AlertOnQualityOrReconcileFailure",
+        "status": "Succeeded",
+        "attempt": 1,
+        "error": null
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterReconcileAlert",
+        "status": "Failed",
+        "attempt": 1,
+        "error": "AdfError: Fail activity: reconciliation failed (RECONCILE)"
+       },
+       {
+        "pipeline": "pl_credit_lakehouse",
+        "activity": "FailAfterAlert",
+        "status": "Skipped",
+        "attempt": null,
+        "error": null
+       }
+      ],
+      "watermark_after": "2025-06-30",
+      "alerts": [
+       "credit lakehouse reconciliation failed for 2025-07-02: watermark NOT committed"
+      ],
+      "copy": [
+       {
+        "requests": 0,
+        "retries": 0,
+        "status_counts": {},
+        "sleep_s": 0.0,
+        "pages_written": 0,
+        "pages_skipped_idempotent": 0,
+        "repeated_cursor": 0,
+        "records_landed": 0,
+        "resumed_from": null,
+        "complete": true
+       }
+      ],
+      "bronze_rows_added": [
+       {
+        "applications": 0,
+        "statements": 0,
+        "payments_cdc": 0,
+        "outcomes": 0
+       }
+      ],
+      "container_runs": 1
+     }
+    },
+    "checks": {
+     "S1_succeeded_after_retry": true,
+     "S1_watermark_committed": true,
+     "S2_no_new_landing_pages": true,
+     "S2_no_new_bronze_rows": true,
+     "S3_failed_and_alerted": true,
+     "S3_watermark_unchanged": true,
+     "S4_failed_and_alerted": true,
+     "S4_watermark_unchanged": true,
+     "trigger_0200_brt_is_0500_utc": true
+    },
+    "ok": true
+   }
+  },
+  "gold_vs_oracle": {
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 0.3,
+   "result": {
+    "oracle_rows": 100000,
+    "quarantined_by_design": 500,
+    "expected_in_gold": 99500,
+    "gold_rows": 99500,
+    "missing_in_gold": 0,
+    "unexpected_in_gold": 0,
+    "features": {
+     "debt_ratio": {
+      "max_abs_error": 5.328048613972847e-06,
+      "tolerance": 1e-05,
+      "rows_over_tolerance": 0
+     },
+     "delinquencies": {
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "rows_over_tolerance": 0
+     },
+     "utilization": {
+      "max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-06,
+      "rows_over_tolerance": 0
+     },
+     "income_k": {
+      "max_abs_error": 5.9998840796993136e-05,
+      "tolerance": 0.0001,
+      "rows_over_tolerance": 0
+     },
+     "tenure_years": {
+      "max_abs_error": 4.999981357278749e-07,
+      "tolerance": 1e-06,
+      "rows_over_tolerance": 0
+     }
+    },
+    "label_mismatches": 0,
+    "ok": true,
+    "note": "debt_ratio/income_k tolerances come from rounding BRL amounts to cents at the source; delinquencies must match exactly"
+   }
+  },
+  "databricks_bundle_offline_validate": {
+   "level": "OFFLINE_SCHEMA_VALIDATION",
+   "status": "PASS",
+   "wall_s": 1.7,
+   "result": {
+    "cli": "databricks.exe",
+    "schema_validation": "PASS",
+    "errors": [],
+    "bundle_validate_with_workspace": "BLOCKED_BY_CONFIGURATION (needs workspace auth; not configured/authorised)",
+    "schema_patterns_translated_go_unicode_classes": 733,
+    "semantic": {
+     "no_host_or_token_in_files": true,
+     "schedule_paused": true,
+     "timezone": "America/Sao_Paulo",
+     "max_concurrent_runs_1": true,
+     "every_task_has_timeout": true,
+     "single_node_cluster": true,
+     "referenced_files_exist": {
+      "../jobs/medallion.py": true,
+      "../jobs/commit_watermark_task.py": true
+     }
+    },
+    "ok": true
+   }
+  },
+  "databricks_workflow_local_A_B": {
+   "level": "SEMANTIC_EQUIVALENT + A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 344.2,
+   "result": {
+    "A": {
+     "params": {
+      "run_date": "2025-06-30",
+      "drift_from_page": 51
+     },
+     "tasks": {
+      "medallion": "SUCCESS",
+      "commit_watermark": "SUCCESS"
+     },
+     "attempts": [
+      {
+       "task": "medallion",
+       "attempt": 1,
+       "status": "SUCCESS",
+       "exit_code": 0,
+       "wall_s": 290.75
+      },
+      {
+       "task": "commit_watermark",
+       "attempt": 1,
+       "status": "SUCCESS",
+       "exit_code": 0,
+       "wall_s": 53.33
+      }
+     ],
+     "run_status": "SUCCESS",
+     "notifications": []
+    },
+    "B": {
+     "params": {
+      "run_date": "2025-07-01",
+      "drift_from_page": 51
+     },
+     "tasks": {
+      "medallion": "FAILED",
+      "commit_watermark": "UPSTREAM_FAILED"
+     },
+     "attempts": [
+      {
+       "task": "medallion",
+       "attempt": 1,
+       "status": "FAILED",
+       "why": "injected before start"
+      },
+      {
+       "task": "medallion",
+       "attempt": 2,
+       "status": "FAILED",
+       "why": "injected before start"
+      }
+     ],
+     "run_status": "FAILED",
+     "notifications": [
+      "<email>"
+     ]
+    },
+    "checks": {
+     "A_success": true,
+     "B_medallion_failed_after_retries": true,
+     "B_commit_skipped_upstream_failed": true,
+     "B_failure_notification": true
+    },
+    "ok": true
+   }
+  },
+  "unity_catalog_governance": {
+   "level": "MOCK_CLIENT + A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 83.2,
+   "result": {
+    "argus": {
+     "pin": "beffdbbdadc3a54d494bbf20ee8f0e471299d33c"
+    },
+    "label": "Argus UnityCatalogProvider + MOCK client (SDK shape) over REAL local Delta metadata",
+    "metadata_issues": {
+     "cloud360_dev.bronze.payments_cdc": [
+      "NO_STEWARD"
+     ]
+    },
+    "permission_denied_drill": {
+     "assets_visible": 5,
+     "warnings": [
+      "cloud360_dev.bronze: tabelas não listadas (PermissionError)"
+     ]
+    },
+    "lineage": {
+     "upstream_of_gold": [
+      "bronze.applications",
+      "bronze.outcomes",
+      "bronze.payments_cdc",
+      "bronze.statements",
+      "landing.applications",
+      "res<lab-path>",
+      "silver.applications",
+      "silver.payments",
+      "silver.statements",
+      "src.outcomes",
+      "src.payments_cdc",
+      "src.statements"
+     ],
+     "downstream_of_silver_statements": [
+      "gold.credit_features",
+      "gold.credit_monitoring_monthly",
+      "monitoring.credit_windows",
+      "serving.credit_decisions"
+     ],
+     "alert_propagation_from_bronze_payments": {
+      "asset": "bronze.payments_cdc",
+      "downstream": [
+       {
+        "asset_id": "silver.payments",
+        "depth": 1,
+        "path": [
+         "bronze.payments_cdc",
+         "silver.payments"
+        ],
+        "weakest_provenance": "observed",
+        "column_match": false,
+        "level": "possible",
+        "jobs": [
+         "medallion.silver_payments"
+        ],
+        "asset_type": "table"
+       },
+       {
+        "asset_id": "gold.credit_features",
+        "depth": 2,
+        "path": [
+         "bronze.payments_cdc",
+         "silver.payments",
+         "gold.credit_features"
+        ],
+        "weakest_provenance": "observed",
+        "column_match": false,
+        "level": "possible",
+        "jobs": [
+         "medallion.gold",
+         "medallion.silver_payments"
+        ],
+        "asset_type": "table"
+       },
+       {
+        "asset_id": "gold.credit_monitoring_monthly",
+        "depth": 2,
+        "path": [
+         "bronze.payments_cdc",
+         "silver.payments",
+         "gold.credit_monitoring_monthly"
+        ],
+        "weakest_provenance": "observed",
+        "column_match": false,
+        "level": "possible",
+        "jobs": [
+         "medallion.gold",
+         "medallion.silver_payments"
+        ],
+        "asset_type": "table"
+       },
+       {
+        "asset_id": "serving.credit_decisions",
+        "depth": 3,
+        "path": [
+         "bronze.payments_cdc",
+         "silver.payments",
+         "gold.credit_features",
+         "serving.credit_decisions"
+        ],
+        "weakest_provenance": "observed",
+        "column_match": false,
+        "level": "possible",
+        "jobs": [
+         "credit_bridge.score",
+         "medallion.gold",
+         "medallion.silver_payments"
+        ],
+        "asset_type": "unregistered"
+       },
+       {
+        "asset_id": "monitoring.credit_windows",
+        "depth": 3,
+        "path": [
+         "bronze.payments_cdc",
+         "silver.payments",
+         "gold.credit_features",
+         "monitoring.credit_windows"
+        ],
+        "weakest_provenance": "observed",
+        "column_match": false,
+        "level": "possible",
+        "jobs": [
+         "credit_bridge.score",
+         "medallion.gold",
+         "medallion.silver_payments"
+        ],
+        "asset_type": "unregistered"
+       }
+      ],
+      "notify": {
+       "silver.payments": {
+        "data_owner": "credit-risk-team",
+        "data_steward": "ana.steward"
+       },
+       "gold.credit_features": {
+        "data_owner": "credit-risk-team",
+        "data_steward": "ana.steward"
+       },
+       "gold.credit_monitoring_monthly": {
+        "data_owner": "credit-risk-team",
+        "data_steward": "ana.steward"
+       },
+       "serving.credit_decisions": {
+        "data_owner": null,
+        "data_steward": null
+       },
+       "monitoring.credit_windows": {
+        "data_owner": null,
+        "data_steward": null
+       }
+      },
+      "ai_systems": []
+     }
+    },
+    "grants": {
+     "grants": 12,
+     "violations": [],
+     "ok": true
+    },
+    "grants_negative_fixture": {
+     "violations": [
+      "analysts_never_read_restricted_tables_directly",
+      "no_all_privileges_to_groups",
+      "no_bronze_read_outside_pipeline"
+     ],
+     "ok": false
+    },
+    "masking": {
+     "label": "EMULATED (Databricks UC column masks are not available in OSS Spark)",
+     "analyst_view_columns": [
+      "customer_key",
+      "application_date_brt",
+      "group",
+      "debt_ratio",
+      "delinquencies",
+      "utilization",
+      "income_k",
+      "tenure_years",
+      "default_12m"
+     ],
+     "raw_identifier_exposed": false,
+     "same_row_count": true,
+     "join_key_preserved": true
+    },
+    "checks": {
+     "all_tables_listed": true,
+     "steward_gap_reported": true,
+     "permission_denied_is_warning_not_silence": true,
+     "gold_lineage_reaches_rest_source": true,
+     "grants_least_privilege": true,
+     "negative_fixture_caught": true,
+     "masking_hides_identifier": true,
+     "alert_reaches_gold_owner": true
+    },
+    "ok": true,
+    "catalog_export_exit": 0
+   }
+  },
+  "credit_bridge_gold_to_lab": {
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 624.9,
+   "result": {
+    "contract": {
+     "rows": 99500,
+     "columns_ok": true,
+     "outcome_join_coverage": 1.0,
+     "maturity_consistent": true,
+     "label_null": 0,
+     "duplicated_request_id": 0,
+     "fingerprint": "4affb5b6221664b4b163935856f22ea93a9c88776b0d26b9cac88fcc3f5da30f",
+     "ok": true
+    },
+    "months": {
+     "reference": [
+      0,
+      1
+     ],
+     "current": [
+      2,
+      3
+     ],
+     "as_of": 15
+    },
+    "serving": {
+     "events": 99500,
+     "refused": 0,
+     "decisions": {
+      "APPROVE_SIMULATED": 53008,
+      "REFUSE_SIMULATED": 46492
+     },
+     "served_vs_batch_max_abs": 0.0,
+     "champion": "1.0.0"
+    },
+    "shap": {
+     "method": "exact linear SHAP (log-odds, independent features)",
+     "rows": 49758,
+     "additivity_max_error": 1.270095140171179e-12,
+     "global_mean_abs": {
+      "debt_ratio": 0.84266,
+      "delinquencies": 0.33222,
+      "utilization": 0.27724,
+      "income_k": 0.33855,
+      "tenure_years": 0.35374
+     },
+     "riskiest_applicant_reasons": [
+      {
+       "feature": "debt_ratio",
+       "phi": 10.2197,
+       "value": 3.7972
+      },
+      {
+       "feature": "tenure_years",
+       "phi": 0.448,
+       "value": 0.4582
+      },
+      {
+       "feature": "income_k",
+       "phi": 0.3405,
+       "value": 41.611
+      }
+     ]
+    },
+    "monitoring": {
+     "lake_window": {
+      "n": 49758,
+      "mean_pd": 0.3031177236126435,
+      "action": "consider_recalibration_on_matured_out_of_sample_cohort",
+      "max_feature_psi": 0.0006766430685720087,
+      "score_psi": 0.00015802291216331527,
+      "dq": "OK",
+      "performance": "ALERT",
+      "auc": 0.7737063553303267
+     },
+     "injected_shift_window": {
+      "injection": "utilization x1.35+0.05, debt_ratio x1.4 (synthetic stress, labelled)",
+      "max_feature_psi": 0.5109422410713991,
+      "score_psi": 0.31458030253311875,
+      "level": "ALERT",
+      "action": "consider_recalibration_on_matured_out_of_sample_cohort"
+     }
+    },
+    "financial": {
+     "horizon": "12 months (same as the PD)",
+     "assumptions": "LGD 60%, EAD 10,000 x (1+utilization), illustrative",
+     "el_per_contract_reference": 2769.9051101219097,
+     "el_per_contract_current": 2768.7737573682757,
+     "el_per_contract_injected_shift": 4790.250355458321,
+     "decomposition_current_vs_shift": {
+      "el0": 137768644.61913067,
+      "el1": 238353277.18689513,
+      "delta": 100584632.56776446,
+      "pd_effect": 74295386.66164738,
+      "ead_effect": 26289245.90611708,
+      "check": 0.0
+     }
+    },
+    "governance": {
+     "revalidation_ticket": {
+      "opened_because": "consider_recalibration_on_matured_out_of_sample_cohort",
+      "window": "injected_shift",
+      "auto_retrain": false,
+      "owner": "lab-model-owner (synthetic identity)",
+      "reviewer": "lab-independent-reviewer (synthetic identity)"
+     },
+     "steps": {
+      "promote_without_approval": "no_human_approval",
+      "challenger_vs_champion_auc": {
+       "delta": 0.015444141499572517,
+       "ci95": [
+        0.014082816390639203,
+        0.01727761212420149
+       ],
+       "resamples": 200,
+       "seed": 2026
+      },
+      "gate": {
+       "passed": true,
+       "reasons": []
+      },
+      "promoted_previous": "1.0.0",
+      "champion_after_promotion": "1.1.0",
+      "rollback_to": "1.0.0",
+      "golden_after_rollback_equal": true
+     },
+     "audit_entries_verified": 10
+    },
+    "riskcredit": {
+     "refused_reason": "out_of_scope_model",
+     "approval_status_before": "PendingManualApproval",
+     "approval_status_after": "PendingManualApproval",
+     "registered_versions": [],
+     "audit_entries": 1
+    },
+    "checks": {
+     "feature_contract": true,
+     "all_rows_served": true,
+     "serving_batch_parity": true,
+     "shap_additive": true,
+     "lake_window_judged": true,
+     "injected_shift_detected": true,
+     "el_rises_under_shift": true,
+     "promotion_needs_approval": true,
+     "promotion_or_refusal_consistent_with_gate": true,
+     "audit_chain_verified": true,
+     "riskcredit_refused_and_pending": true
+    },
+    "ok": true
+   }
+  },
+  "spark_filter_sql_explain": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 42.5,
+   "result": {
+    "job": "filter_sql",
+    "rows": 1000000,
+    "as_of_brt": "2025-06-30",
+    "rule": "amount > 1000.00 AND status='APPROVED' AND business_date_brt BETWEEN as_of-29 AND as_of",
+    "measurements": [
+     {
+      "label": "write_partitioned_parquet",
+      "partitions": 91,
+      "status": "OK",
+      "wall_s": 15.2651,
+      "spark": {
+       "available": true,
+       "stages": 4,
+       "tasks": 26,
+       "input_bytes": 0,
+       "input_records": 2000000,
+       "output_bytes": 25595966,
+       "shuffle_read_bytes": 8045,
+       "shuffle_write_bytes": 8045,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 45607,
+       "gc_ms": 596,
+       "task_ms_p50_max_stage": 3162.0,
+       "task_ms_p95_max_stage": 6211.0,
+       "task_ms_max": 6211.0
+      }
+     },
+     {
+      "label": "dataframe_api",
+      "status": "OK",
+      "wall_s": 1.8428,
+      "spark": {
+       "available": true,
+       "stages": 2,
+       "tasks": 9,
+       "input_bytes": 9507434,
+       "input_records": 333529,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 847,
+       "shuffle_write_bytes": 847,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 5379,
+       "gc_ms": 100,
+       "task_ms_p50_max_stage": 929.0,
+       "task_ms_p95_max_stage": 1084.0,
+       "task_ms_max": 1084.0
+      }
+     },
+     {
+      "label": "spark_sql",
+      "status": "OK",
+      "wall_s": 0.9559,
+      "spark": {
+       "available": true,
+       "stages": 2,
+       "tasks": 9,
+       "input_bytes": 9507434,
+       "input_records": 333529,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 847,
+       "shuffle_write_bytes": 847,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 2570,
+       "gc_ms": 64,
+       "task_ms_p50_max_stage": 353.0,
+       "task_ms_p95_max_stage": 443.0,
+       "task_ms_max": 443.0
+      }
+     },
+     {
+      "label": "pandas_oracle",
+      "status": "OK",
+      "wall_s": 2.2104,
+      "spark": {
+       "available": true,
+       "stages": 0,
+       "tasks": 0,
+       "input_bytes": 0,
+       "input_records": 0,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 0,
+       "shuffle_write_bytes": 0,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 0,
+       "gc_ms": 0,
+       "task_ms_p50_max_stage": 0,
+       "task_ms_p95_max_stage": 0,
+       "task_ms_max": 0
+      }
+     }
+    ],
+    "dataframe_api": {
+     "count": 134026,
+     "sum_amount": "356174118.73",
+     "id_checksum": "18875667628618472450"
+    },
+    "spark_sql": {
+     "count": 134026,
+     "sum_amount": "356174118.73",
+     "id_checksum": "18875667628618472450"
+    },
+    "explain_formatted": "== Physical Plan ==\n* Filter (3)\n+- * ColumnarToRow (2)\n   +- Scan parquet  (1)\n\n\n(1) Scan parquet \nOutput [6]: [txn_id#67L, customer_id#68, amount#69, txn_ts#70, status#71, business_date_brt#72]\nBatched: true\nLocation: InMemoryFileIndex [<lab-path>\nPartitionFilters: [isnotnull(business_date_brt#72), (business_date_brt#72 >= 2025-06-01), (business_date_brt#72 <= 2025-06-30)]\nPushedFilters: [IsNotNull(amount), IsNotNull(status), GreaterThan(amount,1000.00), EqualTo(status,APPROVED)]\nReadSchema: struct<txn_id:bigint,customer_id:string,amount:decimal(18,2),txn_ts:timestamp,status:string>\n\n(2) ColumnarToRow [codegen id : 1]\nInput [6]: [txn_id#67L, customer_id#68, amount#69, txn_ts#70, status#71, business_date_brt#72]\n\n(3) Filter [codegen id : 1]\nInput [6]: [txn_id#67L, customer_id#68, amount#69, txn_ts#70, status#71, business_date_brt#72]\nCondition : (((isnotnull(amount#69) AND isnotnull(status#71)) AND (amount#69 > 1000.00)) AND (status#71 = APPROVED))\n\n",
+    "plan_facts": {
+     "partition_filters_present": true,
+     "pushed_filters_present": true
+    },
+    "partitions_read_vs_total": {
+     "read": 30,
+     "total": 91
+    },
+    "pandas": {
+     "count": 134026,
+     "sum_amount": "356174118.73",
+     "id_checksum": "18875667628618472450"
+    },
+    "edge_cases": [
+     {
+      "txn_id": -1,
+      "why": "exactly 1000.00 is not > 1000",
+      "expected": false,
+      "got": false
+     },
+     {
+      "txn_id": -2,
+      "why": "one cent above",
+      "expected": true,
+      "got": true
+     },
+     {
+      "txn_id": -3,
+      "why": "UTC 06-01 but BRT 05-31 23:59:59: outside",
+      "expected": false,
+      "got": false
+     },
+     {
+      "txn_id": -4,
+      "why": "BRT 06-01 00:00:00: first day of window",
+      "expected": true,
+      "got": true
+     },
+     {
+      "txn_id": -5,
+      "why": "UTC 07-01 but BRT 06-30 23:59:59: last day",
+      "expected": true,
+      "got": true
+     },
+     {
+      "txn_id": -6,
+      "why": "BRT 07-01: future-dated",
+      "expected": false,
+      "got": false
+     },
+     {
+      "txn_id": -7,
+      "why": "null amount never passes a comparison",
+      "expected": false,
+      "got": false
+     },
+     {
+      "txn_id": -8,
+      "why": "refund/negative",
+      "expected": false,
+      "got": false
+     },
+     {
+      "txn_id": -9,
+      "why": "declined",
+      "expected": false,
+      "got": false
+     }
+    ],
+    "decimal_vs_double": {
+     "decimal_sum": "1250178185.75",
+     "double_sum": "1250178185.7499998",
+     "abs_diff": 2e-07
+    },
+    "checks": {
+     "api_eq_sql": true,
+     "api_eq_pandas": true,
+     "edges_all_correct": true,
+     "partition_pruning": true
+    },
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 42.46,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "spark_pandas_pandas_on_spark_rdd": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 72.1,
+   "result": {
+    "job": "pandas_apis",
+    "rows": 1000000,
+    "apis": {
+     "pandas": {
+      "top20": [
+       [
+        "c3475",
+        "28669.31",
+        9
+       ],
+       [
+        "c93568",
+        "27608.38",
+        12
+       ],
+       [
+        "c13316",
+        "25507.35",
+        10
+       ],
+       [
+        "c57327",
+        "25289.72",
+        9
+       ],
+       [
+        "c16386",
+        "24739.36",
+        10
+       ],
+       [
+        "c67010",
+        "24057.14",
+        8
+       ],
+       [
+        "c24048",
+        "23795.11",
+        8
+       ],
+       [
+        "c83481",
+        "23618.00",
+        9
+       ],
+       [
+        "c64564",
+        "23414.54",
+        10
+       ],
+       [
+        "c67706",
+        "23112.89",
+        8
+       ],
+       [
+        "c17416",
+        "22797.40",
+        8
+       ],
+       [
+        "c38956",
+        "22759.09",
+        8
+       ],
+       [
+        "c23194",
+        "22688.74",
+        6
+       ],
+       [
+        "c39162",
+        "22535.92",
+        10
+       ],
+       [
+        "c32325",
+        "22348.20",
+        8
+       ],
+       [
+        "c8630",
+        "22287.09",
+        9
+       ],
+       [
+        "c58714",
+        "22259.41",
+        9
+       ],
+       [
+        "c32299",
+        "22204.91",
+        10
+       ],
+       [
+        "c31344",
+        "21852.24",
+        7
+       ],
+       [
+        "c48519",
+        "21820.91",
+        9
+       ]
+      ],
+      "cold_s": 3.0353,
+      "warm_median_s": 2.6192,
+      "warm_runs": [
+       2.6192,
+       2.658,
+       2.4124
+      ],
+      "warnings": []
+     },
+     "spark_dataframe": {
+      "top20": [
+       [
+        "c3475",
+        "28669.31",
+        9
+       ],
+       [
+        "c93568",
+        "27608.38",
+        12
+       ],
+       [
+        "c13316",
+        "25507.35",
+        10
+       ],
+       [
+        "c57327",
+        "25289.72",
+        9
+       ],
+       [
+        "c16386",
+        "24739.36",
+        10
+       ],
+       [
+        "c67010",
+        "24057.14",
+        8
+       ],
+       [
+        "c24048",
+        "23795.11",
+        8
+       ],
+       [
+        "c83481",
+        "23618.00",
+        9
+       ],
+       [
+        "c64564",
+        "23414.54",
+        10
+       ],
+       [
+        "c67706",
+        "23112.89",
+        8
+       ],
+       [
+        "c17416",
+        "22797.40",
+        8
+       ],
+       [
+        "c38956",
+        "22759.09",
+        8
+       ],
+       [
+        "c23194",
+        "22688.74",
+        6
+       ],
+       [
+        "c39162",
+        "22535.92",
+        10
+       ],
+       [
+        "c32325",
+        "22348.20",
+        8
+       ],
+       [
+        "c8630",
+        "22287.09",
+        9
+       ],
+       [
+        "c58714",
+        "22259.41",
+        9
+       ],
+       [
+        "c32299",
+        "22204.91",
+        10
+       ],
+       [
+        "c31344",
+        "21852.24",
+        7
+       ],
+       [
+        "c48519",
+        "21820.91",
+        9
+       ]
+      ],
+      "cold_s": 2.3366,
+      "warm_median_s": 0.722,
+      "warm_runs": [
+       0.7637,
+       0.722,
+       0.6365
+      ],
+      "warnings": []
+     },
+     "rdd": {
+      "top20": [
+       [
+        "c3475",
+        "28669.31",
+        9
+       ],
+       [
+        "c93568",
+        "27608.38",
+        12
+       ],
+       [
+        "c13316",
+        "25507.35",
+        10
+       ],
+       [
+        "c57327",
+        "25289.72",
+        9
+       ],
+       [
+        "c16386",
+        "24739.36",
+        10
+       ],
+       [
+        "c67010",
+        "24057.14",
+        8
+       ],
+       [
+        "c24048",
+        "23795.11",
+        8
+       ],
+       [
+        "c83481",
+        "23618.00",
+        9
+       ],
+       [
+        "c64564",
+        "23414.54",
+        10
+       ],
+       [
+        "c67706",
+        "23112.89",
+        8
+       ],
+       [
+        "c17416",
+        "22797.40",
+        8
+       ],
+       [
+        "c38956",
+        "22759.09",
+        8
+       ],
+       [
+        "c23194",
+        "22688.74",
+        6
+       ],
+       [
+        "c39162",
+        "22535.92",
+        10
+       ],
+       [
+        "c32325",
+        "22348.20",
+        8
+       ],
+       [
+        "c8630",
+        "22287.09",
+        9
+       ],
+       [
+        "c58714",
+        "22259.41",
+        9
+       ],
+       [
+        "c32299",
+        "22204.91",
+        10
+       ],
+       [
+        "c31344",
+        "21852.24",
+        7
+       ],
+       [
+        "c48519",
+        "21820.91",
+        9
+       ]
+      ],
+      "cold_s": 8.1512,
+      "warm_median_s": 6.4837,
+      "warm_runs": [
+       8.08,
+       6.4837,
+       5.1091
+      ],
+      "warnings": []
+     },
+     "pandas_on_spark": {
+      "top20": [
+       [
+        "c3475",
+        "28669.31",
+        9
+       ],
+       [
+        "c93568",
+        "27608.38",
+        12
+       ],
+       [
+        "c13316",
+        "25507.35",
+        10
+       ],
+       [
+        "c57327",
+        "25289.72",
+        9
+       ],
+       [
+        "c16386",
+        "24739.36",
+        10
+       ],
+       [
+        "c67010",
+        "24057.14",
+        8
+       ],
+       [
+        "c24048",
+        "23795.11",
+        8
+       ],
+       [
+        "c83481",
+        "23618.00",
+        9
+       ],
+       [
+        "c64564",
+        "23414.54",
+        10
+       ],
+       [
+        "c67706",
+        "23112.89",
+        8
+       ],
+       [
+        "c17416",
+        "22797.40",
+        8
+       ],
+       [
+        "c38956",
+        "22759.09",
+        8
+       ],
+       [
+        "c23194",
+        "22688.74",
+        6
+       ],
+       [
+        "c39162",
+        "22535.92",
+        10
+       ],
+       [
+        "c32325",
+        "22348.20",
+        8
+       ],
+       [
+        "c8630",
+        "22287.09",
+        9
+       ],
+       [
+        "c58714",
+        "22259.41",
+        9
+       ],
+       [
+        "c32299",
+        "22204.91",
+        10
+       ],
+       [
+        "c31344",
+        "21852.24",
+        7
+       ],
+       [
+        "c48519",
+        "21820.91",
+        9
+       ]
+      ],
+      "cold_s": 2.3576,
+      "warm_median_s": 0.9561,
+      "warm_runs": [
+       1.0918,
+       0.9561,
+       0.868
+      ],
+      "warnings": [
+       "Converting `np.character` to a dtype is deprecated. The current result is `np.dtype(np.str_)` which is not strictly correct. Note that `np.character` is general",
+       "If `index_col` is not specified for `read_parquet`, the default index is attached which can cause additional overhead.",
+       "`to_pandas` loads all data into the driver's memory. It should only be used if the resulting pandas DataFrame is expected to be small.",
+       "distutils Version classes are deprecated. Use packaging.version instead."
+      ]
+     }
+    },
+    "measurements": [
+     {
+      "label": "pandas",
+      "status": "OK",
+      "wall_s": 10.725,
+      "spark": {
+       "available": true,
+       "stages": 0,
+       "tasks": 0,
+       "input_bytes": 0,
+       "input_records": 0,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 0,
+       "shuffle_write_bytes": 0,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 0,
+       "gc_ms": 0,
+       "task_ms_p50_max_stage": 0,
+       "task_ms_p95_max_stage": 0,
+       "task_ms_max": 0
+      }
+     },
+     {
+      "label": "spark_dataframe",
+      "status": "OK",
+      "wall_s": 4.4588,
+      "spark": {
+       "available": true,
+       "stages": 12,
+       "tasks": 36,
+       "input_bytes": 48842956,
+       "input_records": 4000000,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 17762452,
+       "shuffle_write_bytes": 17762452,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 9539,
+       "gc_ms": 284,
+       "task_ms_p50_max_stage": 1023.0,
+       "task_ms_p95_max_stage": 1026.0,
+       "task_ms_max": 1026.0
+      }
+     },
+     {
+      "label": "rdd",
+      "status": "OK",
+      "wall_s": 27.8241,
+      "spark": {
+       "available": true,
+       "stages": 12,
+       "tasks": 36,
+       "input_bytes": 46594736,
+       "input_records": 4000000,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 12568132,
+       "shuffle_write_bytes": 12568132,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 103979,
+       "gc_ms": 3204,
+       "task_ms_p50_max_stage": 7269.0,
+       "task_ms_p95_max_stage": 7383.0,
+       "task_ms_max": 7383.0
+      }
+     },
+     {
+      "label": "pandas_on_spark",
+      "status": "OK",
+      "wall_s": 5.2736,
+      "spark": {
+       "available": true,
+       "stages": 16,
+       "tasks": 48,
+       "input_bytes": 52511664,
+       "input_records": 4281420,
+       "output_bytes": 0,
+       "shuffle_read_bytes": 17762452,
+       "shuffle_write_bytes": 17762452,
+       "spill_memory_bytes": 0,
+       "spill_disk_bytes": 0,
+       "executor_run_ms": 6629,
+       "gc_ms": 36,
+       "task_ms_p50_max_stage": 505.0,
+       "task_ms_p95_max_stage": 514.0,
+       "task_ms_max": 514.0
+      }
+     }
+    ],
+    "limitations": {
+     "pandas_on_spark_seriesgroupby_agg_list": "PandasNotImplementedError: The method `pd.groupby.GroupBy.agg()` is not implemented yet."
+    },
+    "agreement": {
+     "pandas": true,
+     "spark_dataframe": true,
+     "rdd": true,
+     "pandas_on_spark": true
+    },
+    "explain_dataframe_has_pushdown": true,
+    "notes": [
+     "RDD lambdas run in Python workers: no Catalyst, no pushdown, rows serialized JVM<->Python",
+     "pandas loads the selected columns into one process: bounded by driver/host RAM",
+     "pandas API on Spark keeps pandas syntax but plans through Catalyst; default index has a cost"
+    ],
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 72.13,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "spark_formats_benchmark": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 114.0,
+   "result": {
+    "job": "formats",
+    "rows": 1000000,
+    "formats": {
+     "csv": {
+      "write_s": 1.3164,
+      "bytes": 54795765,
+      "files": 9,
+      "full_scan_s": 0.5285,
+      "projection_2cols_s": 1.1664,
+      "filter_s": 0.6524,
+      "schema_preserved": false,
+      "schema_read": {
+       "txn_id": "string",
+       "customer_id": "string",
+       "amount": "string",
+       "txn_ts": "string",
+       "status": "string"
+      },
+      "rows_read": 1000000,
+      "size_vs_csv": 1.0
+     },
+     "json": {
+      "write_s": 1.025,
+      "bytes": 112795445,
+      "files": 9,
+      "full_scan_s": 1.5693,
+      "projection_2cols_s": 1.4244,
+      "filter_s": 1.187,
+      "schema_preserved": false,
+      "schema_read": {
+       "amount": "double",
+       "customer_id": "string",
+       "status": "string",
+       "txn_id": "bigint",
+       "txn_ts": "string"
+      },
+      "rows_read": 1000000,
+      "size_vs_csv": 2.058
+     },
+     "parquet_snappy": {
+      "write_s": 0.728,
+      "bytes": 24917763,
+      "files": 9,
+      "full_scan_s": 0.2246,
+      "projection_2cols_s": 0.6124,
+      "filter_s": 0.1647,
+      "schema_preserved": true,
+      "schema_read": "identical",
+      "rows_read": 1000000,
+      "size_vs_csv": 0.455
+     },
+     "parquet_zstd": {
+      "write_s": 0.8492,
+      "bytes": 16236894,
+      "files": 9,
+      "full_scan_s": 0.1422,
+      "projection_2cols_s": 0.5599,
+      "filter_s": 0.1353,
+      "schema_preserved": true,
+      "schema_read": "identical",
+      "rows_read": 1000000,
+      "size_vs_csv": 0.296
+     },
+     "orc": {
+      "write_s": 1.6181,
+      "bytes": 14986657,
+      "files": 9,
+      "full_scan_s": 0.1212,
+      "projection_2cols_s": 0.4588,
+      "filter_s": 0.1575,
+      "schema_preserved": true,
+      "schema_read": "identical",
+      "rows_read": 1000000,
+      "size_vs_csv": 0.274
+     },
+     "avro": {
+      "write_s": 1.5328,
+      "bytes": 23005327,
+      "files": 9,
+      "full_scan_s": 0.6932,
+      "projection_2cols_s": 0.7855,
+      "filter_s": 0.3426,
+      "schema_preserved": true,
+      "schema_read": "identical",
+      "rows_read": 1000000,
+      "size_vs_csv": 0.42
+     },
+     "delta": {
+      "write_s": 3.9384,
+      "bytes": 24919365,
+      "files": 8,
+      "full_scan_s": 0.5083,
+      "projection_2cols_s": 0.8613,
+      "filter_s": 0.4605,
+      "schema_preserved": true,
+      "schema_read": "identical",
+      "rows_read": 1000000,
+      "after_one_overwrite": {
+       "snapshot_bytes": 24919365,
+       "snapshot_files": 8,
+       "physical_bytes": 49838730
+      },
+      "size_vs_csv": 0.455
+     }
+    },
+    "io_locality_64_files_write_s": {
+     "named_volume": 2.932,
+     "bind_mount": 18.022
+    },
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 113.98,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "delta_time_travel_restore_vacuum": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 120.2,
+   "result": {
+    "job": "delta_recovery",
+    "rows": 200000,
+    "catalog": "spark in-memory session catalog (not HMS/UC)",
+    "incidents": {
+     "A_external_drop": {
+      "files_after_drop": 8,
+      "recovered": true,
+      "rto_s": 0.668,
+      "rpo": "0 (only metadata was lost)",
+      "history_versions_preserved": true
+     },
+     "B_managed_drop_disposable": {
+      "files_before": 1,
+      "files_after_drop": 0,
+      "path_exists_after": false,
+      "recoverable_with_delta_alone": false,
+      "real_world_recovery": "storage soft delete / snapshots (ADLS Gen2), backups, or UNDROP TABLE for UC managed tables (Databricks feature, documented only: not available in OSS Delta)"
+     },
+     "C_bad_delete": {
+      "detected_via": "DESCRIBE HISTORY operation=DELETE + operationMetrics",
+      "bad_version": 1,
+      "rows_deleted_by_mistake": 145938,
+      "good_rows_appended_after_incident": 500,
+      "surgical_merge": {
+       "recovered_equals_expected": true,
+       "rto_s": 8.312,
+       "rpo_commits_lost": 0
+      },
+      "restore": {
+       "equals_pre_incident": true,
+       "rto_s": 12.374,
+       "rpo_good_rows_lost": 500
+      },
+      "restore_is_reversible": true,
+      "history_tail": [
+       {
+        "version": 0,
+        "operation": "CREATE TABLE AS SELECT"
+       },
+       {
+        "version": 1,
+        "operation": "DELETE"
+       },
+       {
+        "version": 2,
+        "operation": "WRITE"
+       }
+      ]
+     },
+     "D_vacuum_disposable": {
+      "time_travel_v0_rows_before": 5000,
+      "time_travel_v0_after_vacuum": "FAILED as expected: Py4JJavaError",
+      "count_after_vacuum_answered_from_log_stats": 5000,
+      "pitfall": "count() succeeding after VACUUM proves nothing: Delta answers it from log stats",
+      "lesson": "VACUUM deletes the files time travel needs; never run it during an incident"
+     },
+     "E_shallow_clone": {
+      "supported": true,
+      "clone_equals_source": true
+     }
+    },
+    "setup": {
+     "baseline": {
+      "rows": 200000,
+      "sum_amount": "250529916.72",
+      "id_hash": 429522613773506
+     },
+     "properties": {
+      "delta.minReaderVersion": "1",
+      "delta.minWriterVersion": "2"
+     }
+    },
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 120.24,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "structured_streaming_watermark_merge": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 72.2,
+   "result": {
+    "job": "streaming",
+    "watermark": {
+     "rows_dropped_by_watermark": 1,
+     "expected_at_least": 20,
+     "closed_windows_emitted": 2,
+     "window_13_00_count": 100,
+     "metric_semantics": "numRowsDroppedByWatermark counts rows reaching the state store AFTER partial aggregation: the 20 late events of one window arrive as 1 partial row"
+    },
+    "window": "5 minutes",
+    "batches": [
+     {
+      "batch": 1,
+      "events": 200,
+      "rows_dropped_by_watermark": 0,
+      "silver_rows": 200,
+      "append_only_rows": 200
+     },
+     {
+      "batch": 2,
+      "events": 200,
+      "rows_dropped_by_watermark": 0,
+      "silver_rows": 400,
+      "append_only_rows": 400
+     },
+     {
+      "batch": 3,
+      "events": 60,
+      "rows_dropped_by_watermark": 1,
+      "silver_rows": 410,
+      "append_only_rows": 460
+     }
+    ],
+    "injected": {
+     "late_beyond_watermark": 20,
+     "late_within_watermark": 10,
+     "duplicates": 30
+    },
+    "replay": {
+     "unique_event_ids": 430,
+     "silver_before": 410,
+     "silver_after_replay": 430,
+     "silver_duplicate_ids_after_replay": 0,
+     "note": "a full replay in ONE micro-batch starts with no watermark, so events dropped as late on the first pass are accepted now; MERGE guarantees no duplicates, not identical late-data decisions",
+     "append_only_before": 460,
+     "append_only_after_replay": 920
+    },
+    "limitations": [
+     "file source instead of Kafka/Event Hubs (no broker, --network none)",
+     "append mode emits a window only after the watermark passes its end: the last windows stay open"
+    ],
+    "checks": {
+     "late_events_dropped": true,
+     "silver_no_duplicates_after_replay": true,
+     "silver_replay_bounded_by_unique_ids": true,
+     "append_duplicates_on_replay": true,
+     "window_1300_excludes_late": true
+    },
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 72.19,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "spark_performance_broadcast_skew_aqe": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 223.7,
+   "result": {
+    "job": "performance",
+    "mode": "main",
+    "hot_share": 0.3,
+    "cores": 4,
+    "runs": {
+     "100000": {
+      "join_broadcast": {
+       "cold_s": 2.127,
+       "warm_median_s": 0.683,
+       "warm_s": [
+        1.209,
+        0.683,
+        0.607
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 8,
+        "shuffle_read_bytes": 1336,
+        "shuffle_write_bytes": 1336,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 672,
+        "gc_ms": 44,
+        "task_ms_p50_max_stage": 128.0,
+        "task_ms_p95_max_stage": 191.0,
+        "task_ms_max": 191.0
+       }
+      },
+      "join_sort_merge": {
+       "cold_s": 1.446,
+       "warm_median_s": 0.76,
+       "warm_s": [
+        0.808,
+        0.76,
+        0.655
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 10,
+        "shuffle_read_bytes": 2079502,
+        "shuffle_write_bytes": 2079502,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 892,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 179.0,
+        "task_ms_p95_max_stage": 179.0,
+        "task_ms_max": 179.0
+       }
+      },
+      "skew_aqe_off": {
+       "cold_s": 0.782,
+       "warm_median_s": 0.716,
+       "warm_s": [
+        0.537,
+        0.716,
+        0.967
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 23,
+        "shuffle_read_bytes": 1958915,
+        "shuffle_write_bytes": 1958915,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 1495,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 117.0,
+        "task_ms_p95_max_stage": 149.0,
+        "task_ms_max": 149.0
+       }
+      },
+      "skew_aqe_on": {
+       "cold_s": 0.857,
+       "warm_median_s": 0.523,
+       "warm_s": [
+        0.564,
+        0.523,
+        0.39
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 9,
+        "shuffle_read_bytes": 1956581,
+        "shuffle_write_bytes": 1956581,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 426,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 150.0,
+        "task_ms_p95_max_stage": 150.0,
+        "task_ms_max": 150.0
+       },
+       "aqe_skew_join_applied": false,
+       "join_strategy": "SortMergeJoin"
+      },
+      "skew_salted": {
+       "cold_s": 1.514,
+       "warm_median_s": 0.951,
+       "warm_s": [
+        1.08,
+        0.951,
+        0.885
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 25,
+        "shuffle_read_bytes": 17065981,
+        "shuffle_write_bytes": 17065981,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2465,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 141.0,
+        "task_ms_p95_max_stage": 223.0,
+        "task_ms_max": 223.0
+       }
+      },
+      "shuffle_200_no_aqe": {
+       "cold_s": 1.734,
+       "warm_median_s": 1.497,
+       "warm_s": [
+        1.735,
+        1.497,
+        1.285
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 205,
+        "shuffle_read_bytes": 1754596,
+        "shuffle_write_bytes": 1754596,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2375,
+        "gc_ms": 48,
+        "task_ms_p50_max_stage": 211.0,
+        "task_ms_p95_max_stage": 243.0,
+        "task_ms_max": 243.0
+       }
+      },
+      "shuffle_200_aqe_coalesce": {
+       "cold_s": 0.467,
+       "warm_median_s": 0.322,
+       "warm_s": [
+        0.322,
+        0.39,
+        0.301
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 1740487,
+        "shuffle_write_bytes": 1740487,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 526,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 121.0,
+        "task_ms_p95_max_stage": 130.0,
+        "task_ms_max": 130.0
+       }
+      },
+      "cache_cold": {
+       "cold_s": 0.63,
+       "warm_median_s": 0.276,
+       "warm_s": [
+        0.307,
+        0.258,
+        0.276
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 7,
+        "shuffle_read_bytes": 701427,
+        "shuffle_write_bytes": 701427,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 200,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 43.0,
+        "task_ms_p95_max_stage": 46.0,
+        "task_ms_max": 46.0
+       }
+      },
+      "cache_warm": {
+       "cold_s": 0.342,
+       "warm_median_s": 0.217,
+       "warm_s": [
+        0.233,
+        0.217,
+        0.198
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 701427,
+        "shuffle_write_bytes": 701427,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 198,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 47.0,
+        "task_ms_p95_max_stage": 48.0,
+        "task_ms_max": 48.0
+       }
+      },
+      "partitioned_read_pruned": {
+       "cold_s": 0.203,
+       "warm_median_s": 0.16,
+       "warm_s": [
+        0.16,
+        0.15,
+        0.162
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 308,
+        "shuffle_write_bytes": 308,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 77,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 24.0,
+        "task_ms_p95_max_stage": 29.0,
+        "task_ms_max": 29.0
+       }
+      },
+      "full_scan_no_pruning": {
+       "cold_s": 0.307,
+       "warm_median_s": 0.169,
+       "warm_s": [
+        0.247,
+        0.169,
+        0.157
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 308,
+        "shuffle_write_bytes": 308,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 102,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 26.0,
+        "task_ms_p95_max_stage": 27.0,
+        "task_ms_max": 27.0
+       }
+      },
+      "skew_profile": {
+       "hot_key_rows": 30008,
+       "rows": 100000
+      }
+     },
+     "1000000": {
+      "join_broadcast": {
+       "cold_s": 0.593,
+       "warm_median_s": 0.49,
+       "warm_s": [
+        0.514,
+        0.473,
+        0.49
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 8,
+        "shuffle_read_bytes": 1388,
+        "shuffle_write_bytes": 1388,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 1061,
+        "gc_ms": 84,
+        "task_ms_p50_max_stage": 260.0,
+        "task_ms_p95_max_stage": 307.0,
+        "task_ms_max": 307.0
+       }
+      },
+      "join_sort_merge": {
+       "cold_s": 1.121,
+       "warm_median_s": 0.848,
+       "warm_s": [
+        0.848,
+        1.025,
+        0.817
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 16,
+        "shuffle_read_bytes": 13795313,
+        "shuffle_write_bytes": 13795313,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2637,
+        "gc_ms": 40,
+        "task_ms_p50_max_stage": 268.0,
+        "task_ms_p95_max_stage": 281.0,
+        "task_ms_max": 281.0
+       }
+      },
+      "skew_aqe_off": {
+       "cold_s": 0.903,
+       "warm_median_s": 0.745,
+       "warm_s": [
+        0.719,
+        0.745,
+        0.857
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 23,
+        "shuffle_read_bytes": 12572448,
+        "shuffle_write_bytes": 12572448,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2280,
+        "gc_ms": 32,
+        "task_ms_p50_max_stage": 155.0,
+        "task_ms_p95_max_stage": 553.0,
+        "task_ms_max": 553.0
+       }
+      },
+      "skew_aqe_on": {
+       "cold_s": 0.86,
+       "warm_median_s": 0.792,
+       "warm_s": [
+        0.792,
+        0.762,
+        0.802
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 16,
+        "shuffle_read_bytes": 12572448,
+        "shuffle_write_bytes": 12572448,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2486,
+        "gc_ms": 44,
+        "task_ms_p50_max_stage": 169.0,
+        "task_ms_p95_max_stage": 442.0,
+        "task_ms_max": 442.0
+       },
+       "aqe_skew_join_applied": false,
+       "join_strategy": "SortMergeJoin"
+      },
+      "skew_salted": {
+       "cold_s": 2.796,
+       "warm_median_s": 1.335,
+       "warm_s": [
+        1.806,
+        1.303,
+        1.335
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 25,
+        "shuffle_read_bytes": 31080240,
+        "shuffle_write_bytes": 31080240,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 4573,
+        "gc_ms": 40,
+        "task_ms_p50_max_stage": 370.0,
+        "task_ms_p95_max_stage": 551.0,
+        "task_ms_max": 551.0
+       }
+      },
+      "shuffle_200_no_aqe": {
+       "cold_s": 1.708,
+       "warm_median_s": 1.329,
+       "warm_s": [
+        1.329,
+        1.75,
+        1.285
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 205,
+        "shuffle_read_bytes": 6181958,
+        "shuffle_write_bytes": 6181958,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 3046,
+        "gc_ms": 70,
+        "task_ms_p50_max_stage": 434.0,
+        "task_ms_p95_max_stage": 485.0,
+        "task_ms_max": 485.0
+       }
+      },
+      "shuffle_200_aqe_coalesce": {
+       "cold_s": 0.716,
+       "warm_median_s": 0.723,
+       "warm_s": [
+        0.741,
+        0.565,
+        0.723
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 11,
+        "shuffle_read_bytes": 6168181,
+        "shuffle_write_bytes": 6168181,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2100,
+        "gc_ms": 40,
+        "task_ms_p50_max_stage": 367.0,
+        "task_ms_p95_max_stage": 380.0,
+        "task_ms_max": 380.0
+       }
+      },
+      "cache_cold": {
+       "cold_s": 0.688,
+       "warm_median_s": 1.035,
+       "warm_s": [
+        1.035,
+        0.983,
+        1.043
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 8,
+        "shuffle_read_bytes": 2902466,
+        "shuffle_write_bytes": 2902466,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2088,
+        "gc_ms": 40,
+        "task_ms_p50_max_stage": 414.0,
+        "task_ms_p95_max_stage": 474.0,
+        "task_ms_max": 474.0
+       }
+      },
+      "cache_warm": {
+       "cold_s": 1.946,
+       "warm_median_s": 1.076,
+       "warm_s": [
+        1.076,
+        1.03,
+        1.177
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 7,
+        "shuffle_read_bytes": 2902466,
+        "shuffle_write_bytes": 2902466,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2294,
+        "gc_ms": 76,
+        "task_ms_p50_max_stage": 475.0,
+        "task_ms_p95_max_stage": 475.0,
+        "task_ms_max": 475.0
+       }
+      },
+      "partitioned_read_pruned": {
+       "cold_s": 0.343,
+       "warm_median_s": 0.242,
+       "warm_s": [
+        0.242,
+        0.248,
+        0.19
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 308,
+        "shuffle_write_bytes": 308,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 91,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 22.0,
+        "task_ms_p95_max_stage": 23.0,
+        "task_ms_max": 23.0
+       }
+      },
+      "full_scan_no_pruning": {
+       "cold_s": 0.552,
+       "warm_median_s": 0.335,
+       "warm_s": [
+        0.331,
+        0.379,
+        0.335
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 308,
+        "shuffle_write_bytes": 308,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 606,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 148.0,
+        "task_ms_p95_max_stage": 193.0,
+        "task_ms_max": 193.0
+       }
+      },
+      "skew_profile": {
+       "hot_key_rows": 299889,
+       "rows": 1000000
+      }
+     },
+     "5000000": {
+      "join_broadcast": {
+       "cold_s": 1.691,
+       "warm_median_s": 1.55,
+       "warm_s": [
+        1.708,
+        1.535,
+        1.55
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 8,
+        "shuffle_read_bytes": 1396,
+        "shuffle_write_bytes": 1396,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 5138,
+        "gc_ms": 116,
+        "task_ms_p50_max_stage": 1289.0,
+        "task_ms_p95_max_stage": 1341.0,
+        "task_ms_max": 1341.0
+       }
+      },
+      "join_sort_merge": {
+       "cold_s": 6.91,
+       "warm_median_s": 3.866,
+       "warm_s": [
+        4.043,
+        3.063,
+        3.866
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 16,
+        "shuffle_read_bytes": 65855330,
+        "shuffle_write_bytes": 65855330,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 14168,
+        "gc_ms": 56,
+        "task_ms_p50_max_stage": 1321.0,
+        "task_ms_p95_max_stage": 1734.0,
+        "task_ms_max": 1734.0
+       }
+      },
+      "skew_aqe_off": {
+       "cold_s": 5.403,
+       "warm_median_s": 4.006,
+       "warm_s": [
+        4.106,
+        3.881,
+        4.006
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 23,
+        "shuffle_read_bytes": 59736756,
+        "shuffle_write_bytes": 59736756,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 13319,
+        "gc_ms": 52,
+        "task_ms_p50_max_stage": 1153.0,
+        "task_ms_p95_max_stage": 2404.0,
+        "task_ms_max": 2404.0
+       }
+      },
+      "skew_aqe_on": {
+       "cold_s": 3.327,
+       "warm_median_s": 2.85,
+       "warm_s": [
+        2.618,
+        2.85,
+        2.941
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 16,
+        "shuffle_read_bytes": 59736756,
+        "shuffle_write_bytes": 59736756,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 9706,
+        "gc_ms": 44,
+        "task_ms_p50_max_stage": 894.0,
+        "task_ms_p95_max_stage": 1760.0,
+        "task_ms_max": 1760.0
+       },
+       "aqe_skew_join_applied": false,
+       "join_strategy": "SortMergeJoin"
+      },
+      "skew_salted": {
+       "cold_s": 3.655,
+       "warm_median_s": 3.432,
+       "warm_s": [
+        3.887,
+        3.251,
+        3.432
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 25,
+        "shuffle_read_bytes": 93363289,
+        "shuffle_write_bytes": 93363289,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 12509,
+        "gc_ms": 64,
+        "task_ms_p50_max_stage": 1044.0,
+        "task_ms_p95_max_stage": 1263.0,
+        "task_ms_max": 1263.0
+       }
+      },
+      "shuffle_200_no_aqe": {
+       "cold_s": 2.214,
+       "warm_median_s": 1.59,
+       "warm_s": [
+        1.663,
+        1.59,
+        1.363
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 205,
+        "shuffle_read_bytes": 6439915,
+        "shuffle_write_bytes": 6439915,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 4016,
+        "gc_ms": 48,
+        "task_ms_p50_max_stage": 789.0,
+        "task_ms_p95_max_stage": 790.0,
+        "task_ms_max": 790.0
+       }
+      },
+      "shuffle_200_aqe_coalesce": {
+       "cold_s": 1.002,
+       "warm_median_s": 1.246,
+       "warm_s": [
+        1.246,
+        1.68,
+        1.225
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 11,
+        "shuffle_read_bytes": 6425754,
+        "shuffle_write_bytes": 6425754,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 4092,
+        "gc_ms": 32,
+        "task_ms_p50_max_stage": 962.0,
+        "task_ms_p95_max_stage": 996.0,
+        "task_ms_max": 996.0
+       }
+      },
+      "cache_cold": {
+       "cold_s": 1.138,
+       "warm_median_s": 0.939,
+       "warm_s": [
+        0.958,
+        0.918,
+        0.939
+       ],
+       "metrics": {
+        "stages": 4,
+        "tasks": 8,
+        "shuffle_read_bytes": 3164051,
+        "shuffle_write_bytes": 3164051,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2948,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 701.0,
+        "task_ms_p95_max_stage": 720.0,
+        "task_ms_max": 720.0
+       }
+      },
+      "cache_warm": {
+       "cold_s": 1.3,
+       "warm_median_s": 0.856,
+       "warm_s": [
+        0.939,
+        0.795,
+        0.856
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 7,
+        "shuffle_read_bytes": 3164051,
+        "shuffle_write_bytes": 3164051,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2793,
+        "gc_ms": 40,
+        "task_ms_p50_max_stage": 648.0,
+        "task_ms_p95_max_stage": 656.0,
+        "task_ms_max": 656.0
+       }
+      },
+      "partitioned_read_pruned": {
+       "cold_s": 0.189,
+       "warm_median_s": 0.166,
+       "warm_s": [
+        0.167,
+        0.166,
+        0.158
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 308,
+        "shuffle_write_bytes": 308,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 216,
+        "gc_ms": 0,
+        "task_ms_p50_max_stage": 58.0,
+        "task_ms_p95_max_stage": 60.0,
+        "task_ms_max": 60.0
+       }
+      },
+      "full_scan_no_pruning": {
+       "cold_s": 0.667,
+       "warm_median_s": 0.772,
+       "warm_s": [
+        0.772,
+        0.771,
+        0.871
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 6,
+        "shuffle_read_bytes": 308,
+        "shuffle_write_bytes": 308,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 2923,
+        "gc_ms": 216,
+        "task_ms_p50_max_stage": 769.0,
+        "task_ms_p95_max_stage": 771.0,
+        "task_ms_max": 771.0
+       }
+      },
+      "skew_profile": {
+       "hot_key_rows": 1499803,
+       "rows": 5000000
+      }
+     }
+    },
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 223.73,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "spark_spill_1g_driver": {
+   "level": "A_LOCAL_SPARK_DELTA",
+   "status": "PASS",
+   "wall_s": 66.4,
+   "result": {
+    "job": "performance",
+    "mode": "spill",
+    "hot_share": 0.3,
+    "cores": 4,
+    "runs": {
+     "5000000": {
+      "sort_1_partitions": {
+       "cold_s": 14.173,
+       "warm_median_s": 15.074,
+       "warm_s": [
+        15.074
+       ],
+       "metrics": {
+        "stages": 2,
+        "tasks": 9,
+        "shuffle_read_bytes": 128330340,
+        "shuffle_write_bytes": 128330340,
+        "spill_memory_bytes": 318765888,
+        "spill_disk_bytes": 123856270,
+        "executor_run_ms": 34406,
+        "gc_ms": 1560,
+        "task_ms_p50_max_stage": 8046.0,
+        "task_ms_p95_max_stage": 8046.0,
+        "task_ms_max": 8046.0
+       }
+      },
+      "sort_32_partitions": {
+       "cold_s": 10.562,
+       "warm_median_s": 9.934,
+       "warm_s": [
+        9.934
+       ],
+       "metrics": {
+        "stages": 3,
+        "tasks": 48,
+        "shuffle_read_bytes": 122261057,
+        "shuffle_write_bytes": 122261057,
+        "spill_memory_bytes": 0,
+        "spill_disk_bytes": 0,
+        "executor_run_ms": 37848,
+        "gc_ms": 704,
+        "task_ms_p50_max_stage": 2012.0,
+        "task_ms_p95_max_stage": 2142.0,
+        "task_ms_max": 2142.0
+       }
+      }
+     }
+    },
+    "driver_memory": "1g",
+    "ok": true,
+    "exit_code": 0,
+    "container_wall_s": 66.4,
+    "isolation": {
+     "network": "none",
+     "cpus": 4,
+     "memory": "9g",
+     "docker_socket": false,
+     "privileged": false
+    }
+   }
+  },
+  "nosql_access_patterns_two_layouts": {
+   "level": "OSS_EQUIVALENT",
+   "status": "PASS",
+   "wall_s": 96.6,
+   "result": {
+    "engine": "PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu",
+    "label": "OSS EQUIVALENT (PostgreSQL JSONB), not Cosmos DB",
+    "rows": 500000,
+    "load_s": 75.72,
+    "facts": {
+     "docs": 500000,
+     "avg_doc_bytes": 434,
+     "l1_table_bytes": 343212032,
+     "l2_table_bytes": 343236608,
+     "by_customer_top": [
+      {
+       "customer_id": "t00-c12280",
+       "n": 23
+      },
+      {
+       "customer_id": "t00-c5875",
+       "n": 21
+      },
+      {
+       "customer_id": "t00-c3109",
+       "n": 21
+      },
+      {
+       "customer_id": "t00-c1696",
+       "n": 21
+      },
+      {
+       "customer_id": "t00-c12011",
+       "n": 21
+      }
+     ],
+     "customers": 296570,
+     "l2_partition_rows": [
+      30634,
+      30756,
+      30768,
+      31032,
+      31118,
+      31156,
+      31271,
+      31309,
+      31352,
+      31361,
+      31387,
+      31405,
+      31418,
+      31475,
+      31774,
+      31784
+     ]
+    },
+    "tenant_skew_top3": [
+     {
+      "tenant_id": "t00",
+      "n": 175172
+     },
+     {
+      "tenant_id": "t46",
+      "n": 6743
+     },
+     {
+      "tenant_id": "t37",
+      "n": 6737
+     }
+    ],
+    "plans": {
+     "AP1_L1": {
+      "execution_ms": 0.216,
+      "partitions_scanned": 0,
+      "uses_index": true,
+      "node": "Bitmap Heap Scan"
+     },
+     "AP1_L2": {
+      "execution_ms": 0.1,
+      "partitions_scanned": 1,
+      "uses_index": true,
+      "node": "Index Only Scan"
+     },
+     "AP1_L2_without_customer": {
+      "execution_ms": 1.289,
+      "partitions_scanned": 16,
+      "uses_index": true,
+      "node": "Append"
+     },
+     "AP3_L2_tenant_queue": {
+      "execution_ms": 1.022,
+      "partitions_scanned": 16,
+      "uses_index": true,
+      "node": "Limit"
+     }
+    },
+    "latency": [
+     {
+      "layout": "L1",
+      "ap": "AP1",
+      "n": 400,
+      "p50_ms": 0.157,
+      "p95_ms": 0.2251,
+      "max_ms": 0.872
+     },
+     {
+      "layout": "L2",
+      "ap": "AP1",
+      "n": 400,
+      "p50_ms": 0.082,
+      "p95_ms": 0.121,
+      "max_ms": 2.151
+     },
+     {
+      "layout": "L1",
+      "ap": "AP2",
+      "n": 400,
+      "p50_ms": 0.173,
+      "p95_ms": 0.5504,
+      "max_ms": 1.786
+     },
+     {
+      "layout": "L2",
+      "ap": "AP2",
+      "n": 400,
+      "p50_ms": 0.097,
+      "p95_ms": 0.1312,
+      "max_ms": 0.669
+     },
+     {
+      "layout": "L1",
+      "ap": "AP3",
+      "n": 250,
+      "p50_ms": 1.8695,
+      "p95_ms": 3.4705,
+      "max_ms": 46.469
+     },
+     {
+      "layout": "L2",
+      "ap": "AP3",
+      "n": 250,
+      "p50_ms": 0.1505,
+      "p95_ms": 0.346,
+      "max_ms": 1.227
+     }
+    ],
+    "partition_key": {
+     "candidates": {
+      "tenant_id": {
+       "logical_partitions": 50,
+       "largest_share": 0.3503,
+       "single_partition": [
+        "AP1",
+        "AP2",
+        "AP3"
+       ],
+       "risk": "hot partition: one tenant concentrates the load and storage"
+      },
+      "customer_id": {
+       "logical_partitions": 296570,
+       "largest_share": 4.6e-05,
+       "single_partition": [
+        "AP1",
+        "AP2"
+       ],
+       "risk": "AP3 (tenant queue) fans out to every partition"
+      },
+      "tenant_id+customer_id (hierarchical)": {
+       "logical_partitions": 296570,
+       "largest_share": 4.6e-05,
+       "single_partition": [
+        "AP1",
+        "AP2"
+       ],
+       "prefix_queries": [
+        "AP3 targets the tenant prefix"
+       ],
+       "risk": "AP3 still reads all sub-partitions of the tenant; needs a queue index or a separate container"
+      },
+      "id": {
+       "logical_partitions": 500000,
+       "largest_share": 2e-06,
+       "single_partition": [
+        "AP1"
+       ],
+       "risk": "AP2/AP3 become cross-partition fan-outs"
+      }
+     },
+     "recommended": "tenant_id+customer_id (hierarchical)",
+     "hot_tenant_projected_bytes_at_this_scale": 76024648,
+     "hot_tenant_growth_to_20GB_factor": 282.5,
+     "note": "20 GB is Cosmos' logical-partition storage limit (documented); the factor is how many times this synthetic hot tenant could grow before hitting it with tenant_id alone as key"
+    },
+    "cosmos_via_floci": {
+     "status": "UNSUPPORTED",
+     "image": "floci/floci-az:0.17.0",
+     "evidence": "cosmos service enabled, but GET /{account}-cosmos-nosql/ -> 503 ServiceDisabled; the nosql engine is configured by cosmos.engines.nosql.image (started through the Docker socket, which this lab may not mount)"
+    },
+    "ru": "NOT REPORTED: Request Units are an Azure billing measure; no Azure Cosmos DB was used",
+    "checks": {
+     "l2_ap1_single_partition": true,
+     "l2_ap1_without_full_key_fans_out": true,
+     "l2_ap2_p95_faster_than_l1": true,
+     "all_aps_measured": true
+    },
+    "ok": true
+   }
+  },
+  "git_disaster_recovery": {
+   "level": "A_LOCAL_PROCESS",
+   "status": "PASS",
+   "wall_s": 47.7,
+   "result": {
+    "incidents": {
+     "force_push_overwrite": {
+      "plain_push_rejected": true,
+      "commit_lost_after_force": true,
+      "recovered_from": "origin reflog main@{1}",
+      "recovered": true
+     },
+     "force_with_lease": {
+      "rejected": true,
+      "reason_stale_info": true,
+      "origin_kept_streaming": true
+     },
+     "reset_hard": {
+      "file_gone_after_reset": true,
+      "recovered_via": "HEAD@{1}",
+      "recovered": true
+     },
+     "deleted_branch": {
+      "recovered": true,
+      "found_in": "HEAD reflog"
+     },
+     "revert": {
+      "content_restored": true,
+      "history_grew_by_2": true
+     },
+     "cherry_pick": {
+      "applied": true,
+      "traceable": true,
+      "release_without_later_features": true
+     },
+     "rebase_conflict": {
+      "conflict_detected": true,
+      "abort_restored_tip": true,
+      "resolved_linear": true
+     },
+     "deleted_tag": {
+      "missing_on_origin": true,
+      "restored_same_object": true,
+      "annotated": true
+     },
+     "worktree": {
+      "two_worktrees_listed": true,
+      "wip_untouched": true,
+      "branch_kept_after_remove": true
+     },
+     "bundle_restore": {
+      "bundle_verified": true,
+      "refs_identical": true,
+      "fsck_clean": true
+     },
+     "branch_protection": {
+      "force_push_main_blocked": true,
+      "delete_main_blocked": true,
+      "move_release_tag_blocked": true,
+      "feature_push_allowed": true,
+      "github_payload_written_not_sent": {
+       "main": {
+        "required_status_checks": null,
+        "enforce_admins": true,
+        "required_pull_request_reviews": {
+         "required_approving_review_count": 1
+        },
+        "restrictions": null,
+        "allow_force_pushes": false,
+        "allow_deletions": false,
+        "required_linear_history": false
+       }
+      }
+     }
+    },
+    "checks": {
+     "force_push_overwrite.plain_push_rejected": true,
+     "force_push_overwrite.commit_lost_after_force": true,
+     "force_push_overwrite.recovered": true,
+     "force_with_lease.rejected": true,
+     "force_with_lease.reason_stale_info": true,
+     "force_with_lease.origin_kept_streaming": true,
+     "reset_hard.file_gone_after_reset": true,
+     "reset_hard.recovered": true,
+     "deleted_branch.recovered": true,
+     "revert.content_restored": true,
+     "revert.history_grew_by_2": true,
+     "cherry_pick.applied": true,
+     "cherry_pick.traceable": true,
+     "cherry_pick.release_without_later_features": true,
+     "rebase_conflict.conflict_detected": true,
+     "rebase_conflict.abort_restored_tip": true,
+     "rebase_conflict.resolved_linear": true,
+     "deleted_tag.missing_on_origin": true,
+     "deleted_tag.restored_same_object": true,
+     "deleted_tag.annotated": true,
+     "worktree.two_worktrees_listed": true,
+     "worktree.wip_untouched": true,
+     "worktree.branch_kept_after_remove": true,
+     "bundle_restore.bundle_verified": true,
+     "bundle_restore.refs_identical": true,
+     "bundle_restore.fsck_clean": true,
+     "branch_protection.force_push_main_blocked": true,
+     "branch_protection.delete_main_blocked": true,
+     "branch_protection.move_release_tag_blocked": true,
+     "branch_protection.feature_push_allowed": true
+    },
+    "ok": true,
+    "git_version": "git version 2.54.0.windows.1",
+    "commands_run": 133,
+    "destructive_commands_sandboxed": [
+     "branch -q",
+     "push --force",
+     "push --force-with-lease=main:origin/main",
+     "push -q",
+     "push origin",
+     "reset -q"
+    ]
+   }
+  }
+ }
+}
