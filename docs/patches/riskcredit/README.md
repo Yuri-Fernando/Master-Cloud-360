@@ -13,7 +13,7 @@ São 3 arquivos, com 23 inserções e 6 remoções.
 | O bloco `economics` diz "horizonte de 12 meses" sobre uma PD de 1 mês | O comentário avisa que as taxas são anuais e que é preciso converter para o horizonte da PD antes de combinar |
 | `artifact_sha256` é o hash do `model.tar.gz`, que contém um pickle. Os bytes servidos (`xgboost-model.json`) não aparecem no card | `served_artifacts_sha256` com o hash de cada arquivo servido, verificável sem unpickle |
 
-## Validação local (cópia do pin em `D:\Claude Temp\staging\rc-patch`)
+## Validação local (cópia do pin em diretório temporário fora do repositório)
 
 - `git apply --check` limpo contra os bytes do pin, extraídos com `git archive` e com CRLF preservado.
 - Suíte do próprio RiskCredit com o patch: **40 passed**.

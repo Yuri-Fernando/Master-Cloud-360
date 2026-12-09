@@ -5,7 +5,7 @@
   python tools/repos.py sync            # clona/atualiza cada repo de imagem/job no ref fixado em ECO_DIR
   python tools/repos.py pin [nome ...]  # grava o HEAD local atual como novo ref fixado
 
-ECO_DIR (padrão D:\\Claude Temp\\staging\\eco) fica FORA da pasta sincronizada: builds e testes usam essas cópias;
+ECO_DIR (padrão: pasta de staging local) fica FORA da pasta sincronizada: builds e testes usam essas cópias;
 o código-fonte de cada app continua no próprio repositório. Fonte do clone: pasta local irmã (se existir, inclui
 commits ainda não enviados) senão o GitHub.
 """

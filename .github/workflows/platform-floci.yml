@@ -58,6 +58,11 @@ jobs:
           python platform/lab.py sync
           git diff --exit-code platform/terraform || (echo "rode python platform/lab.py sync" && exit 1)
 
+      # O floci baixa a imagem do k3s dentro do CreateCluster. Se o download demora, o cliente do Terraform repete a
+      # chamada e recebe 409 "Cluster already exists" (09/12/2026). Baixar antes deixa a criação rápida e determinística.
+      - name: pré-download da imagem do k3s usada pelo EKS emulado
+        run: docker pull rancher/k3s:v1.33.1-k3s1
+
       - name: up (00 -> 05) no floci
         run: python platform/lab.py up --target floci
 
