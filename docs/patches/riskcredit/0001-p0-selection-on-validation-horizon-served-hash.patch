@@ -1,0 +1,70 @@
+diff --git a/configs/v3.yaml b/configs/v3.yaml
+index c9c5360..38b93d3 100644
+--- a/configs/v3.yaml
++++ b/configs/v3.yaml
+@@ -18,7 +18,8 @@ scorecard:
+   pdo: 20               # pontos para dobrar as odds
+   iv_min: 0.02          # IV mínimo para entrar no scorecard
+ 
+-economics:              # por conta, horizonte de 12 meses (premissas de simulação)
++economics:              # por conta (premissas de simulação). ATENÇÃO: as taxas abaixo são anuais e a PD do
++                        # modelo é de 1 mês; antes de combinar, converter uma das duas para o mesmo horizonte
+   lgd: 0.75             # cartão sem garantia
+   ccf: 0.60             # conversão do limite não utilizado
+   revenue_rate: 0.18    # receita anual sobre EAD (juros + tarifas)
+diff --git a/run_pipeline_v3.py b/run_pipeline_v3.py
+index b9a60ce..12270de 100644
+--- a/run_pipeline_v3.py
++++ b/run_pipeline_v3.py
+@@ -90,11 +90,22 @@ def main(governance: bool = False) -> dict:
+     rc = sc.reason_codes(Xte.iloc[:5])
+     print(f"[2/10] scorecard: {len(sc.features)} features {sc.features}")
+ 
+-    # 3. champion/challenger
+-    models = train_challengers(Xtr, ytr)
+-    table = evaluate(models, sc, Xtr, ytr, Xte, yte)
++    # 3. champion/challenger — a SELEÇÃO usa um split de validação carved do treino; o teste só é lido
++    #    depois, uma vez, para reportar o escolhido (evita a maldição do vencedor de selecionar no teste)
++    raw_fit, raw_val = train_test_split(raw_tr, test_size=0.25, stratify=raw_tr[TARGET],
++                                        random_state=cfg["data"]["random_state"])
++    fit_df, val_df = engineer(raw_fit), engineer(raw_val)
++    Xfit, yfit = fit_df[BEHAVIOR_FEATURES], fit_df[TARGET].to_numpy()
++    Xval, yval = val_df[BEHAVIOR_FEATURES], val_df[TARGET].to_numpy()
++    sc_sel = fit_scorecard(Xfit, yfit, sc_cfg["n_bins"], sc_cfg["min_bin_share"], sc_cfg["iv_min"],
++                           base_score=sc_cfg["base_score"], base_odds=sc_cfg["base_odds"], pdo=sc_cfg["pdo"])
++    selection = evaluate(train_challengers(Xfit, yfit), sc_sel, Xfit, yfit, Xval, yval)
++    _save(selection, "champion_challenger_selection_validation")
++    decision = select_champion(selection)
++    decision["selected_on"] = "validation split of train (25%); test not used for selection"
++    models = train_challengers(Xtr, ytr)               # refit on the full training set
++    table = evaluate(models, sc, Xtr, ytr, Xte, yte)   # test: reported once, NOT used to choose
+     _save(table, "champion_challenger")
+-    decision = select_champion(table)
+     champ = decision["champion"]
+     champ_model = sc if champ == "scorecard" else models[champ]
+ 
+diff --git a/src/export/artifacts.py b/src/export/artifacts.py
+index 6f7783a..6f3c82e 100644
+--- a/src/export/artifacts.py
++++ b/src/export/artifacts.py
+@@ -92,14 +92,19 @@ def export_champion(out_dir: Path, champion_name: str, model, model_features: li
+         for f in files:
+             tar.add(out_dir / f, arcname=f)
+     sha = hashlib.sha256((out_dir / "model.tar.gz").read_bytes()).hexdigest()
++    served = {f: hashlib.sha256((out_dir / f).read_bytes()).hexdigest() for f in files}
+     card = {
+-        "model_name": "riskcredit-pd-12m", "champion": champion_name,
++        # o alvo é default no MÊS SEGUINTE: o nome antigo "riskcredit-pd-12m" declarava 12 meses.
++        # Renomear exige atualizar os consumidores (Credit Score, registry do Master) no mesmo ciclo.
++        "model_name": "riskcredit-pd-1m", "champion": champion_name,
++        "target_horizon_months": 1,
+         "version": f"v3-{datetime.now(timezone.utc):%Y%m%d}",
+         "created_at": datetime.now(timezone.utc).isoformat(),
+         "intended_use": "PoC de portfólio — score de PD para simulação de estratégia; NÃO é sistema de concessão real",
+         "training_data": {"source": "UCI Default of Credit Card Clients (Taiwan, 2005)", "sha256": data_hash_},
+         "target": "default no mês seguinte (out/2005)",
+         "artifact_sha256": sha,
++        "served_artifacts_sha256": served,   # bytes servidos (ex.: xgboost-model.json), verificáveis sem unpickle
+         "approval_status": "PendingManualApproval",
+         "limitations": ["sem OOT real (dataset sem originação/safra)", "premissas econômicas ilustrativas",
+                         "dados de 2005, Taiwan — sem validade para carteira brasileira atual"],
