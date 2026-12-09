@@ -235,7 +235,7 @@ backup local antes do destroy; verificação de que nada ficou para trás.
 | **Trivy (offline), SBOM** | cadeia de suprimentos | 17 imagens; críticas 46 → 7 após atualização |
 | **MCP (stdio, SDK Python 2.2.0)** | interface de leitura para agentes | ciclo de vida do protocolo, rejeição fora da interface |
 | **Tailscale Funnel** | HTTPS público da vitrine sem abrir portas | 26/26 |
-| **GitHub Actions** | `cloud360-ci` (suíte e gates offline) e `platform-floci` (stacks no Floci) | `platform-floci` verde na v0.4.0; `cloud360-ci` roda a partir desta versão |
+| **GitHub Actions** | `cloud360-ci` (suíte e gates offline) e `platform-floci` (stacks no Floci) | `cloud360-ci` verde; `platform-floci` verde até 12/11/2026 e em falha desde 09/12/2026 |
 
 ---
 
@@ -616,6 +616,12 @@ Oracle e o backup externo dela. Não há, portanto, conta com recurso ativo para
 
 **Depende de terceiros:** registrar o custo da sessão Azure quando o Cost Management lançar o valor.
 
+**Pendência de CI:** o workflow `platform-floci` voltou a falhar no GitHub em 09/12/2026 com `409 Cluster already exists`
+no `CreateCluster` do EKS emulado. A imagem do floci (mesmo digest) e o provider AWS (v6.72.0) são os mesmos do run verde
+de 12/11/2026. O floci conclui a criação, mas o provider repete a chamada. Baixar a imagem do k3s antes não resolveu.
+Próximo passo: um disparo manual com `tf_log=DEBUG` (entrada já existente no workflow) para ver a resposta que provoca a
+repetição. O `cloud360-ci` segue verde.
+
 **Evolução técnica planejada (v0.6):**
 - **Serving de crédito em padrão de produção:** inferência com fila, controle de concorrência, backpressure e SLOs de
   latência e disponibilidade acompanhados por error budget.
@@ -665,7 +671,7 @@ python platform/lab.py down && python platform/lab.py floci-down
 | Ambiente | Situação |
 |---|---|
 | Windows 11 + Docker Desktop (WSL2), Python 3.10 | verificado nesta revisão (suíte completa, auditorias, provas do DE Lab e do Credit Risk Lab) |
-| GitHub Actions (ubuntu-24.04) | `platform-floci` verde na v0.4.0; `cloud360-ci` roda a partir desta versão |
+| GitHub Actions (ubuntu-24.04) | `cloud360-ci` verde; `platform-floci` em falha desde 09/12/2026 (ver Limitações) |
 | Nuvem real | só com autorização explícita; kits em `cloud360/*_deploy_proof.py` e `cloud360/azure_real/` |
 
 Notebooks executados: [`notebooks/credit_risk/`](notebooks/credit_risk/) e [`notebooks/de_lab/`](notebooks/de_lab/).
@@ -748,6 +754,8 @@ O [`.gitignore`](.gitignore) lista cada regra.
 - **Evidência completa local.** O índice público guarda hashes; os artefatos completos ficam fora do Git, então a
   conferência dos hashes exige o workspace do autor.
 - **Custo da Azure.** O valor de 09/12/2026 é estimativa até o lançamento no Cost Management.
+- **CI `platform-floci`:** em falha no GitHub desde 09/12/2026 (409 no `CreateCluster` do EKS emulado), pendência
+  descrita em Próximos Passos.
 - **Fase AWS:** Prometheus recebe 401 do kubelet no EKS emulado; ALB com certificado autoassinado; o submodule
   `repos/enterprise-automation` aponta para commit não enviado ao GitHub.
 
