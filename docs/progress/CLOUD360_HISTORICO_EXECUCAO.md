@@ -355,6 +355,10 @@ todas registradas) e ADF com Managed Identity (Succeeded, 559,7 s). Export compl
 `_private/cloud360/azure/`; ambiente destruído e verificado com 0 recursos. Custo estimado ≈ US$ 0,33, lançamento pendente.
 Vitrine Oracle republicada, 26/26 (`oracle_showcase_2026_12_09`).
 
+Limpeza do Google Cloud em 09/12/2026, chave `gcp_lab_cleanup_2026_12_09`: inventário só de leitura sem recurso
+residual e exclusão do projeto do laboratório (`DELETE_REQUESTED`, faturamento desligado). MCP registrado como pronto e
+testado na AWS real; endurecimento do Coolify adiado e assumido pelo dono, com proteção indireta pela Security List.
+
 A sequência completa dos commits fica disponível no Git.
 
 ```powershell

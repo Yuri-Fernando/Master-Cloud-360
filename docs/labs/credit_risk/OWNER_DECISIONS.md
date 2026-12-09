@@ -18,7 +18,8 @@ Separado do trabalho concluído. Nada abaixo foi executado. Cada item precisa de
 
 | Item | Situação registrada | Onde |
 |---|---|---|
-| GCP e Coolify | proposta e procedimento prontos, aguardando autorização | [CLOUD360_STATUS](../../progress/CLOUD360_STATUS.md) (REAUDITORIA §8) |
+| GCP | **resolvido em 09/12/2026:** inventário só de leitura sem recurso residual; projeto do laboratório excluído (`DELETE_REQUESTED`, faturamento desligado) | [GCP_LAB_CLEANUP](../../runbooks/cloud360/GCP_LAB_CLEANUP.md), chave `gcp_lab_cleanup_2026_12_09` |
+| Coolify | fica com o autor, para depois (09/12/2026); até lá, proteção indireta pela Security List da OCI | [proposta](../../runbooks/cloud360/COOLIFY_HARDENING_PROPOSAL.md) |
 | Socket do Docker | concedido só ao perfil `floci-aws-lambda` (04/12/2026); nenhum privilégio novo nesta etapa | status, PR-19 |
 | Pins e vulnerabilidades de imagens | 7 críticas restantes após a atualização de 04/12; trocas exigem decisão | [SUPPLY_CHAIN](../../audit/SUPPLY_CHAIN.md) |
 | AIOps na VPS | túnel local em 29090; qualquer mudança na VPS exige autorização | status |

@@ -8,6 +8,16 @@ seguem a regra de honestidade de estado: `IMPLEMENTADO + TESTADO` só com teste
 ou prova no índice de evidências; `PARCIAL` quando parte do escopo foi feita;
 `PENDENTE` quando nada executável existe.
 
+## Situação em 09/12/2026
+
+Os pré-requisitos do gate ficaram prontos, e o MCP real já tinha sido testado na conta AWS em 12/11/2026 (perfil
+somente leitura com MFA: AWS MCP Server com 8 ferramentas e `eks-mcp-server` com 16; ver [mcp/README](../../mcp/README.md)).
+Depois disso, as sessões reais de AWS, Google Cloud e Azure foram usadas e destruídas com verificação, e o projeto GCP do
+laboratório foi excluído em 09/12/2026. Na nuvem restam só a vitrine Oracle e o backup externo dela. A sessão conjunta
+multicloud deixou de ter objeto: não há conta com recurso ativo para ler. Próximos passos: reconectar o perfil somente
+leitura só quando uma sessão real for reaberta, estender o contrato a Azure e Google Cloud, e, na v0.6, um perfil de
+escrita com aprovação humana por operação.
+
 ## Fases
 
 | Fase | Estado | O que existe | O que falta |

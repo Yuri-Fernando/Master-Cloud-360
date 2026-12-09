@@ -26,8 +26,9 @@
 
 🟡 **Em desenvolvimento — Cloud 360 consolidado localmente (49 módulos, 437 + 10 testes) e validado em quatro nuvens
 reais em sessões curtas, todas destruídas com verificação; vitrine pública permanente na Oracle.**
-A sequência local planejada está concluída. Faltam a sessão conjunta do gate `MCP_CONNECTION_READY` (MCP conectado às
-contas reais em modo somente leitura) e as decisões do dono registradas em
+A sequência local planejada está concluída. O MCP chegou ao estado de pronto e foi testado na AWS real em modo somente
+leitura; as sessões reais de AWS, Google Cloud e Azure foram usadas e destruídas, e na nuvem permanecem só a vitrine
+Oracle e o backup externo dela. Ficam em aberto as decisões do autor (Yuri), registradas em
 [prontidão MCP](docs/audit/MCP_READINESS.md) e [OWNER_DECISIONS](docs/labs/credit_risk/OWNER_DECISIONS.md).
 
 | Área | Estado | Evidência |
@@ -43,7 +44,7 @@ contas reais em modo somente leitura) e as decisões do dono registradas em
 | Credit Risk Lifecycle Lab | ✅ PASS_WITH_FINDINGS | E00–E13 · [laboratório](docs/labs/credit_risk/README.md) |
 | Azure & Databricks Engineering Lab | ✅ local 16/16 + Azure real 5/5 | Databricks Premium + Unity Catalog + ADF · [sessão](docs/labs/de_lab/AZURE_REAL_SESSION.md) |
 | Auditorias | ✅ PASS_WITH_FINDINGS | integração sem lacunas abertas · 0 segredos · [capacidades](docs/audit/CAPABILITY_AUDIT.md) |
-| Gate MCP_CONNECTION_READY | ⏳ aguardando sessão conjunta | [prontidão MCP](docs/audit/MCP_READINESS.md) |
+| MCP com as contas reais | ✅ pronto e testado na AWS real (somente leitura, MFA); sessões reais encerradas | 8 + 16 ferramentas lendo a conta · [MCP](mcp/README.md) · [prontidão](docs/audit/MCP_READINESS.md) |
 
 ---
 
@@ -205,7 +206,7 @@ Cada provedor tem três níveis possíveis, e o painel mostra em qual deles cada
 |---|---|---|
 | **AWS** | S3, SQS (DLQ, FIFO, long polling), DynamoDB (GSI, condicional, lock otimista, transação), Lambda (runtime oficial via RIE), IAM, EKS (k3s), ECR, RDS/PostgreSQL por Terraform fail-closed; varredura de 19 serviços | **11–12/11/2026:** VPC, EKS 1.33, ECR, Pod Identity, ArgoCD puxando do GitHub, ALB com HTTPS, Lambda + DynamoDB, e2e 18/18, US$ 0,86 em créditos (fatura US$ 0,00). **08/12/2026:** Lambda + HTTP API, 12/12, destruída |
 | **Azure** | Blob Storage; varredura de serviços do catálogo; Azure Functions por host local | **08/12/2026:** Azure Functions Consumption, 13/13, destruída. **09/12/2026:** Azure Databricks Premium + Unity Catalog + Data Factory com Managed Identity, job 5/5 e pipeline Succeeded, destruída com 0 recursos |
-| **Google Cloud** | Cloud Storage (REST), Pub/Sub (gRPC: tópico, assinatura, publicação, leitura, ACK) | **08/12/2026:** Cloud Run privado, 15/15, destruído |
+| **Google Cloud** | Cloud Storage (REST), Pub/Sub (gRPC: tópico, assinatura, publicação, leitura, ACK) | **08/12/2026:** Cloud Run privado, 15/15, destruído. **09/12/2026:** inventário só de leitura sem recurso residual e projeto do laboratório excluído (faturamento desligado) |
 | **Oracle Cloud** | Object Storage, Queue com DLQ, inventário OCI | **desde 08/12/2026:** vitrine pública na VPS Always Free (VM.Standard.A1.Flex ARM64, `sa-saopaulo-1`), 26/26 |
 
 Regras das sessões reais, todas registradas no [log de decisões](docs/progress/CLOUD360_DECISION_LOG.md): autorização
@@ -311,7 +312,7 @@ Achados da resolução P0 ([P0_RESOLUTION](docs/labs/credit_risk/P0_RESOLUTION.m
 escolher o champion com métricas do teste foi 0,0009 de AUC (p95 de 0,025, 6 candidatos × 30 divisões); o nome
 `pd-12m` contradiz o alvo de mês seguinte; a UCI é transversal e não permite OOT verdadeiro. O patch para o RiskCredit
 está em [`docs/patches/riskcredit`](docs/patches/riskcredit/README.md), **preparado e não aplicado**: aplicar é decisão
-do dono. No serving isolado (`--network none`, raiz somente leitura, 1 CPU, 1 GB), o hash do modelo é conferido antes do
+do autor. No serving isolado (`--network none`, raiz somente leitura, 1 CPU, 1 GB), o hash do modelo é conferido antes do
 load e um modelo com 1 byte alterado é recusado.
 
 <p align="center">
@@ -394,7 +395,7 @@ que a Azure cria sozinha junto com a primeira VNet.
 O dashboard nunca calcula números a partir de dado não verificado: se o hash do artefato não bate com o índice, a
 visão responde `EVIDENCE_INVALID` ou `EVIDENCE_MISSING`.
 
-**Não verificado nesta revisão:** MCP conectado às contas reais (gate pendente), fluxo de produção com fila e SLO no
+**Não verificado nesta revisão:** MCP conectado às contas Azure e Google Cloud (só a AWS foi lida por MCP), fluxo de produção com fila e SLO no
 serving de crédito, enforcement real de grants do Unity Catalog fora da sessão Azure, Photon, liquid clustering e
 UNDROP, e certificado TLS público na fase AWS (o ALB usou certificado autoassinado).
 
@@ -545,7 +546,7 @@ AWS emulada + real (v0.4) ─► Floci multicloud ─► catálogo e inventário
                                                                                     ↓
    nuvens reais em sessões curtas + vitrine Oracle ─► Credit Risk Lab ─► DE Lab + Azure Databricks real
                                                                                     ↓
-                     MCP conectado às contas reais, somente leitura (gate MCP_CONNECTION_READY)
+            serving de crédito com SLO ─► governança medida no Unity Catalog ─► MCP com escrita aprovada por humano
 ```
 
 ---
@@ -564,7 +565,9 @@ AWS emulada + real (v0.4) ─► Floci multicloud ─► catálogo e inventário
 - **Reauditoria** ✅ Concluída — PASS_WITH_FINDINGS, 30/30 com as reexecuções isoladas.
 - **Credit Risk Lifecycle Lab** ✅ Concluída — E00–E13, resolução P0.
 - **Azure & Databricks Engineering Lab** ✅ Concluída — 16/16 local, Azure real 5/5, destruída.
-- **Gate MCP_CONNECTION_READY** ⏳ Planejada — sessão conjunta com o dono, somente leitura.
+- **MCP com as contas reais** ✅ Concluída — perfil somente leitura testado na AWS real (12/11/2026); sessões reais encerradas, sem recurso para ler.
+- **Limpeza do Google Cloud** ✅ Concluída — 09/12/2026, inventário só de leitura e projeto do laboratório excluído.
+- **v0.6 — Evolução técnica** ⏳ Planejada — ver Próximos Passos.
 
 ---
 
@@ -590,15 +593,40 @@ Detalhes por etapa: [changelog](docs/progress/CLOUD360_CHANGELOG.md) ·
 ## 🔮 Próximos Passos
 
 **Concluído nesta versão:** Cloud 360 local completo, quatro nuvens reais validadas e destruídas, vitrine pública,
-laboratórios de crédito e de engenharia de dados, auditorias PASS_WITH_FINDINGS.
+laboratórios de crédito e de engenharia de dados, auditorias PASS_WITH_FINDINGS e, em 09/12/2026, a limpeza do Google
+Cloud: inventário só de leitura (nenhum serviço, repositório, bucket ou tópico residual) e exclusão do projeto do
+laboratório, com faturamento desligado e janela de restauração de cerca de 30 dias.
 
-**Dependem do dono ou de terceiros:** sessão conjunta do gate `MCP_CONNECTION_READY`; aplicar ou não o patch do
-RiskCredit; escolher a conversão de horizonte da PD; limpeza do projeto GCP e endurecimento do Coolify na VPS
-(propostas prontas, aguardando autorização); registrar o custo lançado pela Azure quando o Cost Management atualizar.
+**MCP — situação e próximos passos.** O servidor MCP local somente leitura, os contratos por provedor e o checklist de
+autorização estão prontos, e o perfil real foi testado na conta AWS em 12/11/2026: AWS MCP Server com 8 ferramentas e
+`eks-mcp-server` com 16, lendo STS, EKS e S3 por uma role `ReadOnlyAccess` com MFA e credenciais de 1 hora. Depois disso,
+as sessões reais de AWS, Google Cloud e Azure foram usadas e destruídas com verificação; na nuvem ficaram só a vitrine
+Oracle e o backup externo dela. Não há, portanto, conta com recurso ativo para o MCP ler. Os próximos passos são:
+1. reconectar o perfil somente leitura apenas quando uma sessão real for reaberta, um provedor por vez, seguindo os
+   [contratos MCP](docs/audit/MCP_CONNECTION_CONTRACTS.md);
+2. levar o mesmo contrato de leitura a Azure e Google Cloud, que hoje são lidos por SDK e CLI, não por MCP;
+3. na v0.6, um perfil de escrita com aprovação humana por operação (abaixo).
 
-**Próximos técnicos (o que eu faria numa v0.6):** serving de crédito com fila, concorrência e SLO; Unity Catalog com
-enforcement medido em mais de um principal; pesquisa ampla de vagas para a matriz de mercado (hoje é uma amostra de
-10); tracing ponta a ponta na vitrine; um perfil MCP de escrita com aprovação humana por operação.
+**Decisões do autor (Yuri):**
+- aplicar ou não o [patch P0 do RiskCredit](docs/patches/riskcredit/README.md), hoje preparado e validado numa cópia do pin;
+- escolher a conversão de horizonte da PD (PD de 12 meses por hazard constante ou taxas mensais);
+- endurecimento do Coolify na VPS: fica com o autor, para depois. Até lá, a proteção das portas administrativas é
+  **indireta**: a Security List da OCI as bloqueia como controle compensatório, e a vitrine roda isolada, sem depender do
+  Coolify ([proposta](docs/runbooks/cloud360/COOLIFY_HARDENING_PROPOSAL.md)).
+
+**Depende de terceiros:** registrar o custo da sessão Azure quando o Cost Management lançar o valor.
+
+**Evolução técnica planejada (v0.6):**
+- **Serving de crédito em padrão de produção:** inferência com fila, controle de concorrência, backpressure e SLOs de
+  latência e disponibilidade acompanhados por error budget.
+- **Governança de dados no Unity Catalog:** enforcement de permissões medido com mais de um principal (usuários, grupos
+  e service principals), com a negação registrada como evidência, e não só a concessão.
+- **Inteligência de mercado em escala:** ampliar a matriz de vagas da amostra atual de 10 para as 18 famílias de função
+  previstas no plano, com coleta reprodutível e versionada.
+- **Observabilidade distribuída na vitrine:** tracing ponta a ponta, do navegador à API e à leitura das evidências,
+  correlacionado com métricas e logs.
+- **Agentes com escrita governada:** perfil MCP de escrita com aprovação humana por operação (human-in-the-loop),
+  menor privilégio e trilha de auditoria de cada ação.
 
 ---
 
@@ -713,7 +741,10 @@ O [`.gitignore`](.gitignore) lista cada regra.
 - **Dados.** Tudo é sintético ou público (UCI). A UCI é transversal: não há OOT verdadeiro nos dados públicos.
 - **Crédito.** O RiskCredit segue `PendingManualApproval`; E12 continua PARTIAL (sem fila nem SLO); fairness usa grupo
   sintético e é só triagem.
-- **MCP real.** O gate `MCP_CONNECTION_READY` não foi atingido; o MCP local é somente leitura.
+- **MCP real.** Testado só na AWS, em modo somente leitura; Azure e Google Cloud não foram lidos por MCP. Não existe
+  perfil de escrita.
+- **VPS.** As portas administrativas do Coolify dependem de proteção indireta (Security List da OCI); o endurecimento
+  fica com o autor.
 - **Evidência completa local.** O índice público guarda hashes; os artefatos completos ficam fora do Git, então a
   conferência dos hashes exige o workspace do autor.
 - **Custo da Azure.** O valor de 09/12/2026 é estimativa até o lançamento no Cost Management.
@@ -726,7 +757,7 @@ O [`.gitignore`](.gitignore) lista cada regra.
 
 🟡 Em desenvolvimento — Cloud 360 consolidado localmente (49 módulos, 437 + 10 testes, auditorias PASS_WITH_FINDINGS),
 validado em AWS, Azure (incluindo Databricks e Data Factory), Google Cloud e OCI em sessões curtas destruídas com
-verificação, e vitrine pública permanente na Oracle. Pendente: gate `MCP_CONNECTION_READY` e decisões do dono.
+verificação, MCP testado na AWS real e vitrine pública permanente na Oracle. Pendente: decisões do autor (Yuri).
 
 ---
 

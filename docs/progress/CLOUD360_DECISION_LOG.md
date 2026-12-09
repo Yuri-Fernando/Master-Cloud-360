@@ -124,3 +124,6 @@
 | 2026-12-09 | Pipeline ADF publicado por PUT no ARM (api 2018-06-01) com Managed Identity restrita ao workspace | A extensão `az datafactory` descarta o tipo `DatabricksJob`; sem token pessoal guardado |
 | 2026-12-09 | Ambiente destruído logo após o export, incluindo o `NetworkWatcherRG` criado automaticamente | Pedido do usuário para não haver cobrança; verificação final com 0 recursos |
 | 2026-12-09 | `real_cloud_spend_brl` mantido nulo até o lançamento no Cost Management | Atraso de 8 a 24 h; não registrar valor inventado, só a estimativa marcada como tal |
+| 2026-12-09 | Projeto GCP do laboratório excluído após inventário só de leitura | Autorização do dono; nenhum recurso residual, faturamento ainda ligado; exclusão reversível por cerca de 30 dias, outros projetos intocados |
+| 2026-12-09 | Endurecimento do Coolify adiado e assumido pelo dono | A proteção atual é indireta (Security List da OCI); a vitrine roda isolada e não depende do Coolify |
+| 2026-12-09 | MCP registrado como pronto e testado na AWS; sessão conjunta multicloud sem objeto | As sessões reais foram encerradas; reconectar só quando uma sessão real for reaberta |

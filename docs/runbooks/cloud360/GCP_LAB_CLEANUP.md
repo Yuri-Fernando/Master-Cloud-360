@@ -1,8 +1,22 @@
 # Verificação e limpeza do projeto GCP `cloud360-lab`
 
-Procedimento preparado conforme a REAUDITORIA §8.3. Nada foi executado: consultar ou excluir recursos reais exige
-autorização específica do dono. Os comandos das etapas 1 a 4 são só leitura. A etapa 6 só roda depois de um "sim"
-explícito.
+Procedimento preparado conforme a REAUDITORIA §8.3. Os comandos das etapas 1 a 4 são só leitura. A etapa 6 só roda
+depois de um "sim" explícito.
+
+## Execução em 09/12/2026 (autorizada pelo dono)
+
+| Verificação | Resultado |
+|---|---|
+| Estado antes | `ACTIVE`, criado em 08/12/2026, faturamento ligado |
+| Cloud Run (serviços e jobs), Artifact Registry, buckets, tópicos Pub/Sub | nenhum |
+| Compute, Cloud SQL, GKE, Cloud Functions | APIs desligadas, logo sem recurso desses tipos |
+| Contas de serviço | só a padrão do Compute, criada pelo Google |
+| Ação | `gcloud projects delete` (etapa 6, caminho 2) |
+| Estado depois | `DELETE_REQUESTED`, faturamento `false`; restaurável por cerca de 30 dias |
+| Outros projetos da conta | não tocados |
+
+Saída mascarada em `_private/cloud360/evidence/gcp_cleanup/`, com hash no índice (chave `gcp_lab_cleanup_2026_12_09`).
+As provas históricas do Cloud Run (15/15 e o `down`) continuam sendo a base da classificação "real validado e desligado".
 
 ## O que o projeto recebeu (pelo código e pelas evidências)
 

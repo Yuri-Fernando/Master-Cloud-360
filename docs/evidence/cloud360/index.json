@@ -6470,5 +6470,24 @@
         "worktree_dirty": true
       }
     ]
+  },
+  "gcp_lab_cleanup_2026_12_09": {
+    "status": "PASS",
+    "branch": "feat/cloud360-pr15-platform-core",
+    "real_cloud_spend_brl": 0,
+    "scope": "Inventário só de leitura e exclusão do projeto GCP do laboratório (DELETE_REQUESTED, billing desligado)",
+    "command": "gcloud (roteiro docs/runbooks/cloud360/GCP_LAB_CLEANUP.md)",
+    "runs": [
+      {
+        "run_id": "gcp-lab-cleanup-20261209T161019",
+        "status": "PASS",
+        "started_utc": "2026-12-09T19:10:00Z",
+        "finished_utc": "2026-12-09T19:10:19Z",
+        "artifact": "_private/cloud360/evidence/gcp_cleanup/gcp-lab-cleanup-20261209T161019.json",
+        "sha256": "16f8d67028e82e617d3ecf925636878f8e2271977864e2f6ff01552880dcc4c8",
+        "source_commit": "358edb3e26ad9c7a07a229d4b3d6799de91043f7",
+        "worktree_dirty": false
+      }
+    ]
   }
 }
