@@ -1,0 +1,1025 @@
+{
+ "source": "https://prices.azure.com/api/retail/prices",
+ "taken_utc": "2026-12-09T05:44:13+00:00",
+ "note": "list prices USD, before credits, discounts and taxes; spot and Windows rows filtered by the reader",
+ "queries": {
+  "databricks_jobs_compute_premium@eastus": {
+   "filter": "serviceName eq 'Azure Databricks' and skuName eq 'Premium Jobs Compute' and armRegionName eq 'eastus' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Azure Databricks",
+     "productName": "Azure Databricks",
+     "skuName": "Premium Jobs Compute",
+     "meterName": "Premium Jobs Compute DBU",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.3,
+     "unitPrice": 0.3,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2019-03-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "databricks_jobs_compute_premium@brazilsouth": {
+   "filter": "serviceName eq 'Azure Databricks' and skuName eq 'Premium Jobs Compute' and armRegionName eq 'brazilsouth' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Azure Databricks",
+     "productName": "Azure Databricks",
+     "skuName": "Premium Jobs Compute",
+     "meterName": "Premium Jobs Compute DBU",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.3,
+     "unitPrice": 0.3,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2019-03-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "databricks_all_purpose_premium@eastus": {
+   "filter": "serviceName eq 'Azure Databricks' and skuName eq 'Premium All-purpose Compute' and armRegionName eq 'eastus' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Azure Databricks",
+     "productName": "Azure Databricks",
+     "skuName": "Premium All-purpose Compute",
+     "meterName": "Premium All-purpose Compute DBU",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.55,
+     "unitPrice": 0.55,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-05-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "databricks_all_purpose_premium@brazilsouth": {
+   "filter": "serviceName eq 'Azure Databricks' and skuName eq 'Premium All-purpose Compute' and armRegionName eq 'brazilsouth' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Azure Databricks",
+     "productName": "Azure Databricks",
+     "skuName": "Premium All-purpose Compute",
+     "meterName": "Premium All-purpose Compute DBU",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.55,
+     "unitPrice": 0.55,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-05-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "databricks_free_trial_jobs@eastus": {
+   "filter": "serviceName eq 'Azure Databricks' and skuName eq 'Premium - Free Trial Jobs Compute' and armRegionName eq 'eastus' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Azure Databricks",
+     "productName": "Azure Databricks",
+     "skuName": "Premium - Free Trial Jobs Compute",
+     "meterName": "Premium - Free Trial Jobs Compute DBU",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.0,
+     "unitPrice": 0.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2023-05-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "databricks_free_trial_jobs@brazilsouth": {
+   "filter": "serviceName eq 'Azure Databricks' and skuName eq 'Premium - Free Trial Jobs Compute' and armRegionName eq 'brazilsouth' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Azure Databricks",
+     "productName": "Azure Databricks",
+     "skuName": "Premium - Free Trial Jobs Compute",
+     "meterName": "Premium - Free Trial Jobs Compute DBU",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.0,
+     "unitPrice": 0.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2023-05-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "vm_d4ds_v5_linux@eastus": {
+   "filter": "serviceName eq 'Virtual Machines' and armSkuName eq 'Standard_D4ds_v5' and armRegionName eq 'eastus' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series Windows",
+     "skuName": "Standard_D4ds_v5",
+     "meterName": "D4ds v5",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.41,
+     "unitPrice": 0.41,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series",
+     "skuName": "Standard_D4ds_v5 Low Priority",
+     "meterName": "D4ds v5 Low Priority",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.0452,
+     "unitPrice": 0.0452,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series",
+     "skuName": "Standard_D4ds_v5",
+     "meterName": "D4ds v5",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.226,
+     "unitPrice": 0.226,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series",
+     "skuName": "Standard_D4ds_v5 Spot",
+     "meterName": "D4ds v5 Spot",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.048477,
+     "unitPrice": 0.048477,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series Windows",
+     "skuName": "Standard_D4ds_v5 Low Priority",
+     "meterName": "D4ds v5 Low Priority",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.164,
+     "unitPrice": 0.164,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series Windows",
+     "skuName": "Standard_D4ds_v5 Spot",
+     "meterName": "D4ds v5 Spot",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.087945,
+     "unitPrice": 0.087945,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-11-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "vm_d4ds_v5_linux@brazilsouth": {
+   "filter": "serviceName eq 'Virtual Machines' and armSkuName eq 'Standard_D4ds_v5' and armRegionName eq 'brazilsouth' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series Windows",
+     "skuName": "Standard_D4ds_v5",
+     "meterName": "D4ds v5",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.544,
+     "unitPrice": 0.544,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series",
+     "skuName": "Standard_D4ds_v5",
+     "meterName": "D4ds v5",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.36,
+     "unitPrice": 0.36,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series Windows",
+     "skuName": "Standard_D4ds_v5 Low Priority",
+     "meterName": "D4ds v5 Low Priority",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.218,
+     "unitPrice": 0.218,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series",
+     "skuName": "Standard_D4ds_v5 Spot",
+     "meterName": "D4ds v5 Spot",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.066528,
+     "unitPrice": 0.066528,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-02-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series",
+     "skuName": "Standard_D4ds_v5 Low Priority",
+     "meterName": "D4ds v5 Low Priority",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.072,
+     "unitPrice": 0.072,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines Ddsv5 Series Windows",
+     "skuName": "Standard_D4ds_v5 Spot",
+     "meterName": "D4ds v5 Spot",
+     "armSkuName": "Standard_D4ds_v5",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.100531,
+     "unitPrice": 0.100531,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-02-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "vm_ds3_v2_linux@eastus": {
+   "filter": "serviceName eq 'Virtual Machines' and armSkuName eq 'Standard_DS3_v2' and armRegionName eq 'eastus' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series",
+     "skuName": "DS3 v2 Spot",
+     "meterName": "DS3 v2 Spot",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.068181,
+     "unitPrice": 0.068181,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-10-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series",
+     "skuName": "DS3 v2 Low Priority",
+     "meterName": "DS3 v2 Low Priority",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.0585,
+     "unitPrice": 0.0585,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series Windows",
+     "skuName": "DS3 v2 Low Priority",
+     "meterName": "DS3 v2 Low Priority",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.202,
+     "unitPrice": 0.202,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series",
+     "skuName": "DS3 v2",
+     "meterName": "DS3 v2",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.293,
+     "unitPrice": 0.293,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series Windows",
+     "skuName": "DS3 v2 Spot",
+     "meterName": "DS3 v2 Spot",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.110765,
+     "unitPrice": 0.110765,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-10-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series Windows",
+     "skuName": "DS3 v2",
+     "meterName": "DS3 v2",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.476,
+     "unitPrice": 0.476,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "vm_ds3_v2_linux@brazilsouth": {
+   "filter": "serviceName eq 'Virtual Machines' and armSkuName eq 'Standard_DS3_v2' and armRegionName eq 'brazilsouth' and priceType eq 'Consumption'",
+   "rows": [
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series",
+     "skuName": "DS3 v2",
+     "meterName": "DS3 v2",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.343,
+     "unitPrice": 0.343,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series",
+     "skuName": "DS3 v2 Low Priority",
+     "meterName": "DS3 v2 Low Priority",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.0685,
+     "unitPrice": 0.0685,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series Windows",
+     "skuName": "DS3 v2 Spot",
+     "meterName": "DS3 v2 Spot",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.122633,
+     "unitPrice": 0.122633,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series Windows",
+     "skuName": "DS3 v2 Low Priority",
+     "meterName": "DS3 v2 Low Priority",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.211,
+     "unitPrice": 0.211,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series",
+     "skuName": "DS3 v2 Spot",
+     "meterName": "DS3 v2 Spot",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.079816,
+     "unitPrice": 0.079816,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2026-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Machines",
+     "productName": "Virtual Machines DSv2 Series Windows",
+     "skuName": "DS3 v2",
+     "meterName": "DS3 v2",
+     "armSkuName": "Standard_DS3_v2",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.527,
+     "unitPrice": 0.527,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2025-05-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "adf_orchestration@eastus": {
+   "filter": "serviceName eq 'Azure Data Factory v2' and armRegionName eq 'eastus' and contains(meterName, 'Orchestration')",
+   "rows": [
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Azure Managed VNET",
+     "meterName": "Azure Managed VNET Orchestration Activity Run",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1K",
+     "retailPrice": 1.0,
+     "unitPrice": 1.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Cloud",
+     "meterName": "Cloud Orchestration Activity Run",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1K",
+     "retailPrice": 1.0,
+     "unitPrice": 1.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Self Hosted",
+     "meterName": "Self Hosted Orchestration Activity Run",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1K",
+     "retailPrice": 1.5,
+     "unitPrice": 1.5,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "adf_orchestration@brazilsouth": {
+   "filter": "serviceName eq 'Azure Data Factory v2' and armRegionName eq 'brazilsouth' and contains(meterName, 'Orchestration')",
+   "rows": [
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Cloud",
+     "meterName": "Cloud Orchestration Activity Run",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1K",
+     "retailPrice": 1.0,
+     "unitPrice": 1.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Self Hosted",
+     "meterName": "Self Hosted Orchestration Activity Run",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1K",
+     "retailPrice": 1.5,
+     "unitPrice": 1.5,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Azure Managed VNET",
+     "meterName": "Azure Managed VNET Orchestration Activity Run",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1K",
+     "retailPrice": 1.0,
+     "unitPrice": 1.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "adf_data_movement@eastus": {
+   "filter": "serviceName eq 'Azure Data Factory v2' and armRegionName eq 'eastus' and contains(meterName, 'Data Movement')",
+   "rows": [
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Cloud",
+     "meterName": "Cloud Data Movement",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.25,
+     "unitPrice": 0.25,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Azure Managed VNET",
+     "meterName": "Azure Managed VNET Data Movement",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.25,
+     "unitPrice": 0.25,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Self Hosted",
+     "meterName": "Self Hosted Data Movement",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.1,
+     "unitPrice": 0.1,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "adf_data_movement@brazilsouth": {
+   "filter": "serviceName eq 'Azure Data Factory v2' and armRegionName eq 'brazilsouth' and contains(meterName, 'Data Movement')",
+   "rows": [
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Azure Managed VNET",
+     "meterName": "Azure Managed VNET Data Movement",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.25,
+     "unitPrice": 0.25,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2021-11-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Self Hosted",
+     "meterName": "Self Hosted Data Movement",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.1,
+     "unitPrice": 0.1,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Azure Data Factory v2",
+     "productName": "Azure Data Factory v2",
+     "skuName": "Cloud",
+     "meterName": "Cloud Data Movement",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.25,
+     "unitPrice": 0.25,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-08-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "adls_gen2_hot_lrs_storage@eastus": {
+   "filter": "serviceName eq 'Storage' and productName eq 'General Block Blob v2 Hierarchical Namespace' and skuName eq 'Hot LRS' and armRegionName eq 'eastus' and contains(meterName, 'Data Stored')",
+   "rows": [
+    {
+     "serviceName": "Storage",
+     "productName": "General Block Blob v2 Hierarchical Namespace",
+     "skuName": "Hot LRS",
+     "meterName": "Hot LRS Data Stored",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 GB/Month",
+     "retailPrice": 0.021,
+     "unitPrice": 0.021,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2020-03-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Storage",
+     "productName": "General Block Blob v2 Hierarchical Namespace",
+     "skuName": "Hot LRS",
+     "meterName": "Hot LRS Data Stored",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 GB/Month",
+     "retailPrice": 0.02,
+     "unitPrice": 0.02,
+     "tierMinimumUnits": 51200.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2020-03-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Storage",
+     "productName": "General Block Blob v2 Hierarchical Namespace",
+     "skuName": "Hot LRS",
+     "meterName": "Hot LRS Data Stored",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 GB/Month",
+     "retailPrice": 0.0191,
+     "unitPrice": 0.0191,
+     "tierMinimumUnits": 512000.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2020-03-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "adls_gen2_hot_lrs_storage@brazilsouth": {
+   "filter": "serviceName eq 'Storage' and productName eq 'General Block Blob v2 Hierarchical Namespace' and skuName eq 'Hot LRS' and armRegionName eq 'brazilsouth' and contains(meterName, 'Data Stored')",
+   "rows": [
+    {
+     "serviceName": "Storage",
+     "productName": "General Block Blob v2 Hierarchical Namespace",
+     "skuName": "Hot LRS",
+     "meterName": "Hot LRS Data Stored",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 GB/Month",
+     "retailPrice": 0.033,
+     "unitPrice": 0.033,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2020-03-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Storage",
+     "productName": "General Block Blob v2 Hierarchical Namespace",
+     "skuName": "Hot LRS",
+     "meterName": "Hot LRS Data Stored",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 GB/Month",
+     "retailPrice": 0.0313,
+     "unitPrice": 0.0313,
+     "tierMinimumUnits": 51200.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2020-03-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Storage",
+     "productName": "General Block Blob v2 Hierarchical Namespace",
+     "skuName": "Hot LRS",
+     "meterName": "Hot LRS Data Stored",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 GB/Month",
+     "retailPrice": 0.03,
+     "unitPrice": 0.03,
+     "tierMinimumUnits": 512000.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2020-03-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "nat_gateway@eastus": {
+   "filter": "contains(productName, 'NAT Gateway') and armRegionName eq 'eastus' and priceType eq 'Consumption'",
+   "rows": []
+  },
+  "nat_gateway@brazilsouth": {
+   "filter": "contains(productName, 'NAT Gateway') and armRegionName eq 'brazilsouth' and priceType eq 'Consumption'",
+   "rows": []
+  },
+  "public_ip_standard@eastus": {
+   "filter": "serviceName eq 'Virtual Network' and productName eq 'IP Addresses' and skuName eq 'Standard' and armRegionName eq 'eastus'",
+   "rows": [
+    {
+     "serviceName": "Virtual Network",
+     "productName": "IP Addresses",
+     "skuName": "Standard",
+     "meterName": "Standard IPv4 Static Public IP",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.005,
+     "unitPrice": 0.005,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-06-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Network",
+     "productName": "IP Addresses",
+     "skuName": "Standard",
+     "meterName": "Standard IPv4 Static Public IP",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.005,
+     "unitPrice": 0.005,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-06-01T00:00:00Z",
+     "type": "DevTestConsumption"
+    }
+   ]
+  },
+  "public_ip_standard@brazilsouth": {
+   "filter": "serviceName eq 'Virtual Network' and productName eq 'IP Addresses' and skuName eq 'Standard' and armRegionName eq 'brazilsouth'",
+   "rows": [
+    {
+     "serviceName": "Virtual Network",
+     "productName": "IP Addresses",
+     "skuName": "Standard",
+     "meterName": "Standard IPv4 Static Public IP",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.005,
+     "unitPrice": 0.005,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-06-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Virtual Network",
+     "productName": "IP Addresses",
+     "skuName": "Standard",
+     "meterName": "Standard IPv4 Static Public IP",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 Hour",
+     "retailPrice": 0.005,
+     "unitPrice": 0.005,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-06-01T00:00:00Z",
+     "type": "DevTestConsumption"
+    }
+   ]
+  },
+  "key_vault_operations@eastus": {
+   "filter": "serviceName eq 'Key Vault' and armRegionName eq 'eastus' and skuName eq 'Standard' and contains(meterName, 'Operations')",
+   "rows": [
+    {
+     "serviceName": "Key Vault",
+     "productName": "Key Vault",
+     "skuName": "Standard",
+     "meterName": "Operations",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "10K",
+     "retailPrice": 0.03,
+     "unitPrice": 0.03,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2015-08-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Key Vault",
+     "productName": "Key Vault",
+     "skuName": "Standard",
+     "meterName": "Advanced Key Operations",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "10K",
+     "retailPrice": 0.15,
+     "unitPrice": 0.15,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2017-07-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "key_vault_operations@brazilsouth": {
+   "filter": "serviceName eq 'Key Vault' and armRegionName eq 'brazilsouth' and skuName eq 'Standard' and contains(meterName, 'Operations')",
+   "rows": [
+    {
+     "serviceName": "Key Vault",
+     "productName": "Key Vault",
+     "skuName": "Standard",
+     "meterName": "Advanced Key Operations",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "10K",
+     "retailPrice": 0.15,
+     "unitPrice": 0.15,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2017-07-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Key Vault",
+     "productName": "Key Vault",
+     "skuName": "Standard",
+     "meterName": "Operations",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "10K",
+     "retailPrice": 0.03,
+     "unitPrice": 0.03,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2015-08-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "log_analytics_ingestion@eastus": {
+   "filter": "serviceName eq 'Log Analytics' and armRegionName eq 'eastus' and contains(meterName, 'Data Ingestion')",
+   "rows": [
+    {
+     "serviceName": "Log Analytics",
+     "productName": "Log Analytics",
+     "skuName": "Analytics Logs",
+     "meterName": "Analytics Logs Data Ingestion",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 GB",
+     "retailPrice": 0.0,
+     "unitPrice": 0.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-02-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Log Analytics",
+     "productName": "Log Analytics",
+     "skuName": "Analytics Logs",
+     "meterName": "Analytics Logs Data Ingestion",
+     "armSkuName": "",
+     "armRegionName": "eastus",
+     "unitOfMeasure": "1 GB",
+     "retailPrice": 2.3,
+     "unitPrice": 2.3,
+     "tierMinimumUnits": 5.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-02-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  },
+  "log_analytics_ingestion@brazilsouth": {
+   "filter": "serviceName eq 'Log Analytics' and armRegionName eq 'brazilsouth' and contains(meterName, 'Data Ingestion')",
+   "rows": [
+    {
+     "serviceName": "Log Analytics",
+     "productName": "Log Analytics",
+     "skuName": "Analytics Logs",
+     "meterName": "Analytics Logs Data Ingestion",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 GB",
+     "retailPrice": 0.0,
+     "unitPrice": 0.0,
+     "tierMinimumUnits": 0.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-02-01T00:00:00Z",
+     "type": "Consumption"
+    },
+    {
+     "serviceName": "Log Analytics",
+     "productName": "Log Analytics",
+     "skuName": "Analytics Logs",
+     "meterName": "Analytics Logs Data Ingestion",
+     "armSkuName": "",
+     "armRegionName": "brazilsouth",
+     "unitOfMeasure": "1 GB",
+     "retailPrice": 4.6,
+     "unitPrice": 4.6,
+     "tierMinimumUnits": 5.0,
+     "currencyCode": "USD",
+     "effectiveStartDate": "2018-02-01T00:00:00Z",
+     "type": "Consumption"
+    }
+   ]
+  }
+ }
+}
