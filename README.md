@@ -673,8 +673,9 @@ Master-Cloud-360/
 
 **Não versionado, de propósito:** `_private/` (artefatos completos das provas, exports e backups das sessões reais,
 configuração da VPS), estado e credenciais de laboratório (`platform/.state`, `platform/.kube`, `envs/real/*.auto.tfvars`,
-`.env`, `.mcp.json`), instruções e planejamento de trabalho com IA na raiz, material de entrada (especificações,
-adendos, catálogo de vagas) e material de estudo pessoal. O [`.gitignore`](.gitignore) lista cada regra.
+`.env`, `.mcp.json`) e `docs/private/`, que reúne localmente as instruções e o planejamento de trabalho com IA, o
+material de entrada (especificações, adendos, catálogo de vagas), auditorias de trabalho e o material de estudo pessoal.
+O [`.gitignore`](.gitignore) lista cada regra.
 
 ---
 

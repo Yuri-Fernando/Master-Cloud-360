@@ -19,10 +19,14 @@ class GitDrTest(unittest.TestCase):
             git_dr._force_rmtree(sb.root)
 
     def test_guard_refuses_sandbox_inside_existing_work_tree(self):
-        here = Path(__file__).resolve().parent
-        with self.assertRaisesRegex(RuntimeError, "inside an existing git work tree"):
-            git_dr.Sandbox(here / "__git_dr_should_not_exist__")
-        (here / "__git_dr_should_not_exist__").rmdir()
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:  # an outer work tree of its own, wherever the suite runs
+            subprocess.run(["git", "init", "-q", tmp], check=True)
+            target = Path(tmp) / "__git_dr_should_not_exist__"
+            with self.assertRaisesRegex(RuntimeError, "inside an existing git work tree"):
+                git_dr.Sandbox(target)
+            if target.exists():
+                target.rmdir()
 
     def test_hook_is_generated_from_policy(self):
         hook = git_dr.pre_receive_hook(git_dr.POLICY)

@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from cloud360.credit_risk import isolated_serving as iso
+from cloud360.credit_risk import riskcredit as rc
 
 
 def _image_ready() -> bool:
@@ -18,7 +19,10 @@ def _image_ready() -> bool:
 class IsolatedServingTest(unittest.TestCase):
     def test_tampered_model_refused_and_genuine_served_with_parity(self):
         with tempfile.TemporaryDirectory() as tmp:
-            bad = iso.run(Path(tmp) / "tamper", tamper=True)
+            try:
+                bad = iso.run(Path(tmp) / "tamper", tamper=True)
+            except rc.SourceError as exc:
+                self.skipTest(f"RiskCredit pin unavailable: {exc}")
             self.assertTrue(bad["tamper_refused"], bad)
             good = iso.run(Path(tmp) / "ok")
         self.assertTrue(good["ok"], good["checks"])

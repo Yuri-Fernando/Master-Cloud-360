@@ -59,13 +59,14 @@ class MockApi:
 
     def _send(self, handler, status: int, body: dict, cursor: int, headers: dict | None = None):
         raw = json.dumps(body).encode()
+        # record before responding: the client may assert on the log as soon as it reads the reply
+        self.log.append({"cursor": cursor, "status": status})
         handler.send_response(status)
         handler.send_header("Content-Type", "application/json")
         for key, value in (headers or {}).items():
             handler.send_header(key, value)
         handler.end_headers()
         handler.wfile.write(raw)
-        self.log.append({"cursor": cursor, "status": status})
 
     def __enter__(self):
         threading.Thread(target=self.server.serve_forever, daemon=True).start()

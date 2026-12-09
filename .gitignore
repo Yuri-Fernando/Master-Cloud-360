@@ -80,3 +80,6 @@ __pycache__/
 docs/labs/de_lab/ESTUDO_DE_AZURE_DATABRICKS.md
 docs/labs/de_lab/GABARITO_EXERCICIOS.md
 docs/labs/credit_risk/INTERVIEW_STUDY_GUIDE.md
+
+# Documentos de trabalho locais organizados fora da raiz (IA, especificações recebidas, auditorias) — nunca versionar
+docs/private/
