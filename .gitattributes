@@ -2,3 +2,6 @@ deploy/oracle/*.sh text eol=lf
 deploy/oracle/Dockerfile text eol=lf
 deploy/oracle/*.yaml text eol=lf
 deploy/oracle/**/*.yml text eol=lf
+
+# patches de repositórios externos carregam os bytes exatos (CRLF) dos arquivos de origem
+*.patch -text
