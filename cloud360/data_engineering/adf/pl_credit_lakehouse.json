@@ -1,0 +1,119 @@
+{
+  "name": "pl_credit_lakehouse",
+  "properties": {
+    "description": "Daily credit lakehouse: REST -> landing -> Databricks medallion -> quality -> reconcile -> watermark. Authored in the Master as a proposal for Argus ingestion/api/ (absent at pin beffdbb); runs locally with adf_runner (partial semantic equivalence).",
+    "parameters": {
+      "run_date": {"type": "string"},
+      "drift_from_page": {"type": "int", "defaultValue": 1},
+      "quality_checks": {"type": "array", "defaultValue": ["features_match_oracle", "no_missing_labels", "no_unexpected_rows"]}
+    },
+    "variables": {
+      "new_watermark": {"type": "String", "defaultValue": ""},
+      "quality_results": {"type": "Array", "defaultValue": []}
+    },
+    "activities": [
+      {
+        "name": "LookupWatermark",
+        "type": "Lookup",
+        "typeProperties": {"source": {"type": "JsonSource", "path": "control/watermark.json"}, "firstRowOnly": true}
+      },
+      {
+        "name": "CopyApplicationsRest",
+        "type": "Copy",
+        "dependsOn": [{"activity": "LookupWatermark", "dependencyConditions": ["Succeeded"]}],
+        "policy": {"retry": 2, "retryIntervalInSeconds": 1, "timeout": "0.00:10:00"},
+        "typeProperties": {
+          "source": {"type": "RestSource", "paginationRules": {"QueryParameters.cursor": "$.next_cursor"}, "httpRequestTimeout": "00:00:10"},
+          "sink": {"type": "JsonSink", "path": "landing/applications"},
+          "since": "@activity('LookupWatermark').output.firstRow.watermark"
+        }
+      },
+      {
+        "name": "GetLandingMetadata",
+        "type": "GetMetadata",
+        "dependsOn": [{"activity": "CopyApplicationsRest", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"path": "landing/applications", "fieldList": ["exists", "childItems"]}
+      },
+      {
+        "name": "IfLandingNotEmpty",
+        "type": "IfCondition",
+        "dependsOn": [{"activity": "GetLandingMetadata", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "expression": {"value": "@greater(length(activity('GetLandingMetadata').output.childItems), 0)", "type": "Expression"},
+          "ifTrueActivities": [
+            {
+              "name": "RunMedallion",
+              "type": "DatabricksNotebook",
+              "policy": {"retry": 1, "retryIntervalInSeconds": 1, "timeout": "0.01:00:00"},
+              "typeProperties": {
+                "notebookPath": "/Repos/credit/jobs/medallion",
+                "baseParameters": {"drift-from-page": "@string(pipeline().parameters.drift_from_page)", "run_date": "@pipeline().parameters.run_date"}
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {"name": "FailNoData", "type": "Fail", "typeProperties": {"message": "landing is empty", "errorCode": "NO_DATA"}}
+          ]
+        }
+      },
+      {
+        "name": "ForEachQualityCheck",
+        "type": "ForEach",
+        "dependsOn": [{"activity": "IfLandingNotEmpty", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "items": {"value": "@pipeline().parameters.quality_checks", "type": "Expression"},
+          "isSequential": false,
+          "batchCount": 2,
+          "activities": [
+            {"name": "QualityCheck", "type": "Web", "typeProperties": {"method": "POST", "url": "local://quality/@{item()}", "check": "@item()"}},
+            {"name": "CollectResult", "type": "AppendVariable", "dependsOn": [{"activity": "QualityCheck", "dependencyConditions": ["Succeeded"]}],
+             "typeProperties": {"variableName": "quality_results", "value": "@item()"}}
+          ]
+        }
+      },
+      {
+        "name": "ExecReconcileGold",
+        "type": "ExecutePipeline",
+        "dependsOn": [{"activity": "ForEachQualityCheck", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"pipeline": {"referenceName": "pl_reconcile_gold", "type": "PipelineReference"}, "waitOnCompletion": true,
+                           "parameters": {"run_date": "@pipeline().parameters.run_date"}}
+      },
+      {
+        "name": "SetNewWatermark",
+        "type": "SetVariable",
+        "dependsOn": [{"activity": "ExecReconcileGold", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"variableName": "new_watermark", "value": "@pipeline().parameters.run_date"}
+      },
+      {
+        "name": "CommitWatermark",
+        "type": "Web",
+        "dependsOn": [{"activity": "SetNewWatermark", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"method": "PUT", "url": "local://control/watermark", "watermark": "@variables('new_watermark')"}
+      },
+      {
+        "name": "AlertOnIngestionOrMedallionFailure",
+        "type": "Web",
+        "dependsOn": [{"activity": "IfLandingNotEmpty", "dependencyConditions": ["Failed", "Skipped"]}],
+        "typeProperties": {"method": "POST", "url": "local://alert", "message": "@concat('credit lakehouse failed for ', pipeline().parameters.run_date)"}
+      },
+      {
+        "name": "AlertOnQualityOrReconcileFailure",
+        "type": "Web",
+        "dependsOn": [{"activity": "ExecReconcileGold", "dependencyConditions": ["Failed"]}],
+        "typeProperties": {"method": "POST", "url": "local://alert", "message": "@concat('credit lakehouse reconciliation failed for ', pipeline().parameters.run_date, ': watermark NOT committed')"}
+      },
+      {
+        "name": "FailAfterReconcileAlert",
+        "type": "Fail",
+        "dependsOn": [{"activity": "AlertOnQualityOrReconcileFailure", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"message": "reconciliation failed", "errorCode": "RECONCILE"}
+      },
+      {
+        "name": "FailAfterAlert",
+        "type": "Fail",
+        "dependsOn": [{"activity": "AlertOnIngestionOrMedallionFailure", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"message": "handled failure re-raised so the run is marked Failed (try/catch would mark it Succeeded)", "errorCode": "PIPELINE_FAILED"}
+      }
+    ]
+  }
+}

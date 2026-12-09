@@ -1,0 +1,51 @@
+# Same transformation DAG as adf/pl_credit_lakehouse.json (ADF does the REST ingestion and triggers this job:
+# the usual ADF -> Databricks split), expressed as a Databricks Workflow.
+# Cost guards: single-node job cluster (terminates when the run ends), max_concurrent_runs 1, timeouts on every
+# task, schedule PAUSED (nothing runs until someone unpauses it in an authorised workspace).
+# Locally, workflow_local.py executes this DAG (depends_on, max_retries, run_if) with the same job files.
+resources:
+  jobs:
+    credit_lakehouse:
+      name: cloud360-credit-lakehouse-${bundle.target}
+      max_concurrent_runs: 1
+      timeout_seconds: 5400
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"
+        timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
+      email_notifications:
+        on_failure: ["data-eng@example.test"]
+      parameters:
+        - {name: run_date, default: "{{job.start_time.iso_date}}"}
+        - {name: drift_from_page, default: "1"}
+      job_clusters:
+        - job_cluster_key: single_node
+          new_cluster:
+            spark_version: ${var.spark_version}
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            spark_conf:
+              spark.master: "local[*]"
+              spark.databricks.cluster.profile: singleNode
+            custom_tags:
+              ResourceClass: SingleNode
+              project: cloud360-de-lab
+      tasks:
+        - task_key: medallion
+          job_cluster_key: single_node
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          retry_on_timeout: false
+          timeout_seconds: 3600
+          spark_python_task:
+            python_file: ../jobs/medallion.py
+            parameters: ["--drift-from-page", "{{job.parameters.drift_from_page}}", "--run_date", "{{job.parameters.run_date}}"]
+        - task_key: commit_watermark
+          depends_on: [{task_key: medallion}]
+          run_if: ALL_SUCCESS
+          job_cluster_key: single_node
+          timeout_seconds: 300
+          spark_python_task:
+            python_file: ../jobs/commit_watermark_task.py
+            parameters: ["--run_date", "{{job.parameters.run_date}}"]

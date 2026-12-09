@@ -1,0 +1,21 @@
+{
+  "name": "pl_reconcile_gold",
+  "properties": {
+    "description": "Child pipeline: Gold vs oracle reconciliation; fails the parent when Gold is wrong.",
+    "parameters": {"run_date": {"type": "string"}},
+    "variables": {"reconcile_ok": {"type": "Boolean", "defaultValue": false}},
+    "activities": [
+      {"name": "ReconcileGoldVsOracle", "type": "Web", "typeProperties": {"method": "POST", "url": "local://reconcile/gold"}},
+      {
+        "name": "IfReconcileFailed",
+        "type": "IfCondition",
+        "dependsOn": [{"activity": "ReconcileGoldVsOracle", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "expression": {"value": "@not(activity('ReconcileGoldVsOracle').output.ok)", "type": "Expression"},
+          "ifTrueActivities": [{"name": "FailReconcile", "type": "Fail", "typeProperties": {"message": "Gold does not reconcile with the oracle", "errorCode": "RECONCILE"}}],
+          "ifFalseActivities": [{"name": "MarkOk", "type": "SetVariable", "typeProperties": {"variableName": "reconcile_ok", "value": true}}]
+        }
+      }
+    ]
+  }
+}

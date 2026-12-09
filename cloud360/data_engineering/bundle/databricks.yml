@@ -1,0 +1,22 @@
+# Databricks Asset Bundle: the credit lakehouse DAG as a Databricks Workflow (Jobs).
+# WRITTEN, VALIDATED OFFLINE AGAINST THE CLI SCHEMA, NOT DEPLOYED: no workspace is configured or authorised.
+# The same jobs run locally in the isolated Spark container (level A); this file is the level-D blueprint.
+bundle:
+  name: cloud360-credit-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog: {description: "Unity Catalog catalog", default: cloud360_dev}
+  schema: {description: "Schema for the credit lakehouse", default: credit}
+  landing_volume: {description: "UC volume with landing files", default: landing}
+  node_type: {description: "Smallest general-purpose node for the proof", default: Standard_D4ds_v5}
+  spark_version: {description: "LTS runtime", default: 15.4.x-scala2.12}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    # workspace.host intentionally absent: the CLI reads DATABRICKS_HOST / a profile. Interpolating
+    # ${DATABRICKS_HOST} here is rejected by `bundle validate` (auth fields do not support interpolation).

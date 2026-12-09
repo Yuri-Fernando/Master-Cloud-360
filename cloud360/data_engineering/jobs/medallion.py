@@ -19,6 +19,7 @@ from common import DATA, measured, spark_session, write_result
 parser = argparse.ArgumentParser()
 parser.add_argument("--out")
 parser.add_argument("--drift-from-page", type=int, required=True)
+parser.add_argument("--run_date", default=None)
 args = parser.parse_args()
 
 LAKE = f"{DATA}/lake"
@@ -26,7 +27,7 @@ cores = int(os.environ.get("LAB_CORES", "4"))
 spark = spark_session("medallion", cores=cores, shuffle_partitions=cores * 2)
 from delta.tables import DeltaTable  # noqa: E402  (jar on the classpath only after the session exists)
 
-res = {"job": "medallion", "layers": {}, "checks": {}}
+res = {"job": "medallion", "run_date": args.run_date, "layers": {}, "checks": {}}
 
 
 def table(name):
@@ -222,3 +223,5 @@ res["history"] = {name: [r.asDict() for r in spark.sql(f"DESCRIBE HISTORY delta.
 res["ok"] = all(x["status"] == "OK" for x in res["measurements"]) and all(res["checks"].values())
 write_result(args.out, res)
 spark.stop()
+if not res["ok"]:
+    raise SystemExit(2)  # a failed check FAILS the task, so downstream run_if=ALL_SUCCESS does not commit

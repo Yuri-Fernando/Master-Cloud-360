@@ -1,0 +1,14 @@
+{
+  "name": "tr_daily_0200_brt",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "runtimeState": "Stopped",
+    "description": "Daily at 02:00 America/Sao_Paulo (ADF uses Windows time zone ids). Stopped: never started outside the local runner.",
+    "pipelines": [{"pipelineReference": {"referenceName": "pl_credit_lakehouse", "type": "PipelineReference"},
+                   "parameters": {"run_date": "@formatDateTime(convertFromUtc(trigger().scheduledTime, 'E. South America Standard Time'), 'yyyy-MM-dd')"}}],
+    "typeProperties": {
+      "recurrence": {"frequency": "Day", "interval": 1, "startTime": "2025-06-01T00:00:00", "timeZone": "E. South America Standard Time",
+                     "schedule": {"hours": [2], "minutes": [0]}}
+    }
+  }
+}
