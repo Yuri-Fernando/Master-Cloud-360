@@ -127,28 +127,37 @@ segurança de cadeia de suprimentos (SBOM, Trivy offline, licenças) e agentes c
 
 ### Sistema
 
-```text
-                         Claude Code / agentes ──MCP stdio (somente leitura)──► cloud360/mcp_readonly.py
-                                    │
- Master Cloud 360 ──────────────────┼──────────────────────────────────────────────────────────────────────┐
-  ├─ ecosystem/repos.json (pins)    │                                                                      │
-  ├─ contracts/*.schema.json        ▼                                                                      │
-  ├─ cloud360/ ──► provas ──► índice de evidências (docs/evidence/cloud360/index.json, SHA-256 por run)    │
-  │     │                                   │                                                              │
-  │     ├─ provider adapters ──► Floci AWS · Floci Azure · Floci GCP · Floci OCI   (loopback, R$ 0)        │
-  │     ├─ dados ──► RetentIQ → Pub/Sub/Redpanda → Argus Bronze → Silver → Gold → Customer360              │
-  │     │            DuckDB (CDC) · PostgreSQL 16 (DBRE) · Spark 3.5 + Delta 3.2 (contêiner sem rede)      │
-  │     ├─ modelos ──► RiskCredit (pins) → model_manifest.v1 → Credit Score · registro MLOps · RAG         │
-  │     ├─ labs ──► serverless · k3s · HAProxy · multi-tenant · chaos · FinOps · BI · mercado              │
-  │     ├─ observabilidade ──► Prometheus · Alertmanager · Loki · Grafana · Jaeger ──► AIOps               │
-  │     └─ deploy real (sob autorização) ──► AWS Lambda · Cloud Run · Azure Functions · Azure Databricks   │
-  │                                                                                                        │
-  ├─ cloud360/platform.py + dashboard.py ──► API /api/v1/* + UI (Multicloud Command Center) ◄──────────────┘
-  │                                           │
-  │                                           └─ showcase export (snapshot congelado + varredura de vazamento)
-  │                                                    └─► VPS Oracle Always Free (ARM64): Compose isolado,
-  │                                                        Tailscale Funnel HTTPS, Prometheus/Loki/Grafana existentes
-  └─ platform/ + gitops/ (fase AWS v0.4): Terraform 00→06 ──► Floci (free) | AWS (real) ──► EKS + ArgoCD
+```mermaid
+flowchart TB
+    subgraph CFG["Configuração versionada"]
+        PINS["ecosystem/repos.json<br/>pins dos repos"]
+        CONTR["contracts/*.schema.json"]
+    end
+
+    subgraph CORE["cloud360/ — provas"]
+        ADP["Provider adapters<br/>Floci AWS · Azure · GCP · OCI<br/>loopback, R$ 0"]
+        DADOS["Dados<br/>RetentIQ → Pub/Sub/Redpanda → Argus<br/>Bronze → Silver → Gold → Customer360"]
+        MOD["Modelos<br/>RiskCredit → model_manifest.v1<br/>Credit Score · MLOps · RAG"]
+        LABS["Labs<br/>serverless · k3s · HAProxy · multi-tenant<br/>chaos · FinOps · BI · mercado"]
+        OBS["Observabilidade<br/>Prometheus · Alertmanager · Loki<br/>Grafana · Jaeger → AIOps"]
+        REAL["Deploy real sob autorização<br/>Lambda · Cloud Run · Azure Functions<br/>Azure Databricks"]
+    end
+
+    IDX[("Índice de evidências<br/>index.json · SHA-256 por run")]
+    PLAT["platform.py + dashboard.py<br/>API /api/v1 + Multicloud Command Center"]
+    MCP["MCP stdio somente leitura<br/>mcp_readonly.py"]
+    AG["Claude Code / agentes"]
+    SHOW["Showcase export<br/>snapshot congelado + varredura de vazamento"]
+    VPS["VPS Oracle Always Free ARM64<br/>Compose isolado · Tailscale Funnel HTTPS"]
+    IAC["platform/ + gitops/ (v0.4)<br/>Terraform 00→06 → Floci ou AWS → EKS + ArgoCD"]
+
+    CFG --> CORE
+    CORE --> IDX
+    IDX --> PLAT
+    PLAT --> MCP
+    AG --> MCP
+    PLAT --> SHOW --> VPS
+    CFG --> IAC
 ```
 
 ### Camadas e módulos
@@ -258,12 +267,18 @@ backup local antes do destroy; verificação de que nada ficou para trás.
 7. **Auditoria.** `tools/integration_audit.py`, `tools/capability_audit.py`, `tools/market_matrix.py` e
    `tools/reproof_all.py` conferem ligações, segredos, artefatos e reexecutam as provas.
 
-```text
-material novo ─► context_ingest ─► prova (*_proof.py) ─► JSON + SHA-256 ─► índice de evidências
-                                                                   │
-            auditorias ◄── platform.py (só evidência conferida) ◄──┘
-                                   │
-               dashboard /api/v1 + UI ── MCP somente leitura ── showcase export ─► VPS Oracle (HTTPS público)
+```mermaid
+flowchart LR
+    A["Material novo"] --> B["context_ingest"]
+    B --> C["Prova<br/>*_proof.py"]
+    C --> D["JSON + SHA-256"]
+    D --> E[("Índice de evidências")]
+    E --> F["platform.py<br/>só evidência conferida"]
+    F --> G["Auditorias"]
+    F --> H["Dashboard /api/v1 + UI"]
+    F --> I["MCP somente leitura"]
+    F --> J["Showcase export"]
+    J --> K["VPS Oracle<br/>HTTPS público"]
 ```
 
 ---
@@ -539,14 +554,21 @@ curtas em nuvem real; referência de como registrar provas com nível de evidên
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-AWS emulada + real (v0.4) ─► Floci multicloud ─► catálogo e inventário ─► dashboard ─► integrações autorais
-                                                                                    ↓
-   labs de plataforma (serverless, k3s, LB, chaos, FinOps, BI, RAG, MLOps) ─► observabilidade + AIOps
-                                                                                    ↓
-   nuvens reais em sessões curtas + vitrine Oracle ─► Credit Risk Lab ─► DE Lab + Azure Databricks real
-                                                                                    ↓
-            serving de crédito com SLO ─► governança medida no Unity Catalog ─► MCP com escrita aprovada por humano
+```mermaid
+flowchart TB
+    subgraph F1["Base"]
+        A["AWS emulada + real (v0.4)"] --> B["Floci multicloud"] --> C["Catálogo e inventário"] --> D["Dashboard e integrações autorais"]
+    end
+    subgraph F2["Plataforma"]
+        E["Labs: serverless · k3s · LB · chaos<br/>FinOps · BI · RAG · MLOps"] --> F["Observabilidade + AIOps"]
+    end
+    subgraph F3["Nuvem real"]
+        G["Sessões curtas + vitrine Oracle"] --> H["Credit Risk Lab"] --> I["DE Lab + Azure Databricks real"]
+    end
+    subgraph F4["Próximo nível"]
+        J["Serving de crédito com SLO"] --> K["Governança medida no Unity Catalog"] --> L["MCP com escrita aprovada por humano"]
+    end
+    F1 --> F2 --> F3 --> F4
 ```
 
 ---
